@@ -1,5 +1,6 @@
 # Facebook Instant Games
 
+- [Working native overlays omitted from the SDK support inventory](evidence/facebook-sdk-local-capabilities-2026-11-29.md)
 - [Current version 27 Testing assignment and desktop WEB verification](evidence/facebook-testing-version-27-2026-11-29.json)
 - [Overlay data updates, web profile fallback and NEZP environment checks](evidence/facebook-overlay-update-web-contract-2026-11-29.md)
 

@@ -33,16 +33,24 @@ const sdk = (
 };
 
 describe("Facebook overlay capability", () => {
-  test("fails closed unless both profile overlay APIs are supported", () => {
-    expect(createFacebookOverlayCapability(sdk([]).value)).toBeUndefined();
-    expect(
-      createFacebookOverlayCapability(sdk(["overlayViews.createProfilePictureOverlayViewAsync"]).value),
-    ).toBeUndefined();
+  test("fails closed when the overlay namespace is missing", () => {
+    const harness = sdk();
+    delete harness.value.overlayViews;
+    expect(createFacebookOverlayCapability(harness.value)).toBeUndefined();
   });
 
-  test("renders provider-owned current-player overlays and destroys them idempotently", async () => {
+  test.each(["createProfilePictureOverlayViewAsync", "createProfileNameOverlayViewAsync"])(
+    "fails closed when %s is missing or not callable and no generic factory exists", method => {
+      for (const value of [undefined, null, {}]) {
+        const harness = sdk();
+        Reflect.set(harness.value.overlayViews!, method, value);
+        expect(createFacebookOverlayCapability(harness.value)).toBeUndefined();
+      }
+  });
+
+  test("renders callable provider-owned overlays omitted from the supported API list and destroys them idempotently", async () => {
     /** Provides harness behavior. */
-    const harness = sdk();
+    const harness = sdk([]);
     /** Provides surface behavior. */
     const surface = connectedSurface();
     /** Provides capability behavior. */

@@ -10,7 +10,7 @@ export async function installExpandedOptionalApis(page: Page): Promise<void> {
     const updates = new URL(location.href).searchParams.get("overlay-updates") === "on";
     sdk.getSupportedAPIs = () => [...supported().filter(api => !generic || !api.startsWith("overlayViews.")),
       "player.isSubscribedBotAsync", "player.canSubscribeBotAsync", "player.subscribeBotAsync",
-      ...(generic ? ["overlayViews.createOverlayViewAsync", "overlayViews.setCustomEventHandler", "overlayViews.getOverlayViews"] : [])];
+      ...(generic && !updates ? ["overlayViews.createOverlayViewAsync", "overlayViews.setCustomEventHandler", "overlayViews.getOverlayViews"] : [])];
     let subscribed = false;
     sdk.player.isSubscribedBotAsync = async () => {window.__facebookEvents.push(`bot:status:${subscribed}`); return subscribed;};
     sdk.player.canSubscribeBotAsync = async () => {window.__facebookEvents.push("bot:eligible"); return !subscribed;};
@@ -102,6 +102,7 @@ export async function verifyGenericProfileOverlay(page: Page, origin: string, ev
   const ownedId = await page.evaluate(() => [...window.FBInstant!.overlayViews!.getOverlayViews!().keys()][0]);
   await page.evaluate(id => Reflect.get(window, "__genericOverlayEvent")("rq_profile_photo_error", id), ownedId);
   if (updates) {
+    expect(await page.evaluate(() => window.FBInstant!.getSupportedAPIs().filter(api => api.startsWith("overlayViews.")))).toEqual([]);
     await profile.locator('xpath=self::*[@data-fixture-photo-state="hidden"]').waitFor({state: "visible"});
     expect(await page.evaluate(() => [...window.FBInstant!.overlayViews!.getOverlayViews!().keys()])).toEqual([ownedId]);
     expect(await page.evaluate(() => Reflect.get(window, "__genericOverlayFiles"))).toEqual(["facebook-overlays/profile.xml"]);

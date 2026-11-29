@@ -66,12 +66,6 @@ const settle = async () => {for (let turn = 0; turn < 20; turn++) await Promise.
 const surface = () => {const element = document.createElement("div"); document.body.appendChild(element); return element;};
 type Factory = "file-promise" | "inline-promise" | "file-callback" | "inline-callback";
 const factories: readonly Factory[] = ["file-promise", "inline-promise", "file-callback", "inline-callback"];
-const apiNames = {
-  "file-promise": "overlayViews.createOverlayViewAsync",
-  "inline-promise": "overlayViews.createOverlayViewWithXMLStringAsync",
-  "file-callback": "overlayViews.createOverlayView",
-  "inline-callback": "overlayViews.createOverlayViewWithXMLString",
-} satisfies Record<Factory, string>;
 type NativeRecord = {
   id: string;
   frame: HTMLIFrameElement;
@@ -154,7 +148,7 @@ const fixture = (factory: Factory, options: {
   const sdk: FacebookInstantSdk = {
     initializeAsync: async () => undefined, startGameAsync: async () => undefined,
     setLoadingProgress: () => undefined, onPause: () => undefined,
-    getSupportedAPIs: () => [apiNames[factory], "overlayViews.setCustomEventHandler", "overlayViews.getOverlayViews"],
+    getSupportedAPIs: () => [],
     player: {
       getID: () => playerId,
       getSignedPlayerInfoAsync: async () => {throw new Error("Overlay must not request signed identity");},
@@ -169,7 +163,7 @@ const fixture = (factory: Factory, options: {
 
 const capability = (sdk: FacebookInstantSdk): OverlayCapability => {
   const value = createFacebookOverlayCapability(sdk);
-  if (!value) throw new Error("Expected the individually advertised generic factory to enable overlays");
+  if (!value) throw new Error("Expected the callable generic factory to enable overlays");
   return value;
 };
 const rendered = async (sdk: FacebookInstantSdk, element = surface(), signal?: AbortSignal) => {
@@ -181,10 +175,41 @@ const rendered = async (sdk: FacebookInstantSdk, element = surface(), signal?: A
 };
 
 describe("Facebook generic profile overlay alternatives", () => {
-  it("keeps the convenience pair preferred when both methods are advertised and callable", async () => {
+  it("renders, routes photo errors and reclaims pending owned frames when the supported API list omits overlays", async () => {
+    const harness = fixture("file-promise", {holdReady: true});
+    harness.sdk.getSupportedAPIs = () => [];
+    const foreign = harness.create("foreign.xml", undefined);
+    const foreignSurface = surface();
+    foreignSurface.appendChild(foreign.frame);
+    const element = surface();
+    const controller = new AbortController();
+    const pending = capability(harness.sdk).renderPlayer({playerId: "current-player", surface: element, signal: controller.signal});
+    await until(() => harness.records.length === 2);
+    const profile = harness.records[1];
+    profile.ready();
+    const result = await pending;
+    expect(result.status).toBe("success");
+    if (result.status !== "success") throw new Error("Callable native overlay did not render");
+    disposers.push(result.value);
+    expect(profile.state).toBe("shown");
+    harness.emit("rq_profile_photo_error", foreign.id);
+    harness.emit("rq_profile_photo_error", profile.id);
+    await until(() => harness.records.length === 3);
+    const replacement = harness.records[2];
+    expect(replacement.content).toBe("facebook-overlays/profile-name.xml");
+    expect(replacement.frame.parentElement).toBe(element);
+    controller.abort();
+    await until(() => replacement.state === "destroyed");
+    replacement.ready();
+    await settle();
+    expect(harness.nativeEvents).toEqual(["shown:profile-2", "destroyed:profile-2", "destroyed:profile-3"]);
+    expect(element.children.length).toBe(0);
+    expect(foreign.frame.parentElement).toBe(foreignSurface);
+    expect([...harness.inventory.keys()]).toEqual([foreign.id]);
+  });
+
+  it("keeps the callable convenience pair preferred when the supported API list omits all overlay methods", async () => {
     const harness = fixture("file-promise");
-    harness.sdk.getSupportedAPIs = () => [apiNames["file-promise"],
-      "overlayViews.createProfilePictureOverlayViewAsync", "overlayViews.createProfileNameOverlayViewAsync"];
     harness.overlays.createProfilePictureOverlayViewAsync = async element => {
       const record = harness.create("convenience-picture", undefined); element.appendChild(record.frame); return record.view;
     };
@@ -199,10 +224,8 @@ describe("Facebook generic profile overlay alternatives", () => {
     expect(harness.records.map(record => record.state)).toEqual(["destroyed", "destroyed"]);
   });
 
-  it("uses the generic fallback when an advertised convenience method is not callable", async () => {
+  it("uses the generic fallback when a convenience method is not callable", async () => {
     const harness = fixture("file-promise");
-    harness.sdk.getSupportedAPIs = () => [apiNames["file-promise"],
-      "overlayViews.createProfilePictureOverlayViewAsync", "overlayViews.createProfileNameOverlayViewAsync"];
     harness.overlays.createProfilePictureOverlayViewAsync = async element => {
       const record = harness.create("unpaired-picture", undefined); element.appendChild(record.frame); return record.view;
     };
@@ -212,7 +235,7 @@ describe("Facebook generic profile overlay alternatives", () => {
     ]);
   });
 
-  it.each(factories)("renders and destroys the profile when only the %s factory is advertised", async factory => {
+  it.each(factories)("renders and destroys the profile when only the %s factory is callable", async factory => {
     const harness = fixture(factory);
     const {element, dispose} = await rendered(harness.sdk);
     expect(harness.nativeEvents).toEqual(["shown:profile-1"]);
@@ -283,10 +306,10 @@ describe("Facebook generic profile overlay alternatives", () => {
     expect(element.children.length).toBe(0);
   });
 
-  it.each(["unadvertised", "missing"])("renders without management APIs when they are %s", async condition => {
+  it.each(["missing", "not callable"])("renders without management APIs when they are %s", async condition => {
     const harness = fixture("file-promise");
-    if (condition === "unadvertised") harness.sdk.getSupportedAPIs = () => [apiNames["file-promise"]];
-    else {delete harness.overlays.getOverlayViews; delete harness.overlays.setCustomEventHandler;}
+    if (condition === "missing") {delete harness.overlays.getOverlayViews; delete harness.overlays.setCustomEventHandler;}
+    else {Reflect.set(harness.overlays, "getOverlayViews", {}); Reflect.set(harness.overlays, "setCustomEventHandler", {});}
     const {dispose} = await rendered(harness.sdk);
     expect(harness.nativeEvents).toEqual(["shown:profile-1"]);
     harness.emit("rq_profile_photo_error", "profile-1");

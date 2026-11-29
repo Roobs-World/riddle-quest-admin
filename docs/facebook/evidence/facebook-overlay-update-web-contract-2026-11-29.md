@@ -1,5 +1,7 @@
 # Overlay updates and WEB environment checks — 29 November 2026
 
+**Later 29 November finding:** an actual native overlay create/show/update/show succeeded despite the empty advertised overlay list. The [SDK-local capability correction](facebook-sdk-local-capabilities-2026-11-29.md) supersedes any inference below that missing names or the standard environment marker establish overlay unavailability. Earlier normal-UI observations retain their recorded scope.
+
 Generic profile overlays now recover a failed photo by updating application-owned `photoState` to `hidden`, then showing the same Meta view. The name stays outside the conditional image and remains a Meta binding. Missing or rejected updates, including failed re-show, retain the existing name-only replacement. Convenience picture/name factories remain preferred. No raw Meta names, photos or iframe content are read.
 
 The transition is one-shot, scoped to the owned view, and checks the account, surface and cancellation lifetime around asynchronous work. Closing or retiring the surface prevents late update results from showing or creating another frame. Each of the four generic factory variants receives fresh `{photoState: "visible"}` creation data; the separate name-only template uses `{}`.

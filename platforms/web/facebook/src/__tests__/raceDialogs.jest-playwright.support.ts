@@ -36,8 +36,8 @@ export async function installRaceContextDialogs(page: Page, nativeMatching = tru
     const roomEnabled = new URL(location.href).searchParams.get("native-room") === "on";
     /** Preserve the capability inventory before enabling controlled context selection. */
     const supported = sdk.getSupportedAPIs.bind(sdk);
-    sdk.getSupportedAPIs = () => [...supported().filter(api => api !== "matchPlayerAsync"), "context.chooseAsync",
-      ...(nativeMatching ? ["matchPlayerAsync"] : []), ...(deliverContextEvents ? ["onContextChange"] : []),
+    sdk.getSupportedAPIs = () => [...supported().filter(api => api !== "matchPlayerAsync" && api !== "onContextChange"), "context.chooseAsync",
+      ...(nativeMatching ? ["matchPlayerAsync"] : []),
       "context.getPlayersAsync", "context.createAsync", ...(roomEnabled ? ["context.switchAsync", "room.getCurrentMatchAsync"] : []),
       ...(contextChallenges ? ["updateAsync"] : [])];
     if (contextChallenges) {
@@ -120,6 +120,7 @@ export async function verifyRaceContextDialogs(page: Page, screenshotPath = "/tm
   expect(await page.locator(".race-context-board").innerText()).not.toContain("0:09.0");
   expect(await page.evaluate(() => Reflect.get(window, "__contextDialogCalls"))).toBe(2);
   /** Native overlay switches must update an already mounted board without a chooser roundtrip. */
+  expect(await page.evaluate(() => window.FBInstant!.getSupportedAPIs().includes("onContextChange"))).toBe(false);
   await page.evaluate(() => Reflect.get(window, "__emitContextChange")?.("context-external", "THREAD"));
   expect(await page.evaluate(() => Reflect.get(window, "__contextId"))).toBe("context-external");
   await page.waitForFunction(() => document.querySelector(".race-context-board")?.textContent?.includes("0:04.5"), {timeout: 5000});

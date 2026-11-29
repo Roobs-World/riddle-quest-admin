@@ -271,7 +271,7 @@ export class FacebookPlatformBootstrap implements PlatformBootstrap {
       sdk.context && visibility.nativeSocial
         ? {
             canChooseContext: supportedApis.has("context.chooseAsync") && typeof sdk.context.chooseAsync === "function",
-            ...(supportedApis.has("onContextChange") && typeof sdk.onContextChange === "function" ? {
+            ...(typeof sdk.onContextChange === "function" ? {
               /** Native callbacks have no unregister API; retirement makes them inert. */
               onContextChange(callback: () => void) {
                 /** Native callback retirement is local because the SDK has no unsubscribe method. */

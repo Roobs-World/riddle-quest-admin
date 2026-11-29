@@ -12,11 +12,10 @@ const failure = (error: unknown): PlatformResult<never> => ({status: "retryable-
 export function createFacebookOverlayCapability(sdk: FacebookInstantSdk): OverlayCapability | undefined {
   const overlays = sdk.overlayViews;
   if (!overlays) return undefined;
-  let supported: Set<string>;
-  try {supported = new Set(sdk.getSupportedAPIs());} catch {return undefined;}
-  const factory = selectFacebookProfileFactory(overlays, supported);
+  // SDK 8 exposes overlay modules without listing them in getSupportedAPIs().
+  const factory = selectFacebookProfileFactory(overlays);
   if (!factory) return undefined;
-  const inventory = supported.has("overlayViews.getOverlayViews") && typeof overlays.getOverlayViews === "function"
+  const inventory = typeof overlays.getOverlayViews === "function"
     ? overlays.getOverlayViews.bind(overlays) : undefined;
 
   return {
@@ -116,7 +115,7 @@ export function createFacebookOverlayCapability(sdk: FacebookInstantSdk): Overla
         await wait(name.showAsync());
         assertCurrent();
       })();
-      if (factory.kind === "generic") stopEvents = subscribeFacebookOverlayEvents(overlays, supported, (event, id) => {
+      if (factory.kind === "generic") stopEvents = subscribeFacebookOverlayEvents(overlays, (event, id) => {
         if (event !== FACEBOOK_PROFILE_PHOTO_ERROR || photoFailed || retired) return;
         try {assertCurrent();} catch {return;}
         adoptInventory();

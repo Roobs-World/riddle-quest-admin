@@ -28,10 +28,9 @@ export function prepareFacebookOverlayFrame(view: FacebookOverlayView, iframeSty
 }
 
 /** Optional factory variants select one rendering path, never duplicate profile surfaces. */
-export function selectFacebookProfileFactory(overlays: FacebookOverlayViews, supported: Set<string>): FacebookProfileFactory | undefined {
-  const has = (api: string) => supported.has(`overlayViews.${api}`);
-  if (has("createProfilePictureOverlayViewAsync") && typeof overlays.createProfilePictureOverlayViewAsync === "function" &&
-    has("createProfileNameOverlayViewAsync") && typeof overlays.createProfileNameOverlayViewAsync === "function") {
+export function selectFacebookProfileFactory(overlays: FacebookOverlayViews): FacebookProfileFactory | undefined {
+  if (typeof overlays.createProfilePictureOverlayViewAsync === "function" &&
+    typeof overlays.createProfileNameOverlayViewAsync === "function") {
     const picture = overlays.createProfilePictureOverlayViewAsync.bind(overlays);
     const name = overlays.createProfileNameOverlayViewAsync.bind(overlays);
     return {kind: "convenience",
@@ -39,9 +38,9 @@ export function selectFacebookProfileFactory(overlays: FacebookOverlayViews, sup
       name: surface => name(surface, nameStyle, convenienceFrameStyle, "")};
   }
 
-  const fileAsync = has("createOverlayViewAsync") && typeof overlays.createOverlayViewAsync === "function"
+  const fileAsync = typeof overlays.createOverlayViewAsync === "function"
     ? overlays.createOverlayViewAsync.bind(overlays) : undefined;
-  const inlineAsync = has("createOverlayViewWithXMLStringAsync") && typeof overlays.createOverlayViewWithXMLStringAsync === "function"
+  const inlineAsync = typeof overlays.createOverlayViewWithXMLStringAsync === "function"
     ? overlays.createOverlayViewWithXMLStringAsync.bind(overlays) : undefined;
   if (fileAsync || inlineAsync) return {kind: "generic", create: async (layout, options) => {
     const pending = fileAsync
@@ -55,9 +54,9 @@ export function selectFacebookProfileFactory(overlays: FacebookOverlayViews, sup
     return view;
   }};
 
-  const file = has("createOverlayView") && typeof overlays.createOverlayView === "function"
+  const file = typeof overlays.createOverlayView === "function"
     ? overlays.createOverlayView.bind(overlays) : undefined;
-  const inline = has("createOverlayViewWithXMLString") && typeof overlays.createOverlayViewWithXMLString === "function"
+  const inline = typeof overlays.createOverlayViewWithXMLString === "function"
     ? overlays.createOverlayViewWithXMLString.bind(overlays) : undefined;
   if (!file && !inline) return undefined;
   return {kind: "generic", create: async (layout, options) => {

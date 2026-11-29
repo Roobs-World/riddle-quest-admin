@@ -401,10 +401,10 @@ describe("FacebookPlatformBootstrap", () => {
     }
   });
 
-  test("observes native context successes and retires callbacks without treating cancellation as a switch", async () => {
+  test("observes callable context events omitted from the supported API list and retires callbacks without treating cancellation as a switch", async () => {
     /** Controlled native-event boundary for this adapter regression. */
     const harness = createSdk();
-    harness.sdk.getSupportedAPIs = () => ["context.chooseAsync", "onContextChange"];
+    harness.sdk.getSupportedAPIs = () => ["context.chooseAsync"];
     harness.sdk.context = {getID: () => "thread-a", getType: () => "THREAD", chooseAsync: async () => undefined};
     /** Controlled native-event boundary for this adapter regression. */
     let success!: (contextId: string | null) => void, failure!: (error: unknown) => void;
@@ -771,13 +771,10 @@ describe("FacebookPlatformBootstrap", () => {
     expect(result.value.storage).toBeDefined();
   });
 
-  test("exposes profile overlays only for a verified 13+ configuration", async () => {
+  test("exposes callable profile overlays omitted from the supported API list only for a verified 13+ configuration", async () => {
     /** Provides harness behavior. */
     const harness = createSdk();
-    harness.sdk.getSupportedAPIs = () => [
-      "overlayViews.createProfilePictureOverlayViewAsync",
-      "overlayViews.createProfileNameOverlayViewAsync",
-    ];
+    harness.sdk.getSupportedAPIs = () => [];
     harness.sdk.overlayViews = {
       createProfilePictureOverlayViewAsync: jest.fn(),
       createProfileNameOverlayViewAsync: jest.fn(),
