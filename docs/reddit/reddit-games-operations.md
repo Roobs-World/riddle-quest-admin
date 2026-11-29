@@ -16,12 +16,13 @@ Last updated: 2026-11-29
 
 ## Release state
 
-Reddit private prerelease `0.0.1.25` is uploaded, READY and installed in
+Reddit private prerelease `0.0.1.26` is uploaded, READY and installed in
 `r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
 gateway. Reddit lists the normalized `roobsworld.com` fetch request as PENDING;
 the older Cloud Functions host remains denied. Normal desktop launch loads the
-new version but currently shows “Could not connect”. Deployment does not yet
-establish playable startup or public approval.
+new version but currently shows “Could not connect”. Its redacted startup
+diagnostic identifies a session gateway HTTP 502, `gateway-unavailable`.
+Deployment does not yet establish playable startup or public approval.
 
 The exact remote server and all 430 transformed browser files match the retained
 candidate. Host-origin acceptance uses the canonical Reddit post iframe observed

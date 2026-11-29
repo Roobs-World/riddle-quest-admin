@@ -1,5 +1,7 @@
 # Reddit private deployment — 29 November 2026
 
+This records version 25. The later [version 26 diagnostic deployment](reddit-startup-diagnosis-2026-11-29.md#private-version-26) replaced it in the test community and completed exact-artifact acceptance at 04:59:27.746 UTC. The observations below retain their original scope and times.
+
 Version **0.0.1.25** was uploaded as a private Devvit version, reached provider **READY**, and was installed in `r/riddle_quest_dev`. The normal Reddit post now serves that version. Exact-artifact verification completed and the release journal recorded **accepted** at **04:32:57.645 UTC**. This is a private deployment, not a public release or a successful authenticated gameplay check. Desktop startup returned **“Could not connect.”**; the physical Android check stopped at private-community access.
 
 ## Candidate and installation

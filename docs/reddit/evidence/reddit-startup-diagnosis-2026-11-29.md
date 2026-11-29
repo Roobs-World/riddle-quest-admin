@@ -17,7 +17,7 @@ Reddit's [HTTP Fetch documentation](https://developers.reddit.com/docs/capabilit
 
 The follow-up runtime change adds closed startup phase/stage/status diagnostics for session and storage failures. It keeps the existing visible localized error and response behavior. The existing error container exposes only those redacted diagnostic fields as data attributes, so normal browser observation can identify the failing stage when cross-origin network inspection is unavailable. It introduces no external logging service and does not report raw exceptions, request or response bodies, headers, credentials, player IDs or URLs.
 
-Validation and any subsequent private deployment must be recorded against their own source revision and artifact. Version 25 remains the last accepted deployment until a later exact version is installed and verified.
+Validation and the later private deployment are recorded against their own source revision and artifact below.
 
 ## Focused validation
 
@@ -26,3 +26,23 @@ The browser diagnostics, bootstrap and redirect suites passed **72 tests across 
 The older isolated `RedditGatewayDeadline` suite failed to load its ESM transport fixture. Its unchanged dependency already contains `import.meta.env.DEV` at the baseline, and that test imports the host service without a transport mock. This is source-based evidence of an existing harness mismatch, not a baseline execution. The failure is retained in `/tmp/rq-reddit-startup-legacy-deadline-failure-2026-11-29.log`; no full-suite pass is claimed. The new actual-request timeout test passes independently.
 
 Focused logs remain private at `/tmp/rq-reddit-startup-diagnostic-client-tests-2026-11-29.log`, `/tmp/rq-reddit-startup-diagnostic-server-tests-2026-11-29.log`, and `/tmp/rq-reddit-startup-diagnostic-types-2026-11-29.log`.
+
+## Private version 26
+
+The private diagnostic version **0.0.1.26** uploaded successfully, reached READY, and was installed into `r/riddle_quest_dev`. It remains private. The guarded exact-artifact verifier accepted it at **04:59:27.746 UTC**, after confirming the active installation and comparing all 430 hosted client files and the server bundle.
+
+| Binding | Value |
+| --- | --- |
+| Source | `5ae9402767588feec7f461bc7be2fd871ad2fea3` |
+| ZIP SHA-256 | `89016ae5d9aebaf3b0963df3acb6fef8e10ed64ac6150c5f78d92f2e1b633eab` |
+| ZIP size / entries | 3,289,039 bytes / 440 |
+| Provider version ID | `6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659` |
+| Server SHA-256 | `50e6e5ffb68ea6ee497a569a492d8e2767fd6de0098a58af9e24d5191b951e00` |
+| Client manifest SHA-256 | `18fdfb1accfdb477eeade87b43cf72ab845b48de83a8eb2f392e68222546154b` |
+| Accepted receipt SHA-256 | `170eec6a723d5b263dc572eddf51f707e841b69b0eccf94a9d8001d7c844c889` |
+
+At **04:58:24.495 UTC**, a fresh normal [canonical Reddit post](https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/play_riddle_quest/) showed `/splash.html` on `https://riddle-quest-jkd778-0-0-1-26-webview.devvit.net`. Play opened the ordinary `/game.html` frame and retained the translated friendly error. At **04:58:38.722 UTC**, the error container's redacted attributes reported **phase `session`, stage `response-rejected`, status `502`**. The official CLI server log independently recorded **`rq-reddit-startup`, `runtime: server`, `phase: session`, `status: 502`, `category: gateway-unavailable`** at **04:58:27.144 UTC**.
+
+This establishes a failed session gateway response, successfully decoded by the browser. It does not establish a successful account, playable startup, save, public publication, or the precise cause of the external gateway failure. The pending external-domain approval is a required unresolved condition and a plausible cause; the generic transport category alone cannot prove causation. No fallback hostname, request protection bypass, Firebase deployment, credential rotation or public publication was used.
+
+The retained `transport-verified-0.0.1.26.json` and `host-observation-0.0.1.26.json` live under `platforms/web/reddit/build/.reddit-release-receipts/`. Upload, install, exact remote verification and bounded provider-log outputs remain under `/tmp/rq-reddit-*-0.0.1.26-2026-11-29.log`. The earlier version 25 receipts remain intact.
