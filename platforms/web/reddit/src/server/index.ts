@@ -16,10 +16,13 @@ import {redditPayloadProtection} from "./redditPayloadProtection";
 import {publishRedditLiveSignal, shouldSignalRedditLiveMutation} from "./redditLiveSignals";
 import deploymentConfig from "../../devvit.json" with {type: "json"};
 import {projectRedditSessionCapabilities, redditCommerceGate, redditDeploymentCommerceEnabled} from "./deploymentCapabilities";
+import {createRedditStartupDiagnostics} from "./redditStartupDiagnostics";
 
 /** Provides app behavior. */
 const app = new Hono();
 app.onError((_error, request) => request.json({ok: false, error: "gateway-unavailable"}, 500));
+const startupDiagnostics = createRedditStartupDiagnostics();
+app.use("/api/*", startupDiagnostics.middleware);
 app.use("/api/*", redditPayloadProtection);
 const commerceEnabled = redditDeploymentCommerceEnabled(deploymentConfig);
 app.use("/api/commerce/*", redditCommerceGate(commerceEnabled));
@@ -116,6 +119,7 @@ app.post("/api/session", async (request) => {
   /** Provides environment behavior. */
   const environment = await settings.get<string>("redditEnvironment");
   if (environment !== "sandbox" && environment !== "production") {
+    startupDiagnostics.observeResult(request, {status: 503, payload: {error: "reddit-environment-not-configured"}});
     return request.json({ok: false, error: "reddit-environment-not-configured"}, 503);
   }
   /** Provides payload behavior. */
@@ -142,6 +146,7 @@ app.post("/api/session", async (request) => {
   const result = projectRedditSessionCapabilities(normalizeIdentitySessionResult(
     await callFirebase("identity.exchange", "exchangeRedditIdentity", payload),
   ), commerceEnabled);
+  startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
@@ -174,9 +179,10 @@ app.post("/api/account/delete", async (request) => {
     headers: {"content-type": "application/json", "cache-control": "no-store"},
   });
 });
-app.post("/api/storage/read", async () => {
+app.post("/api/storage/read", async (request) => {
   /** Provides result behavior. */
   const result = await callFirebase("storage.read", "redditStorage");
+  startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
@@ -192,6 +198,7 @@ app.post("/api/storage/write", async (request) => {
   }
   /** Provides result behavior. */
   const result = await callFirebase("storage.write", "redditStorage", payload);
+  startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},

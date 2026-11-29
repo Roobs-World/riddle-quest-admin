@@ -24,6 +24,7 @@ import {createHostedPlaySession} from "../../../../src/app/session/HostedPlaySes
 import {createRedditNativeActions} from "./native/RedditNativeActions";
 import {RedditHostControls} from "./native/RedditHostControls";
 import {clearRedditShareEntry, readRedditShareEntry} from "./native/RedditShareEntry";
+import {createRedditStartupDiagnostic, readRedditStartupDiagnostic, type RedditStartupDiagnostic} from "./shared/redditStartupDiagnostic";
 
 /** Load the provider-owned board only when multiplayer is opened. */
 const RedditRaceEntry = lazy(() => import("./RedditRaceEntry").then(module => ({default: module.RedditRaceEntry})));
@@ -47,6 +48,7 @@ type StartupState =
   | {
       /** Stores state. */
       state: "error";
+      diagnostic?: RedditStartupDiagnostic;
     };
 
 /** Reddit-only application. Devvit supplies authenticated services through same-origin /api routes. */
@@ -209,7 +211,7 @@ export function RedditPlatformEntry() {
       .then(async (result) => {
         if (!active) return;
         if (result.status !== "success") {
-          setStartup({state: "error"});
+          setStartup({state: "error", diagnostic: result.diagnostic});
           return;
         }
         /** Provides player data behavior. */
@@ -222,8 +224,8 @@ export function RedditPlatformEntry() {
         );
         if (active) setStartup({state: "ready", session: result.value, playerData});
       })
-      .catch(() => {
-        if (active) setStartup({state: "error"});
+      .catch((error: unknown) => {
+        if (active) setStartup({state: "error", diagnostic: readRedditStartupDiagnostic(error) ?? createRedditStartupDiagnostic("player-data", "state-validation")});
       });
     return () => {
       active = false;
@@ -255,7 +257,8 @@ export function RedditPlatformEntry() {
     );
   if (startup.state === "error")
     return (
-      <main className="reddit-entry">
+      <main className="reddit-entry" data-reddit-startup-phase={startup.diagnostic?.phase}
+        data-reddit-startup-stage={startup.diagnostic?.stage} data-reddit-startup-status={startup.diagnostic?.status ?? "unknown"}>
         <h1>Riddle Quest</h1>
         <p role="alert">{tr("RedditPlatform.CONNECT_ERROR")}</p>
         <button onClick={() => window.location.reload()}>{tr("CommonButtons.RETRY")}</button>

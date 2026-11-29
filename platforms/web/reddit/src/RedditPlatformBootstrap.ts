@@ -21,6 +21,8 @@ import {readBrowserStorage, removeBrowserStorage, writeBrowserStorage} from "../
 import {raceMatchmakingFailureResult} from "../../../../src/races/browser/raceMatchmakingFailure";
 import {requestRedditGateway} from "./redditGatewayRequest";
 import {observeRedditLiveRace} from "./realtime/RedditLiveSignals";
+import {createRedditStartupDiagnostic, readRedditStartupDiagnostic, redditStartupPhase, RedditStartupRequestError,
+  reportRedditBrowserStartupFailure, type RedditStartupDiagnostic} from "./shared/redditStartupDiagnostic";
 export {REDDIT_GATEWAY_REQUEST_TIMEOUT_MS} from "./redditGatewayDeadline";
 
 /** Defines the guest key value. */
@@ -64,7 +66,10 @@ export const postRedditGateway = async (path: string, body: unknown = {}): Promi
       isRecord(payload) && payload.error === "live-race-request-failed" && payload.code === "failed-precondition" ? "failed-precondition" :
       [401, 403].includes(response.status) ? "permission-denied" : [400, 413].includes(response.status) ? "invalid-argument" :
       response.status === 429 ? "resource-exhausted" : "unavailable";
-    throw Object.assign(new Error("reddit-gateway-request-failed"), {code,
+    const phase = redditStartupPhase(path);
+    const diagnostic = response.startupDiagnostic ?? (phase ? createRedditStartupDiagnostic(phase, "response-rejected", response.status) : undefined);
+    if (diagnostic && !response.startupDiagnostic) reportRedditBrowserStartupFailure(diagnostic);
+    throw Object.assign(diagnostic ? new RedditStartupRequestError(diagnostic, code) : new Error("reddit-gateway-request-failed"), {code,
       details: {matchmaking: isRecord(payload) ? payload.matchmaking : undefined}});
   }
   return payload;
@@ -225,7 +230,7 @@ const hasEnabledAuthenticatedGameplay = (session: Record<string, unknown>): bool
 /** Initializes a Reddit session without exposing Reddit identity or Firebase credentials to the browser. */
 export class RedditPlatformBootstrap implements PlatformBootstrap {
   /** Provides initialize behavior. */
-  async initialize(reportProgress: (progress: number) => void): Promise<PlatformResult<PlatformSession>> {
+  async initialize(reportProgress: (progress: number) => void): Promise<PlatformResult<PlatformSession> & {diagnostic?: RedditStartupDiagnostic}> {
     try {
       reportProgress(20);
       /** Provides session behavior. */
@@ -501,7 +506,8 @@ export class RedditPlatformBootstrap implements PlatformBootstrap {
         ...(authenticated ? {accountGeneration: session.accountGeneration as number} : {}),
       });
     } catch (error) {
-      return {status: "retryable-failure", message: error instanceof Error ? error.message : "reddit-startup-failed"};
+      return {status: "retryable-failure", message: error instanceof Error ? error.message : "reddit-startup-failed",
+        diagnostic: readRedditStartupDiagnostic(error) ?? createRedditStartupDiagnostic("initialization", "state-validation")};
     }
   }
 }

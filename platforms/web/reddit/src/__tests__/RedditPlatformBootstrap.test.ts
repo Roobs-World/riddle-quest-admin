@@ -376,6 +376,7 @@ it("returns a recoverable startup failure for an invalid gateway response", asyn
   await expect(new RedditPlatformBootstrap().initialize(() => undefined)).resolves.toEqual({
     status: "retryable-failure",
     message: "reddit-gateway-request-failed",
+    diagnostic: {phase: "session", stage: "response-rejected", status: null},
   });
 });
 
@@ -480,7 +481,8 @@ it("retains guest state when the authenticated migration cannot be acknowledged"
 
   /** Provides result behavior. */
   const result = await new RedditPlatformBootstrap().initialize(() => undefined);
-  expect(result).toEqual({status: "retryable-failure", message: "reddit-gateway-request-failed"});
+  expect(result).toEqual({status: "retryable-failure", message: "reddit-gateway-request-failed",
+    diagnostic: {phase: "storage-write", stage: "response-rejected", status: null}});
   expect(window.localStorage.getItem("riddleQuestRedditGuestV1")).not.toBeNull();
 });
 

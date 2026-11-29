@@ -32,6 +32,8 @@ policy review and remaining hosted acceptance are still outstanding. Physical
 iOS acceptance is unavailable; Android checks and their limits are recorded
 separately. Payments are ineligible and disabled in the manifest; notifications
 remain disabled. See the [29 November deployment evidence](evidence/reddit-private-deployment-2026-11-29.md).
+The [hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
+records normal retries, configuration checks and bounded failure diagnostics.
 
 The game Terms are now published at https://roobsworld.com/riddle-quest/terms.
 The Reddit app details contain that Terms URL and the general website Privacy
