@@ -15,13 +15,13 @@ const cacheKey = createHash("sha256").update(repository).update(sourceDigest).di
 const cache = path.join(tmpdir(), `riddle-quest-retained-race-${cacheKey}`);
 const directory = path.join(cache, "dist");
 const receiptFile = path.join(cache, "receipt.json");
-const inventoryFile = targetDependencyEvidencePath("jest", directory);
+const inventoryFile = targetDependencyEvidencePath("reddit", directory);
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 
 async function verifyInventory() {
   const bytes = await readFile(inventoryFile);
   const inventory = JSON.parse(bytes);
-  if (inventory.target !== "jest" || inventory.outputDirectory !== directory ||
+  if (inventory.target !== "reddit" || inventory.outputDirectory !== directory ||
       !inventory.modules.includes("scripts/web/fixtures/RetainedRaceHarness.tsx"))
     throw new Error("Retained race test artifact has no matching isolated dependency inventory");
   for (const file of inventory.files) {
@@ -42,9 +42,9 @@ try {
 }
 if (!receipt) {
   await mkdir(cache, {recursive: true});
-  const result = await promisify(execFile)("pnpm", ["exec", "vite", "build", "--config", "scripts/web/retained-race-test.vite.config.ts", "--mode", "jest"], {
+  const result = await promisify(execFile)("pnpm", ["exec", "vite", "build", "--config", "scripts/web/retained-race-test.vite.config.ts", "--mode", "reddit"], {
     cwd: portal, maxBuffer: 32 * 1024 * 1024, timeout: 180_000,
-    env: {...process.env, DEBUG: "", NODE_ENV: "production", VITE_JEST_RUNTIME: "1", SENTRY_UPLOAD_SOURCEMAPS: "0", RETAINED_RACE_BUILD_DIR: directory},
+    env: {...process.env, DEBUG: "", NODE_ENV: "production", SENTRY_UPLOAD_SOURCEMAPS: "0", RETAINED_RACE_BUILD_DIR: directory},
   });
   if (result.stdout) process.stderr.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);

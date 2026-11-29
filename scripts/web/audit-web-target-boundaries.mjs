@@ -2,9 +2,10 @@ import {lstat, readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import ts from "typescript";
+import {webApplications} from "../platform-layout.mjs";
 
 const defaultSourceDirectory = fileURLToPath(new URL("../../src", import.meta.url));
-const targetOwners = new Set(["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks"]);
+const targetOwners = new Set([...webApplications, "jest", "facebook"]);
 const repositoryDirectory = fileURLToPath(new URL("../../", import.meta.url));
 const sharedOwner = "shared";
 const externalOwner = "external";
@@ -153,7 +154,7 @@ export async function auditWebTargetBoundaries({sourceDirectory = defaultSourceD
   const root = path.resolve(sourceDirectory);
   const files = await collectProductionSources(root);
   if (root === path.resolve(defaultSourceDirectory)) {
-    for (const target of targetOwners) files.push(...await collectProductionSources(path.join(repositoryDirectory, "platforms/web", target, "src")));
+    for (const target of webApplications) files.push(...await collectProductionSources(path.join(repositoryDirectory, "platforms/web", target, "src")));
   }
   const resolutionCache = ts.createModuleResolutionCache(root, (file) => file, compilerOptions);
   const violations = [];

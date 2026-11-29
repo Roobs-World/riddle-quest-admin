@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {assertTargetDependency, runtimePackage, targetDependencyEvidencePath} from './build/webTargetDependencies.ts';
-const targets = ['jest', 'facebook', 'reddit', 'youtube', 'netflix', 'yahoo', 'gamesnacks'];
+const targets = ['reddit', 'youtube', 'netflix', 'yahoo', 'gamesnacks'];
 test('retained-race artifact validates the configured inventory directory and rebuilds altered bytes', {timeout: 180_000}, async t => {
   const {mkdtemp,readFile,writeFile,rm}=await import('node:fs/promises');
   const {tmpdir}=await import('node:os');
@@ -17,7 +17,7 @@ test('retained-race artifact validates the configured inventory directory and re
     env:{...process.env,TMPDIR:temporary,RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR:evidence},
   })).stdout);
   const built=await run();
-  assert.equal(built.inventoryFile,targetDependencyEvidencePath('jest',built.directory,evidence));
+  assert.equal(built.inventoryFile,targetDependencyEvidencePath('reddit',built.directory,evidence));
   const inventory=JSON.parse(await readFile(built.inventoryFile,'utf8'));
   assert.equal(inventory.outputDirectory,built.directory);
   assert.ok(inventory.modules.includes('scripts/web/fixtures/RetainedRaceHarness.tsx'));
@@ -41,29 +41,16 @@ test('transitive SDK packages and tooling fail closed on every artifact', () => 
     assert.throws(() => assertTargetDependency(target, '/node_modules/another-provider-sdk/index.js'), /undeclared runtime/u);
     assert.throws(() => assertTargetDependency(target, "/workspace/src/app/testing/mocks/harness.ts"), /test code/u);
     assert.doesNotThrow(() => assertTargetDependency(target, '/node_modules/.pnpm/react@19/node_modules/react/index.js'));
-    if (!['jest','facebook'].includes(target)) assert.throws(() => assertTargetDependency(target,
+    assert.throws(() => assertTargetDependency(target,
       '/node_modules/.pnpm/@firebase+app@1/node_modules/@firebase/app/index.js'), /undeclared runtime/u);
   }
   assert.equal(runtimePackage('/node_modules/.pnpm/@firebase+app@1/node_modules/@firebase/app/index.js'), '@firebase/app');
-  for (const target of ['jest', 'facebook']) for (const module of [
-    '/node_modules/.pnpm/@firebase+messaging@1/node_modules/@firebase/messaging/dist/index.esm.js',
-    '/node_modules/@firebase/messaging-compat/dist/index.esm.js',
-    '/node_modules/firebase/messaging/dist/esm/index.esm.js',
-    '/node_modules/firebase/compat/messaging/dist/esm/index.esm.js',
-  ]) assert.throws(() => assertTargetDependency(target, module), /Firebase Messaging cannot enter the game artifact/u);
-  for (const target of ['jest', 'facebook']) for (const product of ['auth', 'firestore', 'database']) {
-    assert.doesNotThrow(() => assertTargetDependency(target, `/node_modules/firebase/${product}/dist/esm/index.esm.js`));
-    assert.doesNotThrow(() => assertTargetDependency(target, `/node_modules/@firebase/${product}/dist/index.esm.js`));
-  }
 });
 
-test('Firestore TypeScript runtime helpers remain limited to Firebase-backed targets', () => {
+test('Firebase TypeScript helpers stay outside the remaining browser artifacts', () => {
   const helper = '/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib/tslib.es6.mjs';
   assert.equal(runtimePackage(helper), 'tslib');
-  for (const target of targets) {
-    if (['jest', 'facebook'].includes(target)) assert.doesNotThrow(() => assertTargetDependency(target, helper));
-    else assert.throws(() => assertTargetDependency(target, helper), /undeclared runtime package tslib/u);
-  }
+  for (const target of targets) assert.throws(() => assertTargetDependency(target, helper), /undeclared runtime package tslib/u);
 });
 
 test('real bundler rejects aliased and lazy provider imports plus SDK packages before minification', async t => {
@@ -83,7 +70,7 @@ test('real bundler rejects aliased and lazy provider imports plus SDK packages b
   await writeFile(path.join(sdk,'package.json'),JSON.stringify({name:'jest-gaming-sdk',main:'index.js'}));
   await writeFile(path.join(sdk,'index.js'),'export default function sdk(){return 1}');
   for(const [index,target] of targets.entries()){
-    const foreign=target==='facebook'?'jest':targets[(index+1)%targets.length];
+    const foreign=targets[(index+1)%targets.length];
     const adapter=path.join(root,`platforms/web/${foreign}/src/adapter.js`);await mkdir(path.dirname(adapter),{recursive:true});
     await writeFile(adapter,'export const provider=()=>1');
     const config={configFile:false,root,logLevel:'silent',resolve:{alias:{'other-adapter':adapter}},
@@ -121,7 +108,7 @@ async function buildFixture(t) {
   await mkdir(evidence, {recursive: true});
   const {webTargetDependencyPlugin} = await import('./build/webTargetDependencies.ts');
   const config = output => ({configFile: false, root, publicDir: false, logLevel: 'silent',
-    plugins: [webTargetDependencyPlugin('facebook', {evidenceDirectory: evidence})],
+    plugins: [webTargetDependencyPlugin('reddit', {evidenceDirectory: evidence})],
     build: {outDir: output, rolldownOptions: {input: entry}}});
   return {root, evidence, build, config, path};
 }
@@ -129,12 +116,12 @@ async function buildFixture(t) {
 test('concurrent custom outputs retain separate complete inventories and preserve canonical release evidence', async t => {
   const {readFile, writeFile} = await import('node:fs/promises');
   const {root, evidence, build, config, path} = await buildFixture(t);
-  const canonical = path.join(evidence, 'facebook.json');
+  const canonical = path.join(evidence, 'reddit.json');
   await writeFile(canonical, 'existing canonical inventory');
   const outputs = [path.join(root, 'first-output'), path.join(root, 'second-output')];
   await Promise.all(outputs.map(output => build(config(output))));
   const inventories = await Promise.all(outputs.map(async output => {
-    const file = targetDependencyEvidencePath('facebook', output, evidence);
+    const file = targetDependencyEvidencePath('reddit', output, evidence);
     const inventory = JSON.parse(await readFile(file, 'utf8'));
     assert.equal(inventory.outputDirectory, output);
     assert.ok(inventory.files.length > 0);
@@ -153,7 +140,7 @@ test('later generation/write failures and generate-only builds cannot leave succ
   const {access} = await import('node:fs/promises');
   const {root, evidence, build, config, path} = await buildFixture(t);
   const output = path.join(root, 'output');
-  const inventory = targetDependencyEvidencePath('facebook', output, evidence);
+  const inventory = targetDependencyEvidencePath('reddit', output, evidence);
   const reused = config(output);
   for (const stage of ['generateBundle', 'writeBundle', 'closeBundle']) {
     await build(reused);
@@ -185,7 +172,7 @@ test('published inventory reflects final chunk bytes after private map cleanup',
   };
   const selected = config(output);
   await build({...selected, plugins: [...selected.plugins, cleanup]});
-  const inventory = JSON.parse(await readFile(targetDependencyEvidencePath('facebook', output, evidence), 'utf8'));
+  const inventory = JSON.parse(await readFile(targetDependencyEvidencePath('reddit', output, evidence), 'utf8'));
   assert.equal(inventory.files.some(row => row.file.endsWith('.map')), false);
   for (const chunk of inventory.chunks) {
     const bytes = await readFile(path.join(output, chunk.file));
@@ -199,23 +186,23 @@ test('published inventory reflects final chunk bytes after private map cleanup',
   const path = await import('node:path');
   const {fileURLToPath} = await import('node:url');
   const repository = fileURLToPath(new URL('../..', import.meta.url));
-  const output = path.join(repository, 'platforms/web/facebook/build/dist');
+  const output = path.join(repository, 'platforms/web/reddit/build/dist');
   const original = process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR;
   t.after(() => {
     if (original === undefined) delete process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR;
     else process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR = original;
   });
   delete process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR;
-  const canonical = targetDependencyEvidencePath('facebook', output);
-  assert.equal(canonical, path.join(repository, 'platforms/web/facebook/build/evidence/target-dependencies.json'));
+  const canonical = targetDependencyEvidencePath('reddit', output);
+  assert.equal(canonical, path.join(repository, 'platforms/web/reddit/build/evidence/target-dependencies.json'));
   const isolated = path.join(repository, 'temporary-release-evidence');
   process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR = isolated;
-  assert.equal(targetDependencyEvidencePath('facebook', output), path.join(isolated, 'facebook.json'));
-  assert.notEqual(targetDependencyEvidencePath('facebook', output), canonical);
-  assert.equal(targetDependencyEvidencePath('facebook', output, path.join(repository, 'explicit')), path.join(repository, 'explicit/facebook.json'));
-  assert.notEqual(targetDependencyEvidencePath('facebook', output), targetDependencyEvidencePath('facebook', path.join(repository, 'custom-output')));
+  assert.equal(targetDependencyEvidencePath('reddit', output), path.join(isolated, 'reddit.json'));
+  assert.notEqual(targetDependencyEvidencePath('reddit', output), canonical);
+  assert.equal(targetDependencyEvidencePath('reddit', output, path.join(repository, 'explicit')), path.join(repository, 'explicit/reddit.json'));
+  assert.notEqual(targetDependencyEvidencePath('reddit', output), targetDependencyEvidencePath('reddit', path.join(repository, 'custom-output')));
   process.env.RIDDLE_QUEST_TARGET_DEPENDENCY_EVIDENCE_DIR = 'relative-path';
-  assert.throws(() => targetDependencyEvidencePath('facebook', output), /must be absolute/u);
+  assert.throws(() => targetDependencyEvidencePath('reddit', output), /must be absolute/u);
 });
 
  test('frozen license inventory preserves exact notices and fails closed without requerying the package store', async t => {
@@ -353,10 +340,9 @@ test('GameSnacks packaging uses relocated audited evidence and rejects changed o
 });
 
 
-test('Jest screenshot renderer stays exclusive to the Jest artifact', () => {
+test('retired screenshot renderer cannot enter any remaining artifact', () => {
   const renderer = '/workspace/node_modules/html2canvas-pro/dist/html2canvas-pro.esm.js';
-  assert.doesNotThrow(() => assertTargetDependency('jest', renderer));
-  for (const target of targets.filter(target => target !== 'jest')) {
+  for (const target of targets) {
     assert.throws(() => assertTargetDependency(target, renderer), /undeclared runtime package html2canvas-pro/u);
   }
 });

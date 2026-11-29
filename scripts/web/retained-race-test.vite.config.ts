@@ -4,8 +4,8 @@ import {createWebTargetViteConfig} from "./build/webTargetViteConfig.ts";
 /** Test artifact output remains outside the canonical provider directories. */
 const output = process.env.RETAINED_RACE_BUILD_DIR;
 if (!output) throw new Error("Retained test artifact requires an explicit isolated output directory");
-/** Standard Jest dependencies and provider build boundaries remain enforced. */
-const config = createWebTargetViteConfig({command: "build", mode: "jest", environment: {...process.env, JEST_BUILD_OUT_DIR: output}});
+/** Standard Reddit dependencies and provider build boundaries remain enforced. */
+const config = createWebTargetViteConfig({command: "build", mode: "reddit", environment: {...process.env, REDDIT_BUILD_OUT_DIR: output}});
 config.plugins = [{
   name: "retained-race-test-only-injection",
   enforce: "pre",

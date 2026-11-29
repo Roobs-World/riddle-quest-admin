@@ -2,18 +2,6 @@
   "schemaVersion": 1,
   "platforms": [
     {
-      "platform": "Jest",
-      "iap": "Implemented and server-authoritative",
-      "ads": "Unavailable \u2014 no approved Jest ad API",
-      "gate": "Verify live purchase recovery and activation evidence"
-    },
-    {
-      "platform": "Facebook",
-      "iap": "Facebook Payments with signed receipts, webhook ownership verification and idempotent server grants",
-      "ads": "Facebook Audience Network rewarded video and interstitials through FBInstant",
-      "gate": "Configure the signed payment webhook before enabling checkout and complete Meta-hosted acceptance"
-    },
-    {
       "platform": "Reddit",
       "iap": "Implemented with Reddit Gold; production approval required",
       "ads": "Unavailable \u2014 no supported Devvit in-game ad API",
@@ -262,7 +250,7 @@
     {
       "platform": "Pi Apps Platform",
       "iap": "Disabled pending legal review, authenticated terms and server-authoritative Pi payment design",
-      "ads": "Prohibited for this target \u2014 rewarded and interstitial formats remain Facebook-only",
+      "ads": "Prohibited for this target \u2014 no approved advertising integration for this target",
       "gate": "Complete account/KYC and terms review; begin free-only unless commerce receives separate approval"
     },
     {

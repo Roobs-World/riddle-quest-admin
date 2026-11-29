@@ -3,8 +3,6 @@ import {fileURLToPath, pathToFileURL} from "node:url";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 const portalTargetHtmlPaths = [
-  `${repositoryRoot}/platforms/web/jest/index.html`,
-  `${repositoryRoot}/platforms/web/facebook/index.html`,
   `${repositoryRoot}/platforms/web/reddit/index.html`,
   `${repositoryRoot}/platforms/web/reddit/reddit-inline.html`,
   `${repositoryRoot}/platforms/web/youtube/index.html`,
@@ -13,8 +11,6 @@ const portalTargetHtmlPaths = [
   `${repositoryRoot}/platforms/web/gamesnacks/index.html`,
 ];
 const portalTargetSourceEntryPaths = [
-  `${repositoryRoot}/platforms/web/jest/src/main.tsx`,
-  `${repositoryRoot}/platforms/web/facebook/src/main.tsx`,
   `${repositoryRoot}/platforms/web/reddit/src/main.tsx`,
   `${repositoryRoot}/platforms/web/youtube/src/main.tsx`,
 ];
@@ -74,34 +70,10 @@ const plaintextNetworkReferences = productionFiles.flatMap((path) => {
     : [];
 });
 
-const portalEnvironmentDirectory = `${repositoryRoot}/platforms/web/jest`;
-const jestEnvironment = readFileSync(`${portalEnvironmentDirectory}/.env.jest`, "utf8");
 const legacyPortalDirectory = `${repositoryRoot}/packages/web-game`;
 const legacyPortalEnvironmentFiles = existsSync(legacyPortalDirectory)
   ? readdirSync(legacyPortalDirectory).filter((name) => name === ".env" || name.startsWith(".env."))
   : [];
-const jestBackendUrl = /^VITE_JEST_FUNCTIONS_BASE_URL=(.+)$/mu.exec(jestEnvironment)?.[1]?.trim();
-const appCheckSiteKey = /^VITE_FIREBASE_APP_CHECK_SITE_KEY=(.+)$/mu.exec(jestEnvironment)?.[1]?.trim();
-const sentryDsn = /^VITE_SENTRY_DSN=(.+)$/mu.exec(jestEnvironment)?.[1]?.trim();
-const googleAnalyticsMeasurementId = /^VITE_GOOGLE_ANALYTICS_MEASUREMENT_ID=(.+)$/mu
-  .exec(jestEnvironment)?.[1]?.trim();
-const encryptedJestBackend = (() => {
-  if (!jestBackendUrl) return false;
-  try {
-    return new URL(jestBackendUrl).protocol === "https:";
-  } catch {
-    return false;
-  }
-})();
-const encryptedSentryDsn = (() => {
-  if (!sentryDsn) return false;
-  try {
-    const url = new URL(sentryDsn);
-    return url.protocol === "https:" && /(?:^|\.)sentry\.io$/u.test(url.hostname);
-  } catch {
-    return false;
-  }
-})();
 
 const viteConfiguration = [
   readFileSync(`${repositoryRoot}/vite.config.ts`, "utf8"),
@@ -115,10 +87,6 @@ const analyticsConsent = readFileSync(`${repositoryRoot}/src/observability/analy
 const analyticsRuntime = readFileSync(`${repositoryRoot}/src/observability/analytics/eventsRuntime.ts`, "utf8");
 const browserSentry = readFileSync(`${repositoryRoot}/src/observability/sentry.ts`, "utf8");
 const functionSentry = readFileSync(`${repositoryRoot}/firebase-functions/src/shared/sentry.ts`, "utf8");
-const jestReleaseScript = readFileSync(
-  `${repositoryRoot}/platforms/web/jest/scripts/release-jest-timestamped.mjs`,
-  "utf8",
-);
 
 const firebaseConfig = JSON.parse(readFileSync(new URL("../firebase.json", import.meta.url), "utf8"));
 const globalHeaders = firebaseConfig.hosting?.headers?.find((entry) => entry.source === "**")?.headers ?? [];
@@ -158,10 +126,6 @@ const requirements = [
     /\bupgrade-insecure-requests\b/u.test(notificationCsp) && /\bblock-all-mixed-content\b/u.test(notificationCsp) &&
     !/(?:^|[;\s])(?:http|ws):\/\//iu.test(notificationCsp),
     "Notification manager hosting must enforce HTTPS through HSTS and mixed-content protection."],
-  [encryptedJestBackend, "The production Jest backend URL must use HTTPS."],
-  [encryptedSentryDsn, "The production Sentry DSN must use an official encrypted Sentry endpoint."],
-  [googleAnalyticsMeasurementId === "G-7CWWGNE52Q",
-    "The Jest production environment must select its registered Google Analytics stream."],
   [contentSecurityPolicy.includes("https://www.googletagmanager.com") &&
     contentSecurityPolicy.includes("https://*.google-analytics.com"),
     "The production CSP must authorize the consent-controlled Google tag and encrypted Analytics ingestion."],
@@ -179,18 +143,12 @@ const requirements = [
   "Sentry must remain essential errors-only without performance tracing or console-event capture."],
   [/https:\/\/\*\.sentry\.io/u.test(contentSecurityPolicy),
     "CSP must allow encrypted Sentry event ingestion."],
-  [/^[\w-]{30,}$/u.test(appCheckSiteKey ?? ""),
-    "The production Jest build must include a Firebase App Check site key."],
   [/sourcemap:\s*uploadSentrySourceMaps\s*\?\s*"hidden"\s*:\s*false/u.test(viteConfiguration),
     "Production source maps must be hidden and generated only for private Sentry upload."],
-  [/const jestBuildOutDir\s*=\s*environment\.JEST_BUILD_OUT_DIR\?\.trim\(\)\s*\|\|\s*canonicalBuildOutputDirectories\.jest/u
-    .test(viteConfiguration) &&
-    /jest:\s*jestBuildOutDir/u.test(viteConfiguration) &&
-    /const selectedBuildOutDir\s*=\s*path\.resolve\(portalPackageDirectory, buildOutputDirectories\[profile\.id\]\)/u.test(viteConfiguration) &&
+  [/const selectedBuildOutDir\s*=\s*path\.resolve\(portalPackageDirectory, buildOutputDirectories\[profile\.id\]\)/u.test(viteConfiguration) &&
     viteConfiguration.includes("assets: `${selectedBuildOutDir}/**`") &&
-    viteConfiguration.includes("filesToDeleteAfterUpload: `${selectedBuildOutDir}/**/*.map`") &&
-    /JEST_BUILD_OUT_DIR:\s*releaseBuildDirectory/u.test(jestReleaseScript),
-  "Private source maps must be deleted from the selected Jest build directory before artifact packaging."],
+    viteConfiguration.includes("filesToDeleteAfterUpload: `${selectedBuildOutDir}/**/*.map`"),
+  "Private source maps must be deleted from the selected build directory before artifact packaging."],
   [/"import\.meta\.env\.VITE_PLATFORM_TARGET":\s*JSON\.stringify\(profile\.id\)/u.test(viteConfiguration),
     "The resolved Web Target must be the sole compile-time source of runtime platform identity."],
   [/function webTargetBuildContractPlugin/u.test(viteConfiguration) &&
@@ -199,8 +157,6 @@ const requirements = [
   "The final Vite output directory must match the directory selected for artifact auditing."],
   [/Private Sentry source-map upload requires:/u.test(viteConfiguration),
     "Requested Sentry source-map uploads must fail closed when configuration is missing."],
-  [/VITE_SENTRY_RELEASE:\s*sentryRelease/u.test(jestReleaseScript),
-    "Timestamped Jest releases must share their immutable identifier with Sentry."],
   [plaintextNetworkReferences.length === 0,
     `Production source contains plaintext network URLs: ${plaintextNetworkReferences.join(", ")}`],
 ];

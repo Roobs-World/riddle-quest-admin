@@ -13,12 +13,7 @@ import {
   runPlatformRelease,
 } from "./platform-releases.mjs";
 
-/** Identifies the post-adapter browser gameplay gate in recorded invocations. */
-const isEndToEndGate = ({args}) => args[0] === "scripts/release/verify-packaged-games.mjs" || args.at(-1) === "test:reddit:playwright";
-
 const expectedCommands = new Map([
-  ["jest", ["--filter", "riddle-quest", "release:jest:timestamped"]],
-  ["facebook", ["--filter", "riddle-quest", "release:facebook:handoff"]],
   ["youtube", ["--filter", "riddle-quest", "preflight:youtube-upload"]],
   ["reddit", ["--filter", "@riddle-quest/reddit-app", "release:candidate"]],
   ["netflix", ["build:netflix"]],
@@ -68,8 +63,6 @@ const expectedCommands = new Map([
   ["rando", ["scripts/release/package-html5-platform.mjs", "rando"]],
 ]);
 const expectedRunbooks = new Map([
-  ["jest", "docs/jest/jest-html5-operations.md"],
-  ["facebook", "docs/facebook/facebook-instant-games-operations.md"],
   ["youtube", "docs/youtube/youtube-playables-operations.md"],
   ["reddit", "docs/reddit/reddit-games-operations.md"],
   ["netflix", "docs/common/releases/netflix-yahoo-candidate-builds.md"],
@@ -121,7 +114,7 @@ const expectedRunbooks = new Map([
 
 test("the public interface exposes one isolated canonical command per release target", () => {
   const plans = listPlatformReleasePlans();
-  assert.deepEqual(plans.map(({target}) => target), ["jest", "facebook", "youtube", "reddit", "netflix", "yahoo", "gamesnacks", "itch", "crazygames", "newgrounds", "gamejolt", "coolmath", "armor", "gamepix", "addictinggames", "htmlgames", "playkovo", "kongregate", "lagged", "gamedistribution", "gamemonetize", "yandex", "telegram", "y8", "playgama", "amazon", "jiogames", "famobi", "gamepush", "softgames", "wgplayground", "miniplay", "kizi", "huawei", "gameflare", "shockwave", "airconsole", "world", "farcaster", "pi", "minipay", "zoom", "miro", "greenhouse", "ozogames", "slowden", "noadsgames", "yalgames", "rando"]);
+  assert.deepEqual(plans.map(({target}) => target), ["reddit", "youtube", "netflix", "yahoo", "gamesnacks", "itch", "crazygames", "newgrounds", "gamejolt", "coolmath", "armor", "gamepix", "addictinggames", "htmlgames", "playkovo", "kongregate", "lagged", "gamedistribution", "gamemonetize", "yandex", "telegram", "y8", "playgama", "amazon", "jiogames", "famobi", "gamepush", "softgames", "wgplayground", "miniplay", "kizi", "huawei", "gameflare", "shockwave", "airconsole", "world", "farcaster", "pi", "minipay", "zoom", "miro", "greenhouse", "ozogames", "slowden", "noadsgames", "yalgames", "rando"]);
   for (const plan of plans) {
     assert.equal(plan.publicCommand, `pnpm release:${plan.target}`);
     assert.equal("command" in plan, false);
@@ -132,7 +125,7 @@ test("the public interface exposes one isolated canonical command per release ta
 
 test("the root package exposes target releases and one combined release command", async () => {
   const packageJson = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
-  for (const target of ["jest", "facebook", "youtube", "reddit", "netflix", "yahoo", "gamesnacks", "itch", "crazygames", "newgrounds", "gamejolt", "coolmath", "armor", "gamepix", "addictinggames", "htmlgames", "playkovo", "kongregate", "lagged", "gamedistribution", "gamemonetize", "yandex", "telegram", "y8", "playgama", "amazon", "jiogames", "famobi", "gamepush", "softgames", "wgplayground", "miniplay", "kizi", "huawei", "gameflare", "shockwave", "airconsole", "world", "farcaster", "pi", "minipay", "zoom", "miro", "greenhouse", "ozogames", "slowden"]) {
+  for (const target of ["reddit", "youtube", "netflix", "yahoo", "gamesnacks", "itch", "crazygames", "newgrounds", "gamejolt", "coolmath", "armor", "gamepix", "addictinggames", "htmlgames", "playkovo", "kongregate", "lagged", "gamedistribution", "gamemonetize", "yandex", "telegram", "y8", "playgama", "amazon", "jiogames", "famobi", "gamepush", "softgames", "wgplayground", "miniplay", "kizi", "huawei", "gameflare", "shockwave", "airconsole", "world", "farcaster", "pi", "minipay", "zoom", "miro", "greenhouse", "ozogames", "slowden"]) {
     assert.equal(
       packageJson.scripts[`release:${target}`],
       `node scripts/release/run-platform-release.mjs ${target}`,
@@ -144,11 +137,6 @@ test("the root package exposes target releases and one combined release command"
 });
 
 test("target plans preserve distinct external effects", () => {
-  assert.equal(getPlatformReleasePlan("jest").boundary, "remote-active-on-ready");
-  assert.match(getPlatformReleasePlan("jest").externalEffect, /activates the exact build/u);
-  assert.match(getPlatformReleasePlan("jest").externalEffect, /never.*publishes it/u);
-  assert.equal(getPlatformReleasePlan("facebook").boundary, "local-immutable-handoff");
-  assert.match(getPlatformReleasePlan("facebook").externalEffect, /^None;/u);
   assert.equal(getPlatformReleasePlan("youtube").boundary, "local-manual-handoff");
   assert.match(getPlatformReleasePlan("youtube").externalEffect, /^None;/u);
   assert.equal(getPlatformReleasePlan("reddit").boundary, "local-immutable-handoff");
@@ -162,9 +150,9 @@ test("target plans preserve distinct external effects", () => {
   assert.throws(() => getPlatformReleasePlan("all"), /Unknown release target/u);
 });
 
-test("standalone web and PWA destinations cannot dispatch a build through either release interface", async () => {
+test("removed providers and standalone web destinations cannot dispatch a release", async () => {
   const packageJson = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
-  for (const target of ["web", "pwa", "microsoft-pwa", "pwa-directory", "pwastore"]) {
+  for (const target of ["jest", "facebook", "web", "pwa", "microsoft-pwa", "pwa-directory", "pwastore"]) {
     let invoked = false;
     assert.throws(() => getPlatformReleasePlan(target), /Unknown release target/u);
     await assert.rejects(runPlatformRelease(target, {
@@ -187,99 +175,23 @@ test("the combined release verifies once before running every adapter", async ()
   assert.deepEqual(invocations[0].args, ["verify:all-targets"]);
   assert.equal(invocations.filter(({args}) => args[0] === "prepare:html5-handoffs").length, 1);
   assert.equal(invocations.find(({args}) => args[1] === "itch").environment.HTML5_SOURCE_PREPARED, "1");
-  /** Every packaged adapter is followed directly by gameplay against its own artifact. */
-  const packagedGates = invocations.flatMap((invocation, index) => invocation.args[0] === "scripts/release/verify-packaged-games.mjs"
-    ? [{target: invocation.args.at(-1), previous: invocations[index - 1].args}] : []);
-  assert.deepEqual(packagedGates.map(({target}) => target).sort(), listPlatformReleasePlans().map(({target}) => target)
-    .filter(target => !["jest", "youtube", "facebook", "reddit"].includes(target)).sort());
-  for (const {target, previous} of packagedGates) assert.deepEqual(previous, expectedCommands.get(target));
-  /** Reddit plays its freshly staged build after the candidate is prepared. */
-  const redditGate = invocations.findIndex(({args}) => args.at(-1) === "test:reddit:playwright");
-  assert.deepEqual(invocations[redditGate - 1].args, expectedCommands.get("reddit"));
-  assert.equal(invocations[redditGate].environment.PORTAL_USE_EXISTING_BUILD, "1");
-  assert.deepEqual(invocations.slice(1).filter(({args}) => args[0] !== "prepare:html5-handoffs").filter(command => !isEndToEndGate(command)).map(({args}) => args), [
-    expectedCommands.get("jest"),
-    expectedCommands.get("facebook"),
-    expectedCommands.get("youtube"),
-    expectedCommands.get("reddit"),
-    expectedCommands.get("netflix"),
-    expectedCommands.get("yahoo"),
-    expectedCommands.get("gamesnacks"),
-    expectedCommands.get("itch"),
-    expectedCommands.get("crazygames"),
-    expectedCommands.get("newgrounds"),
-    expectedCommands.get("gamejolt"),
-    expectedCommands.get("coolmath"),
-    expectedCommands.get("armor"),
-    expectedCommands.get("gamepix"),
-    expectedCommands.get("addictinggames"),
-    expectedCommands.get("htmlgames"),
-    expectedCommands.get("playkovo"),
-    expectedCommands.get("kongregate"),
-    expectedCommands.get("lagged"),
-    expectedCommands.get("gamedistribution"),
-    expectedCommands.get("gamemonetize"),
-    expectedCommands.get("yandex"),
-    expectedCommands.get("telegram"),
-    expectedCommands.get("y8"),
-    expectedCommands.get("playgama"),
-    expectedCommands.get("amazon"),
-    expectedCommands.get("jiogames"),
-    expectedCommands.get("famobi"),
-    expectedCommands.get("gamepush"),
-    expectedCommands.get("softgames"),
-    expectedCommands.get("wgplayground"),
-    expectedCommands.get("miniplay"),
-    expectedCommands.get("kizi"),
-    expectedCommands.get("huawei"),
-    expectedCommands.get("gameflare"),
-    expectedCommands.get("shockwave"),
-    expectedCommands.get("airconsole"),
-    expectedCommands.get("world"),
-    expectedCommands.get("farcaster"),
-    expectedCommands.get("pi"),
-    expectedCommands.get("minipay"),
-    expectedCommands.get("zoom"),
-    expectedCommands.get("miro"),
-    expectedCommands.get("greenhouse"),
-    expectedCommands.get("ozogames"),
-    expectedCommands.get("slowden"),
-    expectedCommands.get("noadsgames"),
-    expectedCommands.get("yalgames"),
-    expectedCommands.get("rando"),
-  ]);
-  assert.deepEqual(results.map(({target}) => target), ["jest", "facebook", "youtube", "reddit", "netflix", "yahoo", "gamesnacks", "itch", "crazygames", "newgrounds", "gamejolt", "coolmath", "armor", "gamepix", "addictinggames", "htmlgames", "playkovo", "kongregate", "lagged", "gamedistribution", "gamemonetize", "yandex", "telegram", "y8", "playgama", "amazon", "jiogames", "famobi", "gamepush", "softgames", "wgplayground", "miniplay", "kizi", "huawei", "gameflare", "shockwave", "airconsole", "world", "farcaster", "pi", "minipay", "zoom", "miro", "greenhouse", "ozogames", "slowden", "noadsgames", "yalgames", "rando"]);
+  assert.deepEqual(
+    invocations.slice(1).filter(({args}) => args[0] !== "prepare:html5-handoffs").map(({args}) => args),
+    listPlatformReleasePlans().map(({target}) => expectedCommands.get(target)),
+  );
+  assert.deepEqual(results.map(({target}) => target), listPlatformReleasePlans().map(({target}) => target));
 });
 
-test("the Facebook adapter performs only the local preflight and immutable handoff", async () => {
-  const portalPackage = JSON.parse(await readFile(
-    new URL("../../package.json", import.meta.url),
-    "utf8",
-  ));
-  assert.equal(
-    portalPackage.scripts["release:facebook:handoff"],
-    "pnpm preflight:facebook-upload && pnpm facebook:draft begin",
-  );
-  assert.equal(
-    portalPackage.scripts["preflight:facebook-upload"],
-    "pnpm build:facebook && pnpm test:facebook:playwright && node platforms/web/facebook/scripts/prepare-facebook-draft.mjs",
-  );
-  assert.equal(portalPackage.scripts["facebook:draft"], "node platforms/web/facebook/scripts/facebook-draft-evidence.mjs");
-
+test("a failed shared verification prevents every release adapter", async () => {
   const invocations = [];
-  const result = await runPlatformRelease("facebook", {
-    commandRunner: async (command) => invocations.push(command),
+  await assert.rejects(runAllPlatformReleases({
+    commandRunner: async (command) => {
+      invocations.push(command.args);
+      throw new Error("shared verification failed");
+    },
     log: () => {},
-  });
-  assert.equal(invocations.length, 1);
-  assert.equal(invocations[0].executable, "pnpm");
-  assert.deepEqual(invocations[0].args, expectedCommands.get("facebook"));
-  assert.deepEqual(result, {
-    target: "facebook",
-    status: "handoff-ready",
-    boundary: "local-immutable-handoff",
-  });
-  assert.match(getPlatformReleasePlan("facebook").externalEffect, /^None;/u);
+  }), /shared verification failed/u);
+  assert.deepEqual(invocations, [["verify:all-targets"]]);
 });
 
 test("dry runs describe a target without invoking its adapter", async () => {
@@ -295,55 +207,38 @@ test("dry runs describe a target without invoking its adapter", async () => {
   assert.match(lines.join("\n"), /no build, upload, package, or publish action/u);
 });
 
-test("execution delegates once, plays the produced artifact, then reports the platform handoff", async () => {
+test("execution delegates once before reporting the platform handoff", async () => {
   const invocations = [];
   const lines = [];
   const result = await runPlatformRelease("reddit", {
     commandRunner: async (command) => invocations.push(command),
     log: (line) => lines.push(line),
   });
-  assert.equal(invocations.length, 2);
+  assert.equal(invocations.length, 1);
   assert.equal(invocations[0].executable, "pnpm");
   assert.deepEqual(invocations[0].args, expectedCommands.get("reddit"));
-  assert.deepEqual(invocations[1].args, ["--filter", "riddle-quest", "test:reddit:playwright"]);
   assert.equal(result.status, "handoff-ready");
   assert.match(lines.join("\n"), /immutable Reddit handoff|Release handoff ready/u);
 });
 
-test("a failed artifact gameplay gate never reports a handoff as ready", async () => {
+test("a failed target adapter never reports a handoff as ready", async () => {
   const lines = [];
   await assert.rejects(runPlatformRelease("itch", {
     commandRunner: async ({args}) => {
-      if (args[0] === "scripts/release/verify-packaged-games.mjs") throw new Error("FAIL itch: solve");
+      if (args[0] === "scripts/release/package-html5-platform.mjs") throw new Error("FAIL itch: package");
     },
     log: (line) => lines.push(line),
   }), /FAIL itch/u);
   assert.doesNotMatch(lines.join("\n"), /Release handoff ready/u);
 });
 
-test("the canonical Jest adapter refuses ambient overrides of its fixed activation policy", async () => {
-  for (const environment of [
-    {JEST_UPLOAD_IS_ACTIVE: "true", JEST_CONFIRM_ACTIVATION: "game-id"},
-    {JEST_UPLOAD_IS_ACTIVE: "false"},
-    {JEST_CONFIRM_ACTIVATION: "game-id"},
-  ]) {
-    let invoked = false;
-    await assert.rejects(runPlatformRelease("jest", {
-      environment,
-      commandRunner: async () => { invoked = true; },
-      log: () => {},
-    }), /activation-without-publication contract/u);
-    assert.equal(invoked, false);
-  }
-});
-
 test("the CLI rejects extra stages and supports a read-only plan", () => {
   const cli = fileURLToPath(new URL("./run-platform-release.mjs", import.meta.url));
   const environment = {...process.env};
   delete environment.NODE_TEST_CONTEXT;
-  const plan = spawnSync(process.execPath, [cli, "jest", "--dry-run"], {encoding: "utf8", env: environment});
+  const plan = spawnSync(process.execPath, [cli, "reddit", "--dry-run"], {encoding: "utf8", env: environment});
   assert.equal(plan.status, 0, plan.stderr);
-  assert.match(plan.stdout, /remote-active-on-ready/u);
+  assert.match(plan.stdout, /local-immutable-handoff/u);
   assert.match(plan.stdout, /no build, upload, package, or publish action/u);
 
   const rejected = spawnSync(process.execPath, [cli, "reddit", "publish"], {encoding: "utf8", env: environment});
@@ -352,11 +247,11 @@ test("the CLI rejects extra stages and supports a read-only plan", () => {
 });
 
 test("formatted plans always disclose command, effect, handoff, and runbook", () => {
-  const text = formatPlatformReleasePlan(getPlatformReleasePlan("jest"));
+  const text = formatPlatformReleasePlan(getPlatformReleasePlan("reddit"));
   for (const label of ["Boundary:", "Action:", "External effect:", "Command:", "Handoff:", "Runbook:"]) {
     assert.match(text, new RegExp(label, "u"));
   }
-  assert.doesNotMatch(text, /release:jest:timestamped/u);
+  assert.doesNotMatch(text, /@riddle-quest\/reddit-app/u);
 });
 
 test("the process adapter forwards termination and awaits child teardown", {timeout: 5_000}, async (context) => {

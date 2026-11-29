@@ -35,7 +35,6 @@
         "src/progression/rewards/__tests__/**",
         "src/progression/rewards/localCompletionRewards.ts",
         "src/races/contracts/**",
-        "platforms/web/jest/src/referrals/__tests__/referralCampaigns.test.ts",
         "platforms/web/jest/src/referrals/referralCampaigns.ts"
       ]
     },
