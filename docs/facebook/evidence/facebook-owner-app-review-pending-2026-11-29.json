@@ -2,6 +2,21 @@
   "observedAt": "2026-11-29T03:16:26Z",
   "appId": "1748953042991569",
   "ownerReportedSubmission": true,
+  "productReviewFollowup": {
+    "observedAt": "2026-11-29T04:39:49.735Z",
+    "normalReload": true,
+    "businessVerification": "Verified",
+    "inAppAds": "Approved",
+    "approvedPartnerProgram": "Not Submitted",
+    "policy": "Not Submitted",
+    "quality": "Not Submitted",
+    "partnerAddressAndWebsiteStillIncorrect": true,
+    "partnerAddressAndWebsiteFieldsDisabled": true,
+    "partnerEmailAndDescriptionRequired": true,
+    "submitApplicationDisabled": true,
+    "publishUiRefreshed": false,
+    "securityFlowStarted": false
+  },
   "laterConnectorFollowup": {
     "checkedDate": "2026-11-29",
     "duringConnectedDeviceChecks": true,
