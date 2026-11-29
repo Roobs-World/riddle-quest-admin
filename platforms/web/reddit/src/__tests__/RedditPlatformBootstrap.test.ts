@@ -213,6 +213,10 @@ it("uses only same-origin gateway storage for authenticated Reddit sessions", as
       return reply({ok: true, authenticated: true, accountGeneration: 1, features: enabledFeatures});
     if (path === "/api/storage/read") return reply({ok: true, preferences: {locale: "ja"}, playerData: null});
     if (path === "/api/storage/write") return reply({ok: true, written: true});
+    if (path === "/api/commerce/products") return reply({ok: true, products: [
+      {productId: "riddle_quest_coins_250", goldCost: 50, title: "250 coins", description: ""},
+      {productId: "riddle_quest_coins_7000", goldCost: 1000, title: "7000 coins", description: ""},
+    ]});
     if (path === "/api/commerce/key") return reply({ok: true, key: "R".repeat(43), metadataKey: "riddle-account"});
     if (path === "/api/commerce/recover") return reply({ok: true, recovered: 1});
     if (path === "/api/game/race.match")

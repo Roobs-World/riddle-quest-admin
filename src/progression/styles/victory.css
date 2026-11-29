@@ -85,6 +85,13 @@
   transform: translateY(3px);
   box-shadow: 0 2px 0 #916812;
 }
+.modal-victory .reward-share {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
 .modal-victory .reward-continue-loading {
   min-height: 96px;
   height: 96px;

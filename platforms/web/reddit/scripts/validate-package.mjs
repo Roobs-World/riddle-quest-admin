@@ -19,6 +19,8 @@ if (!/^[a-z][a-z0-9-]{2,19}$/.test(config.name ?? "")) errors.push("app name is 
 if (config.post?.entrypoints?.default?.inline !== true) errors.push("default entrypoint must be inline");
 if (config.post?.entrypoints?.default?.entry !== "splash.html") errors.push("inline entrypoint must be splash.html");
 if (config.post?.entrypoints?.game?.entry !== "game.html") errors.push("expanded entrypoint must be game.html");
+if (config.post?.entrypoints?._direct_launch?.entry !== "game.html" || config.post.entrypoints._direct_launch.inline === true)
+  errors.push("direct launch must use the expanded game.html entrypoint");
 if (config.server?.entry !== "index.cjs") errors.push("server entrypoint must be index.cjs");
 if (config.post?.dir !== "build/devvit/client" || config.server?.dir !== "build/devvit/server") {
   errors.push("client and server output must remain in this project's build/devvit folder");

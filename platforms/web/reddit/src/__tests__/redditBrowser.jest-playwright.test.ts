@@ -231,6 +231,14 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
               presence: false,
             },
           });
+        if (pathname === "/api/commerce/products") return json({ok: true, products: [
+          {productId: "riddle_quest_coins_250", goldCost: 50, title: "250 coins", description: ""},
+          {productId: "riddle_quest_coins_550", goldCost: 100, title: "550 coins", description: ""},
+          {productId: "riddle_quest_coins_900", goldCost: 150, title: "900 coins", description: ""},
+          {productId: "riddle_quest_coins_1600", goldCost: 250, title: "1600 coins", description: ""},
+          {productId: "riddle_quest_coins_3400", goldCost: 500, title: "3400 coins", description: ""},
+          {productId: "riddle_quest_coins_7000", goldCost: 1000, title: "7000 coins", description: ""},
+        ]});
         if (pathname === "/api/commerce/recover") return json({ok: true, recovered: 0});
         if (pathname === "/api/commerce/key")
           return json({ok: true, key: "R".repeat(43), metadataKey: "riddle-account"});

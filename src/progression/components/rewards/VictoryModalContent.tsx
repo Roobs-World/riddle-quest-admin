@@ -3,6 +3,7 @@ import type {GameSessionState} from "../../../gameplay/session/gameSession";
 import {isCompletionAdvancePending} from "../../../gameplay/session/completion/completionPresentation";
 import {useTranslator} from "../../../localization/browser/i18n";
 import {SpinningWheelLoader} from "../../../app/components/feedback/SpinningWheelLoader";
+import {useReferralSharing} from "../../../sharing/components/ReferralSharingCapability";
 import {CoinFlight} from "./CoinFlight";
 import chestClosedUrl from "../../../../assets/images-web/chest-closed.webp";
 import chestOpenUrl from "../../../../assets/images-web/chest-open.webp";
@@ -41,6 +42,10 @@ export function VictoryModalContent({state, onAdvance, onBalancePreview}: {
   /** Only progression authority can delay navigation; decorative milestones never do. */
   const advancePending = isCompletionAdvancePending(state);
   const reward = state.lastRewards;
+  const sharing = useReferralSharing();
+  const outcome = state.lastOutcome;
+  const shareableOutcome = outcome?.kind === "win" && outcome.isCorrect &&
+    state.completionAcknowledged && !state.guessPending ? outcome : null;
   return <>
     <h2 id="game-modal-title">{tr("VictoryModal.TITLE")}</h2>
     <div className="fanfare-content">
@@ -51,6 +56,11 @@ export function VictoryModalContent({state, onAdvance, onBalancePreview}: {
         : <button className="play-primary reward-continue" onClick={onAdvance}>
           {tr(state.riddle?.gameMode !== "classic" ? "GameScreenAlerts.NEXT_BUTTON" : "VictoryModal.NEXT_LEVEL_BUTTON")}
         </button>)}
+      {sharing && shareableOutcome && <button className="play-secondary reward-share" type="button"
+        onClick={() => sharing.shareResult({gameMode: shareableOutcome.gameMode,
+          riddleId: shareableOutcome.riddleId, attempts: shareableOutcome.attempts})}>
+        {tr("Accessibility.SHARE_SYSTEM")}
+      </button>}
     </div>
   </>;
 }

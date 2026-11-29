@@ -66,12 +66,14 @@ export function RedditPlatformEntry() {
   /** Provides player persistence ref behavior. */
   const playerPersistenceRef = useRef<PlayerProjectionPersistence | null>(null);
   const nativeLifetime = useMemo(() => ({active: false}), [startup.state === "ready" ? startup.session : undefined, expanded]);
+  const nativeLifetimeRef = useRef(nativeLifetime);
   const nativeActions = useMemo(() => createRedditNativeActions({
     isActive: () => nativeLifetime.active && document.visibilityState === "visible",
     flush: async () => {await playerPersistenceRef.current?.flush();},
     liveSharing: startup.state === "ready" && Boolean(startup.session.capabilities.matchmaking?.live),
   }), [nativeLifetime, locale, startup.state === "ready" ? startup.session.capabilities.matchmaking?.live : undefined]);
   useEffect(() => {
+    nativeLifetimeRef.current = nativeLifetime;
     nativeLifetime.active = true;
     return () => {nativeLifetime.active = false;};
   }, [nativeLifetime]);
@@ -204,7 +206,10 @@ export function RedditPlatformEntry() {
   useEffect(() => {
     /** Provides active behavior. */
     let active = true;
-    void new RedditPlatformBootstrap()
+    void new RedditPlatformBootstrap(() => {
+      const owner = nativeLifetimeRef.current;
+      return () => active && owner.active;
+    })
       .initialize((progress) => {
         if (active) setStartup({state: "loading", progress});
       })
@@ -293,15 +298,19 @@ export function RedditPlatformEntry() {
               platformPurchase:
               startup.session.capabilities.commerce
                 ? async (productId) => {
+                    const active = () => nativeLifetime.active && document.visibilityState === "visible" && getWebViewMode() === "expanded";
+                    const cancelled = {success: false, cancelled: true, productId, purchaseType: "consumable"} as const;
+                    if (!active()) return cancelled;
                     /** Provides before behavior. */
                     const before = await hostServices.loadProfile(startup.session.playerId);
+                    if (!active()) return cancelled;
                     /** Provides result behavior. */
                     const result = await startup.session.capabilities.commerce!.purchase(productId);
-                    if (result.status === "cancelled")
-                      return {success: false, cancelled: true, productId, purchaseType: "consumable"};
+                    if (!active() || result.status === "cancelled") return cancelled;
                     if (result.status !== "success") throw new Error(result.message);
                     /** Provides after behavior. */
                     const after = await hostServices.loadProfile(startup.session.playerId);
+                    if (!active()) return cancelled;
                     return {
                       success: true,
                       productId,

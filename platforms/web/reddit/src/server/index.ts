@@ -17,6 +17,8 @@ import {publishRedditLiveSignal, shouldSignalRedditLiveMutation} from "./redditL
 import deploymentConfig from "../../devvit.json" with {type: "json"};
 import {projectRedditSessionCapabilities, redditCommerceGate, redditDeploymentCommerceEnabled} from "./deploymentCapabilities";
 import {createRedditStartupDiagnostics} from "./redditStartupDiagnostics";
+import {REDDIT_GOLD_PRODUCTS} from "../shared/redditCatalog";
+import {reconcileRedditProducts} from "./redditProducts";
 
 /** Provides app behavior. */
 const app = new Hono();
@@ -220,6 +222,22 @@ const recoveryScope = async () => {
   if (typeof secret !== "string") throw new Error("gateway-not-configured");
   return {userId: context.userId, key: redditCommerceRecoveryKey(context.appSlug, context.userId, secret)};
 };
+app.post("/api/commerce/products", async (request) => {
+  request.header("cache-control", "no-store");
+  if (!context.userId) return request.json({ok: false, error: "login-required"}, 401);
+  if (!context.postId) return request.json({ok: false, error: "post-context-required"}, 400);
+  try {
+    const environment = await settings.get<string>("redditEnvironment");
+    if (environment !== "sandbox" && environment !== "production") {
+      return request.json({ok: false, error: "commerce-environment-not-configured"}, 503);
+    }
+    const native = await payments.getProducts({skus: REDDIT_GOLD_PRODUCTS.map(({productId}) => productId)});
+    const products = reconcileRedditProducts(native.products, environment);
+    return request.json({ok: true, products});
+  } catch {
+    return request.json({ok: false, error: "commerce-products-unavailable"}, 503);
+  }
+});
 app.post("/api/commerce/key", async (request) => {
   try {
     /** Provides {key} behavior. */

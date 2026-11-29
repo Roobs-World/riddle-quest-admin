@@ -14,7 +14,8 @@ import {
   type RaceLocale,
   type RaceMatchRequest,
 } from "../../../../src/races/contracts/index";
-import {REDDIT_GOLD_PRODUCTS, resolveRedditGoldProduct} from "./shared/redditCatalog";
+import {resolveRedditGoldProduct} from "./shared/redditCatalog";
+import {parseRedditProductListing} from "./shared/redditProductListing";
 import {purchase} from "@devvit/payments/client";
 import {getWebViewMode} from "@devvit/client";
 import {readBrowserStorage, removeBrowserStorage, writeBrowserStorage} from "../../../../src/platform/browser/storage/browserStorage";
@@ -179,6 +180,8 @@ class RedditGuestStorage implements PlatformStorage {
 
 /** Provides success behavior. */
 const success = <T>(value: T): PlatformResult<T> => ({status: "success", value});
+/** Every discovery and checkout gets fresh native availability without retaining a session catalog. */
+const readCommerceProducts = async () => parseRedditProductListing((await postRedditGateway("/api/commerce/products")).products);
 /** Reads commerce recovery scope. */
 const readCommerceRecoveryScope = async (): Promise<{
   /** Stores key. */
@@ -229,6 +232,12 @@ const hasEnabledAuthenticatedGameplay = (session: Record<string, unknown>): bool
 
 /** Initializes a Reddit session without exposing Reddit identity or Firebase credentials to the browser. */
 export class RedditPlatformBootstrap implements PlatformBootstrap {
+  private readonly capturePurchaseGuard: () => () => boolean;
+  /** Capture the initiating view owner, so later renders cannot revive a pending checkout. */
+  constructor(capturePurchaseGuard: () => () => boolean = () => () => true) {
+    this.capturePurchaseGuard = capturePurchaseGuard;
+  }
+
   /** Provides initialize behavior. */
   async initialize(reportProgress: (progress: number) => void): Promise<PlatformResult<PlatformSession> & {diagnostic?: RedditStartupDiagnostic}> {
     try {
@@ -310,6 +319,7 @@ export class RedditPlatformBootstrap implements PlatformBootstrap {
         },
       };
       reportProgress(100);
+      const capturePurchaseGuard = this.capturePurchaseGuard;
       return success({
         platform: "reddit",
         playerId: authenticated ? "reddit-account" : "reddit-guest",
@@ -322,30 +332,41 @@ export class RedditPlatformBootstrap implements PlatformBootstrap {
                 commerce: {
                   /** Lists products. */
                   async listProducts() {
-                    return success(
-                      REDDIT_GOLD_PRODUCTS.map((product) => ({
-                        id: product.productId,
-                        title: product.coins.toLocaleString(),
-                        description: "",
-                        price: `${product.goldCost} Gold`,
-                        kind: "consumable" as const,
-                      })),
-                    );
+                    try {
+                      const products = await readCommerceProducts();
+                      return success(products.map((product) => ({
+                        id: product.productId, title: product.title, description: product.description,
+                        price: `${product.goldCost} Gold`, kind: "consumable" as const,
+                      })));
+                    } catch {
+                      return {status: "retryable-failure" as const, message: "reddit-products-unavailable"};
+                    }
                   },
                   /** Provides purchase behavior. */
                   async purchase(productId: string) {
+                    const ownerIsActive = capturePurchaseGuard();
+                    const active = () => ownerIsActive() && document.visibilityState === "visible" && getWebViewMode() === "expanded";
                     try {
+                      if (!active()) return {status: "cancelled" as const};
                       resolveRedditGoldProduct(productId);
                       /** Provides recovery behavior. */
                       const recovery = await readCommerceRecoveryScope();
+                      if (!active()) return {status: "cancelled" as const};
+                      const products = await readCommerceProducts();
+                      if (!active()) return {status: "cancelled" as const};
+                      if (!products.some((product) => product.productId === productId)) {
+                        return {status: "unavailable" as const, message: "reddit-product-unavailable"};
+                      }
                       /** Provides result behavior. */
                       const result = await purchase(productId, {[recovery.metadataKey]: recovery.key});
+                      if (!active()) return {status: "cancelled" as const};
                       if (result.status === 0) return {status: "cancelled" as const};
                       if (result.status !== 1 || typeof result.orderId !== "string" || !result.orderId) {
                         return {status: "retryable-failure" as const, message: "reddit-purchase-failed"};
                       }
                       return success({providerReceiptId: result.orderId});
                     } catch (error) {
+                      if (!active()) return {status: "cancelled" as const};
                       return {
                         status: "retryable-failure" as const,
                         message: error instanceof Error ? error.message : "reddit-purchase-failed",
