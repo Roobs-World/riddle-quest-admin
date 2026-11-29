@@ -1,7 +1,9 @@
 # Facebook Instant Games
 
+- [Current WEB submission packet: candidate, reviewer steps, listing, media and open requirements](facebook-web-submission.md)
+
 - [Working native overlays omitted from the SDK support inventory](evidence/facebook-sdk-local-capabilities-2026-11-29.md)
-- [Current version 27 Testing assignment and desktop WEB verification](evidence/facebook-testing-version-27-2026-11-29.json)
+- [Version 27 Testing assignment and desktop WEB verification](evidence/facebook-testing-version-27-2026-11-29.json)
 - [Overlay data updates, web profile fallback and NEZP environment checks](evidence/facebook-overlay-update-web-contract-2026-11-29.md)
 
 - [Historical version 26 Testing assignment and exact file verification](evidence/facebook-testing-version-26-2026-11-29.json)
@@ -96,7 +98,7 @@
 - [Version 15 Android advertised SDK capabilities](evidence/facebook-android-sdk-capabilities-version-15-2026-11-27.json)
 - [Version 15 Vercel hosting validation and gameplay limits](evidence/facebook-vercel-host-validation-2026-11-27.md)
 - [Version 15 Vercel deployment and validation receipt](evidence/facebook-vercel-host-validation-2026-11-27.json)
-- [Current reviewer handoff for Riddle Quest Testing version 25](facebook-review-draft-2026-11-27.md)
+- [Earlier reviewer handoff and versioned acceptance history](facebook-review-draft-2026-11-27.md)
 - [28 November permission, review and webhook prerequisite recheck](evidence/facebook-prerequisite-recheck-2026-11-28.json)
 - [Earlier version 14 upload and exact archive acceptance](evidence/facebook-testing-version-14-2026-11-27.json)
 - [Historical version 14 Settings, legal-link cancellation and quit/relaunch](evidence/facebook-native-settings-version-14-2026-11-27.md)

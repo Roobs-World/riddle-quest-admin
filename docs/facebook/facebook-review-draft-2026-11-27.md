@@ -1,5 +1,7 @@
 # Review Riddle Quest Testing version 27
 
+**Current submission routing, 29 November:** use the [WEB submission packet](facebook-web-submission.md) for the latest reconciled candidate, concise reviewer steps and outstanding prerequisites. The version-specific claims and procedures below retain their recorded scope and do not certify later source or every current feature. Android diagnostics and removed tournament journeys are historical.
+
 **Submission target: Facebook Instant Games on the web (`WEB`), confirmed by the owner on 29 November.** Review the candidate inside desktop Facebook. Historical Android records below retain their diagnostic scope and are not phone or native-app acceptance requirements for this submission. Method availability and fallback must be verified for the actual web host.
 
 **Current source revision:** the owner has removed Facebook tournaments and the separate Play on Facebook disclosure. The revised multiplayer page uses its existing Play with friends/Find opponent controls plus available room/solo actions. Tournament/session-score journeys below describe the earlier candidate and are excluded from the revised scope. Version 27 is the uploaded Testing candidate and adds same-view generic profile recovery through overlay data updates. Earlier social cancellation, explicit context invitations and startup recovery remain included. Current source coverage is 51 W, 10 C, 6 G and 12 X entries; these classifications do not establish acceptance.

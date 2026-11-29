@@ -1,5 +1,7 @@
 # Facebook launch: instructions for every outstanding task
 
+**Historical checklist:** use the [29 November WEB submission packet](facebook-web-submission.md) for the current candidate and submission work. The October statuses and procedures below remain historical references. They do not authorize changes to the preserved Firebase backend, reintroduce removed features, or require phone acceptance for this WEB submission.
+
 Updated: 2 October 2026. Includes repository verification and fresh read-only checks of the live Meta app and Firebase project. No new version was uploaded, no production configuration was changed and the game was not published.
 
 Every unchecked task below has its own numbered instructions. The IDs match [the Facebook progress tracker](facebook-instant-games-progress.html). All 33 tracker tasks currently marked Not Started, In Progress, or Blocked are included. Additional operational tasks use O-IDs.
