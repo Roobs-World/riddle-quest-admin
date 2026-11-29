@@ -1,6 +1,6 @@
 # Expo hosted connection fixes — 2026-11-29
 
-Status: partial. The Firebase Auth Fast Refresh defect is fixed and a replacement standalone APK is built. Physical refresh verification, installation of that APK and diagnosis of the separate attestation rejection await the owner's normal device unlock.
+Status: partial. The Firebase Auth Fast Refresh defect is fixed and the replacement standalone APK is installed with its exact hash verified. Physical refresh verification, post-update UI/save checks and diagnosis of the separate attestation rejection await the owner's normal device unlock.
 
 ## Auth reload fix
 
@@ -20,7 +20,9 @@ platforms/native/android/node_modules/.bin/tsc --noEmit -p platforms/native/andr
 NODE_ENV=production ./platforms/native/android/android/gradlew -p platforms/native/android/android assembleVerification -PreactNativeArchitectures=arm64-v8a
 ```
 
-The verification build succeeded. Its APK SHA-256 is `2aef09abb056b414575a64227109f42bddb946e7b696b51e1d12cc4e94b15fbf`. Package `com.roobsworld.riddlequest`, version 1.0.0/code 1, arm64 ABI and signer SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` remain unchanged. Signature verification passed. This APK has **not yet been installed or physically accepted**. The previous standalone APK was retained privately for rollback.
+The verification build succeeded. Its APK SHA-256 is `2aef09abb056b414575a64227109f42bddb946e7b696b51e1d12cc4e94b15fbf`. Package `com.roobsworld.riddlequest`, version 1.0.0/code 1, arm64 ABI and signer SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` remain unchanged. Signature verification passed, and temporary probe markers are absent from the embedded JavaScript. The previous standalone APK was retained privately for rollback.
+
+At 11:45:47–11:45:53 UTC, the normal authorized package-manager update (`adb install -r`) succeeded while the screen remained locked. The installed base APK was read back and exactly matched the new SHA-256. No unlock, app launch or UI input was attempted. App data was not cleared; the last verified baseline remains 365 coins and Classic 2/180, but post-update UI/save acceptance is still pending. See the [installation receipt](android-expo-auth-fix-installed-2026-11-29.json).
 
 ## Separate hosted attestation failure
 
@@ -39,6 +41,6 @@ The phone subsequently slept and required its normal secure unlock. A cold launc
 1. After the owner unlocks the phone, run one fresh guarded connection attempt and inspect only the bounded nonce diagnostics.
 2. Fix the cause established by that evidence and add its regression test; retain all production identity, nonce, app-recognition and device-integrity requirements.
 3. Remove the temporary `[DEBUG-rq-attestation]` server instrumentation and redeploy the targeted endpoint. It is still deployed while this investigation awaits the device.
-4. Verify Fast Refresh on the phone, install the new standalone APK with a compatible non-clearing update, confirm the installed hash and preserve the existing offline save.
+4. Verify Fast Refresh on the phone and the new standalone build's post-update UI and saved progress. The compatible update and installed-hash check have completed.
 
-The phone currently has the development APK installed. The owned Metro server and port 8088 reverse mapping remain available for the pending test. The temporary port 8089 mapping was removed. No purchases, currency spending, privacy changes or account linking occurred. The prior [offline acceptance report](android-expo-device-acceptance-2026-11-29.md) remains evidence for the earlier APK, not for this new one.
+The phone now has the new standalone APK installed. The owned Metro server was stopped, ports 8088/8089 were confirmed free, and both owned reverse mappings were removed. The private guarded repro helper remains available for the next unlocked-device attempt. No purchases, currency spending, privacy changes or account linking occurred. The prior [offline acceptance report](android-expo-device-acceptance-2026-11-29.md) remains evidence for the earlier APK, not for this new one.

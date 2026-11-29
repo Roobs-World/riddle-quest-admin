@@ -1,0 +1,31 @@
+{
+  "startedAtUtc": "2026-11-29T11:45:47.921872+00:00",
+  "finishedAtUtc": "2026-11-29T11:45:53.396465+00:00",
+  "branch": "android-expo",
+  "implementationCommit": "8945878bc388d20895704c9bf272d06164bd0554",
+  "package": "com.roobsworld.riddlequest",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "variant": "verification standalone",
+  "installedSha256": "2aef09abb056b414575a64227109f42bddb946e7b696b51e1d12cc4e94b15fbf",
+  "installedHashReadbackVerified": true,
+  "installMode": "adb install -r; Success",
+  "signerPreviouslyVerified": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "priorKeyguardState": {
+    "showing": true,
+    "secure": true,
+    "inputRestricted": false
+  },
+  "uiActions": [],
+  "uiAcceptance": "Not performed; secure keyguard remained a separate UI-testing blocker. No wake, dismissal, launch or input attempted.",
+  "dataPreservation": "Normal non-clearing update only. Last verified offline baseline365coins/Classic2/180; post-update UI/save not asserted while locked.",
+  "ownedReverse8088Removed": true,
+  "ownedReverse8089": "Already removed",
+  "rollback": "Prior standalone retained privately; no downgrade/uninstall/data clearing.",
+  "metroStopped": true,
+  "probePortsConfirmedFree": [
+    8088,
+    8089
+  ],
+  "temporaryAppProbeAbsentFromBundle": true
+}
