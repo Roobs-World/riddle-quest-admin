@@ -1,5 +1,6 @@
 # Android and Google Play
 
+- [Expo branch setup and native builds](expo-branch.md)
 - [Android Google account setup](android-google-account-setup.md)
 - [Android Google Play operations](android-google-play-operations.md)
 - [Android parity plan](android-parity-plan.md)

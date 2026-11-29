@@ -1,4 +1,10 @@
 {
-  "name": "RiddleQuest",
-  "displayName": "Riddle Quest"
+  "expo": {
+    "name": "Riddle Quest",
+    "slug": "riddle-quest",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "scheme": "riddlequest",
+    "android": {"package": "com.roobsworld.riddlequest"}
+  }
 }

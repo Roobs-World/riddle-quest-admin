@@ -1,12 +1,12 @@
 # Platform source ownership
 
-Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
+The owner-requested `android-expo` branch is based on `web` at `c3b74fa3773e635d664b7bed72065585cf9eafd5`. It adds Expo to the existing native Android project and makes Android the default root start/run/build target. Keep this conversion on `android-expo` and push completed units to `origin/android-expo`. Other platform development and monitoring repairs retain their existing branch authority. See the [Expo branch guide](../../android/expo-branch.md).
 
 ## Target roots
 
 | Target | Canonical source | Boundary |
 | --- | --- | --- |
-| Android / Google Play | `platforms/native/android` | Bare React Native app, native views, device bridges and Android-only server integration |
+| Android / Google Play | `platforms/native/android` | React Native app with Expo modules and CLI, native views, device bridges and Android-only server integration |
 | Jest | `platforms/web/jest` | English-only HTML5 entry, Jest SDK adapter, identity/commerce integration and release scripts |
 | Facebook | `platforms/web/facebook` | FBInstant entry, SDK adapter, Facebook-only ads, provider authority and release scripts |
 | Reddit | `platforms/web/reddit` | Browser adapter, Devvit package and trusted same-origin gateway; Firebase integration in `server` |

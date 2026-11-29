@@ -1,6 +1,6 @@
 # Android Google Play operations
 
-The Android App in `platforms/native/android` is a bare React Native 0.88 app that launches hosted-first: it connects to the player's Global Game Account and plays server-issued riddles through the shared host services, keeping the self-contained solo game of the YouTube Playable as its offline surface. See [ADR 0008](../common/architecture/adr/0008-android-hosted-parity.md) (superseding [ADR 0007](../common/architecture/adr/0007-android-react-native-shared-solo.md)) for the decision and `docs/common/core/CONTEXT.md` for the vocabulary.
+On the owner-requested `android-expo` branch, the Android app in `platforms/native/android` uses Expo 58 modules and CLI with React Native 0.88. See the [Expo branch guide](expo-branch.md) for local commands. It launches hosted-first: it connects to the player's Global Game Account and plays server-issued riddles through the shared host services, keeping the self-contained solo game of the YouTube Playable as its offline surface. See [ADR 0008](../common/architecture/adr/0008-android-hosted-parity.md) (superseding [ADR 0007](../common/architecture/adr/0007-android-react-native-shared-solo.md)) for the decision and `docs/common/core/CONTEXT.md` for the vocabulary.
 
 ## What ships
 
@@ -43,6 +43,10 @@ Sign-out and account deletion leave this installation-scoped inbox in place. The
 Before completing 2.6b or 4.3, install from the Play internal-testing track using the actual shared Store link. Verify first-launch preview, restart recovery, explicit acceptance and one-time consumption with configured Google sign-in. Sideloaded APK checks cannot prove the Play Store handoff.
 
 ## Local verification
+
+Use `pnpm build` from the repository root for the standalone verification APK, or `pnpm android` for an Expo development build. The checked-in native bridges require a custom client; do not regenerate the Android project with `prebuild --clean`. The verification variant retains the app ID and existing debug signer, embeds JavaScript, and permanently deactivates analytics.
+
+Before updating a personal-device installation, compare package/version/signing certificates and use a compatible non-clearing update. The smoke and scenario harnesses below deliberately clear data and can uninstall an incompatible package; they are only suitable for disposable test installations. Record hosted and offline acceptance separately.
 
 ```bash
 pnpm --filter @riddle-quest/android check:types

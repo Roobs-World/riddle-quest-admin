@@ -1,0 +1,56 @@
+# Expo Android branch
+
+`android-expo` starts directly from `web` at `c3b74fa3773e635d664b7bed72065585cf9eafd5`. The owner's “bwe” reference is interpreted as `web`; no branch named `bwe` existed locally or on origin when this checkout was created. This branch runs the existing native Android game through Expo 58 and React Native 0.88.1. The game uses native screens and the shared gameplay controllers.
+
+## Run locally
+
+Use Node and pnpm versions from the root `package.json`, a JDK supported by the checked-in Gradle project, and the Android SDK. Set `ANDROID_HOME` to the local SDK directory or configure `platforms/native/android/android/local.properties`. Keep machine paths and signing credentials out of Git.
+
+From the repository root:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm android
+```
+
+`pnpm android` invokes `expo run:android` in `platforms/native/android`, building and launching the development client on a selected emulator or USB-connected device by its existing application ID. Both commands use the checked-in Android project and a loopback Metro address, preserving the app's HTTP restrictions. `pnpm start` selects the debug-only `exp+riddle-quest` scheme.
+
+On subsequent starts, reconnect the device, forward Metro's port and start Expo for the installed development client:
+
+```bash
+adb reverse tcp:8081 tcp:8081
+pnpm start
+```
+
+For multiple devices, select the intended serial with `adb -s SERIAL reverse tcp:8081 tcp:8081`. If a different Metro port is requested, forward that port instead. A physical device needs the USB connection and reverse mapping; the loopback URL is not a wireless LAN address.
+
+The app requires a custom native development build. Expo Go cannot supply its Google credentials, avatar picker, Play Billing, notifications, Play Integrity, Install Referrer and analytics bridges. Do not run `expo prebuild --clean`: the native project contains those game-owned integrations.
+
+## Build without installing
+
+```bash
+pnpm build
+```
+
+The default root build now creates the Android verification APK. It does not invoke a web release or Firebase build. Target-specific web scripts remain available explicitly.
+
+The verification variant embeds JavaScript and assets, uses the existing debug signing certificate, retains `com.roobsworld.riddlequest`, and permanently disables native analytics. It runs without Metro. Its output is:
+
+```text
+platforms/native/android/android/app/build/outputs/apk/verification/app-verification.apk
+```
+
+For an arm64-only local build:
+
+```bash
+cd platforms/native/android/android
+NODE_ENV=production ./gradlew assembleVerification -PreactNativeArchitectures=arm64-v8a
+```
+
+The verification APK is a local build, not a Play Store release. Production AAB signing, versioning, Play Console setup and account requirements remain in the [Google Play operations guide](android-google-play-operations.md). Hosted connectivity and offline gameplay need separate acceptance; a successful build does not establish Play Integrity, Google account linking or purchase readiness.
+
+## Ownership and verification
+
+Expo's entry registration, Metro/Babel configuration, Android autolinking and lifecycle hooks live in `platforms/native/android`. Firebase configuration, backend/provider server modules, web adapters, shared game rules and the dependency lockfile are retained from the base branch. Expo and its development-client dependencies were already present in that base; this conversion wires them into the native application.
+
+Keep commits on `android-expo` and push to `origin/android-expo`. Existing work on other branches is separate. Tests and device installation require the owner's applicable authorization. Device harnesses in this repository clear app data and can uninstall incompatible packages; use them only with disposable test installations. Preserve saved data when updating an owner's phone.

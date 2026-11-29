@@ -1,5 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <!-- The debug network config permits Metro and Firebase emulators on local hosts only. -->
-    <application android:usesCleartextTraffic="true" tools:replace="android:usesCleartextTraffic" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" />
+    <application android:usesCleartextTraffic="true" tools:replace="android:usesCleartextTraffic" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning">
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="exp+riddle-quest" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
