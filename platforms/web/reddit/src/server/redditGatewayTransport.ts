@@ -1,4 +1,4 @@
-import {REDDIT_REQUEST_BYTES, REDDIT_RESPONSE_BYTES} from "../shared/redditPayloadTransport";
+import {REDDIT_REQUEST_BYTES, REDDIT_RESPONSE_BYTES} from "../shared/redditPayloadTransport.ts";
 
 /** Fixed server gateway routes; callers cannot turn this helper into an arbitrary proxy. */
 const ROUTES = new Set(["exchangeRedditIdentity", "deleteRedditAccount", "redditStorage", "redditGameplay"]);

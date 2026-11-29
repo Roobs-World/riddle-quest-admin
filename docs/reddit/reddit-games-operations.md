@@ -16,15 +16,15 @@ Last updated: 2026-11-29
 
 ## Release state
 
-Reddit private prerelease `0.0.1.27` is uploaded, READY and installed in
+Reddit private prerelease `0.0.1.29` is uploaded, READY and installed in
 `r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
 gateway. Reddit lists the normalized `roobsworld.com` fetch request as PENDING;
 the older Cloud Functions host remains denied. The canonical post serves the
-version 27 splash. The last gameplay observations, on version 26, showed
-“Could not connect”; the desktop diagnostic identified a session gateway HTTP
-502, `gateway-unavailable`. Version 27 has identical runtime bytes and was not
-retested for gameplay. Deployment does not establish playable startup or public
-approval.
+version 29 splash. An ordinary desktop launch still shows “Could not connect”.
+Its server diagnostic now identifies an outbound Fetch rejection before any
+HTTP response: `source: transport`, `stage: fetch`, `cause: domain-not-allowed`.
+The pending domain decision belongs to Reddit. Deployment does not establish
+playable startup or public approval.
 
 The exact remote server and all 430 transformed browser files match the retained
 candidate. Host-origin acceptance uses the canonical Reddit post iframe observed
@@ -34,7 +34,7 @@ or a formal SDK origin-generation contract. Public publication, host approval,
 policy review and remaining hosted acceptance are still outstanding. Physical
 iOS acceptance is unavailable; Android checks and their limits are recorded
 separately. Payments are ineligible and disabled in the manifest; notifications
-remain disabled. See the [version 27 deployment evidence](evidence/reddit-private-version-27-2026-11-29.md).
+remain disabled. See the [version 29 deployment evidence](evidence/reddit-private-version-29-2026-11-29.md).
 The [hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
 records normal retries, configuration checks and bounded failure diagnostics.
 

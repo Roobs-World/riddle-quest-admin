@@ -93,6 +93,13 @@ sessions use isolated local classic play without an identity exchange.
 
 ### Current review status
 
+The latest authenticated API readback at **11:07 UTC on November 29, 2026**
+reports the normalized `roobsworld.com` fetch request as **PENDING**.
+Private version **0.0.1.29** is installed and exactly verified in
+`r/riddle_quest_dev`; its normal session launch is blocked by an outbound
+`domain-not-allowed` fetch rejection. See the [latest deployment evidence](evidence/reddit-private-version-29-2026-11-29.md).
+The dashboard observations below are earlier history.
+
 On November 29, 2026, the authenticated owner browser opened
 [Developer Settings](https://developers.reddit.com/apps/riddle-quest/developer-settings).
 Payments displayed **Not eligible**. The older Cloud Functions domain displayed

@@ -1,5 +1,11 @@
 # Reddit hosted startup diagnosis — 29 November 2026
 
+The latest [private version 29 deployment](reddit-private-version-29-2026-11-29.md)
+identifies the current failure as an outbound Devvit Fetch rejection with
+`cause: domain-not-allowed`, before an HTTP response is received. The host's
+approval request remains PENDING. Earlier observations below retain their
+original versions and uncertainty; none establishes successful gameplay.
+
 The observations below concern private version **0.0.1.26**: normal desktop and Android launches displayed **“Could not connect.”** Desktop diagnostics identified a session gateway HTTP 502 response. The exact-artifact evidence below proves deployment; playable startup and public publication remain incomplete. The earlier [version 25 deployment receipt](reddit-private-deployment-2026-11-29.md) is historical.
 
 At **10:45 UTC**, [private version 27](reddit-private-version-27-2026-11-29.md) replaced version 26 in `r/riddle_quest_dev` and passed exact hosted-file verification. Its runtime bytes are identical. The new splash was observed, but gameplay was not retested; the startup failure remains unresolved.
