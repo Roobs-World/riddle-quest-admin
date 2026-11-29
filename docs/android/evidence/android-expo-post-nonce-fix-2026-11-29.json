@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "android_branch": "android-expo",
+  "android_source_commit": "c891bbb1c511b79a04468ac6788bb4adaeab2cca",
+  "auth_fix_commit": "8945878bc388d20895704c9bf272d06164bd0554",
+  "nonce_fix_commit": "6cd0845dda07f9eb9ea4dd462e9a719ca2e838f3",
+  "installed_apk_sha256": "2aef09abb056b414575a64227109f42bddb946e7b696b51e1d12cc4e94b15fbf",
+  "native_verification": {
+    "focused_test_suites_passed": 3,
+    "focused_tests_passed": 29,
+    "type_check": "passed",
+    "physical_fast_refresh_retested": false
+  },
+  "server_verification": {
+    "focused_tests_passed": 12,
+    "canonical_production_build": "passed"
+  },
+  "deployment_verification": {
+    "checked_at": "2026-11-29T12:14:02.182372+00:00",
+    "source_commit": "1e4139967ec01381b42fd3aa4c5a1296cc8c7f98",
+    "deployment_started_at": "2026-11-29T12:11:24.374700Z",
+    "regions": [
+      {
+        "region": "us-central1",
+        "active": true,
+        "updated": "2026-11-29T12:12:46.845760063Z",
+        "fresh_update": true,
+        "runtime_node22": true,
+        "entrypoint_matches": true,
+        "custom_environment_matches_staged": true,
+        "custom_variable_count": 28,
+        "effective_min_instances": 0,
+        "secret_bindings_unchanged_empty": true,
+        "production_enforcement_disabled": false,
+        "deployed_source_hashes": {
+          "lib/platforms/native/android/server/playIntegrity.js": "3e2f66b2ee1161fd524abaf4d35c1cc6d137e8298a1e29f796fda7935fd7ca11",
+          "lib/platforms/native/android/server/androidAttestation.js": "1092dfb992b5a23537524208d4b0a4a50d8a01c9ca9ef5d253568438859b7673",
+          "lib/firebase-functions/src/shared/callableSecurity.js": "c51b918861fe1b8eb78953bd10ac474d69305142ead26ab86ba6193243d0991b"
+        },
+        "source_hash_matches": {
+          "lib/platforms/native/android/server/playIntegrity.js": true,
+          "lib/platforms/native/android/server/androidAttestation.js": true,
+          "lib/firebase-functions/src/shared/callableSecurity.js": true
+        },
+        "temporary_diagnostic_marker_file_count": 0,
+        "passed": true
+      },
+      {
+        "region": "europe-west1",
+        "active": true,
+        "updated": "2026-11-29T12:12:47.871871138Z",
+        "fresh_update": true,
+        "runtime_node22": true,
+        "entrypoint_matches": true,
+        "custom_environment_matches_staged": true,
+        "custom_variable_count": 28,
+        "effective_min_instances": 0,
+        "secret_bindings_unchanged_empty": true,
+        "production_enforcement_disabled": false,
+        "deployed_source_hashes": {
+          "lib/platforms/native/android/server/playIntegrity.js": "3e2f66b2ee1161fd524abaf4d35c1cc6d137e8298a1e29f796fda7935fd7ca11",
+          "lib/platforms/native/android/server/androidAttestation.js": "1092dfb992b5a23537524208d4b0a4a50d8a01c9ca9ef5d253568438859b7673",
+          "lib/firebase-functions/src/shared/callableSecurity.js": "c51b918861fe1b8eb78953bd10ac474d69305142ead26ab86ba6193243d0991b"
+        },
+        "source_hash_matches": {
+          "lib/platforms/native/android/server/playIntegrity.js": true,
+          "lib/platforms/native/android/server/androidAttestation.js": true,
+          "lib/firebase-functions/src/shared/callableSecurity.js": true
+        },
+        "temporary_diagnostic_marker_file_count": 0,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "staged_env_mode_0600": true
+  },
+  "post_fix_log_window": {
+    "read_status": "completed",
+    "window_start": "2026-11-29T12:13:34.653896Z",
+    "window_end": "2026-11-29T12:13:43.156620Z",
+    "entry_count": 2,
+    "limit_reached": false,
+    "unmatched_error_count": 0,
+    "temporary_debug_marker_count": 0,
+    "records": [
+      {
+        "timestamp": "2026-11-29T12:13:40.622140Z",
+        "region": "us-central1",
+        "category": "app-not-recognized"
+      }
+    ]
+  },
+  "post_fix_device_retry": {
+    "startedAtUtc": "2026-11-29T12:13:34.653896+00:00",
+    "actions": [
+      "account-connect"
+    ],
+    "outcome": "account-confirmation-failed",
+    "freshRetryRequested": true,
+    "fixedError": "The account could not be confirmed. Try again.",
+    "finishedAtUtc": "2026-11-29T12:13:43.156620+00:00",
+    "exitCode": 1,
+    "offlineSaveCheck": {
+      "checkedAtUtc": "2026-11-29T12:14:11.053559+00:00",
+      "screen": "offline-menu",
+      "coinsLabel": "Coins: 365",
+      "classicLabel": "Classic: 2/180",
+      "actions": [
+        "play-offline"
+      ],
+      "savePreserved": true
+    },
+    "cleanup": "Owned hierarchy XML removed; no screenshots or identifiers retained"
+  },
+  "interpretation": {
+    "nonce_mismatch_observed_in_post_fix_window": false,
+    "remaining_rejection_category": "app-not-recognized",
+    "category_predicates": [
+      "appRecognitionVerdict differs from PLAY_RECOGNIZED",
+      "appIntegrity.packageName differs from the expected package"
+    ],
+    "raw_google_verdict_observed": false,
+    "app_check_token_minted_for_rejected_retry": false,
+    "temporary_diagnostic_cleanup": "complete in both deployed regions",
+    "hosted_acceptance": "failed",
+    "post_update_offline_save": "365 coins and Classic 2/180 verified",
+    "full_device_acceptance": "incomplete"
+  },
+  "remaining_checks": [
+    "Resolve the app-recognition or app-integrity package gate without bypassing production enforcement.",
+    "Resolve verification and trader-status actions for the inspected Play account, and confirm the intended account and app listing.",
+    "Retest the Auth Fast Refresh fix on the physical device.",
+    "Complete hosted account acceptance after the remaining gate is resolved."
+  ],
+  "privacy": "Contains no raw nonce, integrity token, credentials, device serials, personal account IDs, private contact values or screenshots.",
+  "play_console_observation": {
+    "source": "Read-only authenticated Chrome Play Console inspection",
+    "checked_at_utc_approx": "2026-11-29T12:17:00Z",
+    "account_display_name": "Grindhead Games",
+    "profile_and_apps_removed_date": "2026-01-16",
+    "publishing_enabled": false,
+    "required_actions": [
+      "identity verification",
+      "organisation name and address verification",
+      "phone verification",
+      "trader status"
+    ],
+    "riddle_quest_listed_in_inspected_account": false,
+    "other_selectable_accounts_inspected": false,
+    "proves_which_attestation_predicate_failed": false,
+    "account_changes_or_uploads_performed": false,
+    "terms_acceptance_or_payments_performed": false,
+    "security_bypass_performed": false
+  }
+}
