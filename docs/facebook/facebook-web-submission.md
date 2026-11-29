@@ -6,17 +6,19 @@ Use this packet for the current submission task. The [API inventory and detailed
 
 ## Candidate
 
-**Latest reconciled candidate: Testing version 28.** See its [immutable acceptance receipt](evidence/facebook-testing-version-28-2026-11-29.json). Later local changes are outside this receipt until separately built, uploaded and accepted.
+**Current candidate: Testing version 29.** See its [immutable acceptance receipt](evidence/facebook-testing-version-29-2026-11-29.json) and [bounded desktop host verification](evidence/facebook-web-host-version-29-2026-11-29.md). These records do not certify full submission readiness.
 
 | Identity | Value |
 | --- | --- |
-| Version / bundle | 28 / `30314469244823891` |
-| Source commit | `354680fd8ad659c908df64bb35f91b548054457f` |
-| Archive SHA-256 | `4a4a7b1c45b3ebb2712d9c4c6c97aa622889eb2eeb1af3af19fde965827ba15d` |
-| Testing assignment | Exact bundle confirmed at 01:04:42.532 UTC on 29 November |
-| Runtime verification | All 421 files matched at 01:14:54.444780 UTC; no separate dashboard processing field was read |
+| Version / bundle | 29 / `30115973488010814` |
+| Source commit | `afa778b3e706e868b0685b4614f5b5f9e573d23e` |
+| Archive SHA-256 | `5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2` |
+| Testing assignment | Exact version and bundle confirmed at 01:23:42.948 UTC on 29 November; Production remains 9 |
+| Runtime verification | All 421 files matched at 01:23:13.777811 UTC; no separate dashboard processing field was read |
 
-The previous ambiguous local handoff was reconciled without retransmission. Retained hosted observations establish exact WEB startup, rendered Activity profile overlays and their removal, positive community eligibility probes and normal Quit. They do not establish complete WEB acceptance, community follow/join completion or social delivery.
+Version 29 was uploaded once and accepted through the canonical exact-hash command after runtime comparison and dashboard Testing readback. The dashboard shows Quality Review Unknown, which is not approval. Earlier [version 28 observations](evidence/facebook-testing-version-28-2026-11-29.json) retain their original scope and do not certify this candidate.
+
+The [actual WEB session](evidence/facebook-web-host-version-29-2026-11-29.json) verified physical keyboard entry/deletion, real Activity profile frames sized 48 × 48 px and 244 × 64 px inside a 300 × 64 px row, overlay removal, enabled community actions, native friend-chooser cancellation and normal Quit. One startup reload was needed. No recipient was selected, no community action was invoked, and genuine hidden/resume and new-progress persistence remain unproven in that session.
 
 Use this identity in reviewer instructions and acceptance records until a later candidate is accepted. Test uploads are authorized; Production promotion, review submission and publication remain separate actions.
 
@@ -49,23 +51,45 @@ Use the exact candidate above with these review procedures. They are not claims 
 6. When eligible, exhausting ordinary attempts offers **Watch an ad for another attempt**. Complete the provider video and return to the puzzle; continuation awards no coins. Interstitials may appear at eligible completed-level boundaries. Optional banners use reserved space on eligible static screens and must not obstruct controls or gameplay. Provider availability and account entitlements affect ad availability.
 7. Purchases are unavailable in the recorded configuration. Tournaments are excluded. Notification preferences are separate from Messenger permission and delivery. Support is **grindheadgames@gmail.com**; [Privacy Policy](https://roobsworld.com/riddle-quest/privacy) and [Terms](https://roobsworld.com/riddle-quest/terms) identify the game.
 
-For internal acceptance, record host, candidate identity, account eligibility, expected result and observed result. Keep unavailable, cancelled, failed and completed outcomes distinct. Remaining checks include new-progress persistence, genuine hidden/resume, profile overlays, enabled social delivery/co-play, applicable ad failures and entitlement suppression, deletion and account isolation. Use a disposable authorized account for destructive account checks. This document does not independently authorize test execution, messages, purchases, refunds or deletion.
+For internal acceptance, record host, candidate identity, account eligibility, expected result and observed result. Keep unavailable, cancelled, failed and completed outcomes distinct. Remaining checks include first-load reliability, new-progress persistence, genuine hidden/resume, remaining overlay variants, enabled social delivery/co-play, applicable ad failures and entitlement suppression, deletion and account isolation. Use a disposable authorized account for destructive account checks. This document does not independently authorize test execution, messages, purchases, refunds or deletion.
 
-## Listing copy
+## Saved listing
 
-Prepared text for review; it is not claimed as saved in Meta.
+The dashboard read at **01:26:50.949 UTC on 29 November** confirmed suitable existing copy, publisher and category. Preserve that saved copy; no style-only rewrite was applied. The [readiness record](evidence/facebook-web-submission-readiness-2026-11-29.md) retains the private receipt hash.
 
 **Title:** Riddle Quest
 
-**Short description:** Solve riddles, find the word, and take on a new Daily Challenge.
+**Tagline:** Crack the clues. Find the word.
 
-**Description:** Riddle Quest combines written clues with letter-by-letter answer entry and colour feedback. Solve Classic puzzles and Daily Challenges, earn in-game coins through play, use hints and build your collection of achievements. Your game account keeps your progress so you can return to the next puzzle. Supported Facebook hosts also offer optional friend and sharing features. Eligible players may choose a rewarded ad for another attempt, and other advertisements may appear. Optional purchases are not available in the current candidate. Intended for eligible players aged 13 and above, subject to higher platform or local age requirements.
+**Short description:** Solve riddles with colour clues, build your streak and take on daily word puzzles in Riddle Quest.
 
-**Publisher:** Roobs World / Roobs World Limited. **Category:** Trivia & Word. **Website:** https://roobsworld.com. **Support:** grindheadgames@gmail.com. Verify these saved fields before submission.
+**Description:** Put your word skills to the test in Riddle Quest. Read the riddle, guess the hidden answer and use colour clues to work out which letters belong and where they fit. Explore Classic puzzles and Daily Challenges, earn in-game coins and use hints when you need a little help. Track your progress and celebrate achievements as you solve. Optional in-app purchases are planned but are not available in the current testing build.
+
+**Publisher:** Roobs World Limited. **Category:** Trivia & Word. The public website is https://roobsworld.com and support is grindheadgames@gmail.com; the separate Business Settings correction remains pending.
+
+## Approved Partner Program draft
+
+At **01:37:01.356 UTC**, the email, business description and off-platform links were entered into the live Partner application draft. No Save Draft control was present, no application was submitted and persistence has not been proven. Apple Team ID remained empty without a visible error; Submit application exposed no disabled ARIA state, so the empty field is not an established hard blocker. Server-side validation remains unknown.
+
+The owner confirmed the Dobwalls business address and roobsworld.com and authorized replacing the old phone with the current number. The block is Meta account authentication, not missing permission or a missing replacement number. Business Settings and the normal account contact-add flow still require an existing-number authentication route; no phone/contact or business-field correction has been saved. Continue through an already trusted device or Meta's normal account-recovery process when available.
+
+**Business and game description:** Roobs World Limited is a UK software and games company trading as Roobs World. We develop Riddle Quest, an HTML5 riddle and word game for Facebook Instant Games on the web. Players solve written clues using letter-by-letter answer entry and colour feedback, play Classic puzzles and Daily Challenges, earn game coins through play, use hints and collect achievements. The intended Facebook audience is eligible players aged 13 and above, subject to higher platform or local age requirements. The Facebook client uses Meta's game APIs for platform features and keeps saved game progress through our existing services. Supported hosts offer optional friend and sharing actions. Eligible players can choose a rewarded video for another attempt; this does not award coins. Interstitial and banner availability depends on provider support and account eligibility. Purchases are disabled in the current candidate, and tournaments are excluded. We publish game-specific privacy information and Terms and provide support through our published email address. We are preparing the required partner, policy and quality review steps before making the game publicly available. Our submitted claims will reflect the final tested web candidate and its enabled features.
+
+**Off-Facebook portfolio link:** [Riddle-Q on Jest](https://jest.com/g/riddle-q) was verified as a listing on 19 September. The current check loads the Jest messaging shell with Open on phone; it does not establish current game-listing or gameplay acceptance. The link was entered into the unsubmitted draft as portfolio context, not as a Jest SDK integration in the Facebook client or artifact.
+
+**Prepared clarification for Meta:** We are applying for Riddle Quest (app 1748953042991569), a web-only Facebook Instant Game. We do not have an Apple Developer account or Team ID. The legacy application form asks for an Apple Team ID, but its linked FAQ redirects to a generic overview, and the current Approved Partner Program guide does not list an Apple account as a prerequisite. Which value or application flow should a web-only developer use for this field?
+
+## IARC review preview and prepared clarification
+
+The questionnaire was filled from the [audited content and feature notes](evidence/facebook-rating-content-notes-2026-11-29.md) and advanced with **Next** to the **Rating Certificate** review screen at **01:35:39.229 UTC**. The Terms of Use/age-of-majority checkbox remained **false**, **Finished** was not clicked, and no final certificate or certificate ID was verified. The [readiness record](evidence/facebook-web-submission-readiness-2026-11-29.md) preserves the preview's evidence hash.
+
+Two questionnaire interpretations require clarification before certification. A literal positive answer for other games that use and reward in-game currency, based on earned coins and paid retries, produced preview **ACB Restricted / Simulated Gambling** and **IGRS 18+ / Gambling**. Separately, the choices for text-only historical violence produced the summary **“Reactions to violence are depicted realistically”**, although the game has no such depiction. These are preview outputs, not an issued or published classification. Do not change answers merely to obtain a lower rating.
+
+**Prepared clarification for IARC/Meta — not sent:** Riddle Quest is a text-based riddle game. Ordinary puzzle wins award game coins, and coins can buy hints or another attempt; they cannot be redeemed for cash. The reviewed game has no playable casino or bingo mode. A written Italian trivia clue describes Tombola, while other clues refer to dice and board games. Does the question about other games using and rewarding in-game currency include this puzzle economy, and how should the separate Tombola reference be declared without implying a playable gambling simulation? Historical trivia also refers to human warfare and injuries entirely in text, with no attack images, animations, victim reactions or gore. Which follow-up choices represent references-only material when the form's realism questions produce a summary saying reactions are depicted realistically? We want the recorded answers and final certificate to describe the actual game accurately.
 
 ## Existing submission media
 
-The [media preparation record](assets/README.md) records Meta acceptance of all required images and the preview. Local dimensions and video metadata were rechecked on 29 November; no new media was created. Confirm the current dashboard retains these assets. The preview is genuine earlier hosted gameplay, not current-candidate acceptance evidence.
+The [media preparation record](assets/README.md) records Meta acceptance of all required images and the preview. Local dimensions and video metadata were rechecked on 29 November; no new media was created. A fresh dashboard inspection also confirmed the 1600 × 300 cover and 1200 × 627 banner. Additional banner sizes showed Upload Image, without an observed requirement to populate them. The preview is genuine earlier hosted gameplay, not current-candidate acceptance evidence.
 
 | File | Format |
 | --- | --- |
@@ -81,8 +105,8 @@ The [media preparation record](assets/README.md) records Meta acceptance of all 
 | --- | --- |
 | General compliance and App Review | The [29 November readiness record](evidence/facebook-web-submission-readiness-2026-11-29.md) reports compliant with no required actions; privacy-policy and business-verification checks pass. Requirements still report `can_submit: false` because a previous review is ongoing, while status is `UNSUBMITTED` and `is_pending: false`. Reconcile the actual dashboard state before submission. These responses establish neither approval nor a pending review. |
 | Product reviews | The [29 November dashboard check](evidence/facebook-web-submission-readiness-2026-11-29.md) confirms Business Verified and In App Ads Approved; Approved Partner Program, Policy, Quality, IAP, Bot and App Property remain Not Submitted. Create submission and Submit Review are disabled. Disabled commerce and bot features retain conditional gates. |
-| Partner application | The [29 November expanded form](evidence/facebook-web-submission-readiness-2026-11-29.md) has blank email, description, off-platform links and Apple Team ID; inherited address/website remain old. The owner has now confirmed the Dobwalls address and roobsworld.com. Business Settings requires phone verification before the correction can be completed; no saved correction is claimed. No Apple ID or mobile-store listing may be invented. |
-| Age rating | The [29 November audience check](evidence/facebook-web-submission-readiness-2026-11-29.md) confirms App Details Compliance Complete/not aimed under 13, but Age Rating Verification Incomplete and No IARC Certificate Found. UK and an IARC email are saved. The owner chose 13+ and to retain historical themes. Earlier review found historical war references; review available content and follow-ups accurately. UI translation coverage is not a content-rating review. |
+| Partner application | The [01:37 draft observation](evidence/facebook-web-submission-readiness-2026-11-29.md) records email, description and off-platform links entered; persistence and submission are unproven. Apple Team ID is empty with no visible error or disabled ARIA state on Submit application; no hard Apple blocker is established. Inherited business details remain old, with their authorized correction blocked on existing-number authentication. Continue through a trusted device or Meta account recovery; no Apple ID or mobile-store listing may be invented. |
+| Age rating | Earlier audience readback showed Age Rating Verification Incomplete and No IARC Certificate Found. The [1,731-record audit](evidence/facebook-rating-content-notes-2026-11-29.md) informed the questionnaire, which reached its Rating Certificate review preview at 01:35:39.229 UTC. Terms/majority acceptance remains unchecked and Finished untouched; no final certificate/ID is verified. Clarify the earned-coin/gameplay and text-only violence interpretations above before certification. |
 | Public disclosures | [Privacy and Terms were read on 27 November](evidence/facebook-published-disclosures-2026-11-27.md) at their dedicated Riddle Quest URLs. Confirm saved URLs and contact verification. Rendered notices do not establish actual retention, support or deletion performance. |
 | Support and moderation | Confirm the operator of grindheadgames@gmail.com for support, privacy and safety. The approved period is 90 days after closure for routine resolved support/report records, with documented dispute/legal exceptions. Operator assignment and an auditable closure/retention process remain unresolved in the [moderation runbook](facebook-moderation-runbook.md); automatic purging is not claimed. |
 | Deletion and preserved backend | Preserve the signed deletion callback; an empty generic connector field does not establish its absence. Verify deployed authority and signed deletion behavior within authorized scope. Existing evidence does not certify every identity, reward, context, deletion or entitlement path. Firebase, configuration and provider server modules remain unchanged. |
@@ -92,4 +116,4 @@ The [media preparation record](assets/README.md) records Meta acceptance of all 
 
 ## Completion record
 
-Version 28 reconciliation is complete. The packet remains open for the final candidate, dashboard prerequisites, applicable WEB acceptance and operational details. Historical passing checks retain their original candidate and host scope. Documentation preparation itself ran no tests or browser test harnesses; candidate verification is recorded separately.
+Version 29 artifact acceptance is complete. The packet remains open for dashboard prerequisites, applicable WEB acceptance and operational details. Historical passing checks retain their original candidate and host scope. Documentation preparation itself ran no tests or browser test harnesses; candidate verification is recorded separately.

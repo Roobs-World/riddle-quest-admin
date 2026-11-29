@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-11-29T01:30:39.825Z",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "appId": "1748953042991569",
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "sourceCommitPrefix": "afa778b3e",
+  "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+  "provenance": "Sanitized transcription of actual Chrome CUA tool observations; not a raw provider response or a new artifact acceptance receipt.",
+  "browserAccess": {
+    "chromeDevTools": "Two list_pages calls each timed out after 60000ms establishing a connection; no browser action occurred through that tool.",
+    "fallback": "Existing Chrome profile through the connected CUA extension; newly created verification tab; no profile or account switch.",
+    "exactRuntimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "runtimeSdkVersionRead": false
+  },
+  "startup": {
+    "initialObservationAt": "2026-11-29T01:27:25.906Z",
+    "initialState": "Loading 100%, visible document",
+    "ordinaryReloadCount": 1,
+    "recovered": true,
+    "restoredMode": "Classic",
+    "restoredCoins": 1610,
+    "restoredRiddle": "Male bird spreading eye-patterned feathers",
+    "causeOfInitialLoadingState": "Unknown"
+  },
+  "physicalKeyboard": {
+    "letterAEnteredFirstCell": true,
+    "backspaceClearedFirstCell": true,
+    "guessSubmitted": false
+  },
+  "profile": {
+    "observedAt": "2026-11-29T01:28:20.580Z",
+    "editActionPresent": true,
+    "avatarUploadInputCount": 0,
+    "iframeCount": 0,
+    "closeSucceeded": true
+  },
+  "activityOverlays": {
+    "observedAt": "2026-11-29T01:28:37.973Z",
+    "surfaceWidth": 300,
+    "surfaceHeight": 64,
+    "frames": [
+      {"width": 48, "height": 48, "left": 0, "top": 8, "title": "Profile", "tabIndex": -1, "display": "block"},
+      {"width": 244, "height": 64, "left": 56, "top": 0, "title": "Profile", "tabIndex": -1, "display": "block"}
+    ],
+    "metaOverlayContentRead": false,
+    "framesAfterSurfaceClosed": 0
+  },
+  "friendChooser": {
+    "openedFrom": "Activity / Play with friends",
+    "escapeResult": "Underlying race closed; the native chooser remained open and intercepted game pointer input.",
+    "dismissal": "Clicked the native chooser's image-labelled Close control.",
+    "dismissedAt": "2026-11-29T01:30:03.431Z",
+    "reenteredMultiplayer": true,
+    "recoveryObservedAt": "2026-11-29T01:30:14.927Z",
+    "friendsEnabled": true,
+    "matchEnabled": true,
+    "recipientSelected": false,
+    "invitationSent": false
+  },
+  "communitySettings": {
+    "observedAt": "2026-11-29T01:30:23.550Z",
+    "followPageVisibleAndEnabled": true,
+    "joinGroupVisibleAndEnabled": true,
+    "addShortcutVisibleAndEnabled": true,
+    "actionInvoked": false
+  },
+  "visibility": {
+    "observedAt": "2026-11-29T01:30:29.651Z",
+    "attempt": "Opened a temporary blank tab, read the game document, closed the blank tab and returned.",
+    "observedState": "visible",
+    "hiddenResumeAccepted": false
+  },
+  "quit": {
+    "observedAt": "2026-11-29T01:30:39.825Z",
+    "action": "Normal in-game Settings / Quit game",
+    "path": "/gaming/play/",
+    "gameIframeCount": 0,
+    "totalIframeCount": 1,
+    "ownedGameTabClosed": true,
+    "ownedBlankTabClosed": true,
+    "preexistingTabsPreserved": true
+  },
+  "limits": [
+    "Initial Loading 100% required one normal reload; root cause remains unknown.",
+    "No new award, purchase, referral, notification consent, community follow/join, account deletion or social delivery was performed.",
+    "Normal Quit is not evidence of a newly earned-progress write; no post-Quit relaunch was performed.",
+    "Native chooser cancellation recovered through its Close control; Escape alone did not dismiss the native surface.",
+    "Overlay geometry and owned-frame removal are accepted; provider-owned names/photos and view internals were not inspected.",
+    "No runtime SDK overrides, lifecycle simulation, Firebase change, provider-server change, Production promotion, publication or review submission occurred."
+  ]
+}

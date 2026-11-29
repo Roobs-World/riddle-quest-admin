@@ -1,0 +1,83 @@
+{
+  "recordedAt": "2026-11-29T01:25:03.143711+00:00",
+  "appId": "1748953042991569",
+  "game": "Riddle Quest",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "sourceCommit": "afa778b3e706e868b0685b4614f5b5f9e573d23e",
+  "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+  "archiveBytes": 2856402,
+  "archiveEntries": 423,
+  "runtimeFiles": 421,
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "status": "Testing",
+  "statusLastObservedAt": "2026-11-29T01:23:42.948Z",
+  "uploadCount": 1,
+  "uploadedAt": "2026-11-29T01:22:12.245Z",
+  "testingAssignment": {
+    "method": "Meta Web Hosting dashboard; Testing selected and Confirm submitted by root",
+    "observedAt": "2026-11-29T01:23:42.948Z",
+    "version": 29,
+    "bundleId": "30115973488010814",
+    "testingAssignmentConfirmed": true,
+    "dashboardEvidenceSha256": "e9e79ae6645e135a15a7069bd75ab49b48c72c7208f35a9055fbc7a5309fc6f7",
+    "sdkSelector": "8.0 [Network Enabled Zero Permissions]",
+    "qualityReview": "Unknown"
+  },
+  "providerRuntimeVerification": {
+    "observedAt": "2026-11-29T01:23:13.777811+00:00",
+    "fileCount": 421,
+    "matchingFiles": 421,
+    "allHttp200": true,
+    "comparisonEvidenceSha256": "5908b13c0e096633c9464eec9ed7db017355d917b44eb14318de8e31f7008d85",
+    "scope": "Independent HTTPS comparison of every uncompressed runtime file against immutable uploaded ZIP; not a download/hash of the provider ZIP container."
+  },
+  "productionObserved": {
+    "version": 9,
+    "bundleId": "29168977262783270",
+    "observedAt": "2026-11-29T01:23:42.948Z",
+    "changed": false
+  },
+  "providerArchiveDownloaded": false,
+  "productionAssignmentRequested": false,
+  "reviewSubmitted": false,
+  "published": false,
+  "firebaseCodeOrConfigurationChanged": false,
+  "providerServerCodeOrConfigurationChanged": false,
+  "firebaseBuildOrPackagingRun": false,
+  "firebaseDeployed": false,
+  "processingEvidence": "All 421 runtime files independently served correctly; exact Testing29 shown in dashboard. Separate processing field not read. Quality Review Unknown is not review approval.",
+  "hostedAcceptance": {
+    "status": "pending",
+    "scope": "No gameplay executed as part of this artifact acceptance."
+  },
+  "canonicalAcceptance": {
+    "status": "accepted",
+    "acceptedAt": "2026-11-29T01:25:03.234Z",
+    "draftId": "30115973488010814",
+    "privateAcceptanceSha256": "e8c15a80a5ee20d390a699dfef5e072ee68d6a18abe8425a86c8a6909dcf10ca"
+  },
+  "localVerification": {
+    "sourceCorrection": "c705a2b49de7cbc6b88a021ea28ff142eda4bf3f",
+    "unitTests": {
+      "passed": 152,
+      "suites": 4,
+      "seconds": 0.378,
+      "logSha256": "329f711f5a6c6969ff7a3771c7421ba53bcdd2c7eecd1cbbfb98802b3626f0b7",
+      "scope": "Log retains initial obsolete-test failure and subsequent passing rerun."
+    },
+    "browser": {
+      "passed": 1,
+      "suites": 1,
+      "seconds": 40.668,
+      "logSha256": "ed398c8de7b5d1bbe7ea26f4419a78fe3df106f3fb1b24f6039cb21e2782f813"
+    },
+    "build": {
+      "runtimeFiles": 421,
+      "totalMegabytes": 4.48,
+      "initialMegabytes": 0.58,
+      "forbiddenSdkNativeOrCredentialLeakageFound": false,
+      "logSha256": "4a0dfcff4811c4acb924ab6b21adb44ee8946fdcd1e09737233d207cf4a2ebcd"
+    }
+  }
+}
