@@ -81,15 +81,47 @@ describe("Android attestation nonces", () => {
 });
 
 describe("rejectIntegrityVerdict", () => {
+  /** A canonical nonce with URL-safe characters and one optional padding character. */
+  const nonce = Buffer.alloc(32, 251).toString("base64url");
+
   it("accepts a fresh genuine verdict and names every failure", () => {
-    expect(rejectIntegrityVerdict(genuine("n"), {nonce: "n", now: NOW})).toBeNull();
-    expect(rejectIntegrityVerdict(genuine("n", {requestDetails: {requestPackageName: "com.example", nonce: "n", timestampMillis: String(NOW)}}), {nonce: "n", now: NOW})).toBe("package-mismatch");
-    expect(rejectIntegrityVerdict(genuine("other"), {nonce: "n", now: NOW})).toBe("nonce-mismatch");
-    expect(rejectIntegrityVerdict(genuine("n"), {nonce: "n", now: NOW + 10 * 60_000})).toBe("verdict-stale");
-    expect(rejectIntegrityVerdict(genuine("n", {requestDetails: {requestPackageName: "com.roobsworld.riddlequest", nonce: "n"}}), {nonce: "n", now: NOW})).toBe("verdict-stale");
-    expect(rejectIntegrityVerdict(genuine("n", {appIntegrity: {appRecognitionVerdict: "UNRECOGNIZED_VERSION", packageName: "com.roobsworld.riddlequest"}}), {nonce: "n", now: NOW})).toBe("app-not-recognized");
-    expect(rejectIntegrityVerdict(genuine("n", {deviceIntegrity: {deviceRecognitionVerdict: ["MEETS_VIRTUAL_INTEGRITY"]}}), {nonce: "n", now: NOW})).toBe("device-not-trusted");
-    expect(rejectIntegrityVerdict(genuine("n", {deviceIntegrity: {}}), {nonce: "n", now: NOW})).toBe("device-not-trusted");
+    expect(rejectIntegrityVerdict(genuine(nonce), {nonce, now: NOW})).toBeNull();
+    expect(rejectIntegrityVerdict(genuine(nonce, {requestDetails: {requestPackageName: "com.example", nonce, timestampMillis: String(NOW)}}), {nonce, now: NOW})).toBe("package-mismatch");
+    expect(rejectIntegrityVerdict(genuine("other"), {nonce, now: NOW})).toBe("nonce-mismatch");
+    expect(rejectIntegrityVerdict(genuine(nonce), {nonce, now: NOW + 10 * 60_000})).toBe("verdict-stale");
+    expect(rejectIntegrityVerdict(genuine(nonce, {requestDetails: {requestPackageName: "com.roobsworld.riddlequest", nonce}}), {nonce, now: NOW})).toBe("verdict-stale");
+    expect(rejectIntegrityVerdict(genuine(nonce, {appIntegrity: {appRecognitionVerdict: "UNRECOGNIZED_VERSION", packageName: "com.roobsworld.riddlequest"}}), {nonce, now: NOW})).toBe("app-not-recognized");
+    expect(rejectIntegrityVerdict(genuine(nonce, {deviceIntegrity: {deviceRecognitionVerdict: ["MEETS_VIRTUAL_INTEGRITY"]}}), {nonce, now: NOW})).toBe("device-not-trusted");
+    expect(rejectIntegrityVerdict(genuine(nonce, {deviceIntegrity: {}}), {nonce, now: NOW})).toBe("device-not-trusted");
+  });
+
+  it("accepts the same canonical nonce bytes with optional correct Base64URL padding", () => {
+    for (const byteLength of [16, 17, 18, 32]) {
+      const expected = Buffer.alloc(byteLength, 251).toString("base64url");
+      const padded = expected + "=".repeat((4 - expected.length % 4) % 4);
+      expect(rejectIntegrityVerdict(genuine(expected), {nonce: expected, now: NOW})).toBeNull();
+      expect(rejectIntegrityVerdict(genuine(padded), {nonce: expected, now: NOW})).toBeNull();
+    }
+  });
+
+  it("rejects malformed encodings, different bytes, and non-string or missing nonces", () => {
+    const malformed: unknown[] = [Buffer.alloc(32, 250).toString("base64url"), `${nonce}==`, `${nonce}===`,
+      `${nonce}=\n`, ` ${nonce}`, `${nonce} `, nonce.replaceAll("-", "+"), nonce.replaceAll("_", "/"),
+      `${nonce.slice(0, 4)}=${nonce.slice(4)}`, "", "A", "A".repeat(513), undefined, null, 7, false, {}];
+    for (const actual of malformed) {
+      const verdict = genuine(nonce);
+      Object.assign(verdict.requestDetails!, {nonce: actual});
+      expect(rejectIntegrityVerdict(verdict, {nonce, now: NOW})).toBe("nonce-mismatch");
+    }
+  });
+
+  it("rejects noncanonical trailing bits even when permissive decoding yields identical bytes", () => {
+    const noncanonical = `${nonce.slice(0, -1)}t`;
+    expect(Buffer.from(noncanonical, "base64url").equals(Buffer.from(nonce, "base64url"))).toBe(true);
+    for (const actual of [noncanonical, `${noncanonical}=`]) {
+      expect(rejectIntegrityVerdict(genuine(actual), {nonce, now: NOW})).toBe("nonce-mismatch");
+    }
+    expect(rejectIntegrityVerdict(genuine(noncanonical), {nonce: noncanonical, now: NOW})).toBe("nonce-mismatch");
   });
 });
 
@@ -106,6 +138,39 @@ describe("exchangeAndroidAttestationToken", () => {
     const deps = {db, decode: async () => genuine(nonce), mint, now: () => NOW};
     expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "token"})).toEqual({ok: true, appCheckToken: "app-check-token", ttlMillis: 3_600_000});
     expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "token"})).toEqual({ok: false, reason: "nonce-rejected"});
+  });
+
+  it("mints once when Google's decoded classic nonce has canonical padding absent from the issued nonce", async () => {
+    const {db} = createMemoryFirestore();
+    const {nonce} = await issueAndroidNonce(db, NOW);
+    const minted = jest.fn(mint);
+    const decode = createPlayIntegrityDecoder({getAccessToken: async () => "test-access", fetch: async () =>
+      new Response(JSON.stringify({tokenPayloadExternal: genuine(`${nonce}=`)}), {status: 200})});
+    const deps = {db, decode, mint: minted, now: () => NOW};
+    expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "test-integrity"}))
+      .toEqual({ok: true, appCheckToken: "app-check-token", ttlMillis: 3_600_000});
+    expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "test-integrity"}))
+      .toEqual({ok: false, reason: "nonce-rejected"});
+    expect(minted).toHaveBeenCalledTimes(1);
+  });
+
+  it("still rejects expired nonces and untrusted or stale verdicts when nonce bytes match", async () => {
+    const {db} = createMemoryFirestore();
+    const minted = jest.fn(mint);
+    for (const reason of ["package-mismatch", "verdict-stale", "app-not-recognized", "device-not-trusted", "nonce-rejected"]) {
+      const {nonce} = await issueAndroidNonce(db, NOW);
+      const verdict = genuine(`${nonce}=`);
+      if (reason === "package-mismatch") verdict.requestDetails!.requestPackageName = "wrong-package";
+      if (reason === "verdict-stale") verdict.requestDetails!.timestampMillis = String(NOW - 10 * 60_000);
+      if (reason === "app-not-recognized") verdict.appIntegrity!.appRecognitionVerdict = "UNRECOGNIZED_VERSION";
+      if (reason === "device-not-trusted") verdict.deviceIntegrity!.deviceRecognitionVerdict = [];
+      const decode = jest.fn(async () => verdict);
+      const now = () => reason === "nonce-rejected" ? NOW + ANDROID_NONCE_TTL_MS : NOW;
+      expect(await exchangeAndroidAttestationToken({db, decode, mint: minted, now}, {nonce, integrityToken: "test-integrity"}))
+        .toEqual({ok: false, reason});
+      if (reason === "nonce-rejected") expect(decode).not.toHaveBeenCalled();
+    }
+    expect(minted).not.toHaveBeenCalled();
   });
 
   it("refuses malformed requests, undecodable tokens and failing verdicts without minting", async () => {

@@ -6,6 +6,32 @@ const PLAY_INTEGRITY_SCOPE = "https://www.googleapis.com/auth/playintegrity";
 /** Longest age of a verdict the backend accepts. */
 export const MAX_VERDICT_AGE_MS = 2 * 60 * 1_000;
 
+/** Bounds nonce decoding work before inspecting an untrusted payload. */
+const MAX_ENCODED_NONCE_LENGTH = 512;
+
+/** Strictly decodes canonical URL-safe base64, accepting only its optional correct padding. */
+function decodeCanonicalNonce(value: unknown): Buffer | null {
+  if (typeof value !== "string" || value.length === 0 || value.length > MAX_ENCODED_NONCE_LENGTH ||
+    /[^A-Za-z0-9_=-]/u.test(value) || !/^[A-Za-z0-9_-]+={0,2}$/u.test(value)) return null;
+  /** Unpadded text used for the canonical round trip. */
+  const unpadded = value.replace(/=+$/u, "");
+  /** Padding supplied by the decoded verdict. */
+  const padding = value.length - unpadded.length;
+  if (unpadded.length % 4 === 1 || (padding !== 0 && padding !== (4 - unpadded.length % 4) % 4)) return null;
+  /** Round-tripping rejects nonzero unused bits that Buffer's decoder otherwise accepts. */
+  const decoded = Buffer.from(unpadded, "base64url");
+  return decoded.toString("base64url") === unpadded ? decoded : null;
+}
+
+/** Google can return padded Base64URL for the same bytes the server issued unpadded. */
+function matchesIntegrityNonce(actual: unknown, expected: string): boolean {
+  /** Canonical bytes of the nonce already bound to a single-use server record. */
+  const expectedBytes = decodeCanonicalNonce(expected);
+  /** Canonical bytes in Google's decoded verdict. */
+  const actualBytes = decodeCanonicalNonce(actual);
+  return expectedBytes !== null && actualBytes !== null && expectedBytes.equals(actualBytes);
+}
+
 /** Fields the backend reads from a decoded Play Integrity verdict. */
 export type IntegrityVerdict = {
   /** Request the token was issued for. */
@@ -89,7 +115,7 @@ export function rejectIntegrityVerdict(
   /** Expected package. */
   const packageName = expected.packageName ?? ANDROID_PACKAGE_NAME;
   if (verdict.requestDetails?.requestPackageName !== packageName) return "package-mismatch";
-  if (verdict.requestDetails?.nonce !== expected.nonce) return "nonce-mismatch";
+  if (!matchesIntegrityNonce(verdict.requestDetails?.nonce, expected.nonce)) return "nonce-mismatch";
   /** Verdict issue time. */
   const issuedAt = Number(verdict.requestDetails?.timestampMillis);
   if (!Number.isFinite(issuedAt) || issuedAt > expected.now + 60_000 || expected.now - issuedAt > MAX_VERDICT_AGE_MS) return "verdict-stale";
