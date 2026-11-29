@@ -10,7 +10,7 @@ import {createTransportStage, safeArchivePath} from "./release/transport-stage.m
 import {verifyStage} from "./release/verify-stage.mjs";
 import {assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersion, withTransportLock, writeTransportRecord} from "./release/transport-journal.mjs";
 import {parseTransportArguments, resolveAbsentAttempt} from "./release/reddit-transport.mjs";
-import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./release/remote-proof.mjs";
+import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, validateHostObservation, verifyObservedInstallation, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./release/remote-proof.mjs";
 import {allowedReviewSource} from "./release/source-export.mjs";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -136,20 +136,61 @@ test("provider readback requires READY and extracts the documented FullAppVersio
   await assert.rejects(readExactRemoteBundle(fakeCli, "0.0.1.24"), /READY/u);
 });
 
-test("exact-version asset mappings must match provider signatures even when another origin serves candidate bytes", async context => {
+test("app media registry checks content existence without confusing record UUIDs with version asset paths", async context => {
   const {manifest} = await fixture(context);
-  const bundle = {webviewAssets: Object.fromEntries(manifest.client.map(file => [file.path, `exact-version/${file.path}`]))};
-  let statuses = manifest.client.map(file => ({filePath: file.path, isNew: false, existingMediaId: bundle.webviewAssets[file.path]}));
+  let statuses = manifest.client.map((file, index) => ({filePath: file.path, isNew: false, existingMediaId: `media-record-${index}`}));
   const fakeCli = {clients: {createAppClient: () => ({CheckIfMediaExists: async ({slug, signatures}) => {
     assert.equal(slug, "riddle-quest");
     assert.deepEqual(signatures, manifest.client.map(file => ({filePath: file.path, size: file.bytes, hash: file.sha256, isWebviewAsset: true})));
     return {statuses};
   }})}};
-  assert.equal((await verifyRemoteAssetSignatures({cli: fakeCli, bundle, manifest})).providerAssetSignaturesVerified, 3);
-  statuses[0].existingMediaId = `older-version/${statuses[0].filePath}`;
-  await assert.rejects(verifyRemoteAssetSignatures({cli: fakeCli, bundle, manifest}), /signature/u);
+  const result = await verifyRemoteAssetSignatures({cli: fakeCli, manifest});
+  assert.equal(result.appContentSignaturesVerified, 3);
+  assert.equal(result.mediaRegistryEvidence, "supplemental-app-content-existence");
+  statuses[0].isNew = true;
+  await assert.rejects(verifyRemoteAssetSignatures({cli: fakeCli, manifest}), /absent/u);
   statuses = [statuses[1], statuses[1], statuses[2]];
-  await assert.rejects(verifyRemoteAssetSignatures({cli: fakeCli, bundle, manifest}), /inventory/u);
+  await assert.rejects(verifyRemoteAssetSignatures({cli: fakeCli, manifest}), /inventory/u);
+});
+
+const hostObservation = () => ({schemaVersion: 1, provider: "reddit", method: "canonical-reddit-post-iframe", appSlug: "riddle-quest",
+  version: "0.0.1.25", observedAt: "2026-11-29T04:13:00.000Z", postUrl: "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/riddle_quest/",
+  iframeUrl: "https://riddle-quest-jkd778-0-0-1-25-webview.devvit.net/splash.html",
+  previous: {version: "0.0.1.23", postUrl: "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/riddle_quest/",
+    iframeUrl: "https://riddle-quest-jkd778-0-0-1-23-webview.devvit.net/splash.html"}});
+
+test("browser provenance binds the same canonical post and instance to the exact slug, version and origin", () => {
+  const manifest = {version: "0.0.1.25", client: [{path: "splash.html"}, {path: "game.html"}]};
+  const origin = "https://riddle-quest-jkd778-0-0-1-25-webview.devvit.net";
+  assert.equal(validateHostObservation(hostObservation(), {manifest}).assetOrigin, origin);
+  for (const mutate of [
+    value => {value.appSlug = "another-app";},
+    value => {value.version = "0.0.1.23";},
+    value => {value.iframeUrl = value.previous.iframeUrl;},
+    value => {value.iframeUrl = value.iframeUrl.replace("riddle-quest", "other-app");},
+    value => {value.iframeUrl = value.iframeUrl.replace("jkd778", "different");},
+    value => {value.iframeUrl += "?token=private";},
+    value => {value.postUrl = value.postUrl.replace("www.reddit.com", "untrusted.example");},
+    value => {value.previous.postUrl = value.postUrl.replace("1wita80", "different");},
+    value => {delete value.previous;},
+  ]) {const value = hostObservation(); mutate(value); assert.throws(() => validateHostObservation(value, {manifest}));}
+  assert.throws(() => validateHostObservation(hostObservation(), {manifest, assetOrigin: origin.replace("25-", "23-")}), /origin/u);
+  assert.throws(() => parseTransportArguments(["verify", "0.0.1.25", "a".repeat(64), "--asset-origin", origin]), /host observation/u);
+  assert.equal(parseTransportArguments(["verify", "0.0.1.25", "a".repeat(64), "--host-observation", "observed.json"]).action, "verify");
+});
+
+test("browser observation also requires the exact active provider installation", async () => {
+  const result = {app: {id: "app-id"}, appVersion: {id: "version25"}, installation: {id: "install-id", type: 1, appInstallState: 0, location: {name: "riddle_quest_dev"}}};
+  const fakeCli = {clients: {createInstallationsClient: () => ({GetByAppNameAndInstallLocation: async request => {
+    assert.deepEqual(request, {slug: "riddle-quest", type: 1, location: "r/riddle_quest_dev"}); return result;
+  }})}};
+  const args = {cli: fakeCli, binding: {subreddit: "riddle_quest_dev"}, appId: "app-id", appVersion: {id: "version25"}};
+  assert.equal((await verifyObservedInstallation(args)).installationId, "install-id");
+  result.appVersion.id = "version23";
+  await assert.rejects(verifyObservedInstallation(args), /exact active/u);
+  result.appVersion.id = "version25";
+  result.installation.appInstallState = 1;
+  await assert.rejects(verifyObservedInstallation(args), /exact active/u);
 });
 
 test("source review includes shared production code and excludes backend, credentials, and private outputs", () => {
@@ -164,7 +205,7 @@ test("absence requires authoritative exact-version not_found plus matching app i
   let identity = "reviewed-owner";
   const fakeCli = {auth: {getAccessToken: async () => "test-token"}, user: {fetchUserDisplayName: async () => ({ok: true, value: identity})}, clients: {
     createAppVersionClient: () => ({GetBySlugAndVersionNumber: async request => {assert.equal(request.version, version); throw error;}}),
-    createAppClient: () => ({GetBySlug: async () => ({app: {id: "reviewed-app", owner: {displayName: "reviewed-owner"}}, versions})}),
+    createAppClient: () => ({GetBySlug: async ({offset, limit}) => ({app: {id: "reviewed-app", owner: {displayName: "reviewed-owner"}}, versions: versions.slice(offset, offset + limit)})}),
   }};
   const request = {cli: fakeCli, version, appId: "reviewed-app"};
   assert.equal((await proveRemoteVersionAbsent(request)).appList, "absent");
@@ -198,4 +239,25 @@ test("confirmed absence preserves attempt and uncertainty, clears only the barri
   assert.equal(readTransportRecords(directory).has(record.version), true);
   assert.deepEqual(await Promise.all([readFile(attemptFile), readFile(outcomeFile)]), before);
   await assert.rejects(resolveAbsentAttempt(record, fakeCli, directory), /unresolved ambiguous/u);
+});
+
+test("absence inventory follows offsets until empty and rejects a later version or repeated page", async () => {
+  const version = "0.0.1.24";
+  const rows = Array.from({length: 120}, (_, index) => ({majorVersion: 0, minorVersion: 0, patchVersion: 2, prereleaseVersion: index + 1}));
+  const offsets = [];
+  let repeat = false;
+  const fakeCli = {auth: {getAccessToken: async () => "test-token"}, user: {fetchUserDisplayName: async () => ({ok: true, value: "owner"})}, clients: {
+    createAppVersionClient: () => ({GetBySlugAndVersionNumber: async () => {throw Object.assign(new Error(`Unable to find version "${version}" of "riddle-quest"`), {code: "not_found"});}}),
+    createAppClient: () => ({GetBySlug: async ({offset, limit, hidePrereleaseVersions}) => {
+      offsets.push(offset); assert.equal(limit, 100); assert.equal(hidePrereleaseVersions, false);
+      return {app: {id: "app-id", owner: {displayName: "owner"}}, versions: rows.slice(repeat ? 0 : offset, (repeat ? 0 : offset) + 70)};
+    }}),
+  }};
+  const args = {cli: fakeCli, version, appId: "app-id"};
+  assert.equal((await proveRemoteVersionAbsent(args)).listedVersions, 120);
+  assert.deepEqual(offsets, [0, 70, 120]);
+  rows.push({majorVersion: 0, minorVersion: 0, patchVersion: 1, prereleaseVersion: 24});
+  await assert.rejects(proveRemoteVersionAbsent(args), /still contains/u);
+  repeat = true;
+  await assert.rejects(proveRemoteVersionAbsent(args), /repeated/u);
 });

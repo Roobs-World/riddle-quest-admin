@@ -18,16 +18,57 @@ export function verifyRemoteBundle({bundle, manifest}) {
   return {serverSha256: manifest.serverSha256, clientFiles: expected.length};
 }
 
-/** Binds each exact-version asset ID to the provider's stored candidate content signature. */
-export async function verifyRemoteAssetSignatures({cli, bundle, manifest}) {
+/** Supplemental evidence that candidate content exists in this app's media registry. */
+export async function verifyRemoteAssetSignatures({cli, manifest}) {
   const {statuses} = await cli.clients.createAppClient().CheckIfMediaExists({slug: "riddle-quest",
     signatures: manifest.client.map(file => ({filePath: file.path, size: file.bytes, hash: file.sha256, isWebviewAsset: true}))});
   if (!Array.isArray(statuses) || statuses.length !== manifest.client.length || new Set(statuses.map(row => row.filePath)).size !== statuses.length) throw new Error("Provider asset signature inventory differs");
   for (const file of manifest.client) {
     const status = statuses.find(row => row.filePath === file.path);
-    if (!status || status.isNew !== false || !status.existingMediaId || status.existingMediaId !== bundle.webviewAssets[file.path]) throw new Error(`Exact-version asset does not match candidate signature: ${file.path}`);
+    if (!status || status.isNew !== false || typeof status.existingMediaId !== "string" || !status.existingMediaId) throw new Error(`Candidate content is absent from app registry: ${file.path}`);
   }
-  return {providerAssetSignaturesVerified: statuses.length, providerAssetMapSha256: sha256(JSON.stringify(Object.entries(bundle.webviewAssets).sort(([a], [b]) => a.localeCompare(b, "en"))))};
+  return {appContentSignaturesVerified: statuses.length, mediaRegistryEvidence: "supplemental-app-content-existence"};
+}
+
+const numericVersion = value => typeof value === "string" && /^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2,3}$/u.test(value);
+const postLocation = value => {
+  const url = new URL(value);
+  const match = /^\/r\/([A-Za-z0-9_]+)\/comments\/([a-z0-9]+)(?:\/[^/?#]*)?\/?$/u.exec(url.pathname);
+  if (url.protocol !== "https:" || !["reddit.com", "www.reddit.com"].includes(url.hostname) || url.username || url.password || url.port || url.search || url.hash || !match) throw new Error("Observation must identify a canonical Reddit post");
+  return {subreddit: match[1], postId: `t3_${match[2]}`};
+};
+
+/** Validates observed hostname continuity; this is browser provenance, not an SDK origin contract. */
+export function validateHostObservation(observation, {manifest, assetOrigin}) {
+  if (observation?.schemaVersion !== 1 || observation.provider !== "reddit" || observation.method !== "canonical-reddit-post-iframe" ||
+    observation.appSlug !== "riddle-quest" || observation.version !== manifest.version || !numericVersion(observation.version) ||
+    typeof observation.observedAt !== "string" || !Number.isFinite(Date.parse(observation.observedAt)) ||
+    new Date(observation.observedAt).toISOString() !== observation.observedAt) throw new Error("Invalid exact-version browser observation");
+  const location = postLocation(observation.postUrl);
+  const prior = observation.previous;
+  if (!prior || !numericVersion(prior.version) || prior.version === observation.version ||
+    JSON.stringify(postLocation(prior.postUrl)) !== JSON.stringify(location)) throw new Error("Observation must retain the same canonical post before the exact install");
+  const frame = (value, version) => {
+    const url = new URL(value);
+    const match = new RegExp(`^riddle-quest-([a-z0-9]{1,32})-${version.replaceAll(".", "-")}-webview\\.devvit\\.net$`, "u").exec(url.hostname);
+    if (!match || url.protocol !== "https:" || url.username || url.password || url.port || url.search || url.hash ||
+      !manifest.client.some(file => `/${file.path}` === url.pathname) || !["/splash.html", "/game.html"].includes(url.pathname)) throw new Error("Observed iframe does not identify the exact app version and entrypoint");
+    return {origin: url.origin, instance: match[1]};
+  };
+  const currentFrame = frame(observation.iframeUrl, observation.version);
+  const previousFrame = frame(prior.iframeUrl, prior.version);
+  if (currentFrame.instance !== previousFrame.instance || (assetOrigin && assetOrigin !== currentFrame.origin)) throw new Error("Observed origin does not match the retained same-app post provenance");
+  return {assetOrigin: currentFrame.origin, ...location, observation: {schemaVersion: 1, provider: "reddit", method: observation.method,
+    appSlug: observation.appSlug, version: observation.version, observedAt: observation.observedAt, postUrl: observation.postUrl,
+    iframeUrl: observation.iframeUrl, previous: {version: prior.version, postUrl: prior.postUrl, iframeUrl: prior.iframeUrl}}};
+}
+
+/** Confirms that the observed post's subreddit currently runs the exact provider version. */
+export async function verifyObservedInstallation({cli, binding, appId, appVersion}) {
+  const result = await cli.clients.createInstallationsClient().GetByAppNameAndInstallLocation({slug: "riddle-quest", type: 1, location: `r/${binding.subreddit}`});
+  if (result.app?.id !== appId || result.appVersion?.id !== appVersion.id || result.installation?.type !== 1 ||
+    result.installation.appInstallState !== 0 || result.installation.location?.name?.toLowerCase() !== binding.subreddit.toLowerCase()) throw new Error("Observed post does not have the exact active provider installation");
+  return {installationId: result.installation.id, remoteVersionId: appVersion.id, installationVerifiedAt: new Date().toISOString()};
 }
 
 /** Compares actual CDN bytes, including the pinned CLI's normal HTML injection. */
@@ -76,17 +117,34 @@ export async function proveRemoteVersionAbsent({cli, version, appId}) {
     if (error.code !== "not_found" || error.message !== `Unable to find version "${version}" of "riddle-quest"`) throw new Error("Exact provider lookup did not authoritatively confirm absence", {cause: error});
     const token = await cli.auth.getAccessToken();
     if (!token) throw new Error("Absence resolution requires the authenticated app owner");
-    const [identity, result] = await Promise.all([cli.user.fetchUserDisplayName(token), cli.clients.createAppClient().GetBySlug({slug: "riddle-quest"})]);
-    if (!identity.ok || !identity.value || result.app?.owner?.displayName !== identity.value) throw new Error("Absence resolution account does not own the Reddit app");
-    if (!appId || result.app?.id !== appId || !Array.isArray(result.versions)) throw new Error("Provider app version inventory does not match the retained attempt");
-    const versions = result.versions.map(row => {
-      const parts = [row.majorVersion, row.minorVersion, row.patchVersion, ...(row.prereleaseVersion === undefined ? [] : [row.prereleaseVersion])];
-      if (!parts.every(part => Number.isSafeInteger(part) && part >= 0)) throw new Error("Invalid provider version inventory");
-      return parts.join(".");
-    }).sort();
-    if (versions.includes(version)) throw new Error("Provider app inventory still contains the attempted version");
-    return {appId, version, ownerVerified: true, checkedAt: new Date().toISOString(), exactLookup: "not_found", appList: "absent",
-      listedVersions: versions.length, versionListSha256: sha256(JSON.stringify(versions))};
+    const identity = await cli.user.fetchUserDisplayName(token);
+    if (!identity.ok || !identity.value) throw new Error("Absence resolution account does not own the Reddit app");
+    const client = cli.clients.createAppClient();
+    const seen = new Set();
+    const pageSize = 100;
+    let offset = 0;
+    let pages = 0;
+    while (pages < 100) {
+      const result = await client.GetBySlug({slug: "riddle-quest", limit: pageSize, offset, hidePrereleaseVersions: false});
+      pages++;
+      if (result.app?.owner?.displayName !== identity.value) throw new Error("Absence resolution account does not own the Reddit app");
+      if (!appId || result.app?.id !== appId || !Array.isArray(result.versions) || result.versions.length > pageSize) throw new Error("Provider app version inventory does not match the retained attempt");
+      if (result.versions.length === 0) {
+        const versions = [...seen].sort();
+        return {appId, version, ownerVerified: true, checkedAt: new Date().toISOString(), exactLookup: "not_found", appList: "absent",
+          pages, listedVersions: versions.length, versionListSha256: sha256(JSON.stringify(versions))};
+      }
+      for (const row of result.versions) {
+        const parts = [row.majorVersion, row.minorVersion, row.patchVersion, ...(row.prereleaseVersion === undefined ? [] : [row.prereleaseVersion])];
+        if (!parts.every(part => Number.isSafeInteger(part) && part >= 0)) throw new Error("Invalid provider version inventory");
+        const listed = parts.join(".");
+        if (listed === version) throw new Error("Provider app inventory still contains the attempted version");
+        if (seen.has(listed)) throw new Error("Provider version pagination repeated an entry; absence is unproven");
+        seen.add(listed);
+      }
+      offset += result.versions.length;
+    }
+    throw new Error("Provider version pagination did not finish; absence is unproven");
   }
   throw new Error("Exact provider version exists or absence was not proven");
 }

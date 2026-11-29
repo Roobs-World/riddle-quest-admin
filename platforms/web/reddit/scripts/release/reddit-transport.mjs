@@ -8,7 +8,7 @@ import {assertDevvitReleaseAccount, loadDevvitCli, releaseEnvironment, sha256} f
 import {createTransportStage} from "./transport-stage.mjs";
 import {exportReviewedSource} from "./source-export.mjs";
 import {assertNoUnresolvedLegacyPlaytests, assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersion, withTransportLock, writeTransportRecord} from "./transport-journal.mjs";
-import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
+import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, validateHostObservation, verifyObservedInstallation, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
 import {verifyStage} from "./verify-stage.mjs";
 import {assertPublicAcceptance} from "./public-acceptance.mjs";
 
@@ -20,20 +20,25 @@ const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"
 
 export function parseTransportArguments(args) {
   const [action, version, archiveSha256, ...options] = args;
-  if (!["upload", "publish", "verify", "resolve-absent"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify|resolve-absent <explicit-version> <candidate-sha256> [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
+  if (!["upload", "publish", "verify", "resolve-absent"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify|resolve-absent <explicit-version> <candidate-sha256> [--host-observation <file>] [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
   if (["upload", "publish"].includes(action)) validateReleaseVersion(version, action);
   else validateReleaseVersion(version, version.split(".").length === 4 ? "upload" : "publish");
   let assetOrigin;
-  if (options.length) {
-    if (options.length !== 2 || options[0] !== "--asset-origin") throw new Error("Unsupported release options");
-    assetOrigin = validateAssetOrigin(options[1]);
+  let hostObservation;
+  const seen = new Set();
+  for (let index = 0; index < options.length; index += 2) {
+    const flag = options[index];
+    const value = options[index + 1];
+    if (action !== "verify" || !["--asset-origin", "--host-observation"].includes(flag) || !value || seen.has(flag)) throw new Error("Unsupported release options");
+    seen.add(flag);
+    if (flag === "--asset-origin") assetOrigin = validateAssetOrigin(value);
+    else hostObservation = path.resolve(value);
   }
-  if (action === "verify" && !assetOrigin) throw new Error("Verification needs the observed exact-version asset origin");
-  if (action === "resolve-absent" && options.length) throw new Error("Absence resolution accepts no override options");
-  return {action, version, archiveSha256, assetOrigin};
+  if (action === "verify" && !hostObservation) throw new Error("Verification needs a retained canonical-post host observation");
+  return {action, version, archiveSha256, assetOrigin, hostObservation};
 }
 
-async function verifyAttempt({version, archiveSha256, assetOrigin}, cli) {
+async function verifyAttempt({version, archiveSha256, assetOrigin, hostObservation}, cli) {
   const row = readTransportRecords(receipts).get(version);
   if (!row?.attempt || row.attempt.archiveSha256 !== archiveSha256) throw new Error("No matching retained Reddit transmission attempt");
   if (row.verified || row.resolution) throw new Error("Exact Reddit transmission is already settled");
@@ -41,12 +46,17 @@ async function verifyAttempt({version, archiveSha256, assetOrigin}, cli) {
   if (manifest.version !== version || manifest.archiveSha256 !== archiveSha256 || manifest.sourceCommit !== row.attempt.sourceCommit) throw new Error("Transport proof does not match the retained candidate identity");
   if (sha256(JSON.stringify(manifest)) !== row.attempt.manifestSha256) throw new Error("Retained transport manifest changed");
   if (JSON.stringify(cli.toolchain) !== JSON.stringify(manifest.toolchain)) throw new Error("Installed CLI changed after transmission");
+  const observationContents = await readFile(hostObservation);
+  const hostBinding = validateHostObservation(JSON.parse(observationContents.toString("utf8")), {manifest, assetOrigin});
   const {appVersion, bundle} = await readExactRemoteBundle(cli, version);
   const serverProof = verifyRemoteBundle({bundle, manifest});
-  const assetSignatures = await verifyRemoteAssetSignatures({cli, bundle, manifest});
-  const clientProof = await verifyRemoteAssets({manifest, assetOrigin});
+  const installationProof = await verifyObservedInstallation({cli, binding: hostBinding, appId: row.attempt.appId, appVersion});
+  const assetSignatures = await verifyRemoteAssetSignatures({cli, manifest});
+  const clientProof = await verifyRemoteAssets({manifest, assetOrigin: hostBinding.assetOrigin});
   const proof = {...row.attempt, status: "accepted", verifiedAt: new Date().toISOString(), remoteVersionId: appVersion.id,
-    buildStatus: "READY", visibility: appVersion.visibility, ...serverProof, ...assetSignatures, ...clientProof};
+    buildStatus: "READY", visibility: appVersion.visibility, ...serverProof, ...assetSignatures, ...clientProof, ...installationProof,
+    versionOriginBinding: "observed-canonical-post-after-exact-install", hostObservationSha256: sha256(observationContents),
+    hostObservation: hostBinding.observation};
   writeTransportRecord(path.join(receipts, `transport-verified-${version}.json`), proof);
   return proof;
 }
@@ -104,7 +114,6 @@ export async function runRedditTransport(args) {
       throw new Error(`Reddit ${request.version} transmission is uncertain; inspect that exact version. No retry is permitted.`, {cause: error});
     }
     writeTransportRecord(path.join(receipts, `transport-outcome-${request.version}.json`), {...base, status: "awaiting-host-proof", finishedAt: new Date().toISOString()});
-    if (request.assetOrigin) return verifyAttempt(request, cli);
     return {version: request.version, status: "awaiting-host-proof", archiveSha256: request.archiveSha256};
   });
 }

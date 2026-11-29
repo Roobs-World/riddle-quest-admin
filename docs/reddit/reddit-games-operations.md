@@ -10,26 +10,28 @@ playtest, and the sandbox Firebase deployment, run the resumable guarded wizard:
 ```
 
 It requires confirmation before external mutations and never writes either Reddit
-Firebase secret to an environment file or repository. Its `playtest:upload` is a
-bootstrap artifact only; it is not an immutable production candidate or promotion
-receipt.
+Firebase secret to an environment file or repository. Historical wizard steps do not replace the current immutable candidate transport below; this checkout preserves the existing Firebase backend and configuration.
 
-Last updated: 2026-10-02
+Last updated: 2026-11-29
 
 ## Release state
 
-Reddit is a separate compile-time target packaged as a Devvit Web app. Private
-prerelease `0.0.1.23` is installed in `r/riddle_quest_dev`; it still calls the
-denied Cloud Functions hostname. The current local package calls the first-party
-`www.roobsworld.com` proxy. The public route now passes the unsigned-request
-check, returning JSON `signature-required`; authenticated forwarding and Reddit's
-host approval still require hosted evidence. Run
-`pnpm --filter @riddle-quest/reddit-app check:hosted-gateway` before a private upload.
-Production approval and publication are not complete. HTTP-fetch
-approval for the current host, payment eligibility, policy review, multi-role
-playtests, physical iOS/Android tests, hosted evidence, and exact-artifact release
-verification remain outstanding. Notifications remain disabled unless separately
-approved. See [the current review check](../common/releases/evidence/facebook-reddit-review-followup-2026-10-01.md).
+Reddit private prerelease `0.0.1.25` is uploaded, READY and installed in
+`r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
+gateway. Reddit lists the normalized `roobsworld.com` fetch request as PENDING;
+the older Cloud Functions host remains denied. Normal desktop launch loads the
+new version but currently shows “Could not connect”. Deployment does not yet
+establish playable startup or public approval.
+
+The exact remote server and all 430 transformed browser files match the retained
+candidate. Host-origin acceptance uses the canonical Reddit post iframe observed
+before and after the exact installation, its version-encoded hostname, and fresh
+provider installation readback. It does not claim unavailable SDK context fields
+or a formal SDK origin-generation contract. Public publication, host approval,
+policy review and remaining hosted acceptance are still outstanding. Physical
+iOS acceptance is unavailable; Android checks and their limits are recorded
+separately. Payments are ineligible and disabled in the manifest; notifications
+remain disabled. See the [29 November deployment evidence](evidence/reddit-private-deployment-2026-11-29.md).
 
 The game Terms are now published at https://roobsworld.com/riddle-quest/terms.
 The Reddit app details contain that Terms URL and the general website Privacy
@@ -37,14 +39,13 @@ Policy URL. Both public pages now include Reddit game coverage and return HTTP
 200; publication does not establish Reddit approval. Current local Gold
 checkout coverage is recorded in [the currency verification](evidence/reddit-gold-2026-09-19.md).
 
-For another private bootstrap upload, choose an unused numeric prerelease version
-from the app dashboard and pass it explicitly:
+For an authorized private upload, prepare an immutable candidate and pass both its hash and an unused numeric prerelease version:
 
 ```bash
-pnpm --filter @riddle-quest/reddit-app playtest:upload <major.minor.patch.prerelease>
+pnpm --filter @riddle-quest/reddit-app playtest:upload <major.minor.patch.prerelease> <candidate-sha256>
 ```
 
-Devvit 0.14.1 computes `upload --bump prerelease` from the latest stable version,
+Historical bootstrap behavior (September 2026): Devvit 0.14.1 computes `upload --bump prerelease` from the latest stable version,
 ignoring existing prereleases, which caused a duplicate-version failure on
 2026-09-17. The wrapper validates the package and requires an explicit prerelease;
 it never retries an uncertain upload. Inspect that exact version with
@@ -284,14 +285,26 @@ assets remain bound to the reviewed candidate. No automatic retry is allowed.
 
 A successful CLI result is `awaiting-host-proof`, not accepted. Under explicit
 installation authorization, install that exact private version for observation,
-then use the observed query-free webview origin to verify the provider's exact
-server code, asset inventory and every transformed browser file. The provider's
-content-signature lookup must bind each candidate hash/size/path to the asset ID
-in that exact version's bundle; a matching file at another origin is insufficient:
+then retain a structured browser observation of the canonical post's actual
+iframe before and after installation. Verification requires the same post and
+instance token, the exact slug/version encoded in the observed hostname, and a
+fresh provider read confirming that subreddit runs the exact active version. It
+then verifies the exact server code, bundle inventory and every transformed file
+served from that observed origin. Media-registry content lookup is supplemental:
+its record UUID is not the app/path mapping in the version bundle.
 
 ```bash
-pnpm --filter @riddle-quest/reddit-app release:verify-remote <exact-version> <candidate-sha256> --asset-origin <observed-https-origin>
+pnpm --filter @riddle-quest/reddit-app release:verify-remote <exact-version> <candidate-sha256> --host-observation build/.reddit-release-receipts/host-observation-<exact-version>.json
 ```
+
+The observation JSON uses `schemaVersion: 1`, `provider: "reddit"`,
+`method: "canonical-reddit-post-iframe"`, `appSlug: "riddle-quest"`, the exact
+`version`, actual ISO `observedAt`, query-free canonical `postUrl`, and actual
+`iframeUrl`. Its `previous` object retains the earlier observed `version`,
+`postUrl` and `iframeUrl` from that same post. Record only actual observations;
+no SDK global fields are required. The acceptance receipt retains this provenance
+and its file hash. Verification-tool corrections can inspect the existing
+candidate and stage without rebuilding or uploading another version.
 
 Retain actual sanitized contracts in the private receipt directory's `contracts/`
 and host acceptance in `hosted-evidence.json` until the release completes, so
@@ -366,7 +379,8 @@ Unexpected provider results remain unresolved for inspection.
 If a failed command never created its version, use
 `release:resolve-absent <exact-version> <candidate-sha256>`. This read-only provider
 check requires both authoritative `not_found` for that exact version and its
-absence from the same app's version inventory before recording an immutable
+absence from the authenticated owner's same-app version inventory, paginated
+with explicit offsets until an empty page, before recording an immutable
 `confirmed-absent` resolution. The original attempt, ambiguous outcome, logs and
 stage remain intact. That version can never be reused; a later attempt requires
 a new explicit version. Network failures, denied access and incomplete responses
