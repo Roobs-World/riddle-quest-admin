@@ -1,8 +1,8 @@
 # Reddit API integration inventory — 29 November 2026
 
-This is the implementation inventory for the owner-authorized `reddit` branch, created from `web`. It records the pinned SDK contracts and their actual game consumers. Native sharing/navigation, confirmed-victory sharing, direct-launch configuration, server-reconciled product discovery and race invalidation are wired in source. Historical checks are separated below from the current follow-up, whose verification scope is build, type and artifact validation. This inventory does not establish a new upload, provider approval or hosted acceptance.
+This is the implementation inventory for the owner-authorized `reddit` branch, created from `web`. It records the pinned SDK contracts and their actual game consumers. Native sharing/navigation, confirmed-victory sharing, direct-launch configuration, server-reconciled product discovery and race invalidation are wired in source. Historical checks are separated below from the current follow-up, whose verification scope is build, type and artifact validation. Deployment evidence is recorded below; private installation and source integration do not establish provider approval or hosted gameplay acceptance.
 
-“All APIs” means the available APIs with a useful consumer in this game. It does not mean adding moderator tools, posting on users' behalf, sending messages, collecting extra data or enabling purchases merely to exercise an SDK method. Firebase, its configuration and provider server modules remain unchanged. Browser requests stay same-origin under `/api/*`; only the Devvit server can call the approved, fixed backend destination.
+“All APIs” means the available APIs with a useful consumer in this game. It does not mean adding moderator tools, posting on users' behalf, sending messages, collecting extra data or enabling purchases merely to exercise an SDK method. Firebase, its configuration and provider server modules remain unchanged. Browser requests stay same-origin under `/api/*`; only the Devvit server can call the configured, fixed backend destination.
 
 ## Version and evidence
 
@@ -120,6 +120,20 @@ Push opt-in and delivery remain subject to the [notification beta and copy revie
 6. Before upload/publication, verify app ownership, allowed external hostname, permissions, products, content/privacy declarations and exact-version host behavior. Do not infer approval from installed types or previous historical playtests.
 
 Configuration and review references: [Devvit Web configuration](https://developers.reddit.com/docs/capabilities/devvit-web/devvit_web_configuration), [Web architecture and limits](https://developers.reddit.com/docs/capabilities/devvit-web/devvit_web_overview), [HTTP fetch policy](https://developers.reddit.com/docs/capabilities/http-fetch), [custom posts and preview media](https://developers.reddit.com/docs/capabilities/creating_custom_post), and [Developer Platform rules](https://developers.reddit.com/docs/devvit_rules).
+
+## Current follow-up validation and deployment
+
+The clean-source build at `ec9072a8d9979649c66ed4d4bc6a99321f2d059a` passed type,
+platform-boundary, locale, license, client-artifact and package checks. It produced
+430 client files / 3.98 MB with 0.66 MB initial resources, and a 431-file / 7.68 MiB
+Devvit package. No test suite or browser harness ran for this follow-up.
+
+Private version **0.0.1.30** is installed and exactly verified against that
+candidate, including the server and every hosted client file. Ordinary launch
+still fails because Reddit rejects the pending backend domain. This does not
+prove live victory sharing, product checkout or mobile Direct Launch behavior.
+See the [version 30 deployment evidence](evidence/reddit-private-version-30-2026-11-29.md)
+for the hashes, observations and remaining acceptance gates.
 
 ## Historical verification of the earlier native-integration baseline
 

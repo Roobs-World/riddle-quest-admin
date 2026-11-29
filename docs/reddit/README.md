@@ -36,6 +36,12 @@ still outstanding; installation availability is controlled by Reddit.
 
 See the [stable SDK API integration inventory (29 November 2026)](reddit-api-integration-2026-11-29.md) for the current branch's implementation scope, native API contracts, unsupported ads and provider approval gates.
 
+Private version **0.0.1.30** includes an explicit native Share action after a
+confirmed, acknowledged win, the `_direct_launch` configuration for the expanded
+game, and server-reconciled native product discovery with fresh checks before
+checkout. Payments remain disabled. These source and package changes do not
+establish successful hosted gameplay, mobile direct launch or payment acceptance.
+
 The [gateway routing verification (29 November 2026)](evidence/reddit-gateway-routing-2026-11-29.md) records the approved-host routing correction and unsigned request checks. Routing evidence does not establish authenticated gameplay or Reddit approval.
 
 This package is the Devvit Web container for the Reddit target. The webview client composes shared feature components through the root Vite configuration. Its `platforms/web/reddit/build/dist` output is staged as separate inline and expanded entry points. The
@@ -93,11 +99,14 @@ sessions use isolated local classic play without an identity exchange.
 
 ### Current review status
 
-The latest authenticated API readback at **11:07 UTC on November 29, 2026**
+The latest authenticated API readback at **12:07:01.336 UTC on November 29, 2026**
 reports the normalized `roobsworld.com` fetch request as **PENDING**.
-Private version **0.0.1.29** is installed and exactly verified in
-`r/riddle_quest_dev`; its normal session launch is blocked by an outbound
-`domain-not-allowed` fetch rejection. See the [latest deployment evidence](evidence/reddit-private-version-29-2026-11-29.md).
+Private version **0.0.1.30** is READY, private and installed in
+`r/riddle_quest_dev`. At **12:08:56.852 UTC**, the exact remote server and all
+430 transformed client files were verified against the retained candidate.
+The ordinary desktop launch still shows “Could not connect”; the official CLI
+log at **12:07:59.515 UTC** records an outbound `domain-not-allowed` rejection
+before an HTTP response. See the [latest deployment evidence](evidence/reddit-private-version-30-2026-11-29.md).
 The dashboard observations below are earlier history.
 
 On November 29, 2026, the authenticated owner browser opened

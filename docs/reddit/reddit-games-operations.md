@@ -16,27 +16,39 @@ Last updated: 2026-11-29
 
 ## Release state
 
-Reddit private prerelease `0.0.1.29` is uploaded, READY and installed in
+Reddit private prerelease `0.0.1.30` is uploaded, READY and installed in
 `r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
-gateway. Reddit lists the normalized `roobsworld.com` fetch request as PENDING;
-the older Cloud Functions host remains denied. The canonical post serves the
-version 29 splash. An ordinary desktop launch still shows “Could not connect”.
-Its server diagnostic now identifies an outbound Fetch rejection before any
-HTTP response: `source: transport`, `stage: fetch`, `cause: domain-not-allowed`.
+gateway. The authenticated provider readback at 12:07:01.336 UTC on 29 November
+lists the normalized `roobsworld.com` fetch request as PENDING; the older Cloud
+Functions host remains denied. An ordinary desktop launch at 12:08 UTC still
+shows “Could not connect”. The official CLI log at 12:07:59.515 UTC records the
+version 30 session failure with status 502 and category `gateway-unavailable`:
+`source: transport`, `stage: fetch`, `cause: domain-not-allowed`. The outbound
+request was rejected before an HTTP response.
 The pending domain decision belongs to Reddit. Deployment does not establish
 playable startup or public approval.
 
 The exact remote server and all 430 transformed browser files match the retained
-candidate. Host-origin acceptance uses the canonical Reddit post iframe observed
+candidate from source `ec9072a8d9979649c66ed4d4bc6a99321f2d059a`, verified at
+12:08:56.852 UTC. Host-origin acceptance uses the canonical Reddit post iframe observed
 before and after the exact installation, its version-encoded hostname, and fresh
 provider installation readback. It does not claim unavailable SDK context fields
 or a formal SDK origin-generation contract. Public publication, host approval,
 policy review and remaining hosted acceptance are still outstanding. Physical
 iOS acceptance is unavailable; Android checks and their limits are recorded
 separately. Payments are ineligible and disabled in the manifest; notifications
-remain disabled. See the [version 29 deployment evidence](evidence/reddit-private-version-29-2026-11-29.md).
-The [hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
-records normal retries, configuration checks and bounded failure diagnostics.
+remain disabled. See the [version 30 deployment evidence](evidence/reddit-private-version-30-2026-11-29.md).
+
+Version 30 adds confirmed-win sharing through the native share sheet, the
+`_direct_launch` alias for the existing expanded game, and protected native
+product discovery with server reconciliation and a fresh check before checkout.
+The build and type/package checks passed: 431 regular package files totaling
+7.68 MiB, with 430 client files totaling 3.98 MB and 0.66 MB of initial resources.
+No new test suite or physical-device check ran. This does not establish live
+gameplay, mobile direct-launch behavior or working payments.
+
+The [earlier hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
+records version 29 retries, configuration checks and bounded failure diagnostics.
 The [domain review readiness check](evidence/reddit-domain-review-2026-11-29.md)
 confirms Devvit's intentional `www` normalization, the submitted exception
 details and current policy-page availability. Release account reports now match
@@ -271,8 +283,10 @@ The legacy `validate:contracts` checks all six types in the public evidence
 directory. Structural validation does not establish successful provider behavior;
 retain the real observation method, source version and scope. The
 [29 November entry capture](evidence/reddit-entry-capture-2026-11-29.md) records
-the normal inline-to-expanded transition while authentication and realtime
-remain blocked by domain approval.
+the historical version 29 inline-to-expanded transition. Those fixtures do not
+establish version 30 acceptance. Active contract validation still fails with
+`missing-reddit-contract-fixtures:auth,realtime`; successful authentication and
+realtime captures remain blocked by domain approval.
 
 Create an immutable private candidate from a clean committed worktree:
 
