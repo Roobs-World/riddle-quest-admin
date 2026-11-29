@@ -1,5 +1,7 @@
 # Android update: partial device acceptance — 29 November 2026
 
+**Historical evidence.** These checks concern the earlier APK built from `23a744064`, before the owner isolated Expo work on the [android-expo mobile branch](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md). `main` has returned to its prior bare React Native implementation. This record is preserved as observed and does not verify a new branch build or claim that the pending checks passed.
+
 The existing Expo verification APK installed successfully on the connected **Samsung Galaxy S22 (SM-S901U), Android 16 / API 36**, without clearing app data. Save preservation, touch input, backspace and Home/return passed. Acceptance remains **partial**: an external ADB session opened Chrome during gameplay before the win, menus and cold-launch checks could finish.
 
 ## Artifact and installation

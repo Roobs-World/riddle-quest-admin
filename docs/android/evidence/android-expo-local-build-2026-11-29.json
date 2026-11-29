@@ -25,5 +25,13 @@
     "passed": 38
   },
   "typeChecks": "pass",
-  "build": "assembleVerification arm64-v8a; successful;611tasks"
+  "build": "assembleVerification arm64-v8a; successful;611tasks",
+  "historicalScope": {
+    "historicalRecord": true,
+    "earlierSourceCommit": "23a74406443c9b4d4d83c12bf9772dededed51bb",
+    "mainRestoredToBareReactNative": true,
+    "currentExpoBranch": "android-expo",
+    "branchGuide": "https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md",
+    "limitation": "Original artifact and observations are preserved; this record does not verify the new mobile branch build."
+  }
 }

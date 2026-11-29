@@ -1,5 +1,7 @@
 # Expo Android local build — 29 November 2026
 
+**Historical evidence.** This record describes the earlier Expo integration at `23a744064` and its artifact. The owner subsequently required mobile work to live on a separate branch; `main` has returned to its prior bare React Native implementation. Current Expo work and instructions are in the [android-expo branch guide](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md). The source binding, commands and hashes below retain their original historical scope and do not identify the new branch's build.
+
 The owner's requested Expo Android integration preserves the existing native game, application ID, signing key, Firebase configuration and seven game-owned native packages. Expo 58 modules, autolinking, activity/application lifecycle, Metro, Babel and the Expo CLI embedded-bundle command are wired into the checked-in Android project. No EAS service, iOS project, WebView game wrapper or backend deployment was added.
 
 ## Verified artifact

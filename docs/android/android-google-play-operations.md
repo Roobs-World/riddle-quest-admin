@@ -1,6 +1,6 @@
 # Android Google Play operations
 
-The Android App in `platforms/native/android` is a native React Native 0.88 app using Expo 58 modules and CLI. It launches hosted-first: it connects to the player's Global Game Account and plays server-issued riddles through the shared host services, keeping the self-contained solo game of the YouTube Playable as its offline surface. The owner authorized the Expo integration and connected-device build on 29 November 2026, superseding the earlier no-Expo build constraint. Hosted account and gameplay authority remain as defined in [ADR 0008](../common/architecture/adr/0008-android-hosted-parity.md) (superseding [ADR 0007](../common/architecture/adr/0007-android-react-native-shared-solo.md)); see `docs/common/core/CONTEXT.md` for the vocabulary.
+The Android App in `platforms/native/android` on `main` is a bare React Native 0.88 app that launches hosted-first: it connects to the player's Global Game Account and plays server-issued riddles through the shared host services, keeping the self-contained solo game of the YouTube Playable as its offline surface. See [ADR 0008](../common/architecture/adr/0008-android-hosted-parity.md) (superseding [ADR 0007](../common/architecture/adr/0007-android-react-native-shared-solo.md)) for the decision and `docs/common/core/CONTEXT.md` for the vocabulary. The owner-requested Expo work is isolated on the [android-expo mobile branch](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md); its build commands and artifacts do not describe this branch.
 
 ## What ships
 
@@ -44,18 +44,9 @@ Before completing 2.6b or 4.3, install from the Play internal-testing track usin
 
 ## Local verification
 
-Expo is integrated into the existing checked-in native project. Metro retains the shared-source aliases and singleton dependencies; Expo CLI bundles JavaScript, and Expo autolinking/lifecycle hooks coexist with the seven game-owned native packages. Use a custom native build for these bridges. Do not regenerate the native project with `prebuild --clean`.
+Before updating an existing personal-device installation, compare its package/version/signing certificate with the APK, then use a non-clearing update only if compatible. Preserve the player's saved data. The smoke and scenario harnesses below deliberately clear data, and their installation driver can uninstall an incompatible package; they are suitable for disposable test installations and must not be used unchanged on the owner's saved installation.
 
-The local `verification` variant embeds JavaScript and assets, uses the existing debug signing key, preserves `com.roobsworld.riddlequest`, and permanently disables native analytics through the manifest. It can run without a Metro server. It is a local test APK, not a Play Store release. For the connected arm64 phone:
-
-```bash
-cd platforms/native/android/android
-./gradlew assembleVerification -PreactNativeArchitectures=arm64-v8a
-```
-
-The artifact is `app/build/outputs/apk/verification/app-verification.apk`. Before updating an existing personal-device installation, compare its package/version/signing certificate with the APK, then use a non-clearing update only if compatible. Preserve the player's saved data. The smoke and scenario harnesses below deliberately clear data, and their installation driver can uninstall an incompatible package; they are suitable for disposable test installations and must not be used unchanged on the owner's saved installation.
-
-Record hosted and offline acceptance separately. Sideloading this variant does not satisfy the Play-recognized installation, Google sign-in configuration, purchase testing, or production attestation requirements above.
+Record hosted and offline acceptance separately. Sideloading a local APK does not satisfy the Play-recognized installation, Google sign-in configuration, purchase testing, or production attestation requirements above.
 
 ```bash
 pnpm --filter @riddle-quest/android check:types
