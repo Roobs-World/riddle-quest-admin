@@ -4,7 +4,9 @@ App **1748953042991569**, Riddle Quest. The owner authorized deployment and rele
 
 ## Current review state
 
-The live Meta connector reported compliant with no required actions. Privacy-policy and business-verification prerequisite checks passed. Its review requirements still reported `can_submit: false`, saying a previous review was ongoing, while review status returned `UNSUBMITTED` and `is_pending: false`. These conflicting responses do not establish an approved or pending review.
+**Current at 03:16:26 UTC:** the owner-submitted general Meta App Review is **Pending**, submission `1748953122991561`, `is_pending: true`, submitted at **03:15:21 UTC**, with no completion timestamp. The [current observation](facebook-owner-app-review-pending-2026-11-29.md) supersedes the earlier `UNSUBMITTED` / `is_pending: false` contradiction. It does not establish public approval. The product-review dashboard at 03:16:26.333 UTC still showed Partner, Policy and Quality **Not Submitted**, Business Verification Verified and In App Ads Approved, with both submission controls disabled. Publish still showed **Unpublished** and outstanding App Review, data-handling and business-approval gates.
+
+**Earlier observations retained below:** the live Meta connector had reported compliant with no required actions, and privacy-policy/business-verification prerequisite checks passed. Requirements said `can_submit: false` because a previous review was ongoing, while status said `UNSUBMITTED` / `is_pending: false`. Those historical contradictory responses are no longer the current general-review status.
 
 The authenticated product-review dashboard at **01:17:12 UTC** showed:
 
@@ -19,7 +21,7 @@ The authenticated product-review dashboard at **01:17:12 UTC** showed:
 | Bot | Not Submitted |
 | App Property | Not Submitted |
 
-Both **Create submission** and **Submit Review** exposed `aria-disabled="true"`. Neither control was used to submit. Product-specific statuses and the general connector contradiction remain distinct; Business Verified and Ads Approved do not satisfy the other review rows.
+Both **Create submission** and **Submit Review** exposed `aria-disabled="true"`. Neither control was used to submit. At that earlier observation, product-specific statuses and the general connector contradiction were distinct; Business Verified and Ads Approved do not satisfy the other review rows.
 
 The private product-review receipt has SHA-256 `caa75ba6c20849930c598f1f2a3b7ec365c31be4151cc74fca7db0a0f2fb224c`. Raw receipts remain outside the repository because dashboard pages may contain account or business details.
 

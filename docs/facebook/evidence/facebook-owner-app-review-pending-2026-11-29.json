@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-11-29T03:16:26Z",
+  "appId": "1748953042991569",
+  "ownerReportedSubmission": true,
+  "generalAppReview": {
+    "source": "Meta app-review status connector, verified during the owner follow-up",
+    "status": "PENDING",
+    "submissionId": "1748953122991561",
+    "isPending": true,
+    "submittedTimeUnix": 1795922121,
+    "submittedAt": "2026-11-29T03:15:21Z",
+    "reviewCompletedAt": null,
+    "publicApprovalEstablished": false
+  },
+  "instantGamesProductReview": {
+    "observedAt": "2026-11-29T03:16:26.333Z",
+    "businessVerification": "Verified",
+    "inAppAds": "Approved",
+    "approvedPartnerProgram": "Not Submitted",
+    "policy": "Not Submitted",
+    "quality": "Not Submitted",
+    "createSubmissionAriaDisabled": true,
+    "submitReviewAriaDisabled": true,
+    "privateReceiptSha256": "4e36bab6d58d6ac448cd44c1e856bd4911bb88a0e11bae8925199e0c2aecdac8"
+  },
+  "publication": {
+    "status": "Unpublished",
+    "openPrerequisites": [
+      "Complete App Review",
+      "Data-handling questions",
+      "Instant Games business approval"
+    ],
+    "published": false
+  },
+  "unchangedProductionArtifact": {
+    "version": 29,
+    "bundleId": "30115973488010814",
+    "sourceCommit": "afa778b3e706e868b0685b4614f5b5f9e573d23e",
+    "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2"
+  },
+  "scope": {
+    "documentationOnly": true,
+    "newReviewSubmittedByAgent": false,
+    "newUpload": false,
+    "backendChanged": false,
+    "publicAccessTested": false
+  }
+}
