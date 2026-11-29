@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-11-29T02:45:45.784Z",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "appId": "1748953042991569",
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "provenance": "Sanitized transcription of a bounded, normal default-link launch in the existing authenticated Chrome session through CUA. Actual game frame identity and visible UI were observed; no SDK injection or direct state mutation.",
+  "entry": {
+    "requestedUrl": "https://fb.gg/play/1748953042991569",
+    "resolvedUrl": "https://www.facebook.com/gaming/play/1748953042991569",
+    "forcedGameUrl": false,
+    "forcedVersionQuery": false,
+    "profile": "Existing authenticated owner session"
+  },
+  "observedRuntime": {
+    "firstObservedAt": "2026-11-29T02:44:33.071Z",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "shieldPath": "/shield-bundle/root-container/2143220529953108/30115973488010814/index.html",
+    "hostGeneratedVersionParameter": 29,
+    "reconfirmedAt": "2026-11-29T02:45:19.455Z",
+    "queriesOmitted": true
+  },
+  "startup": {
+    "initialState": "Loading 100% remained visible before the reload",
+    "ordinaryReloadCount": 1,
+    "reloadedAt": "2026-11-29T02:44:49.726Z",
+    "afterReloadLoadingObservedAt": "2026-11-29T02:44:56.520Z",
+    "letsPlayObservedAt": "2026-11-29T02:45:19.455Z",
+    "note": "The game became ready after one normal reload and further loading. This observation does not establish that reloading was necessary or diagnose the startup delay."
+  },
+  "restoredGameplay": {
+    "observedAt": "2026-11-29T02:45:25.304Z",
+    "action": "Visible Let's Play button",
+    "mode": "Classic",
+    "coins": 1670,
+    "clue": "What small disc slips through a matching hole to hold a shirt closed?",
+    "answerBoardEmpty": true,
+    "matchedLatestPhoneSave": true,
+    "priorEvidence": "facebook-android-web-version-29-2026-11-29.json"
+  },
+  "quit": {
+    "action": "In-game Settings / Quit game",
+    "actionObservedAt": "2026-11-29T02:45:38.576Z",
+    "exitVerifiedAt": "2026-11-29T02:45:45.784Z",
+    "exitPath": "/gaming/play/",
+    "gamePlayerPresent": false,
+    "gameBundlePresent": false,
+    "ownedTabClosed": true,
+    "preexistingTabsPreserved": true,
+    "browserActivityCompleted": true
+  },
+  "limits": [
+    "The default link routed the authenticated owner to the exact released candidate. This is not evidence of public discovery, review approval or access by a non-role account.",
+    "This bounded postdeployment check did not repeat the full acceptance suite or inspect a server save ledger.",
+    "One normal reload occurred during startup; a clean first-load launch without reload was not established.",
+    "No answer was entered or submitted. No recipient chooser, ad, purchase, notification setting or account-security control was opened or changed."
+  ]
+}

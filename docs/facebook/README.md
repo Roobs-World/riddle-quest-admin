@@ -1,6 +1,9 @@
 # Facebook Instant Games
 
 - [Current WEB submission packet: candidate, reviewer steps, listing, media and open requirements](facebook-web-submission.md)
+- [Current Production 29: exact provider ZIP verified; public publication gates remain open](evidence/facebook-production-version-29-2026-11-29.md)
+- [Default Production link: exact version 29 routing, saved-state restoration and Quit](evidence/facebook-production-default-launch-2026-11-29.md)
+- [Data-handling draft: processor evidence and unresolved processing-country scope](evidence/facebook-data-handling-inventory-2026-11-29.md)
 - [Issued IARC certificate and durable Meta readback](evidence/facebook-iarc-certificate-2026-11-29.json)
 - [Version 29 Android-hosted WEB background/return, desktop-to-phone restore and touch save](evidence/facebook-android-web-version-29-2026-11-29.md)
 - [Version 29 ordinary win and new-progress persistence across Quit/relaunch](evidence/facebook-web-save-version-29-2026-11-29.md)

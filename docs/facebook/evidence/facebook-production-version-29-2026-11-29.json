@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-11-29T02:28:18.482Z",
+  "appId": "1748953042991569",
+  "game": "Riddle Quest",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "authorization": "Owner explicitly requested deploy and release the game on Facebook; this supersedes the earlier test-upload-only authorization for this release.",
+  "sourceCommit": "afa778b3e706e868b0685b4614f5b5f9e573d23e",
+  "repositoryHeadAtVerification": "089062589672fe824ec79e264766d7eb44d51c55",
+  "changesSinceArtifactSource": "Facebook documentation and evidence only; no rebuild needed to promote the already accepted artifact.",
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "status": "Production",
+  "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+  "archiveBytes": 2856402,
+  "archiveEntries": 423,
+  "runtimeFiles": 421,
+  "previousProduction": {
+    "version": 9,
+    "bundleId": "29168977262783270"
+  },
+  "productionAssignment": {
+    "method": "Meta Web Hosting dashboard: Push to production, then Confirm, applied to the existing accepted version 29.",
+    "observedAt": "2026-11-29T02:26:50.772Z",
+    "dashboardEvidenceSha256": "e55d4e0645e3f8239fac3d1a99ddba60efed219ff8dbc9721b3121f88ca40e10",
+    "freshNavigationReadbackAt": "2026-11-29T02:27:38.683Z",
+    "freshNavigationEvidenceSha256": "0fd7dd49c2a2f217a3d088dc91d248af7c7308394143c9c10ff86abdf5f801d9",
+    "qualityReview": "Unknown"
+  },
+  "providerArchiveVerification": {
+    "method": "Downloaded the ZIP linked from the exact Production 29 dashboard row and compared its complete bytes with the retained accepted archive.",
+    "observedAt": "2026-11-29T02:27:43.040923+00:00",
+    "httpStatus": 200,
+    "downloadedArchiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+    "matchesAcceptedSha256": true,
+    "matchesRetainedArchiveByteForByte": true,
+    "scope": "Full provider ZIP container downloaded and hashed; this is stronger than the earlier comparison of 421 individual runtime files."
+  },
+  "canonicalPromotion": {
+    "command": "pnpm facebook:draft promote",
+    "recordedAt": "2026-11-29T02:28:18.482Z",
+    "status": "recorded",
+    "concretePrivateEvidenceSha256": "94e193ecf0569a723441dc402c027ce80f5ebf8702a6b55249da253a3a5379af",
+    "promotionReceiptSha256": "ef657db0b59fa6623f29eb2a241f0badae013bdb8279eed27acbb2102b792c67",
+    "scope": "Local immutable promotion receipt created after the actual Meta assignment and successful exact-container download comparison; the command itself does not promote or publish remotely."
+  },
+  "existingAcceptance": {
+    "record": "facebook-testing-version-29-2026-11-29.json",
+    "acceptedAt": "2026-11-29T01:25:03.234Z",
+    "acceptanceEvidenceSha256": "e8c15a80a5ee20d390a699dfef5e072ee68d6a18abe8425a86c8a6909dcf10ca",
+    "desktopHostRecord": "facebook-web-host-version-29-2026-11-29.md",
+    "desktopSaveRecord": "facebook-web-save-version-29-2026-11-29.md",
+    "androidWebRecord": "facebook-android-web-version-29-2026-11-29.md",
+    "subsequentDefaultProductionLaunchRecord": "facebook-production-default-launch-2026-11-29.md",
+    "iarcCertificateId": "11f7bd19-cdac-8b0b-8e10-3fcdc4fca437"
+  },
+  "publicRelease": {
+    "publicAvailabilityVerified": false,
+    "reviewSubmissionPerformedByThisPromotion": false,
+    "publicationPerformedByThisPromotion": false,
+    "readinessRecord": "facebook-web-submission-readiness-2026-11-29.md",
+    "limitation": "Fresh Publish page explicitly confirms Unpublished, unreviewed/developer-only game access, unapproved Instant Games business and outstanding data-handling questions. Release is owner-authorized; actual provider requirements still block publication.",
+    "status": "Unpublished",
+    "observedAt": "2026-11-29T02:29:58.256Z",
+    "gameVisibility": "Game is not visible; unreviewed; developers and testers only",
+    "gameSetLive": false,
+    "instantGamesBusinessApproved": false,
+    "dataHandlingQuestionsComplete": false,
+    "publishAriaDisabled": true,
+    "privatePublishReceiptSha256": "f2e6b10ebcea205db82d4f5d9286b89dd35a0cd69cb3b53a121447702db90ed0",
+    "preparationStatus": "Owner-confirmed controller and authority-request declarations are autosaved in an unsubmitted draft. Complete app-specific processor, contractual-entity and processing-country scope remains unresolved; the original Google Analytics/US/UK entry is unchanged after cancelling Edit. Final Submit was not clicked.",
+    "dataHandlingInventoryRecord": "facebook-data-handling-inventory-2026-11-29.md",
+    "dataHandlingDraftObservedAt": "2026-11-29T02:43:03.126Z",
+    "privateDataHandlingDraftReceiptSha256": "4f4047178cac4bbd39b8d566852ddfa5e10a34dff2224183644f3f7f77b6a4ba",
+    "finalFreshReadback": {
+      "observedAt": "2026-11-29T02:47:19.629Z",
+      "status": "Unpublished",
+      "access": "Developers and testers only",
+      "instantGamesBusinessApproved": false,
+      "dataHandlingQuestionsComplete": false,
+      "publishAriaDisabled": true,
+      "privateReceiptSha256": "7025d9e0b3425eff8d01f025bcc7735189565f5ae639e917d225526e49c223c7"
+    }
+  },
+  "newArchiveUploads": 0,
+  "rebuildPerformed": false,
+  "testsOrGameplayPerformedByThisVerification": false,
+  "firebaseCodeOrConfigurationChanged": false,
+  "providerServerCodeOrConfigurationChanged": false,
+  "firebaseBuildOrPackagingRun": false,
+  "firebaseDeployed": false,
+  "sensitiveUrlsIncluded": false
+}
