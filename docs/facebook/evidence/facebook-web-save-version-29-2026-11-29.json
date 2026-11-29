@@ -1,0 +1,75 @@
+{
+  "recordedAt": "2026-11-29T01:40:52.281Z",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "appId": "1748953042991569",
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "sourceCommitPrefix": "afa778b3e",
+  "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+  "provenance": "Sanitized transcription of direct Chrome CUA observations, using normal gameplay and fresh exact-version navigation; no injected SDK or direct state mutation.",
+  "startingState": {
+    "observedAt": "2026-11-29T01:39:26.724Z",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "mode": "Classic",
+    "coins": 1610,
+    "clue": "Which male bird attracts a mate by spreading long, eye-patterned feathers into a huge fan?",
+    "ordinaryReloadRequired": false
+  },
+  "normalGameplay": {
+    "answer": "PEACOCK",
+    "entry": "Physical key events, then the visible SUBMIT button",
+    "result": "NICE JOB!",
+    "progressionAction": "Visible Next Level button",
+    "resultDialogObservation": {
+      "observedAt": "2026-11-29T01:39:40.428Z",
+      "coinsDisplayed": 1610,
+      "nextLevelEnabled": true
+    },
+    "advancedState": {
+      "observedAt": "2026-11-29T01:39:49.145Z",
+      "coins": 1645,
+      "coinIncrease": 35,
+      "clue": "Which bird lays the largest eggs and runs on long legs instead of flying?",
+      "alertCount": 0
+    }
+  },
+  "firstQuit": {
+    "observedAt": "2026-11-29T01:40:17.663Z",
+    "action": "In-game Settings / Quit game",
+    "path": "/gaming/play/",
+    "gameIframeCount": 0,
+    "ownedTabClosedBeforeRelaunch": true
+  },
+  "freshLaunch": {
+    "observedAt": "2026-11-29T01:40:36.902Z",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "ordinaryReloadRequired": false,
+    "mode": "Classic",
+    "coins": 1645,
+    "clue": "Which bird lays the largest eggs and runs on long legs instead of flying?",
+    "answerBoardEmpty": true,
+    "alertCount": 0,
+    "newProgressAndBalanceRestored": true
+  },
+  "finalQuit": {
+    "observedAt": "2026-11-29T01:40:52.281Z",
+    "action": "In-game Settings / Quit game",
+    "path": "/gaming/play/",
+    "gameIframeCount": 0,
+    "totalIframeCount": 1,
+    "ownedTabClosed": true,
+    "allPreexistingTabsPreserved": true
+  },
+  "visibility": {
+    "newAttempt": false,
+    "reason": "The earlier exact-version check already observed visible rather than hidden after normal blank-tab opening; it was not repeated or simulated.",
+    "hiddenResumeAccepted": false,
+    "evidence": "facebook-web-host-version-29-2026-11-29.json"
+  },
+  "limits": [
+    "This accepts one new ordinary Classic win, progression, displayed balance increase and persistence across normal Quit plus a fresh exact-version launch in the same Chrome profile.",
+    "No server receipt or grant ledger was independently inspected; the 35-coin increase is an observed UI result, not an asserted reward-formula breakdown.",
+    "No social message, purchase, notification consent change, account deletion, SDK override, direct state mutation, Firebase/configuration/provider-server change, production promotion, publication or review submission occurred.",
+    "Genuine hidden/resume, cross-device synchronization and the remaining submission journeys are outside this result."
+  ]
+}

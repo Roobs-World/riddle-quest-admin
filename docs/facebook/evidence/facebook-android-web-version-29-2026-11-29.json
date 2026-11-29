@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-11-29T01:49:11Z",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "appId": "1748953042991569",
+  "version": 29,
+  "bundleId": "30115973488010814",
+  "sourceCommitPrefix": "afa778b3e",
+  "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+  "provenance": "Sanitized transcription of real-device accessibility and foreground-activity observations. Normal touch input through adb; no native app build or install, SDK injection, console mutation or direct save modification.",
+  "device": {
+    "model": "Samsung SM-S901U",
+    "androidVersion": "16",
+    "apiLevel": 36,
+    "facebookAppVersion": "588.0.0.42.55",
+    "orientation": "portrait",
+    "host": "Facebook Android app / QuicksilverActivity"
+  },
+  "identity": {
+    "method": "Rendered Instant Games Debug / SDK Info panel, without opening its Player or JavaScript Console sections",
+    "firstObservedAt": "2026-11-29T01:43:47.539983Z",
+    "secondObservedAt": "2026-11-29T01:46:35.766286Z",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "displayedVersionParameter": 29,
+    "sdkVersion": "8.0",
+    "environment": "standard"
+  },
+  "startingState": {
+    "observedAt": "2026-11-29T01:44:06.842066Z",
+    "mode": "Classic",
+    "coins": 1645,
+    "clue": "Which bird lays the largest eggs and runs on long legs instead of flying?",
+    "answerBoardEmpty": true,
+    "matchedLatestDesktopProgress": true,
+    "desktopEvidence": "facebook-web-save-version-29-2026-11-29.json"
+  },
+  "backgroundAndResume": {
+    "firstLetterObservedAt": "2026-11-29T01:44:24.253892Z",
+    "answerPrefix": "O",
+    "backgroundAction": "Android Home; the launcher became the foreground activity",
+    "returnAction": "Android Recents, then the existing Facebook game card",
+    "returnedAt": "2026-11-29T01:44:48.764471Z",
+    "sameGameActivityRestored": true,
+    "answerPrefixPreserved": true,
+    "coins": 1645,
+    "clueUnchanged": true,
+    "documentVisibilityOrSdkCallbackTimingInstrumented": false
+  },
+  "normalGameplay": {
+    "entry": "Visible virtual letter keys, then visible SUBMIT",
+    "answer": "OSTRICH",
+    "resultObservedAt": "2026-11-29T01:45:14.618267Z",
+    "result": "NICE JOB!",
+    "displayedReward": "+25 Coins",
+    "progressionAction": "Visible Next Level button",
+    "advancedStateObservedAt": "2026-11-29T01:45:23.029089Z",
+    "advancedCoins": 1670,
+    "advancedClue": "What small disc slips through a matching hole to hold a shirt closed?",
+    "advancedAnswerBoardEmpty": true
+  },
+  "firstQuit": {
+    "observedAt": "2026-11-29T01:45:58Z",
+    "action": "In-game Settings / Quit game",
+    "foregroundActivity": "com.facebook.katana/.activity.FbMainTabActivity"
+  },
+  "freshLaunch": {
+    "method": "Normal Facebook game URL opened in the Facebook app after in-game Quit",
+    "ordinaryReloadRequired": false,
+    "observedAt": "2026-11-29T01:46:54.531703Z",
+    "mode": "Classic",
+    "coins": 1670,
+    "clue": "What small disc slips through a matching hole to hold a shirt closed?",
+    "answerBoardEmpty": true,
+    "newProgressAndBalanceRestored": true,
+    "sameExactVersionReconfirmed": true
+  },
+  "layoutAndInput": {
+    "scope": "Portrait accessibility bounds and successful touch journeys; no pixel-level screenshot review",
+    "virtualKeyboardUsable": true,
+    "submitAndNextLevelUsable": true,
+    "settingsScrollable": true,
+    "quitReachable": true,
+    "communityActionsVisible": ["Follow our page", "Join our group"],
+    "communityActionsInvoked": false,
+    "bannerObservedDuringSecondSettingsVisit": true,
+    "bannerClicked": false
+  },
+  "finalQuit": {
+    "verifiedBy": "2026-11-29T01:49:11Z",
+    "action": "In-game Settings / Quit game",
+    "foregroundActivity": "com.facebook.katana/.activity.FbMainTabActivity",
+    "gameActivityNoLongerForeground": true,
+    "preexistingUnrelatedAppsAndTasksPreserved": true
+  },
+  "limits": [
+    "The observed real-device background/return journey preserved an unfinished answer. Document visibility, pause/resume callback order and audio behavior were not instrumented.",
+    "Desktop progress was restored on the phone and a new phone win survived normal Quit plus relaunch. No server ledger or conflicting multi-device writes were inspected.",
+    "No social message, follow or join, purchase, ad click, notification consent change, account deletion, native install, SDK override or backend change occurred in these game checks.",
+    "These observations do not promote the candidate to production, publish the game or submit review."
+  ]
+}

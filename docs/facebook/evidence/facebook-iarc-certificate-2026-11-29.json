@@ -1,0 +1,62 @@
+{
+  "appId": "1748953042991569",
+  "game": "Riddle Quest",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "candidateVersion": 29,
+  "candidateBundleId": "30115973488010814",
+  "certificateId": "11f7bd19-cdac-8b0b-8e10-3fcdc4fca437",
+  "status": "issued-and-attached-in-meta",
+  "ageRatingVerification": "Complete",
+  "appDetailsCompliance": "Complete; not aimed at children under 13",
+  "authorization": {
+    "ownerConfirmedAgeOfMajority": true,
+    "ownerAuthorizedTermsAcceptanceAndCertificate": true,
+    "termsCheckboxChecked": true,
+    "finishedClicked": true
+  },
+  "attachment": {
+    "observedAt": "2026-11-29T01:49:31.554Z",
+    "privateReceiptSha256": "f91699fb852b95db2f60085b62cb65b37af13ad808dcf5c4446112b51e0b5d26"
+  },
+  "freshReadback": {
+    "observedAt": "2026-11-29T01:49:44.862Z",
+    "sameCertificateId": true,
+    "afterFreshNavigation": true,
+    "privateReceiptSha256": "0496c61b65c8e4b94334a3dd988e75551bb40ae73830f25a278522645234e16f"
+  },
+  "metaDisplayedRatings": [
+    {"authority": "ESRB", "region": "The Americas", "category": "Everyone 10+", "descriptors": ["Violent References", "Alcohol Reference"], "interactiveElements": ["Users Interact"]},
+    {"authority": "DGSC", "region": "Taiwan", "category": "Parental Guidance 15", "descriptors": ["Violence", "Tobacco and Alcohol", "Card or Casual Games"], "interactiveElements": ["Users Interact"]},
+    {"authority": "ACB", "region": "Australia", "category": "Parental guidance", "descriptors": ["Mild Gambling Themes", "Online Interactivity and Chat"], "interactiveElements": ["Users Interact"]},
+    {"authority": "Generic", "region": "Other Regions", "category": "3+", "descriptors": [], "interactiveElements": ["Users Interact"]},
+    {"authority": "USK", "region": "Germany", "category": "6+", "descriptors": ["Abstract Violence"], "interactiveElements": ["Users Interact"]},
+    {"authority": "ClassInd", "region": "Brazil", "category": "All ages", "descriptors": [], "interactiveElements": ["Users Interact"]},
+    {"authority": "PEGI", "region": "Europe", "category": "PEGI 3", "descriptors": [], "interactiveElements": ["Users Interact"]}
+  ],
+  "notRenderedInMetaReadback": ["Gmedia / Saudi Arabia", "GRAC / South Korea", "IGRS / Indonesia", "RARS / Russian Federation"],
+  "previewScope": "Other regional values were observed only in the earlier IARC review preview; they are not asserted as displayed in Meta's final certificate table.",
+  "interpretationEvidence": {
+    "correctedCurrencyAndThemeResponsesObservedAt": "2026-11-29T01:47:23.891Z",
+    "correctedResponsesSha256": "70c8279dd05958c301e97a8ef3fd4474c13b67e0abe72d83f1615286b41cad7d",
+    "realisticHelpObservedAt": "2026-11-29T01:46:55.483Z",
+    "realisticHelpSha256": "c60acdb9032463a721805e07977e9794f78d599bea210bd4ab65600f7b9a8ad6",
+    "correctedPreviewObservedAt": "2026-11-29T01:47:35.844Z",
+    "correctedPreviewSha256": "a00f0301244ffd6438494ab3b51f00a6e1d97e4c42ba5b2d9feeba6b7c71a610"
+  },
+  "postCertificateReview": {
+    "observedAt": "2026-11-29T01:50:15.029Z",
+    "businessVerification": "Verified",
+    "inAppAds": "Approved",
+    "approvedPartnerProgram": "Not Submitted",
+    "policy": "Not Submitted",
+    "quality": "Not Submitted",
+    "createSubmissionAriaDisabled": true,
+    "submitReviewAriaDisabled": true,
+    "privateReceiptSha256": "f314e3c7942691a2a6bf1a88a888c51e8d4aff7af4f843dadc3383e4e63cef95"
+  },
+  "gameReviewSubmitted": false,
+  "productionPromoted": false,
+  "published": false,
+  "firebaseOrProviderServerChanged": false,
+  "scope": "Sanitized transcription of owner-authorized certificate issuance and durable Meta dashboard readback. This completes the age-rating certificate step, not game review, launch readiness or publication."
+}

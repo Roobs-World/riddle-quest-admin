@@ -1,6 +1,11 @@
 # Facebook Instant Games
 
 - [Current WEB submission packet: candidate, reviewer steps, listing, media and open requirements](facebook-web-submission.md)
+- [Issued IARC certificate and durable Meta readback](evidence/facebook-iarc-certificate-2026-11-29.json)
+- [Version 29 Android-hosted WEB background/return, desktop-to-phone restore and touch save](evidence/facebook-android-web-version-29-2026-11-29.md)
+- [Version 29 ordinary win and new-progress persistence across Quit/relaunch](evidence/facebook-web-save-version-29-2026-11-29.md)
+- [Version 29 desktop input, profile overlays, chooser cancellation and Quit](evidence/facebook-web-host-version-29-2026-11-29.md)
+- [Current submission readiness and saved reviewer instructions](evidence/facebook-web-submission-readiness-2026-11-29.md)
 
 - [Working native overlays omitted from the SDK support inventory](evidence/facebook-sdk-local-capabilities-2026-11-29.md)
 - [Version 27 Testing assignment and desktop WEB verification](evidence/facebook-testing-version-27-2026-11-29.json)

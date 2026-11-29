@@ -23,6 +23,8 @@ Both **Create submission** and **Submit Review** exposed `aria-disabled="true"`.
 
 The private product-review receipt has SHA-256 `caa75ba6c20849930c598f1f2a3b7ec365c31be4151cc74fca7db0a0f2fb224c`. Raw receipts remain outside the repository because dashboard pages may contain account or business details.
 
+The fresh connector read at **01:45 UTC** returned the exact **Instant Games Zero Permission Access** permission with `standard_access: true`, `advanced_access: false`, tier `BASIC`, `in_current_submission: true`, and empty `eligible_actions`, `requirements` and `prerequisite_permissions`. The generic privilege row separately reported `REJECTED`, `is_live: false` and `access_level: none`, with no populated rejection-reason maps. Preserve that inconsistency: permission-specific role access is present, but advanced public access is not approved. The responses supply no rejection cause, and no extra permission was requested. Existing compliance, business verification and ads approval do not override this permission state.
+
 ## Partner application and business correction
 
 The initial expanded application showed empty email, business-description, off-platform-link and Apple Team ID fields and inherited the old business address and website. The previously documented absence of an Apple Developer Team ID remains; the form's FAQ link again redirected to an overview. This initial observation does not establish whether the Apple field is mandatory for a web-only application.
@@ -65,7 +67,21 @@ The [actual-host version 29 report](facebook-web-host-version-29-2026-11-29.md) 
 
 The first load remained at Loading 100%; one normal reload recovered. The cause remains unknown. The native chooser required its explicit Close control after Escape closed only the underlying game surface. Cancellation sent nothing, and controls recovered. Normal Quit reached Gaming with zero game iframes; owned verification tabs were closed.
 
-These checks did not establish genuine hidden/resume, new progress writes, post-Quit relaunch, actual community follow/join, social delivery or complete submission acceptance. The temporary blank-tab check left the game document visibly `visible`. No SDK replacement or lifecycle simulation was used. Version 28 observations retain their separate historical scope.
+That initial session did not establish genuine hidden/resume, new progress writes, post-Quit relaunch, actual community follow/join, social delivery or complete submission acceptance. The temporary blank-tab check left the game document visibly `visible`. No SDK replacement or lifecycle simulation was used. Version 28 observations retain their separate historical scope.
+
+The later [version 29 new-save report](facebook-web-save-version-29-2026-11-29.md) and [sanitized observations](facebook-web-save-version-29-2026-11-29.json) accept a separate ordinary win and persistence journey. A fresh launch at **01:39:26.724 UTC** restored **1,610 coins** and the PEACOCK puzzle. After a correct answer and Next Level, the game displayed the OSTRICH puzzle, empty board and **1,645 coins** at **01:39:49.145 UTC**. Normal Quit reached Gaming with zero game iframes. A new exact-version launch at **01:40:36.902 UTC** restored that new puzzle and **1,645 coins**, followed by another normal Quit and owned-tab cleanup.
+
+Both launches in the desktop save journey completed without a reload. The earlier Loading 100% observation and use of one reload retain their unknown cause; no claim is made that a reload was necessary. This accepts one acknowledged new-progress/balance save, without independently tracing a server receipt or reward formula.
+
+The subsequent [Android-hosted WEB report](facebook-android-web-version-29-2026-11-29.md) and [observations](facebook-android-web-version-29-2026-11-29.json) identify exact version 29 before play and after relaunch on a Samsung SM-S901U with Android 16 and the Facebook app. The game restored desktop OSTRICH/**1,645 coins**. Entering **O**, going to Android Home and returning through Recents retained the unsubmitted letter, clue and balance. Touch input completed OSTRICH; Next Level reached BUTTON/**1,670 coins**, and normal Quit/fresh launch restored that progress. Final in-game Quit returned to Facebook's main activity.
+
+This establishes a genuine OS background/return and one desktop-to-phone restoration/save journey on that host. It does not measure `document.visibilityState`, SDK callback ordering or audio, establish every Android host, or inspect conflicting multi-device writes. Genuine desktop hidden/resume remains unverified. No native game was built or installed, and no backend changes resulted.
+
+## Saved reviewer instructions
+
+Meta Basic settings **Testing instructions for Web** were saved and reopened for readback at **01:43:18.889 UTC**. The footer displayed **Autosaved 1:42 AM Nov 29**. The private receipt has SHA-256 `8a2bf1420d67da2025e21f9178629d4c6b2e123f8f9a3a5ee859ae17c81b5d9c`.
+
+The saved instructions identify Testing **29**, bundle **30115973488010814**, and **https://fb.gg/play/1748953042991569**. Facebook Login is **No**; the reviewer needs no separate game password, Graph permissions request, paid membership or purchase code. The instructions cover Classic/Daily, normal Quit and relaunch, Profile, social-dialog cancellation and eligible ads, and clarify that the game is free to play. The existing optional geography field was untouched. No review was submitted by saving these instructions.
 
 ## Materials and remaining work
 
@@ -75,20 +91,44 @@ The saved listing read at **01:26:50.949 UTC** confirmed the tagline **“Crack 
 
 The [public-disclosure check](facebook-published-disclosures-2026-11-27.md) confirms the dedicated Facebook privacy notice and Terms were rendered on 27 November.
 
-The fresh audience dashboard at **01:20:47 UTC** showed **App Details Compliance: Complete**, with the game not aimed at children under 13, but **Age Rating Verification: Incomplete** and **No IARC Certificate Found**. United Kingdom and an IARC contact email are saved. The private audience receipt has SHA-256 `cde0ded03a32b9fb929e50308ec79a293a74d8229b8ca678e71798ec57474c11`. Owner decisions remain 13+ and retaining historical content themes with accurate rating answers; no certificate or completed questionnaire is claimed.
+The earlier audience dashboard at **01:20:47 UTC** showed **App Details Compliance: Complete**, with the game not aimed at children under 13, but **Age Rating Verification: Incomplete** and **No IARC Certificate Found**. United Kingdom and an IARC contact email were saved. Its private receipt has SHA-256 `cde0ded03a32b9fb929e50308ec79a293a74d8229b8ca678e71798ec57474c11`. This historical rating status was superseded by the owner-authorized certificate issuance recorded below.
 
 The [rating preparation notes](facebook-rating-content-notes-2026-11-29.md) now include authorized read-only inventory and semantic review of **1,731 live clue/answer records across 16 locales** at **01:23:45 UTC**. The review found factual written war/injury, alcohol and bingo-style Tombola references, among other ordinary content. It separates these from depicted violence, playable gambling, sexual content and frightening pictures/sounds. This bounded agent review does not cover future generated content or replace the questionnaire, applicable media review or issued certificate. No database or backend change resulted.
 
-## IARC questionnaire review preview
+## IARC corrected review preview
 
-The questionnaire was filled from the audited corpus and advanced using **Next** to the **Rating Certificate** review screen at **01:35:39.229 UTC**. The private preview receipt has SHA-256 `53a40d75742c8fe2096012014809815126429efe0427c8847153b1c3214583d5`. Its Terms of Use/age-of-majority checkbox is **false**, **Finished** was never clicked, and the receipt contains no certificate links. No final certificate or certificate ID has been verified.
+The initial **01:35:39.229 UTC** Rating Certificate preview used a literal positive answer for other games using/rewarding currency and displayed Australia Restricted/Simulated Gambling. That interpretation and preview are **superseded**, not the current result. Their private receipt remains SHA-256 `53a40d75742c8fe2096012014809815126429efe0427c8847153b1c3214583d5`; Terms was unchecked and no certificate was finalized.
 
-The literal positive interpretation of other games that use and reward in-game currency, reflecting earned game coins and coin-funded retries, produced preview **ACB Restricted** with **Simulated Gambling**, and **IGRS 18+** with **Gambling**. That question's application to this puzzle economy needs clarification. The Italian Tombola clue is a separate written gambling-theme reference; the review found no playable Tombola/bingo or casino simulation. Do not infer that the preview proves a gambling game exists.
+The [official Australian Classification Board FAQ, page 2](https://www.classification.gov.au/sites/default/files/documents/game-guidelines-for-gambling-like-content-faq.pdf) defines simulated gambling using an interactive gambling-like service, a stake, a randomized outcome and possible loss of the stake. Applying those combined criteria to ordinary skill-puzzle retries resolves the overbroad currency interpretation. At **01:47:23.891 UTC**, the draft's other-games/currency checkbox was corrected to **false**; **gambling themes true / not prominent** remained for Italian Tombola trivia, and playable bingo/casino remained **false**. Corrected-response receipt SHA-256: `70c8279dd05958c301e97a8ef3fd4474c13b67e0abe72d83f1615286b41cad7d`.
 
-The violence answers identified written references to realistic historical human warfare, but the generated summary also says **“Reactions to violence are depicted realistically.”** The actual content has no depicted attacks or victim reactions. This mismatch needs question-specific clarification rather than an invented depiction or arbitrary answer changes to reduce a rating. The preview's categories are not recorded here as issued or published classifications.
+At **01:46:55.483 UTC**, the actual IARC form help (`/Demo/Help/454`, **Reactions → Realistic**) explicitly included **descriptions of violence in a real-world setting**. Historical text therefore supports **Realistic + Referred to**. The automatically generated summary's wording about realistic reactions is interpreted under that definition, not as a claim of visible attacks or victim reactions. The earlier N/A concern is resolved. Private help receipt SHA-256: `c60acdb9032463a721805e07977e9794f78d599bea210bd4ab65600f7b9a8ad6`.
 
-The [submission packet](../facebook-web-submission.md#iarc-review-preview-and-prepared-clarification) contains an unsent clarification describing both the earned-coin/retry mechanic and the references-only historical/Tombola content. No clarification message, Terms acceptance or final certification was submitted.
+The corrected review preview at **01:47:35.844 UTC** has private receipt SHA-256 `a00f0301244ffd6438494ab3b51f00a6e1d97e4c42ba5b2d9feeba6b7c71a610` and displays:
 
-Open work includes recovery of a usable Meta authentication route, completion/readback of the business correction and partner application, reconciliation of disabled review controls and Zero Permissions/public-access requirements, clarification of the IARC preview interpretations before certification, support/privacy/safety operator assignment, approved retention operations, and applicable WEB acceptance on the final candidate. Commerce is disabled, tournaments were removed, and optional bot/cross-play/stored-content features retain their separate prerequisites. Missing optional APIs are not invented to complete an inventory.
+| Rating system | Provisional preview category | Displayed descriptors |
+| --- | --- | --- |
+| ACB / Australia | Parental guidance | Mild Gambling Themes; Online Interactivity and Chat |
+| ClassInd / Brazil | All ages | None displayed |
+| DGSC / Taiwan | Parental Guidance 15 | Violence; Tobacco and Alcohol; Card or Casual Games |
+| ESRB / United States and Canada | Everyone 10+ | Violent References; Alcohol Reference |
+| Gmedia / Saudi Arabia | 16 | None displayed |
+| GRAC / South Korea | For ages 15 and above | Drug, Alcohol and Tobacco Reference |
+| IGRS / Indonesia | 18+ | Gambling |
+| PEGI / Europe | PEGI 3 | None displayed |
+| USK / Germany | 6+ | Abstract Violence |
+| RARS / Russian Federation | 12+ | Violence; Gambling |
+| Generic / Other Regions | 3+ | None displayed |
+
+The preview also displayed **Users Interact**. At that preview step, Terms/age-of-majority acceptance was **false**, Finished had not been clicked and no certificate links were present. Those preview-only observations retain their timestamp; authorized issuance followed. The [rating notes](facebook-rating-content-notes-2026-11-29.md) retain the mechanic, content and interpretation evidence.
+
+## Issued certificate and post-certificate review gates
+
+The owner explicitly confirmed age of majority, accepted the IARC Terms and authorized issuance. The checkbox was then checked and **Finished** selected. Meta returned **Age Rating Verification: Complete** and certificate ID **`11f7bd19-cdac-8b0b-8e10-3fcdc4fca437`** at **01:49:31.554 UTC**. Fresh navigation at **01:49:44.862 UTC** confirmed the same ID and Complete status. The [sanitized certificate record](facebook-iarc-certificate-2026-11-29.json) retains both hashes: `f91699fb852b95db2f60085b62cb65b37af13ad808dcf5c4446112b51e0b5d26` for attachment and `0496c61b65c8e4b94334a3dd988e75551bb40ae73830f25a278522645234e16f` for durable readback.
+
+Meta's final table displayed ESRB **Everyone 10+ / Violent References, Alcohol Reference**; DGSC **Parental Guidance 15**; ACB **Parental guidance / Mild Gambling Themes, Online Interactivity and Chat**; Generic **3+**; USK **6+ / Abstract Violence**; ClassInd **All ages**; and PEGI **3**. Every displayed row included **Users Interact**. Saudi Arabia, South Korea, Indonesia and Russia were observed only in the earlier preview and were not rendered in this final Meta table; no final Meta classification for those rows is inferred.
+
+The product-review dashboard at **01:50:15.029 UTC**, after certificate attachment, still showed Approved Partner Program, Policy and Quality **Not Submitted**, with **Create submission** and **Submit Review** both `aria-disabled="true"`. Business remained Verified and Ads Approved. The private receipt has SHA-256 `f314e3c7942691a2a6bf1a88a888c51e8d4aff7af4f843dadc3383e4e63cef95`. A fresh connector check retained the `can_submit: false` previous-review explanation versus `UNSUBMITTED`/`is_pending: false` contradiction. Certificate completion did not resolve or identify the cause of these review gates.
+
+The age-rating certificate step is complete. No Meta game-review submission, Production promotion or publication occurred. Open work includes recovery of a usable Meta authentication route, completion/readback of business details and the partner application, reconciliation of review controls and public-access requirements, support/privacy/safety operator assignment, approved retention operations and remaining applicable WEB acceptance. Commerce is disabled, tournaments were removed, and optional bot/cross-play/stored-content features retain their separate prerequisites.
 
 The owner-authorized test-upload scope does not authorize Production promotion, review submission or publication. This record remains open for later exact-candidate and dashboard evidence.
