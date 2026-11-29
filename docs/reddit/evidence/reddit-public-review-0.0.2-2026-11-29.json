@@ -64,5 +64,41 @@
     "browserHarnessRun": false,
     "paymentsEnabled": false,
     "notificationsEnabled": false
-  }
+  },
+  "followUpChecks": [
+    {
+      "observedAt": "2026-11-29T16:09:53.216Z",
+      "version": "0.0.2",
+      "versionId": "3108c423-3fa8-4879-b991-90bfd10bd4d6",
+      "expectedVersionIdMatches": true,
+      "buildStatus": "READY",
+      "actualVisibility": "PRIVATE",
+      "installation": {
+        "id": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+        "active": true,
+        "exactVersion": true,
+        "subreddit": "riddle_quest_dev"
+      },
+      "fetchDomains": [
+        {
+          "domain": "roobsworld.com",
+          "status": "PENDING",
+          "updatedAt": "2026-11-29T04:06:29.806Z"
+        },
+        {
+          "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+          "status": "DENIED",
+          "updatedAt": "2026-08-21T19:53:24.204Z"
+        }
+      ],
+      "review": {
+        "method": "refreshed-authenticated-owner-review-status-page",
+        "status": "In Review",
+        "requestedVisibility": "Public",
+        "message": "Your submission is waiting for the app review team.",
+        "reviewerFeedbackVisible": false
+      },
+      "mutationPerformed": false
+    }
+  ]
 }

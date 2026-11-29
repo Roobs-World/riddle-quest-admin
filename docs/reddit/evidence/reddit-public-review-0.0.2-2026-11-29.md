@@ -80,3 +80,21 @@ host observation and verification records remain under
 This record supersedes the current-state summary in the earlier
 [14:23 live-readiness check](reddit-live-readiness-2026-11-29.md), whose timestamped
 observations remain valid history.
+
+## Follow-up at 16:09 UTC
+
+The authenticated provider readback at **16:09:53.216 UTC** confirmed the same
+version ID, READY build, PRIVATE visibility and active exact-version installation
+in `r/riddle_quest_dev`. The `roobsworld.com` request remained PENDING with its
+original update timestamp. Refreshing the owner Review Status page still showed
+**In Review**, requested **Public**, and one installation. No reviewer feedback
+or additional owner publishing action was shown. No upload, installation or
+publication mutation was performed in this check.
+
+The official [launch guide](https://developers.reddit.com/docs/versioned_docs/version-0.15/guides/launch/launch-guide)
+states that approval of a public submission makes it appear in the Apps
+Directory. Do not resubmit `0.0.2` or upload another version just to poll review.
+On approval, verify the exact version's actual visibility and configured fetch
+permission, then complete signed-in gameplay and remaining hosted acceptance
+before upgrading the intended public community. The existing private runtime
+proof alone does not establish those journeys.
