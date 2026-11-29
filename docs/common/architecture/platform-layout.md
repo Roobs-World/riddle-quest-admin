@@ -6,7 +6,7 @@ Use `main` for every platform, shared source folder, release, Jest upload and mo
 
 | Target | Canonical source | Boundary |
 | --- | --- | --- |
-| Android / Google Play | `platforms/native/android` | Bare React Native app, native views, device bridges and Android-only server integration |
+| Android / Google Play | `platforms/native/android` | Native React Native app with Expo modules/CLI, native views, device bridges and Android-only server integration |
 | Jest | `platforms/web/jest` | English-only HTML5 entry, Jest SDK adapter, identity/commerce integration and release scripts |
 | Facebook | `platforms/web/facebook` | FBInstant entry, SDK adapter, Facebook-only ads, provider authority and release scripts |
 | Reddit | `platforms/web/reddit` | Browser adapter, Devvit package and trusted same-origin gateway; Firebase integration in `server` |
