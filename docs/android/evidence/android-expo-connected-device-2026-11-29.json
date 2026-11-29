@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-29",
+  "branch": "android-expo",
+  "head": "43611be3a6d4bd2e83ded7bb92ff8e383defdad9",
+  "device": {
+    "model": "Samsung Galaxy S22 (SM-S901U)",
+    "android": "16",
+    "api": 36
+  },
+  "artifact": {
+    "package": "com.roobsworld.riddlequest",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "verificationSha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+    "debugSha256": "099141164c49b7cb9d29eb96929559926d3a663b87a7c2d098dfa0780cfc7790",
+    "signerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "installedSha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+    "installedHashVerified": true
+  },
+  "checks": [
+    {
+      "name": "Target compatibility",
+      "status": "passed",
+      "observed": "Installed and candidate package/version match; certificate SHA-256 matches. Prior APK retained privately."
+    },
+    {
+      "name": "Non-clearing deployment",
+      "status": "passed",
+      "observed": "adb install -r returned Success; no uninstall, downgrade or data clearing."
+    },
+    {
+      "name": "Existing save preservation",
+      "status": "passed",
+      "observed": "Before and after update: 300 coins, same ROME clue, empty unsubmitted answer."
+    },
+    {
+      "name": "Standalone startup",
+      "status": "passed",
+      "observed": "Embedded bundle launched without Metro; offline game rendered."
+    },
+    {
+      "name": "Hosted account startup",
+      "status": "failed",
+      "observed": "Before and after update: The account could not be confirmed. Try again. No retry or backend change performed."
+    },
+    {
+      "name": "Keyboard/backspace, solve/reward",
+      "status": "blocked",
+      "observed": "Guarded R and O inputs sent; resulting slot state not yet verified before target backgrounded. No solve or reward claim."
+    },
+    {
+      "name": "Menu/progress/Daily and reduced-motion",
+      "status": "unverified",
+      "observed": "Pending exclusive device access. Offline help and sound controls are absent from source; do not imply tested."
+    },
+    {
+      "name": "Home/resume and cold-launch persistence",
+      "status": "unverified",
+      "observed": "Pending exclusive device access."
+    },
+    {
+      "name": "Expo development-client entry",
+      "status": "unverified",
+      "observed": "Debug APK not installed; no adb reverse mapping created."
+    }
+  ],
+  "interruption": {
+    "guardedStopUtc": "2026-11-29T07:53:00Z",
+    "observed": "Foreground guard prevented next action because another app was foreground. Target paused at07:51:58.831 with userLeaving=true and pauseBackTasks, then stopped at07:51:59.353. Initiator is unknown. This test sent no Home/Back/force-stop action and no input outside target.",
+    "processAudit": "At07:55:08 target process still running; latest exit07:50:25.635 is PACKAGE UPDATED from the authorized update. No target crash-buffer marker since07:49 and no new LOW_MEMORY exit.",
+    "lastObservedOwnInput": "Guarded key-O followed by target dump at07:51:21.155; no further input sent.",
+    "foregroundTransitionUtc": "2026-11-29T07:51:58.842Z"
+  },
+  "currentInstallation": "Standalone verification APK exact hash verified by reading installed base APK; save retained. Debug APK was not installed.",
+  "finalizedAtUtc": "2026-11-29T07:58:39.038184+00:00",
+  "status": "partial",
+  "cleanup": {
+    "ownedRawDeviceCapturesRemoved": true,
+    "metroStopped": true,
+    "debugInstalled": false,
+    "reverseMappingCreated": false,
+    "priorApkRetainedPrivately": true
+  },
+  "limitations": [
+    "Connected-device acceptance incomplete after unknown foreground switch.",
+    "Hosted account confirmation still fails; offline save/startup checks passed.",
+    "Expo development-client device entry, keyboard/backspace, win/reward, menu/progress/Daily navigation, reduced-motion restoration, Home/resume and force-stop/cold-launch persistence remain unverified."
+  ],
+  "metro": "Parent stopped its dedicated Metro. This device task created no reverse mapping and never installed the debug APK.",
+  "hostedDiagnosticReview": {
+    "queryWindowUtc": [
+      "2026-11-29T07:49:00Z",
+      "2026-11-29T07:53:30Z"
+    ],
+    "logEntriesRead": 31,
+    "recognizedAttestationRejections": {
+      "nonce-mismatch": 7
+    },
+    "correlation": "Time window only; not attributed to this device.",
+    "sourceFinding": "The request-local issued nonce is forwarded unchanged through the classic Integrity API and exchange. No deterministic client mismatch or shared-nonce race was established.",
+    "limits": "nonce-mismatch also covers a missing decoded nonce and precedes Play-recognition/device-integrity checks. These logs do not prove a Play installation prerequisite failure.",
+    "changesMade": false
+  }
+}
