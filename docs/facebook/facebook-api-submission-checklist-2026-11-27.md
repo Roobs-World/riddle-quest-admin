@@ -1,5 +1,7 @@
 # Facebook API submission checklist — 27 November 2026
 
+**Submission target: Facebook Instant Games on the web (`WEB`).** The owner confirmed this target on 29 November. Acceptance for this submission uses the game inside a supported desktop Facebook browser host. Android/phone observations below are historical diagnostics, not required phone or native-app acceptance for this web submission. Keep the complete SDK inventory, but claim availability only for methods actually supported and eligible on the web host; unavailable methods must retain their safe fallback. An Android-only failure does not by itself block web acceptance or establish a web failure.
+
 **Updated 28 November 2026: version 25 is in Testing with bounded startup recovery. Its exact assignment and all 421 runtime files are verified. The [version 25 Chrome check](evidence/facebook-chrome-startup-version-25-2026-11-28.md) required full host reload after initial startup and in-game Retry failures; full submission completeness remains unproven.** This checklist accounts for all 79 public SDK entry points in the [current primary-source inventory](facebook-api-research-2026-11-27.md): 51 W, 10 C, 6 G and 12 X entries. These are source coverage classifications, not completed acceptance. The uploaded source is `2c909960365a658bb596dcb1ba3a3ad857a0e4cb` on the owner-requested `facebook` branch. All version 24 and earlier observations retain their original candidate scopes and do not certify version 25. The original loading cause and earlier Android post-Terms persistence stall remain unresolved.
 
 The owner’s 28 November multiplayer revision removes tournament surfaces and the redundant native-social disclosure. The current source excludes 12 entry points from that product scope: 51 W, 10 C, 6 G and 12 X; the preceding version-23 counts remain historical. X means deliberately excluded by the owner’s revised product scope, not accepted or implemented in the current game. Tournament/session-score adapters retained in source are not composed into the Facebook client.
@@ -7,6 +9,10 @@ The owner’s 28 November multiplayer revision removes tournament surfaces and t
 The scope remains every possible applicable API integration. Within the retained product scope, an absent adapter, missing configuration, missing product surface or missing partner approval is an open item, not a completed integration. Alternative APIs are tracked individually even when one real workflow deliberately selects only one of them. Removed or deprecated unavailable APIs are distinguished at the end.
 
 ## Authoritative evidence and status
+
+- The [29 November web social correction](evidence/facebook-web-social-admission-2026-11-29.md) propagates panel cancellation through analytics and native admission, preserves admitted reconciliation, and requires a separate player click for direct context invitation delivery. Local verification passed 76 unit cases, the focused cancellation browser journey and the full integrated web regression. This source is awaiting its separate Testing upload record; it does not certify an already-hosted version.
+
+- The [fresh inventory and reachability audit](evidence/facebook-api-reachability-audit-2026-11-28.md) found no omitted entry point in the 79-row inventory or its 29 returned-object operations. The 61 W/C method names are present in the immutable version 25 ZIP, and independent source reviews traced retained callers. It identified overstated POST context coverage and a missing caller-cancellation path before native social admission. Optional overlay methods, external prerequisites and native acceptance remain explicitly incomplete.
 
 - The [13:05–13:10 UTC Firefox follow-up](evidence/facebook-remaining-api-contracts-2026-11-28.md#firefox-access-and-off-platform-identity-follow-up--28-november) confirmed dashboard access and Cross-Play **Not Linked**. The Riddle name search returned only the current app within its unconfirmed filter scope; inspected Android configuration supplied no explicit off-platform Meta app mapping. The irreversible-association warning was cancelled before Continue or target selection. Firefox rejected the game route as unsupported and loaded no game iframe, so this supplies no gameplay acceptance. Owned tabs were closed and the original tab preserved; no configuration or association changed.
 
@@ -286,7 +292,7 @@ Retained W/C/G rows inherit A0 and the final artifact/review gates below. X rows
 | # | SDK entry point | Current source inclusion / evidence | Additional prerequisite | Reviewer journey |
 | --- | --- | --- | --- | --- |
 | 50 | `FBInstant.context.getID` | W · Contexts, native social and race entry | A0; strict server-bound context identifier | J06 |
-| 51 | `FBInstant.context.getType` | W · Contexts; includes POST | A0; supported context type and synchronized owner | J06 |
+| 51 | `FBInstant.context.getType` | W · Reads native context type; race context admission supports THREAD/GROUP only. POST is declared in the SDK type but has no admitted game workflow | A0; supported context type and synchronized owner | J06 |
 | 52 | `FBInstant.context.chooseAsync` | W/H12/H15/H18/H24 · Exact v24 Chrome Activity → Play with friends opened the native chooser; cancellation restored both friend/opponent controls without selection or sending. Earlier Android outcomes remain historical | A0; native social policy and dialog guard | J06 |
 | 53 | `FBInstant.context.switchAsync` | W · Native social: solo or actual current Room | A0; valid destination; authoritative reconciliation | J06 |
 | 54 | `FBInstant.context.createAsync` | X · Redundant no-argument picker removed; Play with friends uses context.chooseAsync | Owner’s 28 November product-scope revision | Removed from current acceptance scope |
@@ -425,6 +431,8 @@ The inspected version 15 Android session did not advertise `performHapticFeedbac
 On a supported device open Settings → **Vibration**. Verify it starts Off for a fresh account and persists independently per account. Turn it On, complete a correct Classic/Daily result and observe one native feedback request for that result. Reopening a result must not vibrate again. An incorrect result, hidden/paused host, reduced-motion preference, retired account or disabled vibration must suppress feedback. An unsupported/rejecting native method must not block rewards or gameplay; `CLIENT_UNSUPPORTED_OPERATION` retires the action.
 
 ### J06 — Facebook social lobby, contexts, matchmaking and Rooms
+
+The SDK can report POST, THREAD, GROUP or SOLO. Current race context admission accepts THREAD/GROUP; declaring POST in the SDK union does not integrate POST contexts. POST participation remains an unsupported workflow under the preserved provider contract and is not claimed by row 51.
 
 The [exact version 24 Chrome check](evidence/facebook-chrome-multiplayer-version-24-2026-11-28.json) verifies the regular Play/Activity controls, absent disclosure/tournament surfaces, native Play with friends chooser cancellation and restored controls without a phone. Room/solo actions were absent in that solo context; actual context participation, matchmaking and Room joins remain unverified. The earlier discovery counts and tournament lists below belong only to their named historical candidates.
 

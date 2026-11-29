@@ -128,11 +128,11 @@ function LiveRaceIntro({locale, coins, challengeId, initialCategories = EMPTY_RA
   /** Only committed provider replacements retire a pending native choice. */
   const choiceProvider = useRef(matchmaking?.live);
   useLayoutEffect(() => {choiceProvider.current = matchmaking?.live;}, [matchmaking?.live]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     /** StrictMode replay owns its own callback lifetime. */
     const lifetime = new AbortController(); choiceLifetime.current = lifetime;
     return () => lifetime.abort();
-  }, []);
+  }, [matchmaking?.live, matchmaking?.live?.chooseChallenge]);
   /** Modal focus boundary. */
   const dialogRef = useRef<HTMLElement | null>(null);
   /** Shared focus adapter's unused confirmation boundary. */
@@ -191,12 +191,12 @@ function LiveRaceIntro({locale, coins, challengeId, initialCategories = EMPTY_RA
     choosing.current = true; setChoosingFriends(true); setChooseFailed(false);
     try {
       /** Returned transport preserves the native audience independently of public matching. */
-      const result = await choose();
+      const result = await choose(signal);
       if (signal.aborted || choiceProvider.current !== provider) return;
       if (result.status === "success") onStart({categoryId, locale, createChallenge: true, transport: result.value});
       else if (result.status !== "cancelled") setChooseFailed(true);
     } catch {if (!signal.aborted && choiceProvider.current === provider) setChooseFailed(true);}
-    finally {choosing.current = false; if (!signal.aborted) setChoosingFriends(false);}
+    finally {choosing.current = false; if (choiceLifetime.current && !choiceLifetime.current.signal.aborted) setChoosingFriends(false);}
   };
   return <section ref={dialogRef} className="race-screen race-screen-intro" role="dialog" aria-modal="true" aria-labelledby="race-title"
     tabIndex={-1} data-analytics-screen="multiplayer_live_intro">

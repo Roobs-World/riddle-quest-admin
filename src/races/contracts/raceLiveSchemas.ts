@@ -132,13 +132,15 @@ export type LiveRaceCapability = {
     /** Queue status. */
     queued: true;
   }>;
-  /** Opens the target's native friend invitation for an existing private lobby. */
+  /** Direct delivery requires a separate player action; omitted mode retains native-dialog behavior. */
+  shareChallengeMode?: "dialog" | "direct";
+  /** Opens the target's invitation dialog or explicitly delivers an existing private lobby invitation. */
   shareChallenge?(input: {
     /** Opaque existing server lobby. */
     challengeId: string;
   }): Promise<"success" | "cancelled" | "error">;
-  /** Chooses a native private audience and returns the transport bound to that selection. */
-  chooseChallenge?(): Promise<
+  /** Chooses a native private audience; cancellation retires selection, not the successfully returned transport. */
+  chooseChallenge?(signal?: AbortSignal): Promise<
     /** A successful selection owns its private join and native invitation delivery. */
     {
       /** Confirms that native selection produced a bound private transport. */

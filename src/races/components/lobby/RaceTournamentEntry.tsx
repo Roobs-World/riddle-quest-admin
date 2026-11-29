@@ -53,6 +53,8 @@ function RaceTournamentDestination(props: RaceTournamentEntryProps) {
   const revision = useRef(0);
   /** A synchronous lock contains repeated clicks before disabled controls commit. */
   const choosing = useRef(false);
+  /** A retired surface cannot admit native UI after asynchronous preparation. */
+  const choiceAttempt = useRef<AbortController | null>(null);
   /** Visible native chooser state persists across tab changes. */
   const [busy, setBusy] = useState(false);
   /** Accepted native context changes invalidate previously rendered standings. */
@@ -66,16 +68,18 @@ function RaceTournamentDestination(props: RaceTournamentEntryProps) {
   useLayoutEffect(() => {
     // Automatic fallback retires old-tab feedback only when that selection commits.
     revision.current++;
+    choiceAttempt.current?.abort();
   }, [destination]);
   /** Component lifetime prevents a retired account from accepting dialog feedback. */
   const active = useRef(true);
-  useLayoutEffect(() => {active.current = true; return () => {active.current = false;};}, []);
+  useLayoutEffect(() => {active.current = true; return () => {active.current = false; choiceAttempt.current?.abort();};}, []);
   /** Only committed provider operations may acknowledge a pending native selection. */
   const choiceOwner = useRef({native: props.nativeSocial, chooseContext: props.nativeSocial?.chooseContext, matchPlayer: props.nativeSocial?.matchPlayer,
     board: props.contextBoard, list: props.contextBoard?.list, notify: props.contextBoard?.onContextChange});
   useLayoutEffect(() => {
     choiceOwner.current = {native: props.nativeSocial, chooseContext: props.nativeSocial?.chooseContext, matchPlayer: props.nativeSocial?.matchPlayer,
       board: props.contextBoard, list: props.contextBoard?.list, notify: props.contextBoard?.onContextChange};
+    return () => choiceAttempt.current?.abort();
   }, [props.nativeSocial, props.nativeSocial?.chooseContext, props.nativeSocial?.matchPlayer,
     props.contextBoard, props.contextBoard?.list, props.contextBoard?.onContextChange]);
   /** Submit opaque tickets independently; optional board failures cannot suppress live completion. */
@@ -99,29 +103,38 @@ function RaceTournamentDestination(props: RaceTournamentEntryProps) {
     if (!active.current || choosing.current || !native || !method || owner.native !== native || owner[operation] !== method ||
       owner.board !== props.contextBoard || owner.list !== props.contextBoard?.list || owner.notify !== props.contextBoard?.onContextChange) return;
     choosing.current = true; setBusy(true); setContextError(false);
+    const attempt = new AbortController();
+    choiceAttempt.current = attempt;
     /** Only the initiating tab lifetime may display a chooser failure. */
     const started = revision.current;
     try {
       /** Context membership is synchronized before this success reaches presentation. */
       const result = operation === "matchPlayer"
-        ? await method.call(native, `race10_v1_${props.locale}`)
-        : await method.call(native);
-      if (!active.current || choiceOwner.current !== owner) return;
+        ? await native.matchPlayer!.call(native, `race10_v1_${props.locale}`, attempt.signal)
+        : await native.chooseContext.call(native, attempt.signal);
+      if (!active.current || attempt.signal.aborted || choiceOwner.current !== owner) return;
       if (result.status === "success") {
         setContextError(false);
         // Notifying providers already invalidated and reconciled this selection before acknowledging success.
         if (!props.contextBoard?.onContextChange) setContextRevision(value => value + 1);
       }
       else if (result.status !== "cancelled" && started === revision.current) setContextError(true);
-    } catch {if (active.current && choiceOwner.current === owner && started === revision.current) setContextError(true);}
-    finally {choosing.current = false; if (active.current) setBusy(false);}
+    } catch {if (active.current && !attempt.signal.aborted && choiceOwner.current === owner && started === revision.current) setContextError(true);}
+    finally {
+      if (choiceAttempt.current === attempt) choiceAttempt.current = null;
+      choosing.current = false;
+      if (active.current) setBusy(false);
+    }
   };
   if (!props.tournaments && !props.contextBoard && !props.nativeSocial && !props.matchmaking?.live?.history && !props.socialActions) return <RaceTo10Game {...props} />;
   const showNativeActions = props.nativeSocial && (props.nativeSocial.matchPlayer || destination !== "play" || !props.matchmaking?.live?.chooseChallenge);
   /** Navigation and optional chooser are restricted to the race lobby and social boards. */
   const navigation = <>
     <RaceTournamentNavigation destination={destination} destinations={destinations} focusSelection={keyboardSelection.current}
-      onSelect={(next, keyboard = false) => {revision.current++; setContextError(false); keyboardSelection.current = keyboard; setDestination(next);}} />
+      onSelect={(next, keyboard = false) => {
+        if (next !== destination) {choiceAttempt.current?.abort(); revision.current++;}
+        setContextError(false); keyboardSelection.current = keyboard; setDestination(next);
+      }} />
     {props.introNavigation}
     {(showNativeActions || props.socialActions) &&
       <div className="race-hub-social-actions">

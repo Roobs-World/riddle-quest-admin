@@ -1,6 +1,6 @@
 import {expect} from "@jest/globals";
 import type {Page} from "@playwright/test";
-import {LiveRaceViewSchema, type JoinLiveRace} from "../../../../../src/races/contracts/index";
+import {LiveRaceViewSchema, RetireLiveRaceJoinSchema, type JoinLiveRace} from "../../../../../src/races/contracts/index";
 
 /** Exercises chosen-context private play through the built Facebook entry, SDK and authenticated transport. */
 export async function verifyContextChallenges(page: Page): Promise<void> {
@@ -22,6 +22,12 @@ export async function verifyContextChallenges(page: Page): Promise<void> {
     /** Closing this fixture owns an explicit private-seat cancellation. */
     const leaving = route.request().postDataJSON().data.action === "leave";
     return route.fulfill({status: 200, contentType: "application/json", body: JSON.stringify({data: {...snapshot(), ...(leaving ? {phase: "cancelled"} : {})}})});
+  });
+  // This journey overrides join, so its matching retirement must validate this journey's request.
+  await page.route("**/retireLiveRaceJoin", route => {
+    const input = RetireLiveRaceJoinSchema.parse(route.request().postDataJSON().data);
+    expect(input).toEqual({requestId: joins.at(-1)?.requestId, expectedOwnerId: "guest-player"});
+    return route.fulfill({status: 200, contentType: "application/json", body: JSON.stringify({data: {status: "retired"}})});
   });
   /** The chooser lives alongside the selected category, rather than silently starting global play. */
   const choose = page.locator(".live-race-context-challenge");

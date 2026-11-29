@@ -9,6 +9,7 @@ type NativeInviteOwner = {
   /** Immutable server invitation selected for this visit. */ challengeId: string;
   /** Authenticated multiplayer provider identity. */ transport?: LiveRaceCapability;
   /** Exact native dialog callback selected from the current target. */ shareChallenge?: LiveRaceCapability["shareChallenge"];
+  /** Direct delivery can never inherit automatic dialog admission. */ directDelivery: boolean;
 };
 
 /** Opens only the active platform's native invitation dialog for a reserved live lobby. */
@@ -22,9 +23,10 @@ export function LiveRaceInviteShare({challengeId, transport, autoOpen = false, s
   const sharing = useReferralSharing();
   /** The target multiplayer adapter can invite friends without referral rewards. */
   const shareChallenge = transport?.shareChallenge ?? sharing?.shareLiveRace;
+  const directDelivery = Boolean(transport?.shareChallenge && transport.shareChallengeMode === "direct");
   /** Each rendered lobby/provider visit has its own stable feedback identity. */
-  const selectedOwner = useMemo<NativeInviteOwner>(() => ({challengeId, transport, shareChallenge}),
-    [challengeId, transport, shareChallenge]);
+  const selectedOwner = useMemo<NativeInviteOwner>(() => ({challengeId, transport, shareChallenge, directDelivery}),
+    [challengeId, transport, shareChallenge, directDelivery]);
   /** Native actions and pending feedback follow only the lobby that actually committed. */
   const owner = useRef(selectedOwner);
   useLayoutEffect(() => {owner.current = selectedOwner;}, [selectedOwner]);
@@ -45,10 +47,10 @@ export function LiveRaceInviteShare({challengeId, transport, autoOpen = false, s
     return () => {mounted.current = false;};
   }, []);
   /** Sends the invite without treating a dialog success as recipient acceptance. */
-  const send = useCallback(async () => {
+  const send = useCallback(async (automatic = false) => {
     /** Both automatic and explicit sends retain the exact committed lobby and provider. */
     const selected = owner.current;
-    if (lock.current || !selected.shareChallenge || !mounted.current) return;
+    if (lock.current || !selected.shareChallenge || !mounted.current || (automatic && selected.directDelivery)) return;
     lock.current = true;
     setBusy(true);
     setFailedOwner(null);
@@ -68,13 +70,13 @@ export function LiveRaceInviteShare({challengeId, transport, autoOpen = false, s
     }
   }, []);
   useEffect(() => {
-    if (!autoOpen || (showInviteButton && !sharing?.autoOpenLiveRaceInvite) || !shareChallenge || openedAutomatically.current) return;
+    if (directDelivery || !autoOpen || (showInviteButton && !sharing?.autoOpenLiveRaceInvite) || !shareChallenge || openedAutomatically.current) return;
     openedAutomatically.current = true;
-    void send();
-  }, [autoOpen, showInviteButton, sharing?.autoOpenLiveRaceInvite, shareChallenge, send]);
+    void send(true);
+  }, [directDelivery, autoOpen, showInviteButton, sharing?.autoOpenLiveRaceInvite, shareChallenge, send]);
   return shareChallenge ? <div className="live-race-invite-share">
-    {(showInviteButton || !autoOpen || failedOwner === selectedOwner || dismissedOwner === selectedOwner) && <button className="race-secondary" disabled={busy} aria-busy={busy}
-      onClick={() => void send()}>{tr(showInviteButton ? "RaceTo10.CHALLENGE_FRIEND" : "RaceTo10.RETRY")}</button>}
+    {(directDelivery || showInviteButton || !autoOpen || failedOwner === selectedOwner || dismissedOwner === selectedOwner) && <button className="race-secondary" disabled={busy} aria-busy={busy}
+      onClick={() => void send()}>{tr(directDelivery || showInviteButton ? "RaceTo10.CHALLENGE_FRIEND" : "RaceTo10.RETRY")}</button>}
     {failedOwner === selectedOwner && <p role="alert">{tr("RaceTo10.ERROR_GENERIC")}</p>}
     {transport?.sendChallenge && <LiveRaceDirectInvite challengeId={challengeId} transport={transport} />}
   </div> : null;

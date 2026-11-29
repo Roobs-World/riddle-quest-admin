@@ -285,13 +285,14 @@ export class FacebookPlatformBootstrap implements PlatformBootstrap {
               return facebookContextResult(sdk);
             },
             /** Provides choose context behavior. */
-            async chooseContext() {
+            async chooseContext(signal?: AbortSignal) {
+              if (signal?.aborted) return {status: "cancelled" as const};
               if (!supportedApis.has("context.chooseAsync") || typeof sdk.context?.chooseAsync !== "function") {
                 return {status: "unavailable" as const, message: "facebook-context-chooser-unavailable"};
               }
               return runFacebookSdkDialog(sdk, async () => {
                 try {
-                  if (!isActive()) return {status: "cancelled"};
+                  if (!isActive() || signal?.aborted) return {status: "cancelled"};
                   await sdk.context!.chooseAsync({minSize: 2, maxSize: 50});
                   if (!isActive()) return {status: "cancelled"};
                   return facebookContextResult(sdk);
@@ -302,7 +303,8 @@ export class FacebookPlatformBootstrap implements PlatformBootstrap {
             },
             ...(supportedApis.has("matchPlayerAsync") && typeof sdk.matchPlayerAsync === "function" ? {
               /** Provides match player behavior. */
-              async matchPlayer(tag?: string) {
+              async matchPlayer(tag?: string, signal?: AbortSignal) {
+                if (signal?.aborted) return {status: "cancelled" as const};
                 if (tag !== undefined && !/^[A-Za-z0-9_]{1,100}$/u.test(tag)) {
                   return {status: "terminal-failure" as const, message: "facebook-match-tag-invalid"};
                 }
@@ -310,18 +312,22 @@ export class FacebookPlatformBootstrap implements PlatformBootstrap {
                   return {status: "unavailable" as const, message: "facebook-matchmaking-unavailable"};
                 }
                 return runFacebookSdkDialog(sdk, async () => {
+                  let admitted = false;
                   try {
-                    if (!isActive()) return {status: "cancelled"};
+                    if (!isActive() || signal?.aborted) return {status: "cancelled"};
                     if (supportedApis.has("checkCanPlayerMatchAsync") &&
-                        typeof sdk.checkCanPlayerMatchAsync === "function" &&
-                        await sdk.checkCanPlayerMatchAsync() !== true) {
-                      return {status: "unavailable", message: "facebook-matchmaking-unavailable"};
+                        typeof sdk.checkCanPlayerMatchAsync === "function") {
+                      const eligible = await sdk.checkCanPlayerMatchAsync();
+                      if (!isActive() || signal?.aborted) return {status: "cancelled"};
+                      if (eligible !== true) return {status: "unavailable", message: "facebook-matchmaking-unavailable"};
                     }
-                    if (!isActive()) return {status: "cancelled"};
+                    if (!isActive() || signal?.aborted) return {status: "cancelled"};
+                    admitted = true;
                     await sdk.matchPlayerAsync!(tag, true, true);
                     if (!isActive()) return {status: "cancelled"};
                     return facebookContextResult(sdk);
                   } catch (error) {
+                    if (!admitted && signal?.aborted) return {status: "cancelled"};
                     return facebookSocialFailure(error);
                   }
                 });

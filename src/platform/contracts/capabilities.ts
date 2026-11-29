@@ -262,8 +262,8 @@ export type NativeSocialCapability = {
     /** Stores context type. */
     contextType: "THREAD" | "GROUP";
   }>;
-  /** Opens the provider's context chooser and returns the selected context. */
-  chooseContext(): Promise<
+  /** Opens the provider's context chooser; caller cancellation prevents admission, not an admitted native action. */
+  chooseContext(signal?: AbortSignal): Promise<
     PlatformResult<{
       /** Stores context id. */
       contextId: string; /** Stores context type. */
@@ -275,8 +275,9 @@ export type NativeSocialCapability = {
    * Asks the provider to match the player into a context.
    *
    * @param tag - Optional bounded provider matchmaking hint.
+   * @param signal - Prevents native admission after the initiating surface retires.
    */
-  matchPlayer?(tag?: string): Promise<
+  matchPlayer?(tag?: string, signal?: AbortSignal): Promise<
     PlatformResult<{
       /** Stores context id. */
       contextId: string; /** Stores context type. */

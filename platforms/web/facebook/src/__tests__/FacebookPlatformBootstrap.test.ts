@@ -3,6 +3,8 @@ import type {FacebookInstantSdk} from "../fbinstant";
 import {FacebookPlatformBootstrap} from "../FacebookPlatformBootstrap";
 import {createFacebookAdsCapability} from "../FacebookAdsCapability";
 import {registerFacebookSdkDialogGuard} from "../FacebookSdkDialogGate";
+import {FacebookContextCoordinator} from "../contexts";
+import type {NativeSocialCapability} from "../../../../../src/platform/contracts/capabilities";
 
 /** Creates sdk. */
 const createSdk = () => {
@@ -297,6 +299,108 @@ describe("FacebookPlatformBootstrap", () => {
     expect(harness.sdk.matchPlayerAsync).not.toHaveBeenCalled();
     stop();
   });
+
+  test.each(["choose", "match"] as const)("does not admit %s after the initiating panel closes during banner cleanup", async operation => {
+    const harness = createSdk();
+    let finish!: () => void;
+    let entered!: () => void;
+    const pending = new Promise<void>(resolve => {finish = resolve;});
+    const guarding = new Promise<void>(resolve => {entered = resolve;});
+    harness.sdk.getSupportedAPIs = () => ["context.chooseAsync", "matchPlayerAsync"];
+    harness.sdk.context = {getID: () => "thread-a", getType: () => "THREAD", chooseAsync: jest.fn(async () => undefined)};
+    harness.sdk.matchPlayerAsync = jest.fn(async () => undefined);
+    const stop = registerFacebookSdkDialogGuard(harness.sdk, {
+      beforeOpen: () => {entered(); return pending;}, afterClose: () => undefined,
+    });
+    const result = await new FacebookPlatformBootstrap(() => harness.sdk, "13_plus").initialize(() => undefined);
+    if (result.status !== "success" || !result.value.capabilities.nativeSocial) throw new Error("social capability missing");
+    const coordinator = new FacebookContextCoordinator(result.value.capabilities.nativeSocial, () => "en", {
+      join: async () => undefined, leave: async () => undefined,
+    });
+    await coordinator.synchronizeCurrent();
+    const social: NativeSocialCapability = coordinator;
+    const attempt = new AbortController();
+    const action = operation === "choose" ? social.chooseContext(attempt.signal) : social.matchPlayer!("race10_v1_en", attempt.signal);
+    try {
+      await guarding;
+      expect(harness.sdk.context.chooseAsync).not.toHaveBeenCalled();
+      expect(harness.sdk.matchPlayerAsync).not.toHaveBeenCalled();
+      attempt.abort();
+      finish();
+      const outcome = await action;
+      expect(harness.sdk.context.chooseAsync).not.toHaveBeenCalled();
+      expect(harness.sdk.matchPlayerAsync).not.toHaveBeenCalled();
+      expect(outcome).toEqual({status: "cancelled"});
+      expect(coordinator.currentContext()).toEqual({status: "success", value: {contextId: "thread-a", contextType: "THREAD"}});
+    } finally {
+      finish();
+      await action;
+      stop();
+    }
+  });
+
+  test("does not admit matchmaking after the initiating panel closes during eligibility", async () => {
+    const harness = createSdk();
+    let finish!: (eligible: boolean) => void;
+    let entered!: () => void;
+    const pending = new Promise<boolean>(resolve => {finish = resolve;});
+    const checking = new Promise<void>(resolve => {entered = resolve;});
+    harness.sdk.getSupportedAPIs = () => ["context.chooseAsync", "matchPlayerAsync", "checkCanPlayerMatchAsync"];
+    harness.sdk.context = {getID: () => "thread-a", getType: () => "THREAD", chooseAsync: jest.fn(async () => undefined)};
+    harness.sdk.checkCanPlayerMatchAsync = jest.fn(() => {entered(); return pending;});
+    harness.sdk.matchPlayerAsync = jest.fn(async () => undefined);
+    const result = await new FacebookPlatformBootstrap(() => harness.sdk, "13_plus").initialize(() => undefined);
+    if (result.status !== "success" || !result.value.capabilities.nativeSocial) throw new Error("social capability missing");
+    const coordinator = new FacebookContextCoordinator(result.value.capabilities.nativeSocial, () => "en", {
+      join: async () => undefined, leave: async () => undefined,
+    });
+    await coordinator.synchronizeCurrent();
+    const social: NativeSocialCapability = coordinator;
+    const attempt = new AbortController();
+    const action = social.matchPlayer!("race10_v1_en", attempt.signal);
+    try {
+      await checking;
+      expect(harness.sdk.matchPlayerAsync).not.toHaveBeenCalled();
+      attempt.abort();
+      finish(true);
+      const outcome = await action;
+      expect(harness.sdk.matchPlayerAsync).not.toHaveBeenCalled();
+      expect(outcome).toEqual({status: "cancelled"});
+      expect(coordinator.currentContext()).toEqual({status: "success", value: {contextId: "thread-a", contextType: "THREAD"}});
+    } finally {
+      finish(true);
+      await action;
+    }
+  });
+
+  test.each(["choose", "match"] as const)("preserves admitted %s settlement after the initiating panel closes", async operation => {
+    const harness = createSdk();
+    let contextId = "thread-a";
+    let finish!: () => void;
+    let entered!: () => void;
+    const pending = new Promise<void>(resolve => {finish = resolve;});
+    const admitted = new Promise<void>(resolve => {entered = resolve;});
+    const nativeAction = async () => {entered(); await pending; contextId = "thread-b";};
+    harness.sdk.getSupportedAPIs = () => ["context.chooseAsync", "matchPlayerAsync"];
+    harness.sdk.context = {getID: () => contextId, getType: () => "THREAD", chooseAsync: jest.fn(nativeAction)};
+    harness.sdk.matchPlayerAsync = jest.fn(nativeAction);
+    const result = await new FacebookPlatformBootstrap(() => harness.sdk, "13_plus").initialize(() => undefined);
+    if (result.status !== "success" || !result.value.capabilities.nativeSocial) throw new Error("social capability missing");
+    const social: NativeSocialCapability = result.value.capabilities.nativeSocial;
+    const attempt = new AbortController();
+    const action = operation === "choose" ? social.chooseContext(attempt.signal) : social.matchPlayer!("race10_v1_en", attempt.signal);
+    try {
+      await admitted;
+      attempt.abort();
+      finish();
+      await expect(action).resolves.toEqual({status: "success", value: {contextId: "thread-b", contextType: "THREAD"}});
+      expect(operation === "choose" ? harness.sdk.context.chooseAsync : harness.sdk.matchPlayerAsync).toHaveBeenCalledTimes(1);
+    } finally {
+      finish();
+      await action;
+    }
+  });
+
   test("observes native context successes and retires callbacks without treating cancellation as a switch", async () => {
     /** Controlled native-event boundary for this adapter regression. */
     const harness = createSdk();

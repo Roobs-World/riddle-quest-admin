@@ -30,14 +30,15 @@ export function createFacebookContextChallenges({sdk, coordinator, live, join, t
 }): LiveRaceCapability["chooseChallenge"] {
   if (!enabled || ageCategory !== "13_plus" || coordinator.canChooseContext === false || !template || !/^[A-Za-z0-9_-]{1,128}$/u.test(template) ||
     !sdk.getSupportedAPIs().includes("updateAsync") || typeof sdk.updateAsync !== "function") return undefined;
-  return async () => {
+  return async signal => {
+    if (signal?.aborted) return {status: "cancelled"};
     if (!isActive()) return {status: "error"};
     /** The chooser and all later work retain the initiating content language. */
     const locale = getLocale();
     try {
       /** Dismissed native selection never creates a private server lobby. */
-      const selected = await coordinator.chooseContext();
-      if (selected.status === "cancelled") return {status: "cancelled"};
+      const selected = await coordinator.chooseContext(signal);
+      if (signal?.aborted || selected.status === "cancelled") return {status: "cancelled"};
       if (selected.status !== "success" || !isActive() || getLocale() !== locale) return {status: "error"};
       /** Exact native selection is pinned for the entire private journey. */
       const context = {...selected.value};
@@ -50,6 +51,7 @@ export function createFacebookContextChallenges({sdk, coordinator, live, join, t
         sdk.context?.getID() === context.contextId && sdk.context?.getType() === context.contextType;
       /** Only this returned transport starts private play in the selected group. */
       const bound: LiveRaceCapability = {...live,
+        shareChallengeMode: "direct",
         join: async input => {
           if (input.locale !== locale || input.challengeId || input.rematchOfTicketId || !current())
             throw new Error("facebook-private-context-changed");
@@ -103,6 +105,7 @@ export function createFacebookContextChallenges({sdk, coordinator, live, join, t
       };
       return {status: "success", value: bound};
     } catch {
+      if (signal?.aborted) return {status: "cancelled"};
       reportFailure(new Error("facebook-private-context-selection-failed"));
       return {status: "error"};
     }

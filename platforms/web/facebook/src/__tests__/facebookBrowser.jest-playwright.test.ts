@@ -14,6 +14,7 @@ import {verifyCommerceOwnership} from "./commerceOwnership.jest-playwright.suppo
 import {verifyBannerActivation} from "./bannerActivation.jest-playwright.support.ts";
 import {verifyAdLifecycle} from "./adLifecycle.jest-playwright.support.ts";
 import {verifyNativeAdPlacement} from "./nativeAdPlacement.jest-playwright.support.ts";
+import {verifySocialAdmission} from "./socialAdmission.jest-playwright.support.ts";
 
 /** Documents global. */
 declare global {
@@ -589,8 +590,12 @@ describeBrowser("Facebook artifact with injected FBInstant SDK", () => {
       /** This variant proves context surfaces operate without an advertised or callable native matcher. */
       const nativeMatching = process.env.FACEBOOK_BROWSER_CONTEXT_MATCHING !== "0";
       await installRaceContextDialogs(successPage, nativeMatching, process.env.FACEBOOK_BROWSER_CONTEXT_EVENTS !== "0",
-        process.env.FACEBOOK_BROWSER_CONTEXT_CHALLENGES === "1");
+        process.env.FACEBOOK_BROWSER_CONTEXT_CHALLENGES === "1" || process.env.FACEBOOK_BROWSER_SOCIAL_ADMISSION === "1");
       await installRemovedTournamentFixtures(successPage);
+      if (process.env.FACEBOOK_BROWSER_SOCIAL_ADMISSION === "1") {
+        await verifySocialAdmission(successPage, origin);
+        return;
+      }
       if (process.env.FACEBOOK_BROWSER_NATIVE_AD_PLACEMENT === "1") {
         await verifyNativeAdPlacement(successPage, origin, subscription);
         return;

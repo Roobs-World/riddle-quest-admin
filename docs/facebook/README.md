@@ -1,5 +1,9 @@
 # Facebook Instant Games
 
+- [Web social cancellation and explicit context invitations](evidence/facebook-web-social-admission-2026-11-29.md)
+
+- [Current API inventory, uploaded-code reachability and cancellation audit](evidence/facebook-api-reachability-audit-2026-11-28.md)
+
 - [Version 25 desktop visibility observation and test limitation](evidence/facebook-desktop-visibility-version-25-2026-11-28.md)
 
 - [Version 25 desktop input and Meta developer-overlay check](evidence/facebook-desktop-input-version-25-2026-11-28.md)

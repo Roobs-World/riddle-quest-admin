@@ -110,6 +110,27 @@ describe("FacebookContextCoordinator", () => {
     expect(value.backend.leave).toHaveBeenCalledWith({contextId: "context-a"});
   });
 
+  test.each(["choose", "match"] as const)("forwards %s cancellation and reconciles an already admitted native change", async operation => {
+    const value = fixture(), lifetime = new AbortController();
+    let settle!: (context: PlatformResult<Context>) => void;
+    const native = jest.fn(() => new Promise<PlatformResult<Context>>(resolve => {settle = resolve;}));
+    if (operation === "choose") value.sdk.chooseContext = native;
+    else value.sdk.matchPlayer = native;
+    const coordinator = new FacebookContextCoordinator(value.sdk, () => "ja", value.backend);
+    await coordinator.synchronizeCurrent();
+    const pending = operation === "choose"
+      ? coordinator.chooseContext(lifetime.signal)
+      : coordinator.matchPlayer!("race10_v1_ja", lifetime.signal);
+    expect(native.mock.calls).toEqual([operation === "choose" ? [lifetime.signal] : ["race10_v1_ja", lifetime.signal]]);
+    lifetime.abort();
+    value.setCurrent(ok("context-b", "GROUP"));
+    settle(ok("context-b", "GROUP"));
+    await expect(pending).resolves.toEqual(ok("context-b", "GROUP"));
+    expect(coordinator.currentContext()).toEqual(ok("context-b", "GROUP"));
+    expect(value.backend.join).toHaveBeenLastCalledWith({contextId: "context-b", contextType: "GROUP", locale: "ja"});
+    expect(value.backend.leave).toHaveBeenCalledWith({contextId: "context-a"});
+  });
+
   test("passes SDK cancellation through and reports server synchronization failures safely", async () => {
     /** Provides value behavior. */
     const value = fixture();

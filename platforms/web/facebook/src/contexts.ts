@@ -98,7 +98,7 @@ export class FacebookContextCoordinator implements NativeSocialCapability {
     this.backend = backend;
     const matchPlayer = sdkSocial.matchPlayer;
     if (matchPlayer) {
-      this.matchPlayer = async tag => this.reconcileChoice(await matchPlayer.call(sdkSocial, tag));
+      this.matchPlayer = async (tag, signal) => this.reconcileChoice(await matchPlayer.call(sdkSocial, tag, signal));
     }
   }
 
@@ -186,8 +186,8 @@ export class FacebookContextCoordinator implements NativeSocialCapability {
   }
 
   /** Provides choose context behavior. */
-  async chooseContext(): Promise<PlatformResult<ContextValue>> {
-    return this.reconcileChoice(await this.sdkSocial.chooseContext());
+  async chooseContext(signal?: AbortSignal): Promise<PlatformResult<ContextValue>> {
+    return this.reconcileChoice(await this.sdkSocial.chooseContext(signal));
   }
 
   /** Native events and chooser settlement share membership work without invalidating awaiting board consumers. */

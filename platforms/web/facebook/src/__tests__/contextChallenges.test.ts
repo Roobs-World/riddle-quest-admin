@@ -90,6 +90,38 @@ it("dismisses a native choice without creating or sharing a seat", async () => {
   expect(f.join).not.toHaveBeenCalled(); expect(f.updateAsync).not.toHaveBeenCalled();
 });
 
+it("does not open selection for a retired caller", async () => {
+  const f = fixture(), lifetime = new AbortController();
+  lifetime.abort();
+  await expect(createFacebookContextChallenges(f.options)!(lifetime.signal)).resolves.toEqual({status: "cancelled"});
+  expect(f.chooseContext).not.toHaveBeenCalled();
+  expect(f.join).not.toHaveBeenCalled();
+});
+
+it("forwards selection cancellation and returns no private transport after retirement", async () => {
+  const f = fixture(), lifetime = new AbortController();
+  let settle!: () => void;
+  f.chooseContext.mockImplementationOnce(() => new Promise(resolve => {
+    settle = () => resolve({status: "success", value: {contextId: "chosen-group", contextType: "GROUP"}});
+  }));
+  const pending = createFacebookContextChallenges(f.options)!(lifetime.signal);
+  expect(f.chooseContext).toHaveBeenCalledWith(lifetime.signal);
+  lifetime.abort(); settle();
+  await expect(pending).resolves.toEqual({status: "cancelled"});
+  expect(f.join).not.toHaveBeenCalled();
+  expect(f.updateAsync).not.toHaveBeenCalled();
+  expect(f.options.reportFailure).not.toHaveBeenCalled();
+});
+
+it("transfers private transport ownership after selection succeeds", async () => {
+  const f = fixture(), lifetime = new AbortController();
+  const result = await createFacebookContextChallenges(f.options)!(lifetime.signal);
+  if (result.status !== "success") throw new Error("Fixture selection failed");
+  lifetime.abort();
+  await result.value.join(input);
+  expect(f.join).toHaveBeenCalledWith({...input, facebookContextId: "chosen-group"});
+});
+
 it.each(["context", "locale", "account"])("retires private join and sharing after %s changes", async change => {
   /** The successful server handle cannot be redirected into a newly selected audience. */
   const f = fixture(), bound = await selected(f);

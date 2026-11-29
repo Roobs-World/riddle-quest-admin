@@ -119,9 +119,9 @@ export function withLiveRaceAnalytics(provider: LiveRaceCapability, isActive: ()
       if (isActive()) trackEvent("live_race_share_result", {status});
       return status;
     }} : {}),
-    ...(chooseChallenge ? {chooseChallenge: async () => {
+    ...(chooseChallenge ? {chooseChallenge: async signal => {
       if (isActive()) trackEvent("live_race_audience_requested");
-      const result = await chooseChallenge();
+      const result = await chooseChallenge(signal);
       if (isActive()) trackEvent("live_race_audience_result", {status: result.status});
       return result.status === "success" ? {...result, value: withLiveRaceAnalytics(result.value, isActive)} : result;
     }} : {}),
