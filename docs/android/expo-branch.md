@@ -51,7 +51,7 @@ The verification APK is a local build, not a Play Store release. Production AAB 
 
 ## Ownership and verification
 
-The [branch build evidence](evidence/android-expo-branch-build-2026-11-29.md) records the two APKs, Expo startup check and source review. [Connected-device testing](evidence/android-expo-connected-device-2026-11-29.md) confirms installation, offline startup and save preservation on the Samsung Galaxy S22. Hosted startup failed, and the remaining gameplay, persistence and development-client checks await uninterrupted phone access.
+The [branch build evidence](evidence/android-expo-branch-build-2026-11-29.md) records the two APKs, Expo startup check and source review. [Connected-device testing](evidence/android-expo-connected-device-2026-11-29.md) confirms installation, offline startup and save preservation on the Samsung Galaxy S22; 12 focused automated tests also passed. Hosted startup failed. The phone disconnected from USB before development-client installation, so the remaining physical gameplay, persistence and Expo entry checks await reconnection.
 
 Expo's entry registration, Metro/Babel configuration, Android autolinking and lifecycle hooks live in `platforms/native/android`. Firebase configuration, backend/provider server modules, web adapters, shared game rules and the dependency lockfile are retained from the base branch. Expo and its development-client dependencies were already present in that base; this conversion wires them into the native application.
 

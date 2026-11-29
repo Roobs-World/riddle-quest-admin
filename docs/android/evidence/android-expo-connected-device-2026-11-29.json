@@ -100,5 +100,79 @@
     "sourceFinding": "The request-local issued nonce is forwarded unchanged through the classic Integrity API and exchange. No deterministic client mismatch or shared-nonce race was established.",
     "limits": "nonce-mismatch also covers a missing decoded nonce and precedes Play-recognition/device-integrity checks. These logs do not prove a Play installation prerequisite failure.",
     "changesMade": false
+  },
+  "continuation": {
+    "date": "2026-11-29",
+    "branch": "android-expo",
+    "head": "25113f0cbfafe5109005d5c4f0f8572e84ac043f",
+    "status": "awaiting USB reconnection",
+    "device": {
+      "model": "Samsung Galaxy S22 (SM-S901U)",
+      "android": "16",
+      "api": 36
+    },
+    "artifacts": {
+      "verificationSha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+      "debugSha256": "099141164c49b7cb9d29eb96929559926d3a663b87a7c2d098dfa0780cfc7790",
+      "signerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
+    },
+    "observations": [
+      {
+        "timeUtc": "2026-11-29T10:15:54.700388Z",
+        "status": "passed",
+        "check": "Fresh availability",
+        "observed": "Target awake/unlocked on launcher; no reverse mappings."
+      },
+      {
+        "timeUtc": "2026-11-29T10:16:57.171743Z",
+        "status": "passed",
+        "check": "Standalone resume",
+        "observed": "MainActivity resumed HOT successfully."
+      },
+      {
+        "timeUtc": "2026-11-29T10:17:00.854812Z",
+        "status": "passed",
+        "check": "Fresh save baseline",
+        "observed": "300 coins, ROME clue, draft RO in slots0/1; same process draft from prior attempt."
+      },
+      {
+        "timeUtc": "2026-11-29T10:17:37.859586Z",
+        "status": "blocked",
+        "check": "Expo debug installation",
+        "observed": "USB target disappeared before package safety read or install; adb devices empty. No debug install/reverse mapping performed."
+      },
+      {
+        "timeUtc": "2026-11-29T10:18:19.484061Z",
+        "status": "blocked",
+        "check": "Delayed connectivity recheck",
+        "observed": "No connected ADB devices; no server restart or alternate transport attempted."
+      }
+    ],
+    "remaining": [
+      "Expo development-client installation and actual render",
+      "keyboard/backspace",
+      "ordinary solve and reward accounting",
+      "menu/progress/Daily card read-only",
+      "Home/resume and cold save persistence",
+      "reduced-motion toggle and restoration",
+      "final standalone hash readback and offline launch"
+    ],
+    "cleanup": "Pending reconnection: unique test UI XML may remain on device. No reverse mapping created. Local helper/action log retained privately for continuation.",
+    "metro": {
+      "port": 8088,
+      "statusEndpointResult": "packager-status:running",
+      "deviceBundleRequestVerified": false,
+      "stoppedCleanly": true,
+      "portConfirmedFree": true
+    },
+    "automatedTests": {
+      "command": "pnpm --filter @riddle-quest/android test --runInBand --runTestsByPath src/__tests__/SoloPlayableApp.test.tsx src/__tests__/androidSdkPort.test.ts src/__tests__/androidApp.test.tsx --testNamePattern='SoloPlayableApp|createAndroidSdkPort|connects on launch|offers offline play|reports a provisioning failure'",
+      "exitCode": 0,
+      "suitesPassed": 3,
+      "testsPassed": 12,
+      "testsExcludedByNameFilter": 9,
+      "logSha256": "fbe201d0827405a4d5957ff7edc21cec0071378f46ab1022a2f956efafcdf231",
+      "scope": "Mocked startup, offline gameplay, save storage and lifecycle. Does not verify real Expo development-client entry or hosted/device acceptance."
+    }
   }
 }
