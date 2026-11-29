@@ -11,6 +11,7 @@ import {assertNoUnresolvedLegacyPlaytests, assertNoUnresolvedTransport, readTran
 import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, validateHostObservation, verifyObservedInstallation, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
 import {verifyStage} from "./verify-stage.mjs";
 import {assertPublicAcceptance} from "./public-acceptance.mjs";
+import {assertReviewSubmission} from "./review-submission.mjs";
 
 const execute = promisify(execFile);
 const packageRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -20,8 +21,8 @@ const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"
 
 export function parseTransportArguments(args) {
   const [action, version, archiveSha256, ...options] = args;
-  if (!["upload", "publish", "verify", "resolve-absent"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify|resolve-absent <explicit-version> <candidate-sha256> [--host-observation <file>] [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
-  if (["upload", "publish"].includes(action)) validateReleaseVersion(version, action);
+  if (!["upload", "publish", "submit-review", "verify", "resolve-absent"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|submit-review|verify|resolve-absent <explicit-version> <candidate-sha256> [--host-observation <file>] [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
+  if (["upload", "publish", "submit-review"].includes(action)) validateReleaseVersion(version, action);
   else validateReleaseVersion(version, version.split(".").length === 4 ? "upload" : "publish");
   let assetOrigin;
   let hostObservation;
@@ -73,6 +74,7 @@ export async function resolveAbsentAttempt({version, archiveSha256}, cli, direct
 /** Only an explicit candidate hash/version can reach the official CLI, once. */
 export async function runRedditTransport(args) {
   const request = parseTransportArguments(args);
+  const requestsPublication = ["publish", "submit-review"].includes(request.action);
   const environment = releaseEnvironment();
   return withTransportLock(receipts, async () => {
     const cli = await loadDevvitCli(packageRoot);
@@ -90,22 +92,24 @@ export async function runRedditTransport(args) {
     const {archivePath, contents} = await verifyRedditHandoff(receipts, request.archiveSha256);
     const stage = await createTransportStage({directory: receipts, archivePath, contents, sourceCommit: commit,
       archiveSha256: request.archiveSha256, version: request.version, packageRoot, cli,
-      ...(request.action === "publish" ? {sourceExport: destination => exportReviewedSource({repository, commit, destination})} : {})});
+      ...(requestsPublication ? {sourceExport: destination => exportReviewedSource({repository, commit, destination})} : {})});
     const acceptance = request.action === "publish" ? await assertPublicAcceptance({config: stage.config, receipts,
       archiveSha256: request.archiveSha256, sourceCommit: commit}) : undefined;
-    const account = await assertDevvitReleaseAccount(cli, stage.config.name, request.version, {publish: request.action === "publish", payments: stage.config.permissions?.payments === true,
+    const account = await assertDevvitReleaseAccount(cli, stage.config.name, request.version, {publish: requestsPublication, payments: stage.config.permissions?.payments === true,
       domains: stage.config.permissions?.http?.domains ?? []});
+    const reviewSubmission = request.action === "submit-review" ? await assertReviewSubmission({stage, cli, account}) : undefined;
     if (git(["rev-parse", "HEAD"]) !== commit || git(["status", "--porcelain", "--untracked-files=normal"])) throw new Error("Reviewed source changed before transmission");
     await verifyStage(stage.root);
     const base = {schemaVersion: 1, provider: "reddit", action: request.action, version: request.version,
       archiveSha256: request.archiveSha256, sourceCommit: commit, stage: stage.root, manifestSha256: sha256(JSON.stringify(stage.manifest)),
-      appId: account.appId, accountPreflight: account, ...(acceptance ? {acceptance} : {}), startedAt: new Date().toISOString()};
+      appId: account.appId, accountPreflight: account, ...(acceptance ? {acceptance} : {}),
+      ...(reviewSubmission ? {reviewSubmission} : {}), startedAt: new Date().toISOString()};
     writeTransportRecord(path.join(receipts, `transport-attempt-${request.version}.json`), base);
     let commandResult;
     try {
-      commandResult = await execute(process.execPath, [cli.cliBin, request.action, "--version", request.version,
-        ...(request.action === "publish" ? ["--public"] : [])], {cwd: stage.root, env: {...environment,
-          ...(request.action === "publish" ? {DEVVIT_ALLOW_SOURCE_UPLOAD: "1"} : {})}, timeout: 10 * 60_000, maxBuffer: 32 * 1024 * 1024});
+      commandResult = await execute(process.execPath, [cli.cliBin, requestsPublication ? "publish" : request.action, "--version", request.version,
+        ...(requestsPublication ? ["--public"] : [])], {cwd: stage.root, env: {...environment,
+          ...(requestsPublication ? {DEVVIT_ALLOW_SOURCE_UPLOAD: "1"} : {})}, timeout: 10 * 60_000, maxBuffer: 32 * 1024 * 1024});
       await writeFile(path.join(receipts, `cli-${request.version}.log`), `${commandResult.stdout}\n${commandResult.stderr}`, {flag: "wx", mode: 0o600});
       await verifyStage(stage.root);
     } catch (error) {
@@ -113,8 +117,10 @@ export async function runRedditTransport(args) {
       if (error.stdout || error.stderr) await writeFile(path.join(receipts, `cli-${request.version}.log`), `${error.stdout ?? ""}\n${error.stderr ?? ""}`, {flag: "wx", mode: 0o600}).catch(() => {});
       throw new Error(`Reddit ${request.version} transmission is uncertain; inspect that exact version. No retry is permitted.`, {cause: error});
     }
-    writeTransportRecord(path.join(receipts, `transport-outcome-${request.version}.json`), {...base, status: "awaiting-host-proof", finishedAt: new Date().toISOString()});
-    return {version: request.version, status: "awaiting-host-proof", archiveSha256: request.archiveSha256};
+    const status = request.action === "submit-review" ? "awaiting-review-and-host-proof" : "awaiting-host-proof";
+    writeTransportRecord(path.join(receipts, `transport-outcome-${request.version}.json`), {...base, status, finishedAt: new Date().toISOString()});
+    return {version: request.version, status, archiveSha256: request.archiveSha256,
+      ...(reviewSubmission ? {reviewSubmission} : {})};
   });
 }
 

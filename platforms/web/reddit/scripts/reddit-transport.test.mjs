@@ -12,6 +12,7 @@ import {assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersio
 import {parseTransportArguments, resolveAbsentAttempt} from "./release/reddit-transport.mjs";
 import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, validateHostObservation, verifyObservedInstallation, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./release/remote-proof.mjs";
 import {allowedReviewSource} from "./release/source-export.mjs";
+import {reviewSubmissionReport} from "./release/review-submission.mjs";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const cli = await loadDevvitCli(packageRoot);
@@ -82,9 +83,47 @@ test("archive paths and release environment cannot change the reviewed target or
 });
 
 test("release dispatch requires a candidate hash and exact action-appropriate version", () => {
-  for (const args of [[], ["upload"], ["upload", "0.0.2", "a".repeat(64)], ["publish", "0.0.1.24", "a".repeat(64)], ["upload", "0.0.1.24", "a".repeat(64), "--bump", "patch"]]) assert.throws(() => parseTransportArguments(args));
+  for (const args of [[], ["upload"], ["upload", "0.0.2", "a".repeat(64)], ["publish", "0.0.1.24", "a".repeat(64)], ["submit-review", "0.0.1.24", "a".repeat(64)], ["upload", "0.0.1.24", "a".repeat(64), "--bump", "patch"]]) assert.throws(() => parseTransportArguments(args));
   assert.equal(validateReleaseVersion("0.0.2", "publish"), "0.0.2");
   assert.equal(parseTransportArguments(["upload", "0.0.1.24", "a".repeat(64)]).action, "upload");
+  assert.equal(parseTransportArguments(["submit-review", "0.0.2", "a".repeat(64)]).action, "submit-review");
+});
+
+test("review submission records pending approvals without claiming hosted acceptance or public availability", () => {
+  const request = {config: {name: "riddle-quest", permissions: {payments: false, http: {domains: ["www.roobsworld.com"]}}},
+    account: {ownerVerified: true, fetchApprovalObservedAt: "2026-11-29T14:35:00.000Z",
+      configuredFetchDomains: [{domain: "www.roobsworld.com", requestedDomain: "roobsworld.com", status: "PENDING"}]},
+    capabilities: [1], customPostCapability: 1, paymentsCapability: 2};
+  const report = reviewSubmissionReport(request);
+  assert.equal(report.requestedVisibility, "PUBLIC");
+  assert.equal(report.hostedAcceptance, "not-asserted");
+  assert.equal(report.publicAvailability, "not-established");
+  assert.equal(report.paymentsEnabled, false);
+  assert.deepEqual(report.fetchDomains, request.account.configuredFetchDomains);
+  assert.ok(report.remaining.includes("Configured fetch-domain approval"));
+  const approved = structuredClone(request);
+  approved.account.configuredFetchDomains[0].status = "APPROVED";
+  assert.ok(!reviewSubmissionReport(approved).remaining.includes("Configured fetch-domain approval"));
+  for (const mutate of [
+    value => {value.capabilities = [];},
+    value => {value.capabilities.push(value.paymentsCapability);},
+    value => {value.config.permissions.payments = true;},
+    value => {value.config.name = "another-app";},
+    value => {value.account.ownerVerified = false;},
+    value => {value.account.configuredFetchDomains[0].status = "DENIED";},
+    value => {value.account.configuredFetchDomains[0].status = "NOT_REPORTED";},
+    value => {value.account.configuredFetchDomains[0].domain = "other.example";},
+  ]) {const value = structuredClone(request); mutate(value); assert.throws(() => reviewSubmissionReport(value));}
+});
+
+test("a pending review submission retains the same unresolved transmission barrier", async context => {
+  const directory = await temporary(context);
+  const record = {schemaVersion: 1, provider: "reddit", action: "submit-review", version: "0.0.2", archiveSha256: "a".repeat(64)};
+  writeTransportRecord(path.join(directory, "transport-attempt-0.0.2.json"), record);
+  writeTransportRecord(path.join(directory, "transport-outcome-0.0.2.json"), {...record, status: "awaiting-review-and-host-proof"});
+  assert.equal(readTransportRecords(directory).get("0.0.2").attempt.action, "submit-review");
+  assert.throws(() => assertNoUnresolvedTransport(directory), /Unresolved/u);
+  assert.throws(() => writeTransportRecord(path.join(directory, "transport-attempt-0.0.2.json"), record), {code: "EEXIST"});
 });
 
 test("an unresolved transmission blocks later transmissions and retains its evidence", async context => {

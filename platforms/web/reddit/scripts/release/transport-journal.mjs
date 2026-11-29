@@ -4,7 +4,7 @@ import {assertRedditBuildStateMigrated} from "../reddit-release-artifact.mjs";
 
 export function validateReleaseVersion(version, action) {
   const pattern = action === "upload" ? /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.[1-9]\d*$/u : /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u;
-  if (!["upload", "publish"].includes(action) || typeof version !== "string" || version.length > 80 || !pattern.test(version) || !version.split(".").every(part => Number.isSafeInteger(Number(part)))) throw new Error("An explicit unused numeric version is required; publish requires a stable version");
+  if (!["upload", "publish", "submit-review"].includes(action) || typeof version !== "string" || version.length > 80 || !pattern.test(version) || !version.split(".").every(part => Number.isSafeInteger(Number(part)))) throw new Error("An explicit unused numeric version is required; publish and submit-review require a stable version");
   return version;
 }
 

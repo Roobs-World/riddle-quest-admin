@@ -16,6 +16,33 @@ Last updated: 2026-11-29
 
 ## Release state
 
+### Public review versus live acceptance
+
+The pinned Devvit 0.15.4 `publish --public` command uploads a new stable version
+as PRIVATE and submits a PUBLIC app-review request. This game's CUSTOM_POST
+capability means the CLI then awaits Reddit review; the command is not proof of
+immediate public visibility. Pending fetch permission is not a CLI prerequisite
+for requesting review, although Reddit's backend may reject a submission.
+
+Use the separate guarded review command only for an explicitly authorized
+public-listing request with the current limitation disclosed in the uploaded
+README:
+
+```bash
+pnpm release:reddit
+node platforms/web/reddit/scripts/release/reddit-transport.mjs submit-review <unused-stable-version> <candidate-sha256>
+```
+
+It retains immutable artifact/source staging, owner/policy checks, disabled
+payments, exact custom-post capability inspection and the single-attempt
+journal. It records missing hosted acceptance without inventing fixtures. The
+existing `publish` action still requires full public acceptance. Verify the
+provider's actual review request and exact uploaded bytes before reporting a
+submitted candidate. Only Reddit approval and verified visibility establish
+public release; working authenticated gameplay remains a separate requirement.
+
+### Installed private candidate
+
 Reddit private prerelease `0.0.1.30` is uploaded, READY and installed in
 `r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
 gateway. The authenticated provider readback at 14:23:07.719 UTC on 29 November

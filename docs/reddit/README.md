@@ -29,8 +29,24 @@ Moderators can also select **Create Riddle Quest game** from the community menu
 to open that post. The app reuses the installation's existing game post rather
 than creating a new one each time the menu action runs.
 
-The current release is a private playtest. Production review and publication are
-still outstanding; installation availability is controlled by Reddit.
+The current installed release is a private playtest. This package requests
+public-listing review; it is not a claim of live availability. Installation and
+publication remain controlled by Reddit.
+
+## Review request: pending backend permission
+
+Signed-in startup is currently blocked by the pending `roobsworld.com` HTTP
+fetch exception, for the configured `www.roobsworld.com` gateway. Reddit's
+server rejects that outbound request with `domain-not-allowed`; the same-origin
+game cannot finish loading the player's account. Please review the narrow
+first-party backend exception described under **Fetch Domains** below as part
+of this submission. The game's current limitation is disclosed for review and
+must not be interpreted as successful hosted gameplay acceptance.
+
+Payments and notifications are disabled. The review submission preserves the
+existing Firebase account/economy authority and does not route around Reddit's
+domain restrictions. Full signed-in gameplay and realtime acceptance still need
+to be recorded after permission is granted.
 
 ## Implementation and review notes
 

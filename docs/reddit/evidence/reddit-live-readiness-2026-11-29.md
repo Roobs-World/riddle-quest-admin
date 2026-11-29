@@ -35,10 +35,12 @@ Neither row establishes public publication of the current build.
 
 ## Next release step
 
-Reddit must approve the already-submitted domain exception. After that, capture
-successful exact-candidate auth/realtime contracts and the remaining hosted
-role/device acceptance, then submit a new stable version through the guarded
-public release transport for Reddit review. Keep the existing Firebase authority
+Reddit must approve the already-submitted domain exception before successful
+signed-in startup can be verified. After that, capture successful exact-candidate
+auth/realtime contracts and the remaining hosted role/device acceptance.
+A separately authorized public-review submission can be requested earlier via
+the guarded `submit-review` action with this limitation disclosed; it does not
+establish live visibility or remove Reddit's approval requirement. Keep the existing Firebase authority
 and same-origin browser boundary; do not substitute an unapproved host or treat
 private installation as public acceptance.
 
