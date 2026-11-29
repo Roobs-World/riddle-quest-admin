@@ -1,6 +1,7 @@
 # Facebook Instant Games
 
 - [Current WEB submission packet: candidate, reviewer steps, listing, media and open requirements](facebook-web-submission.md)
+- [All three ad formats in Production 29: configuration, live setup and 181 passing checks](evidence/facebook-all-ads-production-29-2026-11-29.md)
 - [Current Production 29: exact provider ZIP verified; public publication gates remain open](evidence/facebook-production-version-29-2026-11-29.md)
 - [Default Production link: exact version 29 routing, saved-state restoration and Quit](evidence/facebook-production-default-launch-2026-11-29.md)
 - [Data-handling draft: processor evidence and unresolved processing-country scope](evidence/facebook-data-handling-inventory-2026-11-29.md)
