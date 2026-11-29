@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "appId": "1748953042991569",
+  "host": "Facebook Android app running the WEB game",
+  "device": {
+    "model": "SM-S901U",
+    "androidVersion": "16",
+    "apiLevel": 36,
+    "facebookVersion": "588.0.0.42.55"
+  },
+  "launchUrl": "https://fb.gg/play/1748953042991569",
+  "artifact": {
+    "version": 29,
+    "bundleId": "30115973488010814",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "identityObservedAt": "2026-11-29T03:41:29.087879Z",
+    "identityMethod": "Rendered Instant Games Debug SDK Info",
+    "archiveSha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+    "archiveIdentitySource": "Previously verified Production receipt; no archive was downloaded again"
+  },
+  "observations": [
+    {
+      "at": "2026-11-29T03:40:14Z",
+      "action": "Normal default game-link launch in Facebook app"
+    },
+    {
+      "at": "2026-11-29T03:40:49Z",
+      "result": "Host Loading 100 observed; later preparation screen and Lets Play reached without reload"
+    },
+    {
+      "at": "2026-11-29T03:42:08.393172Z",
+      "result": "Classic BUTTON clue restored with 1,670 coins; six visible letter keys and Submit used normally"
+    },
+    {
+      "at": "2026-11-29T03:42:22.753184Z",
+      "result": "NICE JOB displayed; subsequent result observation acknowledged +35 Coins and 1,705 coins"
+    },
+    {
+      "at": "2026-11-29T03:42:46.827653Z",
+      "result": "Next Level reached PRETZEL clue with 1,705 coins"
+    },
+    {
+      "at": "2026-11-29T03:43:22Z",
+      "action": "In-game Settings/Quit selected after vertical scroll"
+    },
+    {
+      "at": "2026-11-29T03:43:35Z",
+      "result": "Facebook main activity confirmed; default game link launched again"
+    },
+    {
+      "at": "2026-11-29T03:44:09.573582Z",
+      "result": "Fresh launch restored PRETZEL and 1,705 coins after Lets Play without reload"
+    }
+  ],
+  "layout": {
+    "touchInputUsable": true,
+    "settingsScrollable": true,
+    "inGameQuitReachable": true,
+    "nativeBannerObserved": "During first-launch preparation; no ad CTA clicked",
+    "settingsBannerEstablished": false
+  },
+  "cleanup": {
+    "status": "Paused after unrelated Assistant activity appeared during final cleanup",
+    "firstNormalQuitConfirmed": true,
+    "secondSessionMayRemainOpen": true,
+    "priorPhoneActivityRestored": false,
+    "rawUiArtifactsRemovedAt": "2026-11-29T03:45:05Z"
+  },
+  "limits": [
+    "Second launch restored gameplay; SDK Info identity was observed on the first launch only",
+    "No new background/resume test in this follow-up",
+    "No independent server-ledger or multi-device conflict test",
+    "Authenticated owner access does not establish public availability"
+  ],
+  "actionsNotPerformed": [
+    "Ad CTA clicks",
+    "Purchases",
+    "Social sends",
+    "Security or account changes",
+    "SDK injection",
+    "Native game build or install",
+    "New upload or backend changes"
+  ]
+}
