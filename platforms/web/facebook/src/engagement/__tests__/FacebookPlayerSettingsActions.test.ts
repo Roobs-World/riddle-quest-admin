@@ -90,6 +90,29 @@ const installFrameHost = () => {
 };
 
 describe("Facebook player Settings actions", () => {
+  it("exposes eligible callable community actions omitted from the support list without opening them until requested", async () => {
+    const harness = fixture([]);
+    const actions = requireActions(harness.options);
+    expect(actions.getSnapshot().actions).toEqual([]);
+    expect(harness.canFollowOfficialPageAsync).not.toHaveBeenCalled();
+    expect(harness.canJoinOfficialGroupAsync).not.toHaveBeenCalled();
+    await actions.refresh();
+    expect(actions.getSnapshot().actions).toEqual([
+      {id: "follow-community", labelKey: "Settings.FOLLOW_COMMUNITY_BUTTON"},
+      {id: "join-community", labelKey: "Settings.JOIN_COMMUNITY_BUTTON"},
+    ]);
+    expect(harness.followOfficialPageAsync).not.toHaveBeenCalled();
+    expect(harness.joinOfficialGroupAsync).not.toHaveBeenCalled();
+    await expect(actions.run("follow-community")).resolves.toBe("success");
+    expect(harness.followOfficialPageAsync).toHaveBeenCalledTimes(1);
+    expect(harness.joinOfficialGroupAsync).not.toHaveBeenCalled();
+    await expect(actions.run("join-community")).resolves.toBe("success");
+    expect(harness.joinOfficialGroupAsync).toHaveBeenCalledTimes(1);
+    expect(harness.canFollowOfficialPageAsync).toHaveBeenCalledTimes(2);
+    expect(harness.canJoinOfficialGroupAsync).toHaveBeenCalledTimes(2);
+    expect(actions.getSnapshot().actions).toEqual([]);
+  });
+
   it("uses delivered frames to recover the Quit deadline while timers stall and keeps the original save ordered on retry", async () => {
     jest.useFakeTimers({doNotFake: ["performance"]});
     const frames = installFrameHost();
@@ -746,20 +769,24 @@ describe("Facebook player Settings actions", () => {
     await expect(runFacebookSdkDialog(setup.sdk, async () => ({status: "success", value: undefined}))).resolves.toEqual({status: "success", value: undefined});
   });
 
-  it("requires independently advertised and callable APIs before probing or displaying actions", async () => {
+  it("requires advertised shortcut and Quit APIs and complete callable community pairs", async () => {
     const unsupported = fixture([]);
+    delete unsupported.sdk.community;
     expect(createFacebookPlayerSettingsActions(unsupported.options)).toBeUndefined();
     expect(unsupported.canCreateShortcutAsync).not.toHaveBeenCalled();
 
     const missing = fixture(["canCreateShortcutAsync", "createShortcutAsync"]);
+    delete missing.sdk.community;
     delete missing.sdk.createShortcutAsync;
     expect(createFacebookPlayerSettingsActions(missing.options)).toBeUndefined();
 
     const malformed = fixture(["quit"]);
+    delete malformed.sdk.community;
     Object.defineProperty(malformed.sdk, "quit", {value: 42});
     expect(createFacebookPlayerSettingsActions(malformed.options)).toBeUndefined();
 
     const partial = fixture(["community.canFollowOfficialPageAsync", "community.followOfficialPageAsync"]);
+    delete partial.sdk.community?.joinOfficialGroupAsync;
     const actions = requireActions(partial.options);
     expect(actions.getSnapshot().actions).toEqual([]);
     await actions.refresh();

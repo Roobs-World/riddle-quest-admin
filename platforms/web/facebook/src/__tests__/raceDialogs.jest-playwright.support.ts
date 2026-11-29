@@ -106,6 +106,18 @@ export async function verifyRaceContextDialogs(page: Page, screenshotPath = "/tm
   expect(await page.locator(".race-context-board").innerText()).toContain("0:09.0");
   expect(await page.locator("[data-platform-owned-identity]").count()).toBe(1);
   await page.waitForFunction(() => window.__facebookEvents.includes("overlay:picture:show") && window.__facebookEvents.includes("overlay:name:show"));
+  const identityGeometry = await page.locator("[data-platform-owned-identity]").evaluate(surface => {
+    const rect = surface.getBoundingClientRect();
+    return {width: rect.width, height: rect.height, frames: [...surface.querySelectorAll("iframe")].map(frame => {
+      const box = frame.getBoundingClientRect();
+      return {width: box.width, height: box.height, left: box.left - rect.left, top: box.top - rect.top};
+    })};
+  });
+  expect(identityGeometry.height).toBe(64);
+  expect(identityGeometry.frames).toEqual([
+    {width: 48, height: 48, left: 0, top: 8},
+    {width: identityGeometry.width - 56, height: 64, left: 56, top: 0},
+  ]);
   // Dispatch twice within one JavaScript task, before React can commit disabled controls.
   await choose.evaluate((button: HTMLElement) => {button.click(); button.click();});
   await page.waitForFunction(() => Reflect.get(window, "__contextDialogCalls") === 1);

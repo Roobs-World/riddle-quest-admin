@@ -498,37 +498,59 @@ describeBrowser("Facebook artifact with injected FBInstant SDK", () => {
           },
           overlayViews: {
             /** Creates profile picture overlay view async. */
-            async createProfilePictureOverlayViewAsync(surface) {
+            async createProfilePictureOverlayViewAsync(surface, _pictureStyle, iframeStyle) {
               window.__facebookEvents.push(`overlay:picture:${surface.dataset.platformOwnedIdentity !== undefined}`);
+              const frame = document.createElement("iframe");
+              frame.dataset.fixtureConvenience = "picture";
+              frame.setAttribute("sandbox", "");
+              frame.style.cssText = iframeStyle ?? "";
+              const display = frame.style.display;
+              frame.style.display = "none";
+              surface.append(frame);
               return {
+                getIFrameElement: () => frame,
                 /** Provides show async behavior. */
                 async showAsync() {
+                  frame.style.display = display;
                   window.__facebookEvents.push("overlay:picture:show");
                 },
                 /** Provides dismiss async behavior. */
                 async dismissAsync() {
+                  frame.style.display = "none";
                   window.__facebookEvents.push("overlay:picture:dismiss");
                 },
                 /** Provides destroy overlay view behavior. */
                 async destroyAsync() {
+                  frame.remove();
                   window.__facebookEvents.push("overlay:picture:destroy");
                 },
               };
             },
             /** Creates profile name overlay view async. */
-            async createProfileNameOverlayViewAsync(surface) {
+            async createProfileNameOverlayViewAsync(surface, _nameStyle, iframeStyle) {
               window.__facebookEvents.push(`overlay:name:${surface.dataset.platformOwnedIdentity !== undefined}`);
+              const frame = document.createElement("iframe");
+              frame.dataset.fixtureConvenience = "name";
+              frame.setAttribute("sandbox", "");
+              frame.style.cssText = iframeStyle ?? "";
+              const display = frame.style.display;
+              frame.style.display = "none";
+              surface.append(frame);
               return {
+                getIFrameElement: () => frame,
                 /** Provides show async behavior. */
                 async showAsync() {
+                  frame.style.display = display;
                   window.__facebookEvents.push("overlay:name:show");
                 },
                 /** Provides dismiss async behavior. */
                 async dismissAsync() {
+                  frame.style.display = "none";
                   window.__facebookEvents.push("overlay:name:dismiss");
                 },
                 /** Provides destroy overlay view behavior. */
                 async destroyAsync() {
+                  frame.remove();
                   window.__facebookEvents.push("overlay:name:destroy");
                 },
               };

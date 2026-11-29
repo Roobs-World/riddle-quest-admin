@@ -3,7 +3,9 @@ import type {FacebookOverlayView, FacebookOverlayViews} from "../fbinstant";
 import {FACEBOOK_OVERLAY_DIRECTORY, type FacebookProfileOverlayLayout} from "./FacebookProfileOverlayLayout";
 
 export const FACEBOOK_OVERLAY_FRAME_STYLE = "position:relative;border:0;width:100%;height:64px;overflow:hidden;background:transparent;pointer-events:none;";
-const convenienceFrameStyle = "position:relative;border:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;";
+const convenienceFrameStyle = "position:relative;display:block;border:0;overflow:hidden;background:transparent;pointer-events:none;";
+const pictureFrameStyle = `${convenienceFrameStyle}flex:0 0 48px;width:48px;height:48px;`;
+const nameFrameStyle = `${convenienceFrameStyle}flex:1 1 0;width:0;min-width:0;height:64px;`;
 const pictureStyle = "border:0;width:48px;height:48px;overflow:hidden;background:transparent;";
 const nameStyle = "border:0;max-width:240px;overflow:hidden;background:transparent;white-space:nowrap;text-overflow:ellipsis;";
 
@@ -34,8 +36,11 @@ export function selectFacebookProfileFactory(overlays: FacebookOverlayViews): Fa
     const picture = overlays.createProfilePictureOverlayViewAsync.bind(overlays);
     const name = overlays.createProfileNameOverlayViewAsync.bind(overlays);
     return {kind: "convenience",
-      picture: surface => picture(surface, pictureStyle, convenienceFrameStyle),
-      name: surface => name(surface, nameStyle, convenienceFrameStyle, "")};
+      picture: surface => {
+        surface.style.cssText = "display:flex;align-items:center;gap:8px;width:100%;min-width:0;height:64px;min-height:64px;overflow:hidden;";
+        return picture(surface, pictureStyle, pictureFrameStyle);
+      },
+      name: surface => name(surface, nameStyle, nameFrameStyle, "")};
   }
 
   const fileAsync = typeof overlays.createOverlayViewAsync === "function"

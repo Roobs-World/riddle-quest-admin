@@ -210,16 +210,35 @@ describe("Facebook generic profile overlay alternatives", () => {
 
   it("keeps the callable convenience pair preferred when the supported API list omits all overlay methods", async () => {
     const harness = fixture("file-promise");
-    harness.overlays.createProfilePictureOverlayViewAsync = async element => {
-      const record = harness.create("convenience-picture", undefined); element.appendChild(record.frame); return record.view;
+    harness.overlays.createProfilePictureOverlayViewAsync = async (element, _imageStyle, iframeStyle) => {
+      const record = harness.create("convenience-picture", undefined);
+      record.frame.style.cssText = iframeStyle;
+      element.appendChild(record.frame);
+      return record.view;
     };
-    harness.overlays.createProfileNameOverlayViewAsync = async element => {
-      const record = harness.create("convenience-name", undefined); element.appendChild(record.frame); return record.view;
+    harness.overlays.createProfileNameOverlayViewAsync = async (element, _textStyle, iframeStyle) => {
+      const record = harness.create("convenience-name", undefined);
+      record.frame.style.cssText = iframeStyle;
+      element.appendChild(record.frame);
+      return record.view;
     };
-    const {dispose} = await rendered(harness.sdk);
+    const {element, dispose} = await rendered(harness.sdk);
     expect(harness.records.map(record => [record.content, record.state])).toEqual([
       ["convenience-picture", "shown"], ["convenience-name", "shown"],
     ]);
+    expect(element.style.cssText).toContain("display:flex");
+    expect(element.style.cssText).toContain("align-items:center");
+    expect(element.style.cssText).toContain("gap:8px");
+    expect(element.style.cssText).toContain("height:64px");
+    expect(element.style.cssText).toContain("min-width:0");
+    expect(harness.records[0].frame.style.cssText).toContain("flex:0 0 48px");
+    expect(harness.records[0].frame.style.cssText).toContain("width:48px;height:48px");
+    expect(harness.records[1].frame.style.cssText).toContain("flex:1 1 0");
+    expect(harness.records[1].frame.style.cssText).toContain("width:0;min-width:0;height:64px");
+    for (const record of harness.records) {
+      expect(record.frame.title).toBe("Profile");
+      expect(record.frame.tabIndex).toBe(-1);
+    }
     await dispose();
     expect(harness.records.map(record => record.state)).toEqual(["destroyed", "destroyed"]);
   });

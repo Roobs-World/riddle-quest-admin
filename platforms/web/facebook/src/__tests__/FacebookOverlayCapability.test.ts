@@ -10,7 +10,7 @@ const view = (): FacebookOverlayView => ({
 });
 
 /** Provides connected surface behavior. */
-const connectedSurface = (): HTMLElement => ({isConnected: true}) as HTMLElement;
+const connectedSurface = (): HTMLElement => ({isConnected: true, style: {cssText: ""}}) as HTMLElement;
 
 /** Provides sdk behavior. */
 const sdk = (

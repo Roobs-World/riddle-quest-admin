@@ -1,0 +1,174 @@
+{
+  "recordedAt": "2026-11-29T01:15:41.662926+00:00",
+  "appId": "1748953042991569",
+  "game": "Riddle Quest",
+  "submissionTarget": "Facebook Instant Games WEB",
+  "sourceCommit": "354680fd8ad659c908df64bb35f91b548054457f",
+  "archiveSha256": "4a4a7b1c45b3ebb2712d9c4c6c97aa622889eb2eeb1af3af19fde965827ba15d",
+  "archiveBytes": 2856301,
+  "archiveEntries": 423,
+  "runtimeFiles": 421,
+  "version": 28,
+  "bundleId": "30314469244823891",
+  "status": "Testing",
+  "statusLastObservedAt": "2026-11-29T01:04:42.532Z",
+  "uploadCount": 1,
+  "uploadedAt": "2026-11-29T01:03:43.792Z",
+  "reconciliation": {
+    "scope": "Reconciles an existing successful upload; no retransmission or new Testing assignment during this reconciliation.",
+    "priorBarrierStatus": "ambiguous",
+    "originalRuntimeComparisonAt": "2026-11-29T01:05:06.741689+00:00"
+  },
+  "testingAssignment": {
+    "appId": "1748953042991569",
+    "bundleId": "30314469244823891",
+    "version": 28,
+    "observedAt": "2026-11-29T01:04:42.532Z",
+    "httpStatus": 200,
+    "responseSha256": "2369165a2df59aa47dfd70313e7095a5b3a99c356e2d116424fd824c39ce9369",
+    "responseKeys": [
+      "bundle_instance_id"
+    ],
+    "returnedBundleId": "30314469244823891",
+    "testingAssignmentConfirmed": true,
+    "productionAssignmentRequested": false
+  },
+  "providerRuntimeVerification": {
+    "observedAt": "2026-11-29T01:14:54.444780+00:00",
+    "fileCount": 421,
+    "matchingFiles": 421,
+    "allHttp200": true,
+    "comparisonEvidenceSha256": "28fac0bcced326214c590459b5734f584c979ad69b026ecd8aac3d86c562406c",
+    "scope": "Independent HTTPS comparison of every uncompressed runtime file against immutable uploaded ZIP; not a download/hash of the provider ZIP container."
+  },
+  "providerArchiveDownloaded": false,
+  "productionAssignmentRequested": false,
+  "reviewSubmitted": false,
+  "published": false,
+  "firebaseCodeOrConfigurationChanged": false,
+  "providerServerCodeOrConfigurationChanged": false,
+  "firebaseBuildOrPackagingRun": false,
+  "firebaseDeployed": false,
+  "processingEvidence": "All 421 runtime files independently served correctly; prior Testing assignment returned HTTP200 with exact bundle. Separate dashboard processing field not read.",
+  "verificationThisReconciliation": {
+    "unitTestsRun": false,
+    "browserTestsRun": false,
+    "gameplayExecuted": false,
+    "runtimeFileComparison": "passed"
+  },
+  "priorHostedDesktop": {
+    "ready": {
+      "observedAt": "2026-11-29T01:05:40.661Z",
+      "platform": "WEB",
+      "sdk": "8.0",
+      "host": "apps-1748953042991569.apps.fbsbx.com",
+      "path": "/instant-bundle/2143220529953108/30314469244823891/index.html",
+      "environmentType": "standard",
+      "supportedApiCount": 50,
+      "advertisedOverlays": [],
+      "contextCallbackAdvertised": false,
+      "contextCallbackCallable": true,
+      "paused": false,
+      "alertCount": 0,
+      "retryVisible": false
+    },
+    "activityOverlays": {
+      "observedAt": "2026-11-29T01:06:07.376Z",
+      "surfacePresent": true,
+      "surfaceRect": {
+        "x": 65,
+        "y": 196,
+        "width": 300,
+        "height": 314
+      },
+      "frames": [
+        {
+          "rect": {
+            "x": 65,
+            "y": 196,
+            "width": 300,
+            "height": 150
+          },
+          "display": "inline",
+          "title": "Profile",
+          "tabIndex": -1
+        },
+        {
+          "rect": {
+            "x": 65,
+            "y": 353,
+            "width": 300,
+            "height": 150
+          },
+          "display": "inline",
+          "title": "Profile",
+          "tabIndex": -1
+        }
+      ],
+      "ownedViews": [
+        {
+          "state": "view_rendered"
+        },
+        {
+          "state": "view_rendered"
+        }
+      ],
+      "alertCount": 0
+    },
+    "communityEligibility": {
+      "observedAt": "2026-11-29T01:08:12.249Z",
+      "bundlePath": "/instant-bundle/2143220529953108/30314469244823891/index.html",
+      "advertised": [],
+      "checks": [
+        {
+          "method": "canFollowOfficialPageAsync",
+          "status": "resolved",
+          "eligible": true,
+          "elapsedMs": 191
+        },
+        {
+          "method": "canJoinOfficialGroupAsync",
+          "status": "resolved",
+          "eligible": true,
+          "elapsedMs": 159
+        }
+      ],
+      "finishedAt": "2026-11-29T01:08:12.599Z"
+    },
+    "overlayClose": {
+      "observedAt": "2026-11-29T01:09:04.335Z",
+      "remainingIdentityFrames": 0,
+      "overlayInventorySize": 2
+    },
+    "overlayRetirement": {
+      "observedAt": "2026-11-29T01:09:23.814Z",
+      "remainingIdentityFrames": 0,
+      "views": [
+        {
+          "state": "view_rendered",
+          "frameConnected": false
+        },
+        {
+          "state": "view_rendered",
+          "frameConnected": false
+        }
+      ]
+    },
+    "quit": {
+      "observedAt": "2026-11-29T01:10:12.471Z",
+      "path": "/gaming/play/",
+      "gameFrameCount": 0
+    },
+    "evidenceSha256": {
+      "ready": "b020d89cf565ebe5394c0b977dc6cd613ceb4f091e7d5eaca48ff044ab0ef5b2",
+      "activityOverlays": "e5d8aeb7bdb150cb8ded111a01e8965e7b0692af7478542ad1ad604616b8c817",
+      "communityEligibility": "5e64db58e55002767b5719a703c6c33a1689064de3a018453b18a6a16f9ec9dd",
+      "overlayClose": "0546d07a1df1f3aa31971a01ad6cbecdfef213dd39d134f9ca9184346d0475b4",
+      "overlayRetirement": "340e2a99f92e1d4a2ea1948b95615a79e850c963cc754afa87da3313f0d427f8",
+      "quit": "e5056a508b0efe098284997c97f16927807d5fd645ec791451a60bcde1052dfe"
+    },
+    "scope": "Historical preexisting observations at 01:05\u201301:10 UTC: exact WEB startup; Activity overlay frames rendered and were removed on close; community eligibility methods resolved true; normal Quit left zero game frames. These were not rerun during reconciliation. No full social delivery, commerce, consent, deletion, or full WEB acceptance is established."
+  },
+  "recordProvenance": "Reconciled from retained immutable artifact, upload receipt, prior Testing assignment and hosted observations, plus a fresh independent HTTPS runtime comparison.",
+  "privateAcceptanceSha256": "38ff11dcd84304e4ef48c53811fbe057010f6e2ca61e08ed2b8001d963a88360"
+}

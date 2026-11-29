@@ -39,7 +39,7 @@ export type FacebookPlayerSettingsActionsOptions = {
   reportFailure?: (failure: {action: FacebookPlayerSettingsAction; error: unknown}) => void;
 };
 
-/** Exposes only advertised, callable native actions; eligibility is checked before each prompt. */
+/** Exposes callable native actions with provider eligibility checked before each prompt. */
 export function createFacebookPlayerSettingsActions({
   sdk, isActive, flushBeforeQuit, reportFailure, messengerBotEnabled = false,
 }: FacebookPlayerSettingsActionsOptions): PlayerSettingsActionsCapability | undefined {
@@ -56,14 +56,15 @@ export function createFacebookPlayerSettingsActions({
       invoke: async () => {shortcutAttempted.add(sdk); await createShortcut();}});
   }
   const community = sdk.community;
+  // SDK 8 omits community names from its inventory; these APIs provide explicit eligibility instead.
   const canFollow = typeof community?.canFollowOfficialPageAsync === "function" ? community.canFollowOfficialPageAsync.bind(community) : undefined;
   const follow = typeof community?.followOfficialPageAsync === "function" ? community.followOfficialPageAsync.bind(community) : undefined;
-  if (supported.has("community.canFollowOfficialPageAsync") && supported.has("community.followOfficialPageAsync") && canFollow && follow) {
+  if (canFollow && follow) {
     nativeActions.push({id: "follow-community", canRun: canFollow, invoke: follow});
   }
   const canJoin = typeof community?.canJoinOfficialGroupAsync === "function" ? community.canJoinOfficialGroupAsync.bind(community) : undefined;
   const join = typeof community?.joinOfficialGroupAsync === "function" ? community.joinOfficialGroupAsync.bind(community) : undefined;
-  if (supported.has("community.canJoinOfficialGroupAsync") && supported.has("community.joinOfficialGroupAsync") && canJoin && join) {
+  if (canJoin && join) {
     nativeActions.push({id: "join-community", canRun: canJoin, invoke: join});
   }
   const quit = typeof sdk.quit === "function" ? sdk.quit.bind(sdk) : undefined;
