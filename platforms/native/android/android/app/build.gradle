@@ -85,6 +85,44 @@ if (uploadKeystorePropertiesFile.exists()) {
     uploadKeystorePropertiesFile.withInputStream { stream -> uploadKeystoreProperties.load(stream) }
 }
 def uploadKeystore = uploadKeystoreProperties['storeFile'] ? file(uploadKeystoreProperties['storeFile']) : file("missing.keystore")
+def requiredUploadSigningProperties = ["storeFile", "storePassword", "keyAlias", "keyPassword"]
+def missingUploadSigningProperties = requiredUploadSigningProperties.findAll {
+    !uploadKeystoreProperties.getProperty(it)?.trim()
+}
+
+def validateReleaseUploadSigning = tasks.register("validateReleaseUploadSigning") {
+    doLast {
+        if (!missingUploadSigningProperties.isEmpty()) {
+            throw new GradleException("Google Play release signing requires keystore.properties fields: ${missingUploadSigningProperties.join(', ')}")
+        }
+        if (!uploadKeystore.isFile()) {
+            throw new GradleException("Google Play release signing requires the configured upload keystore file")
+        }
+        def debugKeystore = file("debug.keystore")
+        if (uploadKeystore.canonicalFile == debugKeystore.canonicalFile) {
+            throw new GradleException("Google Play release signing cannot use the Android debug keystore; use the verification build for local testing")
+        }
+        def uploadCertificate
+        def debugCertificate
+        try {
+            def keyStore = java.security.KeyStore.getInstance(uploadKeystore, uploadKeystoreProperties.getProperty("storePassword").toCharArray())
+            def alias = uploadKeystoreProperties.getProperty("keyAlias")
+            if (!(keyStore.getKey(alias, uploadKeystoreProperties.getProperty("keyPassword").toCharArray()) instanceof java.security.PrivateKey)) {
+                throw new IllegalArgumentException("Private key required")
+            }
+            uploadCertificate = keyStore.getCertificate(alias)
+            if (debugKeystore.isFile()) {
+                def debugStore = java.security.KeyStore.getInstance(debugKeystore, "android".toCharArray())
+                debugCertificate = debugStore.getCertificate("androiddebugkey")
+            }
+        } catch (Exception ignored) {
+            throw new GradleException("Google Play release signing could not read the configured private key; check the upload keystore and keystore.properties")
+        }
+        if (uploadCertificate == null || (debugCertificate != null && java.util.Arrays.equals(uploadCertificate.publicKey.encoded, debugCertificate.publicKey.encoded))) {
+            throw new GradleException("Google Play release signing requires an upload certificate distinct from the Android debug certificate")
+        }
+    }
+}
 
 // The native analytics SDK can initialize before JavaScript. Emulator builds must stay deactivated.
 def hostedConfigFile = file("../../hosted.config.json")
@@ -106,6 +144,24 @@ def validateHostedReleaseConfig = tasks.register("validateHostedReleaseConfig") 
 }
 tasks.matching { it.name in ["preReleaseBuild", "preVerificationBuild"] }.configureEach {
     dependsOn(validateHostedReleaseConfig)
+}
+def validateGooglePlayReleaseConfig = tasks.register("validateGooglePlayReleaseConfig") {
+    dependsOn(validateHostedReleaseConfig)
+    doLast {
+        if (!(nativeFirebaseAppId instanceof String) || !(nativeFirebaseAppId ==~ /1:[0-9]+:android:[a-f0-9]+/)) {
+            throw new GradleException("Google Play releases require a registered Firebase Android app ID in hosted.config")
+        }
+        if (nativeFirebaseAppId.split(':')[1] != firebaseBuildConfig.messagingSenderId?.toString()) {
+            throw new GradleException("Google Play releases require the Firebase Android app and messaging sender to belong to the same project")
+        }
+        def googleWebClientId = firebaseBuildConfig.googleWebClientId
+        if (!(googleWebClientId instanceof String) || !(googleWebClientId ==~ /[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com/)) {
+            throw new GradleException("Google Play releases require a Google Web OAuth client ID in hosted.config for recoverable Google account linking")
+        }
+    }
+}
+tasks.matching { it.name in ["preReleaseBuild", "validateSigningRelease"] }.configureEach {
+    dependsOn(validateReleaseUploadSigning, validateGooglePlayReleaseConfig)
 }
 
 // Metro imports shared game source and JSON config outside the bundle task's default source inputs.
@@ -145,17 +201,11 @@ android {
             keyPassword 'android'
         }
         release {
-            if (uploadKeystore.exists()) {
+            if (missingUploadSigningProperties.isEmpty() && uploadKeystore.isFile()) {
                 storeFile uploadKeystore
                 storePassword uploadKeystoreProperties['storePassword']
                 keyAlias uploadKeystoreProperties['keyAlias']
                 keyPassword uploadKeystoreProperties['keyPassword']
-            } else {
-                // Local verification only. Google Play uploads require the owner's upload key.
-                storeFile file('debug.keystore')
-                storePassword 'android'
-                keyAlias 'androiddebugkey'
-                keyPassword 'android'
             }
         }
     }
