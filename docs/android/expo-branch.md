@@ -51,6 +51,8 @@ The verification APK is a local build, not a Play Store release. Production AAB 
 
 ## Ownership and verification
 
+The [branch build evidence](evidence/android-expo-branch-build-2026-11-29.md) records the two APKs, Expo startup check and source review. Physical-device acceptance is separate.
+
 Expo's entry registration, Metro/Babel configuration, Android autolinking and lifecycle hooks live in `platforms/native/android`. Firebase configuration, backend/provider server modules, web adapters, shared game rules and the dependency lockfile are retained from the base branch. Expo and its development-client dependencies were already present in that base; this conversion wires them into the native application.
 
 Keep commits on `android-expo` and push to `origin/android-expo`. Existing work on other branches is separate. Tests and device installation require the owner's applicable authorization. Device harnesses in this repository clear app data and can uninstall incompatible packages; use them only with disposable test installations. Preserve saved data when updating an owner's phone.

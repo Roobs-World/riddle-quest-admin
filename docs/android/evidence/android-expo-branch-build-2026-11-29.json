@@ -1,0 +1,114 @@
+{
+  "recordedAt": "2026-11-29T07:42:43.747866+00:00",
+  "branch": "android-expo",
+  "sourceBase": "c3b74fa3773e635d664b7bed72065585cf9eafd5",
+  "nativeDiffSha256": "bcec0fc49763f85d0449ff7f4eb0a72ba1f5d929c97347738af5924a89f7c5ae",
+  "scope": "Fresh local branch build. No device install, runtime acceptance, store upload, backend change or new test execution.",
+  "verification": {
+    "artifactPath": "platforms/native/android/android/app/build/outputs/apk/verification/app-verification.apk",
+    "sha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+    "bytes": 31651465,
+    "package": "com.roobsworld.riddlequest",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "abis": [
+      "arm64-v8a"
+    ],
+    "signatureVerified": true,
+    "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "embeddedJavaScriptSha256": "09ce0d8d80b986b33a6cbca27ab1407ae36a50a4b2a44b8ecfab7dee58603744",
+    "embeddedJavaScriptBytes": 3683716,
+    "metroRequired": false,
+    "debuggable": false,
+    "cleartextTraffic": false,
+    "allowBackup": false,
+    "analyticsPermanentlyDeactivated": true,
+    "legacyStoragePermissions": false,
+    "expoFactoryPackaged": true,
+    "preservedNativePackages": [
+      "GoogleCredentialsPackage",
+      "AvatarPickerPackage",
+      "BillingPackage",
+      "NotificationPackage",
+      "PlayIntegrityPackage",
+      "InstallReferrerPackage",
+      "AnalyticsPackage"
+    ],
+    "gradleTasksExecuted": 8,
+    "gradleTasksUpToDate": 603,
+    "developmentSchemePackaged": false
+  },
+  "checks": {
+    "androidTypes": "passed",
+    "expoPublicConfig": "passed; SDK58, Android only, existing package/scheme",
+    "expoAndroidAutolinking": "passed",
+    "newTestsRun": false,
+    "verificationBuild": "passed",
+    "developmentBuild": "passed",
+    "whitespace": "passed",
+    "nativeDiffUnchangedAfterBuild": true,
+    "platformLayout": "passed: 7 web apps, 49 release owners and Android"
+  },
+  "logs": {
+    "verification": "/tmp/rq-android-expo-branch-build-2026-11-29.log",
+    "types": "/tmp/rq-android-expo-branch-types-2026-11-29.log",
+    "config": "/tmp/rq-android-expo-branch-config-2026-11-29.json",
+    "autolinking": "/tmp/rq-android-expo-branch-autolinking-2026-11-29.json",
+    "development": "/tmp/rq-android-expo-branch-debug-build-2026-11-29.log"
+  },
+  "development": {
+    "artifactPath": "platforms/native/android/android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "099141164c49b7cb9d29eb96929559926d3a663b87a7c2d098dfa0780cfc7790",
+    "bytes": 68357700,
+    "signatureVerified": true,
+    "signingCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "abis": [
+      "arm64-v8a"
+    ],
+    "embeddedJavaScript": false,
+    "requiresMetroForGameJavaScript": true,
+    "debuggable": true,
+    "devLauncherActivityPackaged": true,
+    "devClientSchemes": [
+      "exp+riddle-quest://?__expo_url=..."
+    ],
+    "gradleTasksExecuted": 17,
+    "gradleTasksUpToDate": 496,
+    "hostlessDevelopmentScheme": true
+  },
+  "logSha256": {
+    "verification": "270b6ed5a801008f924fdd114a35388afca337a6bb296b5cd1a4f7c65e583047",
+    "types": "a8e81f4df21cc7745539eeb05260ae3caa0f442624cd9b07d8fdeba2b169d388",
+    "config": "92fad9b5f256024f4bd243110510b6bf83313232a3d021a7ac673458318557f1",
+    "autolinking": "4642dc5390c009184dbaec8d3b04107c092177e3aef14946bac20f80a5eea1ee",
+    "development": "25ad45b82aba5be37382b5e68e143caa5213e91ccdc9ff7a04c0955a679ec5cc"
+  },
+  "developmentLaunch": {
+    "startScript": "expo start --dev-client --localhost --scheme exp+riddle-quest",
+    "androidScript": "cross-env REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 expo run:android --app-id com.roobsworld.riddlequest",
+    "runAndroidLaunch": "Installed CLI resolves explicit com.roobsworld.riddlequest/.MainActivity with dev URL; no unsupported scheme flag.",
+    "networkPolicyChanged": false,
+    "productionIntentFiltersUnchanged": true,
+    "debugOnlyHostlessScheme": "exp+riddle-quest"
+  },
+  "sourceCommit": "881642595b361b37bb9d5fe977eb551870bcc19d",
+  "rootStartup": {
+    "command": "EXPO_OFFLINE=1 pnpm start --port 8088",
+    "metroAddress": "http://localhost:8088",
+    "statusEndpointResult": "packager-status:running",
+    "stoppedCleanly": true,
+    "deviceInstalledOrOpened": false,
+    "log": "/tmp/rq-android-expo-branch-metro-2026-11-29.log",
+    "logSha256": "e67e71879053c856ded2af73b01c264d357affdd98efb9f7d09cc7e1ec05d79f"
+  },
+  "independentReview": "Passed after fixing the debug-only URI filter and loopback development commands; no remaining actionable defects found.",
+  "preservedFromWeb": [
+    "firebase-functions",
+    "platforms/web",
+    "src",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "firebase.json",
+    ".firebaserc"
+  ]
+}
