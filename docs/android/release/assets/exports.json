@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "editingAuthorization": "Yes, resize and export the store images",
+  "featureGeneration": "built-in image_gen; prompt recorded in feature-graphic-prompt.txt",
+  "exports": [
+    {
+      "file": "icon-512.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 152141,
+      "sha256": "379daef8a83ebcbb75d20f4e8ab185f7837849eac72465101ef6fa6c89bf3ad3",
+      "operation": "Existing brand icon resized proportionally to512x512, alpha preserved"
+    },
+    {
+      "file": "feature-graphic-1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "mode": "RGB",
+      "bytes": 454477,
+      "sha256": "449fd88bf9a2f3189a1f63999dab6899ce2dffbfadf74809baaaa9dce05fa04f",
+      "operation": "Generated source fitted proportionally and centered to1024x500; no stretched content"
+    },
+    {
+      "file": "offline-classic-1080x2115.png",
+      "width": 1080,
+      "height": 2115,
+      "mode": "RGB",
+      "bytes": 126234,
+      "sha256": "3b0fd53b2665a7a5e0c3df6640e23c05162fdae3d50fe31d43e1bd03cf064945",
+      "operation": "Actual installed-app capture cropped to observed app viewport y81..2196; OS bars removed, app pixels unaltered"
+    },
+    {
+      "file": "offline-menu-1080x2115.png",
+      "width": 1080,
+      "height": 2115,
+      "mode": "RGB",
+      "bytes": 170977,
+      "sha256": "7f8f40ffcac5f588678cbd290a3639df1228ba7a9d3630c1219120f435108b04",
+      "operation": "Actual installed-app capture cropped to observed app viewport y81..2196; OS bars removed, app pixels unaltered"
+    }
+  ]
+}

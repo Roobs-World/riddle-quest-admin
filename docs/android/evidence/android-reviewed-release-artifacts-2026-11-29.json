@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "96819dc052305d6b8e83766593522174dc774fcf",
+  "branch": "android-expo",
+  "build": {
+    "command": "NODE_ENV=production ./platforms/native/android/android/gradlew -p platforms/native/android/android bundleRelease assembleVerification --max-workers=4",
+    "result": "passed",
+    "durationSeconds": 19
+  },
+  "releaseAab": {
+    "path": "platforms/native/android/android/app/build/outputs/bundle/release/app-release.aab",
+    "bytes": 55296608,
+    "sha256": "c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
+    "signerCertificateSha256": "bd067b6d7a87c1d9e2371d0d96f9267f8753ab69a42b794529b07c5856d42ffd",
+    "signatureVerified": true,
+    "bundletoolValidation": "passed"
+  },
+  "verificationApk": {
+    "path": "platforms/native/android/android/app/build/outputs/apk/verification/app-verification.apk",
+    "bytes": 79273193,
+    "sha256": "304e5da26710dad64c8229932a42b8f09d9d9b8170ae1dab718db446d1bbb68e",
+    "signerCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "v2SignatureVerified": true,
+    "zipalign16Kb": "passed"
+  },
+  "manifest": {
+    "package": "com.roobsworld.riddlequest",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "debuggable": false,
+    "cleartext": false,
+    "allowBackup": false,
+    "developerLauncherActivities": false
+  },
+  "javascript": {
+    "bothArtifactsSha256": "e55aec71290ddbe25396ebe7e073fa2a191d022a09b077ff321d77d4a08a472a",
+    "committedSourceMapEntriesMatched": 160,
+    "newGoogleWebClientPresent": true,
+    "supersededGoogleWebClientAbsent": true
+  },
+  "nativeLibraries": {
+    "abis": [
+      "armeabi-v7a",
+      "arm64-v8a",
+      "x86",
+      "x86_64"
+    ],
+    "librariesPerAbi": 17,
+    "elf64LibrariesChecked": 34,
+    "loadAndRelro16KbAlignment": "passed",
+    "bundlePageAlignment": "PAGE_ALIGNMENT_16K"
+  },
+  "analytics": {
+    "releasePermanentlyDeactivated": false,
+    "verificationPermanentlyDeactivated": true
+  },
+  "checks": {
+    "focusedSuites": 7,
+    "focusedTestsPassed": 84,
+    "nativeTypeScript": "passed",
+    "modifiedDeviceScriptSyntax": "passed",
+    "independentProductReview": "passed"
+  },
+  "limitation": "Already-enqueued durable entry storage can finish after bounded initial startup reads; no claim of cancelling storage operations.",
+  "publication": {
+    "uploaded": false,
+    "published": false,
+    "playRecognitionProven": false,
+    "blocker": "Inspected Grindhead Games account requires identity, organisation, phone verification and trader-status action."
+  }
+}

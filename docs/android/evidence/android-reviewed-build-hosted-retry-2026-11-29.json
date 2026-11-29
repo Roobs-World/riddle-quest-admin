@@ -1,0 +1,20 @@
+{
+  "startTime": "2026-11-29T13:11:34Z",
+  "endTime": "2026-11-29T13:12:00Z",
+  "projectId": "riddle-quest-ec2b2",
+  "filter": "jsonPayload.reason=\"app-not-recognized\"",
+  "entries": [
+    {
+      "timestamp": "2026-11-29T13:11:37.745917Z",
+      "reason": "app-not-recognized",
+      "message": "Rejected Android attestation"
+    },
+    {
+      "timestamp": "2026-11-29T13:11:43.435682Z",
+      "reason": "app-not-recognized",
+      "message": "Rejected Android attestation"
+    }
+  ],
+  "hasMore": false,
+  "interpretation": "This reason covers Play recognition or the app-integrity package predicate; raw Google verdict was not observed."
+}

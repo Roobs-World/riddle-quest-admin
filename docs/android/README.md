@@ -5,6 +5,9 @@
 - [Android Google Play operations](android-google-play-operations.md)
 - [Android parity plan](android-parity-plan.md)
 - [Android privacy notice and Data safety draft](android-privacy-and-data-safety.md)
+- [Current Android release state](release/readiness-2026-11-29.md)
+- [Store-listing draft and remaining submission requirements](release/store-listing.md)
+- [Play listing artwork inventory](release/assets/README.md)
 - [Assets](assets/)
 
 See the [documentation index](../README.md) for other modules.

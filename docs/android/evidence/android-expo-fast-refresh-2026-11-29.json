@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source_commit": "96819dc05",
+  "started_at_utc": "2026-11-29T13:09:38.823917+00:00",
+  "checked_at_utc": "2026-11-29T13:10:30.934224+00:00",
+  "device_model": "SM-S901U",
+  "android_api": 36,
+  "debug_apk_sha256": "099141164c49b7cb9d29eb96929559926d3a663b87a7c2d098dfa0780cfc7790",
+  "probe_events": [
+    {
+      "event": "module",
+      "tag": "initial",
+      "modules": 1
+    },
+    {
+      "event": "factory",
+      "tag": "initial",
+      "modules": 1,
+      "factories": 1,
+      "hadAuth": false,
+      "sameAuth": false,
+      "reused": false
+    },
+    {
+      "event": "module",
+      "tag": "refreshed",
+      "modules": 2
+    },
+    {
+      "event": "factory",
+      "tag": "refreshed",
+      "modules": 2,
+      "factories": 2,
+      "hadAuth": true,
+      "sameAuth": true,
+      "reused": true
+    }
+  ],
+  "fast_refresh_passed": true,
+  "source_restored_sha256": "4d625dbb4ff46f5a148b4d8f3baa3d57741fe83d0bc003b62f75d3c753e68f03",
+  "source_restore_exact": true,
+  "sensitive_values_logged": false,
+  "known_hosted_warning": "exchangeAndroidAttestation-failed"
+}

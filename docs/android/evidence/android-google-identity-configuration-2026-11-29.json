@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "projectId": "riddle-quest-ec2b2",
+  "packageName": "com.roobsworld.riddlequest",
+  "firebaseAndroidAppId": "1:329028367192:android:4c0af717dd9c0db1b7eb2d",
+  "ownerAuthorization": "Enable Google sign-in and register certificate",
+  "savedGoogleProvider": "enabled; Firebase provider table verified alongside Anonymous",
+  "uploadCertificate": {
+    "sha1": "8b31169615a7b45dad69c3ceb82451b2fdcd0146",
+    "sha256": "bd067b6d7a87c1d9e2371d0d96f9267f8753ab69a42b794529b07c5856d42ffd",
+    "firebaseRegistration": "both hashes added and read back",
+    "androidOAuthClientId": "329028367192-e4n8o85pcmve1c82g492i8s8ndcaa0f7.apps.googleusercontent.com",
+    "clientConsoleVerification": "package and SHA-1 match; created 2026-11-29 12:51:34 GMT+0"
+  },
+  "webOAuthClientId": "329028367192-9h6rpshm20rmplticuerall7lecqfdgl.apps.googleusercontent.com",
+  "webClientSource": "Firebase Android SDK configuration client_type 3 after provider enablement; Cloud Console clients list",
+  "earlierPreparationWebClientId": "329028367192-vr9t3vun4gfd5a8uvkalacsig9ta97gt.apps.googleusercontent.com",
+  "warning": "Firebase reported an identical existing OAuth client for some Android configuration. Upload-certificate OAuth client exists. Retrieved SDK configuration has no Android OAuth client entry for existing debug certificate.",
+  "pending": [
+    "Real device Google account linking and recovery",
+    "Register actual Google Play App Signing certificate after Play provides it",
+    "Resolve/verify local debug OAuth client if needed for local Google chooser testing"
+  ],
+  "secretsRecorded": false,
+  "playPublishingStatus": "Inspected Grindhead Games account blocks publishing pending identity, organisation, phone verification and trader-status action. No upload or publication performed."
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "source_commit": "96819dc05",
+  "installed_at_utc": "2026-11-29T13:11:06.719102+00:00",
+  "installed_apk_sha256": "304e5da26710dad64c8229932a42b8f09d9d9b8170ae1dab718db446d1bbb68e",
+  "artifact_matches_installed": true,
+  "install_method": "adb install -r",
+  "data_cleared": false,
+  "uninstalled": false,
+  "temporary_source_restored": true,
+  "metro_stopped": true,
+  "owned_reverse_removed": true,
+  "cold_launch_screenshot": "2026-11-29-device/cold-launch.png",
+  "actions": [
+    "install-final-verification-preserving-data",
+    "read-back-installed-base-apk-and-compare-sha256",
+    "cold-launch-and-capture-branded-loading",
+    "one-explicit-hosted-retry",
+    "open-offline-fallback",
+    "verify-retained-unsolved-puzzle-and-coins",
+    "hardware-back-to-offline-menu",
+    "scroll-menu-to-bottom-and-back-to-top",
+    "resume-original-classic-puzzle",
+    "capture-unaltered-menu-and-puzzle-screenshots"
+  ],
+  "hosted_retry": {
+    "started_at_utc": "2026-11-29T13:11:34.945511+00:00",
+    "retry_count": 1,
+    "finished_at_utc": "2026-11-29T13:11:54.617876+00:00",
+    "outcome": "account-confirmation-failed",
+    "fixed_error": "The account could not be confirmed. Try again."
+  },
+  "cold_start": {
+    "branded_loading_observed": true,
+    "firebase_project_caption_absent": true,
+    "initial_mode_selection_absent": true,
+    "settled_screen": "hosted-account-confirmation-failed"
+  },
+  "offline_restored": {
+    "screen_game": true,
+    "coins": "Coins: 365",
+    "riddle": "Which river flows north through Egypt into the Mediterranean Sea?",
+    "answer_empty": true,
+    "header_bounds": "[48,129][1032,202]"
+  },
+  "hardware_back_from_puzzle": {
+    "screen_menu": true,
+    "coins": "Coins: 365",
+    "classic": "Classic: 2/180",
+    "header_bounds": "[48,129][1032,202]",
+    "screen_bounds": "[0,81][1080,2196]"
+  },
+  "menu_screenshot": "2026-11-29-device/offline-menu.png",
+  "menu_scroll": {
+    "bottom_reached": true,
+    "analytics_switch_visible": true,
+    "safe_area_screen_bounds": "[0,81][1080,2196]",
+    "restored_header_bounds": "[48,129][1032,202]",
+    "coins_after_scroll": "Coins: 365",
+    "classic_after_scroll": "Classic: 2/180",
+    "bottom_screenshot": "2026-11-29-device/offline-menu-bottom.png"
+  },
+  "finished_at_utc": "2026-11-29T13:13:35.459290+00:00",
+  "final_puzzle": {
+    "screen_game": true,
+    "coins": "Coins: 365",
+    "riddle": "Which river flows north through Egypt into the Mediterranean Sea?",
+    "answer_empty": true,
+    "header_bounds": "[48,129][1032,202]",
+    "screen_bounds": "[0,81][1080,2196]"
+  },
+  "puzzle_screenshot": "2026-11-29-device/offline-classic.png",
+  "menu_scroll_visual_inspection": "Bottom content is clipped beneath the status-bar safe area; header restored below status bar when scrolled to top.",
+  "native_crash_package_markers_since_install": 0,
+  "source_restore_exact": true,
+  "metro_8088_listening": false,
+  "owned_reverse_8088_present": false,
+  "currency_spent": false,
+  "answers_entered": false,
+  "save_preserved": true,
+  "screenshot_dimensions": "1080x2340",
+  "release_publication": "not performed",
+  "remaining_blocker": "hosted account confirmation fails; server reason documented separately as app-not-recognized",
+  "screenshots": [
+    {
+      "path": "2026-11-29-device/cold-launch.png",
+      "sha256": "e9d59f5b1869d1cfce4b6d4fb0102cce4e17ca6ee01e33197f6d8158e3466d4f",
+      "unaltered": true,
+      "width": 1080,
+      "height": 2340
+    },
+    {
+      "path": "2026-11-29-device/offline-menu.png",
+      "sha256": "6d773c1ab110298b7262a34b8ef2b75006b5f9e66ef7b465f3d5815cab826374",
+      "unaltered": true,
+      "width": 1080,
+      "height": 2340
+    },
+    {
+      "path": "2026-11-29-device/offline-classic.png",
+      "sha256": "54bfe79fce74bb0e90335351590080c4de016cc30a175c4ecff039225c075340",
+      "unaltered": true,
+      "width": 1080,
+      "height": 2340
+    }
+  ],
+  "store_listing_exports_ready": true,
+  "store_listing_export_limitation": "Separate crops retain the observed app viewport without OS status/navigation bars:1080x2115 RGB PNG; source captures remain unaltered. Listing acceptance not yet verified in Play.",
+  "user_save_baseline": {
+    "coins": 365,
+    "classic": "2/180"
+  },
+  "menu_and_puzzle_visual_inspection_passed": true,
+  "cleanup_complete": true,
+  "store_listing_export_manifest": "../release/assets/exports.json"
+}
