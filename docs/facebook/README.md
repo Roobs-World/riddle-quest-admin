@@ -1,5 +1,8 @@
 # Facebook Instant Games
 
+- [Current version 26 Testing assignment and exact file verification](evidence/facebook-testing-version-26-2026-11-29.json)
+- [Version 26 desktop Facebook launch, profile access and chooser cancellation](evidence/facebook-web-host-version-26-2026-11-29.md)
+
 - [Web social cancellation and explicit context invitations](evidence/facebook-web-social-admission-2026-11-29.md)
 
 - [Current API inventory, uploaded-code reachability and cancellation audit](evidence/facebook-api-reachability-audit-2026-11-28.md)
@@ -36,7 +39,7 @@
 - [Combined expanded candidate verification](evidence/facebook-expanded-api-final-verification-2026-11-27.md)
 - [Facebook client testing and unchanged Firebase](evidence/facebook-client-testing-2026-11-27.md)
 - [Client integration review, tournament routing and ad preparation recovery](evidence/facebook-client-review-2026-11-27.md)
-- [Current version 25 Testing assignment and exact runtime-file verification](evidence/facebook-testing-version-25-2026-11-28.json)
+- [Historical version 25 Testing assignment and exact runtime-file verification](evidence/facebook-testing-version-25-2026-11-28.json)
 - [Historical version 24 Testing assignment and exact runtime-file verification](evidence/facebook-testing-version-24-2026-11-28.json)
 - [Historical version 23 Testing assignment and exact runtime-file verification](evidence/facebook-testing-version-23-2026-11-28.json)
 - [Fresh Testing/Production, SDK and product-prerequisite dashboard observations](evidence/facebook-dashboard-followup-2026-11-28.md)
