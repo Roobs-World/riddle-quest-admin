@@ -12,6 +12,7 @@ Short pitch: Riddle Quest blends riddle solving with Wordle-style letter feedbac
 
 ## Operating Files
 
+- [Daily update drafts and chat approval](daily-updates.md): local daily scheduling for Roobs World, with explicit approval before each publication.
 - [90-day launch calendar](launch-calendar.md): week-by-week work plan for pre-launch, launch, and optimization.
 - [Creative production brief](creative-production-brief.md): screenshots, videos, static posts, and localization guidance.
 - [Content calendar](content-calendar.md): 30-day organic content schedule plus reusable post formats.
