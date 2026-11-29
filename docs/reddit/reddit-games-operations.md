@@ -174,8 +174,9 @@ found no deployed TTL on `redditGatewayNonces.expiresAt` or
 the complete reviewed deployment unit. Nonce deadlines are 24 hours after issue;
 quota deadlines are 24 hours after the current one-minute reset. Verify policy
 activation and actual asynchronous deletion after rollout. The nested Reddit
-profile cache now has a prepared field-only cleanup scheduler; never apply a TTL
-to its enclosing `providerIdentities` record. See the profile cleanup runbook below.
+profile cache retains bounded operator cleanup after its schedule was removed;
+never apply a TTL to its enclosing `providerIdentities` record. See the profile
+cleanup runbook below.
 
 Firebase is the authoritative global identity, profile, economy, riddle, and race
 store. Devvit Redis may cache installation/post state but must never be the canonical
@@ -229,9 +230,9 @@ requires `commerce` in `REDDIT_APPROVED_FEATURES`.
 ## Firebase deployment unit
 
 The Reddit gateway depends on `exchangeRedditIdentity`, `deleteRedditAccount`,
-`redditStorage`, and `redditGameplay`. The supporting
-`redditProfileRetentionScheduler` is the fifth required Reddit export. Its indexed
-field cleanup must ship with the complete reviewed backend release. Before uploading the Devvit package, run the
+`redditStorage`, and `redditGameplay`. These four current exports must appear in
+the hosted deployment record. The profile-retention scheduler was removed on
+16 October and is not a release prerequisite. Before uploading the Devvit package, run the
 full Functions type, lint, unit/integration, rules, and deployment preflight, set the
 two Reddit secrets, and deploy every new or changed Function in one reviewed release.
 Record the project, revision, source commit, command output, and post-deploy probes.
@@ -322,7 +323,7 @@ live checks. The existing role, client, deployment, fetch, policy and security
 acceptance requirements remain; disabled payments require an explicit
 `notApplicable.payments: "disabled-by-devvit-manifest"` host-evidence entry.
 
-After the release completes, copy sanitized evidence into `docs/reddit/evidence/` for the public record. The legacy `release:promotion` command retains the historical all-capabilities and progress-tracker checks; the guarded `release:publish` command applies the active-capability requirements above, including the five-Function/four-rules deployment record and Reddit web plus physical iOS/Android acceptance. Neither command establishes public approval by itself.
+After the release completes, copy sanitized evidence into `docs/reddit/evidence/` for the public record. The legacy `release:promotion` command retains the historical all-capabilities and progress-tracker checks; the guarded `release:publish` command applies the active-capability requirements above, including the four-Function/four-rules deployment record and Reddit web plus physical iOS/Android acceptance. Neither command establishes public approval by itself.
 
 ## Deletion and privacy
 
@@ -337,19 +338,19 @@ Reddit image hosts. See `privacy-data-inventory.md` for retention caveats.
 ## Reddit profile cleanup
 
 The [1 October retention evidence](evidence/reddit-profile-retention-2026-10-01.md)
-records the new cleanup and emulator verification. The scheduler is prepared locally
-and runs at minute 29 of each UTC hour after deployment. It selects at most 50
-expired Reddit caches, re-reads each mapping in a transaction, and removes only
-`redditProfile`. Concurrent refreshes, deleted mappings, account generation, raw
-provider identity, Firebase UID and every other provider remain intact.
+records the earlier scheduled cleanup implementation and emulator verification.
+The [16 October demand-only deployment](../common/firebase-functions/evidence/firebase-demand-only-2026-10-16.md)
+removed that schedule. Only request-time logical expiry, account deletion and the
+bounded operator command remain; untouched expired caches are not guaranteed
+automatic physical deletion.
 
-Before rollout, verify the `providerIdentities` composite index for ascending
-`provider` and ascending `redditProfile.expiresAt` is READY. The emulator does not
-prove production index readiness. Record the scheduler's deployed revision and
-actual field removal in the reviewed release receipt; the scheduler is absent
-from the 1 October deployed-function listing. The initial metadata index read was
-rejected; the follow-up using the API-supported default page size completed and
-confirmed the required index is absent. See the [access and index review](../common/firebase-functions/evidence/provider-iam-readiness-2026-10-01.md).
+The operator command selects at most 50 expired Reddit caches, re-reads each
+mapping in a transaction, and removes only `redditProfile`. Concurrent refreshes,
+deleted mappings, account generation, raw provider identity, Firebase UID and
+every other provider remain intact. Before using its indexed scan, verify the
+`providerIdentities` composite index for ascending `provider` and ascending
+`redditProfile.expiresAt` is READY. The [1 October index review](../common/firebase-functions/evidence/provider-iam-readiness-2026-10-01.md)
+found it absent; that historical observation is not current readiness evidence.
 
 The operator command defaults to a read-only dry run and requires an explicit
 project. Apply requires the same project confirmation and accepts no clock override:

@@ -4,6 +4,38 @@ The observations below concern private version **0.0.1.26**: normal desktop and 
 
 At **10:45 UTC**, [private version 27](reddit-private-version-27-2026-11-29.md) replaced version 26 in `r/riddle_quest_dev` and passed exact hosted-file verification. Its runtime bytes are identical. The new splash was observed, but gameplay was not retested; the startup failure remains unresolved.
 
+## Follow-up diagnosis after version 27
+
+The owner's request to fix the errors and release the game prompted a fresh
+ordinary desktop launch. At **10:55:46.713 UTC**, the visible error reported
+session / response-rejected / HTTP 502. The official server log at
+**10:55:27.736 UTC** recorded `gateway-unavailable`. Domain approval was still
+PENDING at **10:54:57.251 UTC**.
+
+Source tracing found an ambiguity: both a Devvit Fetch exception and the
+first-party proxy's failed upstream request can produce the same diagnostic.
+A fixed-route POST with body `{}` and deliberately invalid, non-secret signature
+`invalid` returned HTTP 401 `invalid-request` at **10:57:20.300 UTC**, taking
+6,403 ms. This establishes that the proxy can reach the Firebase validator;
+unlike the unsigned probe, it exercises the forwarding branch. The current
+handler rejects this malformed envelope before nonce, quota or account writes.
+It does not establish a successful signed session or rule out transient failure.
+
+Closed server-only diagnostic metadata now distinguishes a local transport
+failure from a received gateway response, with fetch/header/body/decode stage
+and a bounded cause category. It is held in a WeakMap, absent from response
+objects and serialized browser payloads, and reported only through the existing
+rate-limited startup logger. It does not log raw exceptions, URLs, credentials,
+headers, bodies or player identifiers, and changes no routing, response status,
+timeout or retry behavior. Hosted results are recorded separately after upload.
+
+The unrelated release validator's obsolete fifth-function requirement was also
+corrected to the four current gateway exports. The profile-retention schedule
+was intentionally removed on 16 October. Active function/rules records,
+approval, role, device and artifact requirements remain enforced. Type checks,
+syntax checks and tracker validation passed; no test suite was run in this
+follow-up.
+
 ## Deployment recheck at 10:17 UTC
 
 The owner requested checking out or creating `reddit` and deploying to Reddit. The repository was already clean on `reddit`, tracking `origin/reddit`, at `6a039bacc`. Its changes since the deployed source `5ae9402767588feec7f461bc7be2fd871ad2fea3` were documentation only; the game runtime had not changed.
