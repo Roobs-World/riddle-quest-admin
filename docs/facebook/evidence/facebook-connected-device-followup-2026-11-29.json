@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "status": "partial-paused-foreground-changed",
+  "device": {
+    "model": "Samsung Galaxy S22 (SM-S901U)",
+    "os": "Android 16",
+    "apiLevel": 36
+  },
+  "facebook": {
+    "defaultUrl": "https://fb.gg/play/1748953042991569",
+    "sdkInfoObservedAt": "2026-11-29T04:25:50Z",
+    "version": "29",
+    "bundleId": "30115973488010814",
+    "runtimePath": "/instant-bundle/2143220529953108/30115973488010814/index.html",
+    "observations": [
+      {
+        "at": "2026-11-29T04:25:50Z",
+        "check": "Default Production identity",
+        "result": "PASS: rendered SDK Info reported version29 and exact runtime path; Android Back exited SDK view/game, then normal default link reopened."
+      },
+      {
+        "at": "2026-11-29T04:26:38Z",
+        "check": "Launch and existing save",
+        "result": "PASS: Lets Play restored PRETZEL clue, Classic, 1705 coins."
+      },
+      {
+        "at": "2026-11-29T04:28:18Z",
+        "check": "Touch input/backspace and genuine Home/return",
+        "result": "PASS: typed PREX; normal Backspace removed X. Home switched foreground to Android launcher; Recents selected Facebook. PRE draft and1705 balance survived."
+      },
+      {
+        "at": "2026-11-29T04:28:38Z",
+        "check": "Normal Classic win",
+        "result": "PASS: completed PRETZEL via touch keys and Submit; NICE JOB, acknowledged +25Coins and1730 balance."
+      },
+      {
+        "at": "2026-11-29T04:29:00Z",
+        "timePrecision": "minute",
+        "check": "Result sharing cancellation",
+        "result": "PASS: Share opened normal Facebook feed share sheet. Dismissed visible Close control without sending or selecting recipients. Returned to NICE JOB results with1730 and Next Level."
+      },
+      {
+        "at": "2026-11-29T04:30:00Z",
+        "timePrecision": "minute",
+        "check": "Continuation/remaining checks",
+        "result": "PAUSED: after Next Level input, foreground was an existing Chrome local website privacy page; no privacy/browser link had been requested. Cause not established. No further phone input."
+      }
+    ],
+    "hostDebugLimitation": "Developer IGD floating control overlapped Backspace center; debug popup was closed normally and upper part of Backspace successfully exercised. No SDK or configuration changes.",
+    "pending": [
+      "new progress final Quit/relaunch",
+      "Settings/Profile/Help/modal layout",
+      "reversible preferences",
+      "current banner delivery/removal",
+      "rewarded video",
+      "interstitial"
+    ],
+    "notPerformed": [
+      "purchases",
+      "ad CTA clicks",
+      "social sends",
+      "permanent deletion",
+      "security changes",
+      "SDK injection"
+    ]
+  },
+  "recordedAt": "2026-11-29T04:30:40.092784+00:00",
+  "scope": {
+    "physicalAndroid": true,
+    "completeAcceptance": false,
+    "iosTested": false,
+    "publicAccessTested": false,
+    "runtimeChanged": false,
+    "newUpload": false
+  }
+}

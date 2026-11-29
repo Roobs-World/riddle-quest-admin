@@ -2,6 +2,23 @@
   "observedAt": "2026-11-29T03:16:26Z",
   "appId": "1748953042991569",
   "ownerReportedSubmission": true,
+  "laterConnectorFollowup": {
+    "checkedDate": "2026-11-29",
+    "duringConnectedDeviceChecks": true,
+    "submissionStatus": "PENDING",
+    "isPending": true,
+    "reviewCompletedAt": null,
+    "appStatus": "dev_mode",
+    "isLive": false,
+    "canSubmit": false,
+    "cannotSubmitReason": "Cannot submit to App Review while a previous submission is in review.",
+    "hasPrivacyPolicy": true,
+    "businessVerificationPasses": true,
+    "requestedPrivilege": "Instant Games Zero Permission Access",
+    "dataUseCheckupComplete": true,
+    "instantGamesProductReviewUiRefreshed": false,
+    "publishUiRefreshed": false
+  },
   "generalAppReview": {
     "source": "Meta app-review status connector, verified during the owner follow-up",
     "status": "PENDING",
