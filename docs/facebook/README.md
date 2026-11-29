@@ -1,5 +1,7 @@
 # Facebook Instant Games
 
+- [Overlay data updates, web profile fallback and NEZP environment checks](evidence/facebook-overlay-update-web-contract-2026-11-29.md)
+
 - [Current version 26 Testing assignment and exact file verification](evidence/facebook-testing-version-26-2026-11-29.json)
 - [Version 26 desktop Facebook launch, profile access and chooser cancellation](evidence/facebook-web-host-version-26-2026-11-29.md)
 

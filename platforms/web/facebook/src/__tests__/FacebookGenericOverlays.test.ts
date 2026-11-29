@@ -172,8 +172,8 @@ const capability = (sdk: FacebookInstantSdk): OverlayCapability => {
   if (!value) throw new Error("Expected the individually advertised generic factory to enable overlays");
   return value;
 };
-const rendered = async (sdk: FacebookInstantSdk, element = surface()) => {
-  const result = await capability(sdk).renderPlayer({playerId: "current-player", surface: element});
+const rendered = async (sdk: FacebookInstantSdk, element = surface(), signal?: AbortSignal) => {
+  const result = await capability(sdk).renderPlayer({playerId: "current-player", surface: element, signal});
   expect(result.status).toBe("success");
   if (result.status !== "success") throw new Error(`Overlay failed: ${result.status}`);
   disposers.push(result.value);
@@ -353,6 +353,112 @@ describe("Facebook generic profile overlay alternatives", () => {
     harness.records[0].ready();
     expect((await pending).status).toBe("retryable-failure");
     expect(harness.nativeEvents).toEqual(["destroyed:profile-1"]);
+  });
+
+  it.each(factories)("hides a failed photo in the existing %s profile while preserving its name and frame", async factory => {
+    const harness = fixture(factory);
+    const {element} = await rendered(harness.sdk);
+    const record = harness.records[0];
+    const initialData = record.data;
+    record.view.updateAsync = async data => {
+      record.data = data;
+      harness.nativeEvents.push(`updated:${record.id}`);
+    };
+    harness.emit("unknown-event", record.id);
+    harness.emit("rq_profile_photo_error", "another-profile");
+    harness.emit("rq_profile_photo_error", record.id);
+    harness.emit("rq_profile_photo_error", record.id);
+    await settle();
+    expect(harness.nativeEvents).toEqual(["shown:profile-1", "updated:profile-1", "shown:profile-1"]);
+    expect(harness.records).toHaveLength(1);
+    expect(record.frame.parentElement).toBe(element);
+    expect(initialData).toEqual({photoState: "visible"});
+    expect(record.data).toEqual({photoState: "hidden"});
+    if (factory.startsWith("inline")) {
+      expect(record.content).toContain('<If><Condition lhs="{{photoState}}" operator="EQUALS" rhs="visible" />');
+      expect(record.content).toContain('</If><Text content="{{FBInstant.player.name}}"');
+    }
+    harness.emit("rq_profile_photo_error", record.id);
+    await settle();
+    expect(harness.nativeEvents).toEqual(["shown:profile-1", "updated:profile-1", "shown:profile-1"]);
+  });
+
+  it.each(["update", "show"])("replaces the failed photo with a name-only view when its %s rejects", async operation => {
+    const harness = fixture("file-promise");
+    const {element} = await rendered(harness.sdk);
+    const record = harness.records[0];
+    record.view.updateAsync = async data => {
+      if (operation === "update") throw new Error("Native data update rejected");
+      record.data = data;
+    };
+    if (operation === "show") record.view.showAsync = async () => {throw new Error("Native updated view could not show");};
+    harness.emit("rq_profile_photo_error", record.id);
+    await until(() => harness.records.length === 2 && harness.records[1].state === "shown");
+    expect(harness.records.map(view => [view.content, view.state])).toEqual([
+      ["facebook-overlays/profile.xml", "destroyed"], ["facebook-overlays/profile-name.xml", "shown"],
+    ]);
+    expect(harness.records[1].frame.parentElement).toBe(element);
+    harness.emit("rq_profile_photo_error", record.id);
+    harness.emit("rq_profile_photo_error", harness.records[1].id);
+    await settle();
+    expect(harness.records).toHaveLength(2);
+  });
+
+  it.each([["update", "resolve"], ["update", "reject"], ["show", "resolve"], ["show", "reject"]])(
+    "does not show or replace a retired profile when its pending %s later %ss", async (operation, outcome) => {
+    const harness = fixture("inline-promise");
+    const {element, dispose} = await rendered(harness.sdk);
+    const record = harness.records[0];
+    let finish!: () => void;
+    let started = false;
+    const pending = () => new Promise<void>((resolve, reject) => {
+      started = true;
+      finish = outcome === "resolve" ? resolve : () => reject(new Error("Late native update failure"));
+    });
+    record.view.updateAsync = operation === "update" ? pending : async () => undefined;
+    if (operation === "show") record.view.showAsync = pending;
+    harness.emit("rq_profile_photo_error", record.id);
+    await until(() => started);
+    await dispose();
+    finish();
+    await settle();
+    expect(harness.nativeEvents).toEqual(["shown:profile-1", "destroyed:profile-1"]);
+    expect(element.children.length).toBe(0);
+    expect(harness.records).toHaveLength(1);
+  });
+
+  it("defers an early photo error until the generic view is ready before updating the same frame", async () => {
+    const harness = fixture("inline-callback", {holdReady: true});
+    const pending = capability(harness.sdk).renderPlayer({playerId: "current-player", surface: surface()});
+    await until(() => harness.records.length === 1);
+    const record = harness.records[0];
+    record.view.updateAsync = async data => {
+      record.data = data;
+      harness.nativeEvents.push(`updated:${record.id}`);
+    };
+    harness.emit("rq_profile_photo_error", record.id);
+    expect(harness.nativeEvents).toEqual([]);
+    record.ready();
+    const result = await pending;
+    expect(result.status).toBe("success");
+    if (result.status !== "success") throw new Error("Updated generic overlay did not render");
+    disposers.push(result.value);
+    expect(harness.nativeEvents).toEqual(["shown:profile-1", "updated:profile-1", "shown:profile-1"]);
+    expect(record.data).toEqual({photoState: "hidden"});
+    expect(harness.records).toHaveLength(1);
+  });
+
+  it("does not re-show or replace a profile after its update aborts the owning surface", async () => {
+    const harness = fixture("file-promise");
+    const controller = new AbortController();
+    const {element} = await rendered(harness.sdk, surface(), controller.signal);
+    const record = harness.records[0];
+    record.view.updateAsync = async () => {controller.abort();};
+    harness.emit("rq_profile_photo_error", record.id);
+    await settle();
+    expect(harness.nativeEvents).toEqual(["shown:profile-1", "destroyed:profile-1"]);
+    expect(element.children.length).toBe(0);
+    expect(harness.records).toHaveLength(1);
   });
 
   it("routes image errors to their owning overlay and replaces only that profile with a name-only view", async () => {

@@ -45,8 +45,8 @@ export function selectFacebookProfileFactory(overlays: FacebookOverlayViews, sup
     ? overlays.createOverlayViewWithXMLStringAsync.bind(overlays) : undefined;
   if (fileAsync || inlineAsync) return {kind: "generic", create: async (layout, options) => {
     const pending = fileAsync
-      ? fileAsync(layout.filename, options.surface, FACEBOOK_OVERLAY_FRAME_STYLE, "", {})
-      : inlineAsync?.(layout.xml, options.surface, FACEBOOK_OVERLAY_FRAME_STYLE, "", {}, FACEBOOK_OVERLAY_DIRECTORY);
+      ? fileAsync(layout.filename, options.surface, FACEBOOK_OVERLAY_FRAME_STYLE, "", {...layout.initialData})
+      : inlineAsync?.(layout.xml, options.surface, FACEBOOK_OVERLAY_FRAME_STYLE, "", {...layout.initialData}, FACEBOOK_OVERLAY_DIRECTORY);
     const view = await pending;
     if (!view) throw new Error("facebook-overlay-factory-unavailable");
     options.own(view);
@@ -74,8 +74,8 @@ export function selectFacebookProfileFactory(overlays: FacebookOverlayViews, sup
     });
     // Initialization can reject synchronously, including when the factory subsequently throws.
     void initialized.catch(() => undefined);
-    const view = file ? file(layout.filename, "", {}, ready, failed)
-      : inline?.(layout.xml, "", {}, ready, failed, FACEBOOK_OVERLAY_DIRECTORY);
+    const view = file ? file(layout.filename, "", {...layout.initialData}, ready, failed)
+      : inline?.(layout.xml, "", {...layout.initialData}, ready, failed, FACEBOOK_OVERLAY_DIRECTORY);
     if (!view) throw new Error("facebook-overlay-factory-unavailable");
     options.own(view);
     options.assertCurrent();

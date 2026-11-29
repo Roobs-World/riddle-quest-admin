@@ -1,5 +1,7 @@
 # Returned-object coverage — 27 November 2026
 
+**29 November follow-up:** generic profile photo recovery now uses `updateAsync` and then `showAsync` to retain the same name view, with replacement as fallback. See the [current implementation and WEB evidence](facebook-overlay-update-web-contract-2026-11-29.md). The optional-method dispositions below describe the earlier fixed-template source; `getStatus`, `getInitialData` and `getErrors` still have no demonstrated consumer. Tournament paths below are historical and were subsequently removed at the owner's request.
+
 ## Tournament and LiveMatch
 
 A read-only source audit at `70cc0d0c7eb3f15edd7aecd9e1ae9df50363bc33` checked the SDK declaration inventory against real consumers and UI routes. All six declared Tournament getters and both LiveMatch getters have meaningful reachable uses. No source-only addition is warranted for these methods.

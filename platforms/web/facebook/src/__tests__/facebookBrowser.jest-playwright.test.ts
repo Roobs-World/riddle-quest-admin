@@ -904,6 +904,7 @@ describeBrowser("Facebook artifact with injected FBInstant SDK", () => {
       await verifyRemovedTournamentEntry(successPage, origin);
       await verifyLiveContextResult(successPage);
       await verifyGenericProfileOverlay(successPage, origin, evidenceDirectory);
+      await verifyGenericProfileOverlay(successPage, origin, evidenceDirectory, true);
       await verifyBannerActivation(successPage, origin, subscription);
       await verifyAdLifecycle(successPage, origin, subscription);
       await verifyNativeAdPlacement(successPage, origin, subscription);

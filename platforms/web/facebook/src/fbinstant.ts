@@ -70,6 +70,8 @@ export interface FacebookOverlayView {
   getIFrameElement?(): HTMLIFrameElement;
   /** Provides show async behavior. */
   showAsync(): Promise<void>;
+  /** Updates app-owned template data; showAsync must follow to display it. */
+  updateAsync?(data: Record<string, unknown>): Promise<void>;
   /** Provides dismiss async behavior. */
   dismissAsync?(): Promise<void>;
   /** Releases the native overlay and its retained resources. */

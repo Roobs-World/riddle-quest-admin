@@ -96,9 +96,19 @@ export function createFacebookOverlayCapability(sdk: FacebookInstantSdk): Overla
       };
       let initialComplete = false;
       let photoFailed = false;
+      let profile: FacebookOverlayView | undefined;
       let fallback: Promise<void> | undefined;
-      const replaceFailedPhoto = () => fallback ??= (async () => {
+      const recoverFailedPhoto = () => fallback ??= (async () => {
         assertCurrent();
+        if (typeof profile?.updateAsync === "function") {
+          try {
+            await wait(profile.updateAsync({photoState: "hidden"}));
+            assertCurrent();
+            await wait(profile.showAsync());
+            assertCurrent();
+            return;
+          } catch {assertCurrent();}
+        }
         await wait(Promise.allSettled(created.map(dispose)));
         assertCurrent();
         const name = await createGeneric(FACEBOOK_PROFILE_NAME_LAYOUT);
@@ -113,7 +123,7 @@ export function createFacebookOverlayCapability(sdk: FacebookInstantSdk): Overla
         const owned = created.some(entry => !entry.cleanup && entry.view.getID?.() === id);
         if (!owned) return;
         photoFailed = true;
-        if (initialComplete) void replaceFailedPhoto().catch(() => {void retire();});
+        if (initialComplete) void recoverFailedPhoto().catch(() => {void retire();});
       });
 
       try {
@@ -133,11 +143,11 @@ export function createFacebookOverlayCapability(sdk: FacebookInstantSdk): Overla
             return entry.view.showAsync();
           }))));
         } else {
-          const profile = await createGeneric(FACEBOOK_PROFILE_LAYOUT);
+          profile = await createGeneric(FACEBOOK_PROFILE_LAYOUT);
           assertCurrent();
           await wait(profile.showAsync());
           initialComplete = true;
-          if (photoFailed) await replaceFailedPhoto();
+          if (photoFailed) await recoverFailedPhoto();
         }
         assertCurrent();
         return {status: "success", value: retire};
