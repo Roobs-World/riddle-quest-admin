@@ -1,4 +1,4 @@
-import {context, createServer, getServerPort, payments, reddit, redis, settings} from "@devvit/web/server";
+import {context, createServer, getServerPort, payments, reddit, redis, settings, realtime} from "@devvit/web/server";
 import {serve} from "@hono/node-server";
 import {Hono} from "hono";
 import {createSignedGatewayAssertion} from "./gatewayAssertion";
@@ -13,11 +13,18 @@ import {recoverRedditCommerceOrders} from "./recoverRedditCommerce";
 import {ensureCanonicalPost} from "./canonicalPost";
 import {fetchRedditGateway} from "./redditGatewayTransport";
 import {redditPayloadProtection} from "./redditPayloadProtection";
+import {publishRedditLiveSignal, shouldSignalRedditLiveMutation} from "./redditLiveSignals";
+import deploymentConfig from "../../devvit.json" with {type: "json"};
+import {projectRedditSessionCapabilities, redditCommerceGate, redditDeploymentCommerceEnabled} from "./deploymentCapabilities";
 
 /** Provides app behavior. */
 const app = new Hono();
 app.onError((_error, request) => request.json({ok: false, error: "gateway-unavailable"}, 500));
 app.use("/api/*", redditPayloadProtection);
+const commerceEnabled = redditDeploymentCommerceEnabled(deploymentConfig);
+app.use("/api/commerce/*", redditCommerceGate(commerceEnabled));
+app.use("/api/purchases/*", redditCommerceGate(commerceEnabled));
+app.use("/internal/payments/*", redditCommerceGate(commerceEnabled));
 /** Ensures riddle quest post. */
 async function ensureRiddleQuestPost() {
   /** Capture the installation scope before the asynchronous creation claim. */
@@ -132,9 +139,9 @@ app.post("/api/session", async (request) => {
     // Identity remains available when Reddit's optional public-profile lookup is unavailable.
   }
   /** Provides result behavior. */
-  const result = normalizeIdentitySessionResult(
+  const result = projectRedditSessionCapabilities(normalizeIdentitySessionResult(
     await callFirebase("identity.exchange", "exchangeRedditIdentity", payload),
-  );
+  ), commerceEnabled);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
@@ -332,6 +339,9 @@ app.post("/api/game/:operation", async (request) => {
   }
   /** Provides result behavior. */
   const result = await callFirebase(`gameplay.${operation}`, "redditGameplay", payload);
+  if (shouldSignalRedditLiveMutation(operation, payload, result)) {
+    await publishRedditLiveSignal({redis, send: (channel, message) => realtime.send(channel, message)});
+  }
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},

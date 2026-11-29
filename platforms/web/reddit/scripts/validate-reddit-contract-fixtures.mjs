@@ -4,7 +4,8 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {FIXTURE_TYPES, validateRedditContractFixture} from "./reddit-contract-fixture.mjs";
 
-export async function validateRedditContractFixtureDirectory(directory) {
+export async function validateRedditContractFixtureDirectory(directory, {requiredTypes = [...FIXTURE_TYPES]} = {}) {
+  if (!Array.isArray(requiredTypes) || !requiredTypes.length || requiredTypes.some(type => !FIXTURE_TYPES.has(type))) throw new Error("invalid-reddit-required-contract-types");
   let entries;
   try { entries = (await readdir(directory, {withFileTypes: true})).filter((entry) => entry.isFile() && entry.name.endsWith(".json")); }
   catch { throw new Error("reddit-contract-fixtures-missing"); }
@@ -19,7 +20,7 @@ export async function validateRedditContractFixtureDirectory(directory) {
     seenSources.add(fixture.sourceSha256);
     seenTypes.add(fixture.type);
   }
-  const missing = [...FIXTURE_TYPES].filter((type) => !seenTypes.has(type));
+  const missing = requiredTypes.filter((type) => !seenTypes.has(type));
   if (missing.length) throw new Error(`missing-reddit-contract-fixtures:${missing.join(",")}`);
   return {files: entries.length, types: seenTypes.size};
 }

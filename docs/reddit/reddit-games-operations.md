@@ -255,24 +255,54 @@ records a source digest and timestamp. Run
 `pnpm --filter @riddle-quest/reddit-app validate:contracts`; the immutable release gate
 will fail until all six provenance-bound fixture types pass validation.
 
-Create the immutable candidate only after the contract fixtures pass:
+Create an immutable private candidate from a clean committed worktree:
 
 ```bash
 pnpm release:reddit
 ```
 
-The command always rebuilds the Reddit client and server from the same clean commit;
-it never stages an older ignored client artifact. Remote ingestion is currently
-blocked because the installed Devvit CLI rebuilds and has no documented prebuilt
-archive input. Do not treat the bootstrap playtest upload as release evidence.
+The command rebuilds the Reddit client and server from the same clean commit and
+creates the read-only, SHA-256-bound handoff. It does not require hosted fixtures:
+a private version is needed to collect those fixtures. Packaging and private
+upload do not establish public acceptance. The current deployment is free play:
+`payments: false`, no payment hooks/products registration, and Devvit session
+projection disables commerce even if the preserved backend enables it.
 
-After an approved exact-byte ingestion path exists and the retained candidate has
-been reviewed, populate `docs/common/web-game/evidence/reddit-hosted-evidence.json` from the adjacent
-example. `pnpm --filter @riddle-quest/reddit-app release:promotion` requires the immutable
-artifact hash/version/commit, proves the hash and commit match the gated receipt and
-read-only handoff, validates the complete five-Function and four-rules Firebase
-deployment, fetch/payment/policy/security approvals, all four roles, all six critical
-journeys, and passing Reddit web plus physical iOS and Android evidence.
+Upload one unused numeric prerelease through the reviewed transport adapter:
+
+```bash
+pnpm --filter @riddle-quest/reddit-app release:upload <major.minor.patch.prerelease> <candidate-sha256>
+```
+
+The adapter extracts the immutable handoff into a private stage, checks its
+manifest instead of recompiling, and invokes the pinned official CLI. Normal
+Reddit HTML host-script injection remains enabled; its transformed bytes are
+hashed separately. The exact server, entry documents, products file and runtime
+assets remain bound to the reviewed candidate. No automatic retry is allowed.
+
+A successful CLI result is `awaiting-host-proof`, not accepted. Under explicit
+installation authorization, install that exact private version for observation,
+then use the observed query-free webview origin to verify the provider's exact
+server code, asset inventory and every transformed browser file. The provider's
+content-signature lookup must bind each candidate hash/size/path to the asset ID
+in that exact version's bundle; a matching file at another origin is insufficient:
+
+```bash
+pnpm --filter @riddle-quest/reddit-app release:verify-remote <exact-version> <candidate-sha256> --asset-origin <observed-https-origin>
+```
+
+Retain actual sanitized contracts in the private receipt directory's `contracts/`
+and host acceptance in `hosted-evidence.json` until the release completes, so
+collecting evidence does not change the reviewed source commit. Publication
+requires auth and post-entry contracts, plus realtime when enabled. Payment and
+refund fixtures are not applicable only when manifest payments are disabled;
+notifications are not applicable only without a notification permission/trigger.
+These exclusions are recorded in the publication attempt, not treated as passing
+live checks. The existing role, client, deployment, fetch, policy and security
+acceptance requirements remain; disabled payments require an explicit
+`notApplicable.payments: "disabled-by-devvit-manifest"` host-evidence entry.
+
+After the release completes, copy sanitized evidence into `docs/reddit/evidence/` for the public record. The legacy `release:promotion` command retains the historical all-capabilities and progress-tracker checks; the guarded `release:publish` command applies the active-capability requirements above, including the five-Function/four-rules deployment record and Reddit web plus physical iOS/Android acceptance. Neither command establishes public approval by itself.
 
 ## Deletion and privacy
 
@@ -321,18 +351,28 @@ operator inspection. Never configure identity/account TTL or recreate missing ro
 
 Run `pnpm release:reddit` only from a clean committed worktree. It creates a
 SHA-256/commit-bound receipt and read-only candidate handoff, then stops. The legacy
-package `release:gate` delegates to the same candidate command for one migration
-cycle. Package-level `release:upload` and `release:publish` commands fail closed: the
-installed Devvit upload builds again, and `devvit publish` creates and uploads a new
-version rather than proving promotion of reviewed bytes.
+package `release:gate` delegates to the same candidate command. Bare direct
+mutation commands and `prepublishOnly` still fail closed; guarded upload/publish
+commands require the exact candidate hash and an explicit unused version.
 
-No production transmission command is currently approved. Before adding one, it must
-verify the exact read-only handoff, create the existing transmitting barrier before
-calling Devvit, and preserve ambiguous outcomes until Reddit gives an authoritative
-result. Publication must promote the already reviewed exact version rather than
-create another version. Until those capabilities are proven, Reddit remote release is
-blocked. Roll back a future release by disabling affected features and selecting a
-previously verified version, never by editing accepted bytes.
+The transport and legacy journal resolver share an exclusive lock. `playtest:upload` now aliases the guarded upload and requires both version and candidate hash; bare `playtest` is disabled. Before
+transmission the adapter flushes an immutable attempt record. Missing/ambiguous
+outcomes and `awaiting-host-proof` block every later transmission. Read-only
+verification can settle the exact recorded version; it never uploads again.
+Unexpected provider results remain unresolved for inspection.
+
+`release:publish <major.minor.patch> <candidate-sha256>` requires real enabled
+contract fixtures, hosted acceptance, and a verified private candidate with the
+same source and artifact. It performs the CLI's normal policy/account checks and
+submits a new stable version for public review. It does not promote the previous
+private version. The stable version must independently pass exact-runtime
+readback before its transport is accepted, and provider review/publication state
+must be observed separately. The CLI's source ZIP contains a reviewed Git export,
+licenses and build inputs, without environments, backend provider-server source,
+private receipts or ignored artifacts. The stage's package build command verifies
+files; reproduction uses the pinned source revision in the full repository.
+Uploads, installation and publication still require explicit user authorization.
+A local or private acceptance result is never a claim of public approval.
 
 ## Monitoring and incidents
 

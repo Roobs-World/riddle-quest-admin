@@ -1,0 +1,104 @@
+import {execFile, execFileSync} from "node:child_process";
+import {promisify} from "node:util";
+import {readFile, writeFile} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import path from "node:path";
+import {verifyGatedRedditArtifact, verifyRedditHandoff} from "../reddit-release-artifact.mjs";
+import {assertDevvitReleaseAccount, loadDevvitCli, releaseEnvironment, sha256} from "./devvit-cli.mjs";
+import {createTransportStage} from "./transport-stage.mjs";
+import {exportReviewedSource} from "./source-export.mjs";
+import {assertNoUnresolvedLegacyPlaytests, assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersion, withTransportLock, writeTransportRecord} from "./transport-journal.mjs";
+import {readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
+import {verifyStage} from "./verify-stage.mjs";
+import {assertPublicAcceptance} from "./public-acceptance.mjs";
+
+const execute = promisify(execFile);
+const packageRoot = fileURLToPath(new URL("../..", import.meta.url));
+const repository = path.resolve(packageRoot, "../../..");
+const receipts = path.join(packageRoot, "build/.reddit-release-receipts");
+const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"}).trim();
+
+export function parseTransportArguments(args) {
+  const [action, version, archiveSha256, ...options] = args;
+  if (!["upload", "publish", "verify"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify <explicit-version> <candidate-sha256> [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
+  if (action !== "verify") validateReleaseVersion(version, action);
+  if (action === "verify" && !/^[0-9]+(?:\.[0-9]+){2,3}$/u.test(version)) throw new Error("Invalid exact Reddit version");
+  let assetOrigin;
+  if (options.length) {
+    if (options.length !== 2 || options[0] !== "--asset-origin") throw new Error("Unsupported release options");
+    assetOrigin = validateAssetOrigin(options[1]);
+  }
+  if (action === "verify" && !assetOrigin) throw new Error("Verification needs the observed exact-version asset origin");
+  return {action, version, archiveSha256, assetOrigin};
+}
+
+async function verifyAttempt({version, archiveSha256, assetOrigin}, cli) {
+  const row = readTransportRecords(receipts).get(version);
+  if (!row?.attempt || row.attempt.archiveSha256 !== archiveSha256) throw new Error("No matching retained Reddit transmission attempt");
+  if (row.verified) throw new Error("Exact Reddit transmission is already verified");
+  const manifest = await verifyStage(row.attempt.stage);
+  if (manifest.version !== version || manifest.archiveSha256 !== archiveSha256 || manifest.sourceCommit !== row.attempt.sourceCommit) throw new Error("Transport proof does not match the retained candidate identity");
+  if (sha256(JSON.stringify(manifest)) !== row.attempt.manifestSha256) throw new Error("Retained transport manifest changed");
+  if (JSON.stringify(cli.toolchain) !== JSON.stringify(manifest.toolchain)) throw new Error("Installed CLI changed after transmission");
+  const {appVersion, bundle} = await readExactRemoteBundle(cli, version);
+  const serverProof = verifyRemoteBundle({bundle, manifest});
+  const assetSignatures = await verifyRemoteAssetSignatures({cli, bundle, manifest});
+  const clientProof = await verifyRemoteAssets({manifest, assetOrigin});
+  const proof = {...row.attempt, status: "accepted", verifiedAt: new Date().toISOString(), remoteVersionId: appVersion.id,
+    buildStatus: "READY", visibility: appVersion.visibility, ...serverProof, ...assetSignatures, ...clientProof};
+  writeTransportRecord(path.join(receipts, `transport-verified-${version}.json`), proof);
+  return proof;
+}
+
+/** Only an explicit candidate hash/version can reach the official CLI, once. */
+export async function runRedditTransport(args) {
+  const request = parseTransportArguments(args);
+  const environment = releaseEnvironment();
+  return withTransportLock(receipts, async () => {
+    const cli = await loadDevvitCli(packageRoot);
+    if (request.action === "verify") return verifyAttempt(request, cli);
+    assertNoUnresolvedTransport(receipts);
+    const legacyVersions = assertNoUnresolvedLegacyPlaytests(receipts);
+    if (legacyVersions.has(request.version)) throw new Error("Reddit version was already attempted by the legacy uploader");
+    if (readTransportRecords(receipts).has(request.version)) throw new Error("Reddit version was already attempted");
+    const commit = git(["rev-parse", "HEAD"]);
+    const dirty = git(["status", "--porcelain", "--untracked-files=normal"]).length > 0;
+    const {receipt} = await verifyGatedRedditArtifact({archivePath: path.join(packageRoot, "build/build-reddit.zip"),
+      receiptPath: path.join(receipts, "gated-artifact.json"), sourceCommit: commit, sourceDirty: dirty});
+    if (receipt.archive.sha256 !== request.archiveSha256) throw new Error("Requested hash is not the current gated Reddit candidate");
+    const {archivePath, contents} = await verifyRedditHandoff(receipts, request.archiveSha256);
+    const stage = await createTransportStage({directory: receipts, archivePath, contents, sourceCommit: commit,
+      archiveSha256: request.archiveSha256, version: request.version, packageRoot, cli,
+      ...(request.action === "publish" ? {sourceExport: destination => exportReviewedSource({repository, commit, destination})} : {})});
+    const acceptance = request.action === "publish" ? await assertPublicAcceptance({config: stage.config, receipts,
+      archiveSha256: request.archiveSha256, sourceCommit: commit}) : undefined;
+    const account = await assertDevvitReleaseAccount(cli, stage.config.name, request.version, {publish: request.action === "publish", payments: stage.config.permissions?.payments === true,
+      domains: stage.config.permissions?.http?.domains ?? []});
+    if (git(["rev-parse", "HEAD"]) !== commit || git(["status", "--porcelain", "--untracked-files=normal"])) throw new Error("Reviewed source changed before transmission");
+    await verifyStage(stage.root);
+    const base = {schemaVersion: 1, provider: "reddit", action: request.action, version: request.version,
+      archiveSha256: request.archiveSha256, sourceCommit: commit, stage: stage.root, manifestSha256: sha256(JSON.stringify(stage.manifest)),
+      appId: account.appId, accountPreflight: account, ...(acceptance ? {acceptance} : {}), startedAt: new Date().toISOString()};
+    writeTransportRecord(path.join(receipts, `transport-attempt-${request.version}.json`), base);
+    let commandResult;
+    try {
+      commandResult = await execute(process.execPath, [cli.cliBin, request.action, "--version", request.version,
+        ...(request.action === "publish" ? ["--public"] : [])], {cwd: stage.root, env: {...environment,
+          ...(request.action === "publish" ? {DEVVIT_ALLOW_SOURCE_UPLOAD: "1"} : {})}, timeout: 10 * 60_000, maxBuffer: 32 * 1024 * 1024});
+      await writeFile(path.join(receipts, `cli-${request.version}.log`), `${commandResult.stdout}\n${commandResult.stderr}`, {flag: "wx", mode: 0o600});
+      await verifyStage(stage.root);
+    } catch (error) {
+      writeTransportRecord(path.join(receipts, `transport-outcome-${request.version}.json`), {...base, status: "ambiguous", finishedAt: new Date().toISOString()});
+      if (error.stdout || error.stderr) await writeFile(path.join(receipts, `cli-${request.version}.log`), `${error.stdout ?? ""}\n${error.stderr ?? ""}`, {flag: "wx", mode: 0o600}).catch(() => {});
+      throw new Error(`Reddit ${request.version} transmission is uncertain; inspect that exact version. No retry is permitted.`, {cause: error});
+    }
+    writeTransportRecord(path.join(receipts, `transport-outcome-${request.version}.json`), {...base, status: "awaiting-host-proof", finishedAt: new Date().toISOString()});
+    if (request.assetOrigin) return verifyAttempt(request, cli);
+    return {version: request.version, status: "awaiting-host-proof", archiveSha256: request.archiveSha256};
+  });
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try { console.log(JSON.stringify(await runRedditTransport(process.argv.slice(2)))); }
+  catch (error) { console.error(error.message); process.exitCode = 1; }
+}

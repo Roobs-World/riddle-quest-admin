@@ -18,7 +18,7 @@ function reportBridgeError(error: unknown, requestPrefix: string, postToHost: (m
     postToHost({
       type: "game:error",
       requestId: createRequestId(requestPrefix),
-      payload: {message: error instanceof Error ? error.message : tr("WebPortal.BRIDGE_ERROR")},
+      payload: {message: tr("WebPortal.BRIDGE_ERROR")},
     });
   } catch (deliveryError) {
     // A failed error reply must not recursively try the same host transport.
@@ -147,6 +147,9 @@ export function useGameMessageListener({
     /** Handles message. */
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== window.parent) return;
+      // A native host can share this channel with its own SDK; only our namespace claims game authority.
+      if (typeof event.data !== "object" || event.data === null || Array.isArray(event.data) ||
+        typeof event.data.type !== "string" || !event.data.type.startsWith("host:")) return;
       routeMessage(event.data, "parse-error");
     };
     /** Handles local message. */

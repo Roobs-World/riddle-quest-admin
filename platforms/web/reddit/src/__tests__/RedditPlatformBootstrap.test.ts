@@ -1,5 +1,4 @@
 import {
-  REDDIT_GATEWAY_REQUEST_TIMEOUT_MS,
   RedditPlatformBootstrap,
   postRedditGateway,
   selectMigratableGuestPreferences,
@@ -10,6 +9,12 @@ import {raceMatchFailure} from "../../../../../src/races/contracts/index";
 
 jest.mock("@devvit/payments/client", () => ({purchase: jest.fn()}));
 jest.mock("@devvit/client", () => ({getWebViewMode: jest.fn(() => "expanded")}));
+jest.mock("../realtime/RedditLiveSignals", () => ({observeRedditLiveRace: jest.fn()}));
+// Adapter fixtures stop at the gateway seam; protected wire/redirect behavior has its own transport suite.
+jest.mock("../redditGatewayRequest", () => ({requestRedditGateway: async (path: string, body: unknown = {}) => {
+  const response = await fetch(path, {method: "POST", body: JSON.stringify(body)});
+  return {ok: response.ok, status: response.status, payload: await response.json()};
+}}));
 
 /** Provides reply behavior. */
 const reply = (payload: unknown, ok = true) => Promise.resolve({ok, json: async () => payload}) as Promise<Response>;
@@ -140,20 +145,24 @@ it("reads Devvit mode on focus and cleans up lifecycle listeners", async () => {
   unsubscribePause();
   unsubscribeResume();
   for (const [, listener] of focusListeners) expect(window.removeEventListener).toHaveBeenCalledWith("focus", listener);
+  for (const [, listener] of focusListeners) (listener as EventListener)(new Event("focus"));
+  expect(pause).toHaveBeenCalledTimes(1);
+  expect(resume).toHaveBeenCalledTimes(1);
 });
 
-it.each([
-  "https://attacker.example/api/session",
-  "//attacker.example/api/session",
-  "/functions/session",
-  "/api/../functions/session",
-  "/api/%2e%2e/functions/session",
-  "/api\\session",
-])("rejects a Reddit gateway path outside the exact same-origin namespace: %s", async (path) => {
-  global.fetch = jest.fn();
-
-  await expect(postRedditGateway(path)).rejects.toThrow("invalid-reddit-gateway-path");
-  expect(global.fetch).not.toHaveBeenCalled();
+it("pauses on page retirement and ignores page callbacks after their subscription is removed", async () => {
+  global.fetch = jest.fn(() => reply({ok: true, authenticated: false}));
+  const result = await new RedditPlatformBootstrap().initialize(() => undefined);
+  if (result.status !== "success") throw new Error("expected-reddit-session");
+  const pause = jest.fn(() => Promise.reject(new Error("retired-observer")));
+  const stop = result.value.capabilities.lifecycle!.onPause(pause);
+  const listener = jest.mocked(window.addEventListener).mock.calls.find(([name]) => name === "pagehide")?.[1] as EventListener;
+  listener(new Event("pagehide"));
+  await Promise.resolve();
+  expect(pause).toHaveBeenCalledTimes(1);
+  stop(); listener(new Event("pagehide"));
+  expect(pause).toHaveBeenCalledTimes(1);
+  expect(window.removeEventListener).toHaveBeenCalledWith("pagehide", listener);
 });
 
 it("creates transient guest storage without exposing optional platform capabilities", async () => {
@@ -368,25 +377,6 @@ it("returns a recoverable startup failure for an invalid gateway response", asyn
     status: "retryable-failure",
     message: "reddit-gateway-request-failed",
   });
-});
-
-it("aborts Reddit gateway requests that exceed their deadline", async () => {
-  jest.useFakeTimers();
-  global.fetch = jest.fn(
-    (_input, init) =>
-      new Promise((_resolve, reject) => {
-        init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
-      }),
-  );
-
-  /** Provides pending behavior. */
-  const pending = postRedditGateway("/api/session");
-  /** Provides rejection behavior. */
-  const rejection = expect(pending).rejects.toThrow("reddit-gateway-request-timed-out");
-  await jest.advanceTimersByTimeAsync(REDDIT_GATEWAY_REQUEST_TIMEOUT_MS);
-
-  await rejection;
-  expect(((global.fetch as jest.Mock).mock.calls[0]?.[1] as RequestInit).signal?.aborted).toBe(true);
 });
 
 it("falls back to isolated guest play when Reddit gameplay is emergency-disabled", async () => {

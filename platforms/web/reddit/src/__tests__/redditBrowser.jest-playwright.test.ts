@@ -6,6 +6,7 @@ import {verifyRedditTournamentBoard, verifyRedditTournamentLiveResult} from "./r
 import {describe, expect, it} from "@jest/globals";
 import {expectWebStandards} from "../../../../../src/app/testing/browser/__tests__/webStandards.jest-playwright.support.ts";
 import {chromium, type Page} from "@playwright/test";
+import {createRedditHttpsTestServer, installRedditProtectedBrowserFixtures} from "./redditProtectedBrowser.test-support";
 
 /** Documents global. */
 declare global {
@@ -20,6 +21,7 @@ declare global {
     token: string;
     /** Stores web view mode. */
     webViewMode: number;
+    share?: {userData: string};
   };
   /** Defines the contract for window. */
   interface Window {
@@ -34,6 +36,9 @@ declare global {
         /** Opaque account association for recovery. */
         metadata: Record<string, string>;
       };
+      share?: {userData?: string; text?: string; title?: string};
+      navigateToUrl?: {url: string};
+      immersiveMode?: {immersiveMode: number};
     }>;
   }
 }
@@ -43,9 +48,10 @@ const describeBrowser = process.env.PORTAL_BROWSER_TESTS === "1" ? describe : de
 
 /** Provides inject devvit behavior. */
 const injectDevvit = async (page: Page, mode: 1 | 2, origin: string) => {
+  installRedditProtectedBrowserFixtures(page);
   await page.addInitScript(({webViewMode, origin}) => {
     globalThis.devvit = {
-      context: {},
+      context: {postId: "t3_example", subredditName: "riddle_quest_dev"},
       entrypoints: {game: `${origin}/game.html`},
       token: "browser-test-token",
       webViewMode,
@@ -62,25 +68,24 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
     /** Provides {exec file sync} behavior. */
     const {execFileSync} = await import("node:child_process");
     /** Provides {create server} behavior. */
-    const {createServer} = await import("node:http");
     /** Provides {read file} behavior. */
     const {readFile} = await import("node:fs/promises");
     /** Provides path behavior. */
     const path = await import("node:path");
     /** Provides package root behavior. */
-    const packageRoot = path.resolve(__dirname, "../../..");
+    const packageRoot = path.resolve(__dirname, "../..");
     if (process.env.PORTAL_USE_EXISTING_BUILD !== "1") {
       execFileSync("pnpm", ["--filter", "riddle-quest", "build:reddit"], {
-        cwd: path.resolve(packageRoot, "../.."),
+        cwd: path.resolve(packageRoot, "../../.."),
         stdio: "inherit",
       });
     }
     /** Provides dist directory behavior. */
     const distDirectory = process.env.PORTAL_REDDIT_BUILD_DIR
       ? path.resolve(process.env.PORTAL_REDDIT_BUILD_DIR)
-      : path.join(packageRoot, "../../builds/reddit");
+      : path.join(packageRoot, "build/dist");
     /** Provides server behavior. */
-    const server = createServer(async (request, response) => {
+    const server = createRedditHttpsTestServer(async (request, response) => {
       /** Requests url. */
       const requestUrl = new URL(request.url ?? "/", "http://127.0.0.1");
       /** Requests ed. */
@@ -121,13 +126,13 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("reddit-browser-server-address-missing");
     /** SDK entry points and browser navigation use the same isolated server. */
-    const origin = `http://127.0.0.1:${address.port}`;
+    const origin = `https://127.0.0.1:${address.port}`;
     /** Provides browser behavior. */
     const browser = await chromium.launch({headless: true});
     try {
       await verifyRedditBrowserRedirects(browser, origin, injectDevvit);
       /** Provides inline behavior. */
-      const inline = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+      const inline = await (await browser.newContext({ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}})).newPage();
       await injectDevvit(inline, 1, origin);
       await inline.addInitScript(() => window.localStorage.setItem("appLanguage", "ar"));
       await inline.route("**/api/session", (route) =>
@@ -149,7 +154,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       expect(JSON.stringify(effects)).toContain("immersiveMode");
 
       /** Provides locale smoke behavior. */
-      const localeSmoke = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+      const localeSmoke = await (await browser.newContext({ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}})).newPage();
       await injectDevvit(localeSmoke, 1, origin);
       await localeSmoke.route("**/api/session", (route) =>
         route.fulfill({
@@ -186,7 +191,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       }
 
       /** Provides authenticated locale smoke behavior. */
-      const authenticatedLocaleSmoke = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+      const authenticatedLocaleSmoke = await (await browser.newContext({ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}})).newPage();
       await injectDevvit(authenticatedLocaleSmoke, 2, origin);
       /** Saves d locale. */
       let savedLocale = "en";
@@ -194,6 +199,8 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       let commerceEnabled = false;
       /** Models the authoritative balance returned by the gateway. */
       let commerceBalance = 300;
+      let invitationEnabled = false;
+      const invitationRequests: string[] = [];
       await authenticatedLocaleSmoke.route("**/api/**", (route) => {
         /** Provides pathname behavior. */
         const pathname = new URL(route.request().url()).pathname;
@@ -219,7 +226,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
               commerce: commerceEnabled,
               referrals: false,
               notifications: false,
-              matchmaking: false,
+              matchmaking: invitationEnabled,
               tournaments: false,
               presence: false,
             },
@@ -246,7 +253,11 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
             },
           });
         if (pathname === "/api/game/race.access")
-          return json({ok: true, result: {enabled: false, locale: savedLocale, reason: "disabled"}});
+          return json({ok: true, result: {enabled: invitationEnabled, locale: savedLocale, ...(invitationEnabled ? {} : {reason: "disabled"})}});
+        if (pathname.startsWith("/api/game/race.live.")) {
+          invitationRequests.push(pathname);
+          return json({ok: false, error: "unavailable"});
+        }
         if (pathname === "/api/game/riddle.classic")
           return json({
             ok: true,
@@ -294,6 +305,8 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
         await authenticatedLocaleSmoke.getByText(`locale-riddle-${locale}`, {exact: true}).waitFor();
         await authenticatedLocaleSmoke.waitForFunction((value) => document.documentElement.lang === value, locale);
         expect(await authenticatedLocaleSmoke.locator("html").getAttribute("lang")).toBe(locale);
+        const labels = JSON.parse(await readFile(path.resolve(packageRoot, "../../../src/locales", locale, "redditPlatform.json"), "utf8"));
+        await authenticatedLocaleSmoke.getByRole("button", {name: labels.RedditPlatform.RETURN_TO_POST, exact: true}).waitFor();
       }
 
       // Exercise the real Devvit checkout bridge without spending live Reddit Gold.
@@ -301,6 +314,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       try {
         commerceEnabled = true;
         savedLocale = "en";
+        await authenticatedLocaleSmoke.evaluate(() => localStorage.setItem("appLanguage", "en"));
         await authenticatedLocaleSmoke.goto(`${origin}/`);
         await authenticatedLocaleSmoke.getByText("locale-riddle-en", {exact: true}).waitFor();
         await authenticatedLocaleSmoke.getByTestId("server-activity-loader").waitFor({state: "hidden"});
@@ -312,6 +326,22 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
           if (!await next.isVisible()) break;
           await next.click();
         }
+        await authenticatedLocaleSmoke.getByRole("button", {name: "Profile", exact: true}).click();
+        await authenticatedLocaleSmoke.getByRole("button", {name: "Invite a friend", exact: true}).click();
+        await authenticatedLocaleSmoke.waitForFunction(() => window.__redditEffects.some(effect => effect.share));
+        expect(await authenticatedLocaleSmoke.evaluate(() => window.__redditEffects.find(effect => effect.share)?.share?.userData))
+          .toBe(JSON.stringify({v: 1, kind: "game"}));
+        expect(await authenticatedLocaleSmoke.locator(".profile-invite-button").innerText()).not.toMatch(/coin/i);
+        await authenticatedLocaleSmoke.locator(".modal-profile .modal-x").click();
+        await authenticatedLocaleSmoke.locator(".reddit-host-controls summary").click();
+        await authenticatedLocaleSmoke.getByRole("button", {name: "Community", exact: true}).click();
+        await authenticatedLocaleSmoke.waitForFunction(() => window.__redditEffects.some(effect =>
+          effect.navigateToUrl?.url === "https://www.reddit.com/r/riddle_quest_dev/"));
+        await authenticatedLocaleSmoke.getByRole("button", {name: "Terms of Use", exact: true}).click();
+        await authenticatedLocaleSmoke.waitForFunction(() => window.__redditEffects.some(effect =>
+          effect.navigateToUrl?.url === "https://roobsworld.com/riddle-quest/terms"));
+        await authenticatedLocaleSmoke.locator(".reddit-host-controls summary").click();
+        expect(await authenticatedLocaleSmoke.locator("body").innerText()).not.toMatch(/invalid_union|Invalid discriminator|game bridge received an invalid message/i);
         await authenticatedLocaleSmoke.locator("button.coin-pill").click();
         await authenticatedLocaleSmoke.locator(".game-shop-grid article").first().waitFor();
         expect(await authenticatedLocaleSmoke.locator(".game-shop-grid article").count()).toBe(6);
@@ -356,8 +386,27 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
         throw new Error(`${String(error)} ${await authenticatedLocaleSmoke.locator("body").innerText()}`);
       }
 
+      invitationEnabled = true;
+      await authenticatedLocaleSmoke.addInitScript(() => {
+        devvit.share = {userData: JSON.stringify({v: 1, kind: "live-race", challengeId: `live_${"a".repeat(64)}`})};
+      });
+      await authenticatedLocaleSmoke.reload();
+      await authenticatedLocaleSmoke.getByRole("button", {name: "Accept challenge", exact: true}).waitFor();
+      expect(invitationRequests).toEqual([]);
+      await authenticatedLocaleSmoke.getByRole("button", {name: "Cancel", exact: true}).click();
+      await authenticatedLocaleSmoke.getByText("locale-riddle-en", {exact: true}).waitFor();
+      expect(invitationRequests).toEqual([]);
+      expect(await authenticatedLocaleSmoke.evaluate(() => sessionStorage.getItem("riddleQuestRedditShareEntryV1"))).toBeNull();
+      await authenticatedLocaleSmoke.reload();
+      const previewRequest = authenticatedLocaleSmoke.waitForResponse(response => new URL(response.url()).pathname === "/api/game/race.live.challenge");
+      await authenticatedLocaleSmoke.getByRole("button", {name: "Accept challenge", exact: true}).click();
+      await previewRequest;
+      expect(invitationRequests).toEqual(["/api/game/race.live.challenge"]);
+      await authenticatedLocaleSmoke.getByRole("button", {name: "Return to post", exact: true}).click();
+      await authenticatedLocaleSmoke.waitForFunction(() => window.__redditEffects.some(effect => effect.immersiveMode?.immersiveMode === 1));
+
       /** Provides guest behavior. */
-      const guest = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+      const guest = await (await browser.newContext({ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}})).newPage();
       /** Provides guest api requests behavior. */
       const guestApiRequests: string[] = [];
       await injectDevvit(guest, 2, origin);
@@ -377,7 +426,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       await guest.waitForFunction(() => JSON.stringify(window.__redditEffects).includes("loginPrompt"));
 
       /** Provides expanded behavior. */
-      const expanded = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+      const expanded = await (await browser.newContext({ignoreHTTPSErrors: true, viewport: {width: 390, height: 844}})).newPage();
       /** Provides api requests behavior. */
       const apiRequests: string[] = [];
       await injectDevvit(expanded, 2, origin);
@@ -556,6 +605,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
         await expanded.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       }
       await verifyMultiplayer("ar");
+      expect(await expanded.locator("body").innerText()).not.toMatch(/invalid_union|Invalid discriminator|game bridge received an invalid message/i);
       await verifyRedditTournamentBoard(expanded);
       await verifyRedditTournamentLiveResult(expanded);
       expect(apiRequests.every(request => request.startsWith("/api/"))).toBe(true);
@@ -609,6 +659,7 @@ describeBrowser("Reddit artifact with injected Devvit context", () => {
       });
       await expanded.getByText("What has keys but no locks?", {exact: true}).waitFor({timeout: 15_000});
       expect(await expanded.locator(".reddit-entry").count()).toBe(0);
+      expect(await expanded.locator("body").innerText()).not.toMatch(/invalid_union|Invalid discriminator|game bridge received an invalid message/i);
     } finally {
       await browser.close();
       await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));

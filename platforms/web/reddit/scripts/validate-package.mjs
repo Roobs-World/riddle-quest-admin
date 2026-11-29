@@ -46,10 +46,14 @@ if (!Array.isArray(domains) || domains.length !== 1 || domains[0] !== "www.roobs
   errors.push("HTTP permission must contain only the reviewed Roobs World gateway host");
 }
 if (config.permissions?.redis !== true) errors.push("Redis permission is missing");
-if (config.permissions?.payments !== true) errors.push("Payments permission is missing");
-if (config.payments?.productsFile !== "products.json" ||
+if (config.permissions?.realtime !== true) errors.push("Realtime invalidation permission is missing");
+if (typeof config.permissions?.payments !== "boolean") errors.push("Payments deployment permission must be explicit");
+if (config.permissions?.payments === false && config.payments !== undefined) {
+  errors.push("Free-play deployments must not register products or payment hooks");
+}
+if (config.permissions?.payments === true && (config.payments?.productsFile !== "products.json" ||
   config.payments?.endpoints?.fulfillOrder !== "/internal/payments/fulfill" ||
-  config.payments?.endpoints?.refundOrder !== "/internal/payments/refund") {
+  config.payments?.endpoints?.refundOrder !== "/internal/payments/refund")) {
   errors.push("payment products/handlers are not exact");
 }
 const postMenu = config.menu?.items;

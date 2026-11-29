@@ -337,7 +337,7 @@ export function LiveRaceGame({transport, locale, categoryId, createChallenge, ch
     if (performance.now() >= nextDeliveryAt.current) void deliver();
     else reschedulePoll();
   }, [deliver, reschedulePoll]);
-  /** The platform owns the private authenticated listener. */
+  /** The platform owns optional wake-up hints; polling remains authenticated authority. */
   const pushConnected = useLiveRaceSignals(transport, view, refresh, reschedulePoll);
   useEffect(() => {
     active.current = true;

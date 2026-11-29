@@ -102,7 +102,9 @@ export async function installLiveMultiplayerJourney(page: Page, target: "Faceboo
     await page.locator(".live-race-start").click();
     await page.locator(".race-error").waitFor();
     expect(await page.locator(".race-error").innerText()).not.toContain("private provider diagnostic");
+    const retriedJoin = page.waitForResponse(response => response.url().endsWith(target === "Reddit" ? "/api/game/race.live.join" : "/joinLiveRace") && response.status() === 200);
     await page.locator(".race-error button").click();
+    await retriedJoin;
     await page.locator(".friend-lobby-seat:first-child").getByText(`${target}Solver`, {exact: true}).waitFor();
     expect(joins).toHaveLength(2);
     expect(joins[1]).toEqual(joins[0]);
@@ -173,7 +175,9 @@ export async function installLiveMultiplayerJourney(page: Page, target: "Faceboo
     expect(updates.filter(input => input.action === "leave")).toHaveLength(0);
     expect(updates.every(input => input.ticketId === "b".repeat(64))).toBe(true);
     startsAtMs = null;
+    const replacementJoin = page.waitForResponse(response => response.url().endsWith(target === "Reddit" ? "/api/game/race.live.join" : "/joinLiveRace") && response.status() === 200);
     await page.locator(".live-race-start").click();
+    await replacementJoin;
     await page.locator(".friend-lobby-seat:first-child").getByText(`${target}Solver`, {exact: true}).waitFor();
     expect(joins).toHaveLength(3);
     expect(await page.locator(".live-race-safety").count()).toBe(0);

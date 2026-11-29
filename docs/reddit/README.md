@@ -34,7 +34,11 @@ still outstanding; installation availability is controlled by Reddit.
 
 ## Implementation and review notes
 
-This package is the Devvit Web container for the Reddit target. The webview client composes shared feature components through the root Vite configuration. Its `dist-reddit` output is staged as separate inline and expanded entry points. The
+See the [stable SDK API integration inventory (29 November 2026)](reddit-api-integration-2026-11-29.md) for the current branch's implementation scope, native API contracts, unsupported ads and provider approval gates.
+
+The [gateway routing verification (29 November 2026)](evidence/reddit-gateway-routing-2026-11-29.md) records the approved-host routing correction and unsigned request checks. Routing evidence does not establish authenticated gameplay or Reddit approval.
+
+This package is the Devvit Web container for the Reddit target. The webview client composes shared feature components through the root Vite configuration. Its `platforms/web/reddit/build/dist` output is staged as separate inline and expanded entry points. The
 request-scoped server owns every `/api/*` call. Browser code must never contact Firebase or another
 external origin directly.
 
@@ -89,13 +93,20 @@ sessions use isolated local classic play without an identity exchange.
 
 ### Current review status
 
-On October 1, 2026, the private installation remains at `0.0.1.23`, which
-calls the previously denied Cloud Functions hostname. This source version calls
-`www.roobsworld.com`. Its public `/api/reddit-gateway/*` route now passes the
-unsigned-request check, rejecting it with JSON `signature-required`. This proves
-the proxy route is live; it does not prove authenticated forwarding or Reddit's
-fetch approval. The owner browser receives 403 for Developer Settings, so the
-current host's approval remains unverified.
+On November 29, 2026, the authenticated owner browser opened
+[Developer Settings](https://developers.reddit.com/apps/riddle-quest/developer-settings).
+Payments displayed **Not eligible**. The older Cloud Functions domain displayed
+**Rejected**, and `www.roobsworld.com` was not listed; approval for the current
+host is therefore not established. Review Status showed private version `0.0.1`
+uploaded and ready to submit, and private version `0.0.1.23` as a playtest.
+Neither state establishes public availability.
+
+The current source calls `www.roobsworld.com`. The November 29
+[routing check](evidence/reddit-gateway-routing-2026-11-29.md) confirms all four
+unsigned gateway POSTs return HTTP 401 `signature-required` without a redirect.
+This proves routing and rejection of unsigned requests, not authenticated
+forwarding or Reddit fetch approval. The Developer Settings HTTP 403 recorded
+on October 1 is historical and was not reproduced in the November 29 owner session.
 Run `pnpm check:hosted-gateway` before a private playtest upload; it requires an
 unsigned POST to receive the proxy's JSON `signature-required` response. A local
 build or a new upload does not establish fetch approval or hosted availability.
@@ -106,14 +117,15 @@ build or a new upload does not establish fetch approval or hosted availability.
 - Privacy policy: https://roobsworld.com/privacy
 - Data deletion requests: https://roobsworld.com/contact
 
-Both URLs are saved in the Reddit app details, rechecked through the authenticated
-app API on October 1, 2026. Both public pages return HTTP 200. The Privacy page now
-covers the Reddit game's trusted context, Firebase processing, progress, Gold
-receipts, and deletion; Terms describe Reddit Gold fulfillment and refunds.
+Terms and privacy URLs remained configured in the authenticated app API on
+November 29, 2026. The public-page HTTP 200 checks and content review were recorded
+on October 1; no new public-page availability check is claimed here. That earlier
+review covered Reddit context, Firebase processing, progress, Gold receipts,
+deletion, fulfillment and refunds.
 Operational privacy claims and the requested fetch exception still need owner
 and Reddit review.
 A private playtest or upload must not be represented as policy approval.
 
 The Reddit package owns a target-specific third-party notice generated from its production dependency
-graph. `stage:client` replaces the portal notice with that file so the Jest/Facebook artifacts do not
-carry Devvit's server dependency graph while the uploaded Reddit client remains fully attributed.
+graph. `stage:client` supplies the Reddit notice so the uploaded client remains attributed without
+adding Devvit dependencies to other targets.

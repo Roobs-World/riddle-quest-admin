@@ -1,6 +1,6 @@
 import {expect} from "@jest/globals";
 import type {Browser, Page} from "@playwright/test";
-import {createServer} from "node:http";
+import {createRedditHttpsTestServer} from "./redditProtectedBrowser.test-support";
 
 /** Private test state records native Fetch settlement without provider identifiers or payloads. */
 type RedirectWindow = Window & {
@@ -17,7 +17,7 @@ export async function verifyRedditBrowserRedirects(
   /** Counts requests actually received by a second loopback origin, including preflights. */
   let escapedRequests = 0;
   /** Real HTTP destination avoids mistaking browser CORS/DNS rejection for adapter isolation. */
-  const destination = createServer((request, response) => {
+  const destination = createRedditHttpsTestServer((request, response) => {
     escapedRequests += 1;
     request.resume();
     response.writeHead(200, {
@@ -35,12 +35,12 @@ export async function verifyRedditBrowserRedirects(
   const address = destination.address();
   if (!address || typeof address === "string") throw new Error("browser-redirect-address-missing");
   /** Only suite-owned local HTTP servers receive synthetic requests. */
-  const redirectUrl = `http://127.0.0.1:${address.port}/capture`;
+  const redirectUrl = `https://127.0.0.1:${address.port}/capture`;
   try {
     for (const status of [301, 302, 303, 307, 308]) {
       escapedRequests = 0;
       /** Each redirect begins a fresh game page and provider context. */
-      const context = await browser.newContext();
+      const context = await browser.newContext({ignoreHTTPSErrors: true});
       try {
         /** Real production HTML and JavaScript run inside this browser page. */
         const page = await context.newPage();
@@ -56,7 +56,7 @@ export async function verifyRedditBrowserRedirects(
           const original = window.fetch.bind(window);
           window.fetch = async (input, init) => {
             /** Only the first production bootstrap request is observed. */
-            const observe = input === "/api/session";
+            const observe = typeof input === "string" && new URL(input, location.origin).pathname === "/api/session";
             try {
               /** All caller options are preserved without emulating transport behavior. */
               const response = await original(input, init);

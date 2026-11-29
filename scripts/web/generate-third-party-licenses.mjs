@@ -57,7 +57,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 
 /** Runs the active pnpm installation without depending on a global shim. */
-function readLicenseInventory(packageNames) {
+function readLicenseInventory(packageNames, packageName = licensePackage) {
   const frozenInventoryPath = process.env.RIDDLE_QUEST_LICENSE_INVENTORY_PATH;
   if (frozenInventoryPath) {
     if (!isAbsolute(frozenInventoryPath)) throw new Error("Frozen license inventory path must be absolute");
@@ -73,7 +73,7 @@ function readLicenseInventory(packageNames) {
   const prefixArguments = usesNodeEntrypoint ? [npmExecutable] : [];
   const output = execFileSync(
     command,
-    [...prefixArguments, "--filter", licensePackage, "licenses", "list", ...(packageNames ? [] : ["--prod"]), "--json"],
+    [...prefixArguments, "--filter", packageName, "licenses", "list", ...(packageNames ? [] : ["--prod"]), "--json"],
     {
       cwd: repositoryDirectory,
       encoding: "utf8",
@@ -99,12 +99,12 @@ function readNoticeFiles(packageDirectory) {
 }
 
 /** Produces the committed third-party notice from the installed production graph. */
-export function createNotice(packageNames, {includeHomepages = true} = {}) {
-  const inventory = readLicenseInventory(packageNames);
+export function createNotice(packageNames, {includeHomepages = true, workspacePackages = [licensePackage]} = {}) {
+  const inventories = [...new Set(workspacePackages)].map((name) => readLicenseInventory(packageNames, name));
   const packages = new Map();
   const missingNotices = [];
 
-  for (const records of Object.values(inventory)) {
+  for (const records of inventories.flatMap((inventory) => Object.values(inventory))) {
     for (const record of records) {
       for (const packageDirectory of record.paths) {
         const manifest = JSON.parse(readFileSync(resolve(packageDirectory, "package.json"), "utf8"));

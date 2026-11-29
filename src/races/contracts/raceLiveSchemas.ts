@@ -160,7 +160,7 @@ export type LiveRaceCapability = {
   sendChallenge?(input: z.infer<typeof SendLiveRaceChallengeSchema>): Promise<z.infer<typeof SendLiveRaceChallengeResponseSchema>>;
   /** Reads pending direct invitations without accepting a seat. */
   inbox?(): Promise<LiveRaceChallenge[]>;
-  /** Observes private wake-up notifications; authoritative state still comes from update. */
+  /** Observes target-owned wake-up hints; authoritative state still comes from update. */
   observe?(ticketId: string, onChange: () => void, onStatus: (connected: boolean) => void): () => void;
   /** Reads live progress or submits an idempotent action. */
   update(input: UpdateLiveRace): Promise<LiveRaceView>;

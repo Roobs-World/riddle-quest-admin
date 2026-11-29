@@ -25,14 +25,8 @@
       ]
     },
     "redis": true,
-    "payments": true
-  },
-  "payments": {
-    "productsFile": "products.json",
-    "endpoints": {
-      "fulfillOrder": "/internal/payments/fulfill",
-      "refundOrder": "/internal/payments/refund"
-    }
+    "realtime": true,
+    "payments": false
   },
   "settings": {
     "global": {

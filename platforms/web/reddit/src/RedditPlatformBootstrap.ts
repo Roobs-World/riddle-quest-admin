@@ -20,6 +20,7 @@ import {getWebViewMode} from "@devvit/client";
 import {readBrowserStorage, removeBrowserStorage, writeBrowserStorage} from "../../../../src/platform/browser/storage/browserStorage";
 import {raceMatchmakingFailureResult} from "../../../../src/races/browser/raceMatchmakingFailure";
 import {requestRedditGateway} from "./redditGatewayRequest";
+import {observeRedditLiveRace} from "./realtime/RedditLiveSignals";
 export {REDDIT_GATEWAY_REQUEST_TIMEOUT_MS} from "./redditGatewayDeadline";
 
 /** Defines the guest key value. */
@@ -261,32 +262,45 @@ export class RedditPlatformBootstrap implements PlatformBootstrap {
       const lifecycle = {
         /** Provides on pause behavior. */
         onPause(callback: () => void | Promise<void>) {
+          let active = true;
+          const pause = () => {
+            if (!active) return;
+            try {void Promise.resolve(callback()).catch(() => undefined);} catch { /* Lifecycle observers cannot break host teardown. */ }
+          };
           /** Lists ener. */
           const listener = () => {
-            if (document.visibilityState === "hidden") void callback();
+            if (document.visibilityState === "hidden") pause();
           };
           document.addEventListener("visibilitychange", listener);
           /** Collapsing Devvit's expanded view can leave document visibility unchanged. */
           const focus = () => {
-            if (getWebViewMode() !== "expanded") void callback();
+            if (getWebViewMode() !== "expanded") pause();
           };
           window.addEventListener("focus", focus);
+          window.addEventListener("pagehide", pause);
           return () => {
+            active = false;
             document.removeEventListener("visibilitychange", listener);
             window.removeEventListener("focus", focus);
+            window.removeEventListener("pagehide", pause);
           };
         },
         /** Provides on resume behavior. */
         onResume(callback: () => void | Promise<void>) {
+          let active = true;
           /** Lists ener. */
           const listener = () => {
-            if (document.visibilityState === "visible" && getWebViewMode() === "expanded") void callback();
+            if (!active || document.visibilityState !== "visible" || getWebViewMode() !== "expanded") return;
+            try {void Promise.resolve(callback()).catch(() => undefined);} catch { /* One failed observer must not block the next host event. */ }
           };
           document.addEventListener("visibilitychange", listener);
           window.addEventListener("focus", listener);
+          window.addEventListener("pageshow", listener);
           return () => {
+            active = false;
             document.removeEventListener("visibilitychange", listener);
             window.removeEventListener("focus", listener);
+            window.removeEventListener("pageshow", listener);
           };
         },
       };
@@ -352,6 +366,7 @@ export class RedditPlatformBootstrap implements PlatformBootstrap {
             ? {
                 matchmaking: {
                   live: {
+                    observe: observeRedditLiveRace,
                     /** Private proof stays on the approved same-origin gateway without a browser provider SDK. */
                     async confirmGuessReceipt(input) {
                       /** Optional lookup contains only a bounded historical locator and acknowledgement. */

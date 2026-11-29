@@ -10,13 +10,13 @@ const iso = (value) => typeof value === "string" && new Date(value).toISOString(
 const ref = (value) => typeof value === "string" && value.length > 0 && value.length <= 256 &&
   !value.startsWith("/") && !value.includes("..") && !/[?#]/u.test(value);
 
-export function validateRedditHostedEvidence(value) {
+export function validateRedditHostedEvidence(value, {payments = true} = {}) {
   if (!value || typeof value !== "object" || Array.isArray(value) || value.schemaVersion !== 1) {
     throw new Error("invalid-reddit-hosted-evidence");
   }
   const {artifact, deployment, clients, approvals} = value;
   if (!artifact || !/^[a-f0-9]{64}$/u.test(artifact.sha256) || !/^[a-f0-9]{40}$/u.test(artifact.sourceCommit) ||
-    !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(artifact.version) || !ref(artifact.receipt)) {
+    !/^\d+\.\d+\.\d+(?:\.\d+|-[0-9A-Za-z.-]+)?$/u.test(artifact.version) || !ref(artifact.receipt)) {
     throw new Error("invalid-reddit-hosted-artifact");
   }
   if (!deployment || deployment.project !== "riddle-quest-ec2b2" || !ref(deployment.receipt) ||
@@ -28,12 +28,13 @@ export function validateRedditHostedEvidence(value) {
   }
   for (const client of clients) {
     if (client.status !== "pass" || !iso(client.testedAt) || !exact(client.roles, ROLES) ||
-      !exact(client.journeys, JOURNEYS) || !Array.isArray(client.evidence) || client.evidence.length < 1 ||
+      !exact(client.journeys, payments ? JOURNEYS : JOURNEYS.filter(journey => journey !== "payments")) || !Array.isArray(client.evidence) || client.evidence.length < 1 ||
       !client.evidence.every(ref) || ((client.client === "ios" || client.client === "android") && client.physical !== true)) {
       throw new Error(`invalid-reddit-hosted-client:${client.client}`);
     }
   }
-  if (!Array.isArray(approvals) || !exact(approvals.map(({approval}) => approval), APPROVALS)) {
+  if (!payments && value.notApplicable?.payments !== "disabled-by-devvit-manifest") throw new Error("missing-reddit-disabled-payment-evidence");
+  if (!Array.isArray(approvals) || !exact(approvals.map(({approval}) => approval), payments ? APPROVALS : APPROVALS.filter(approval => approval !== "payments"))) {
     throw new Error("invalid-reddit-hosted-approvals");
   }
   for (const approval of approvals) {

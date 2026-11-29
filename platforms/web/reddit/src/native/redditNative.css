@@ -1,0 +1,60 @@
+.reddit-host-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reddit-host-controls {
+  position: relative;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: max(.25rem, env(safe-area-inset-top)) .5rem .25rem;
+}
+
+.reddit-host-layout .player-save-game {
+  position: relative;
+}
+
+.reddit-host-layout .game-modal-backdrop,
+.reddit-host-layout .race-screen,
+.reddit-host-layout .race-operation-loader {
+  position: absolute;
+}
+
+.reddit-host-controls button, .reddit-host-controls summary {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+
+.reddit-host-menu {
+  position: absolute;
+  inset-inline-end: .5rem;
+  display: grid;
+  padding: .5rem;
+  background: var(--rq-bg, #142339);
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+}
+
+.reddit-incoming-share {
+  margin: auto;
+  width: min(30rem, calc(100% - 2rem));
+  padding: 1rem;
+}
+
+.reddit-incoming-share button {
+  min-height: 44px;
+  margin: .5rem;
+}

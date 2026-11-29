@@ -88,29 +88,6 @@ function withPlaytestLock(directory, operation) {
   }
 }
 
-/** Keeps uncertain attempts across invocations and prevents a new version from bypassing them. */
-export function runRedditPlaytestAttempt({directory, version, validate, transmit}) {
-  validateRedditPlaytestVersion(version);
-  return withPlaytestLock(directory, () => {
-    const records = readRecords(directory);
-    for (const [attemptVersion, row] of records) {
-      const status = row[PREFIXES[2]]?.status ?? row[PREFIXES[1]]?.status;
-      if (!TERMINAL.has(status)) {
-        throw new Error(`Unresolved Reddit playtest ${attemptVersion}; inspect that exact version and record its outcome before another upload`);
-      }
-    }
-    if (records.has(version)) throw new Error(`Reddit playtest ${version} already attempted; select an unused version`);
-    validate();
-    const base = {schemaVersion: 1, provider: "reddit", intent: "private-bootstrap", version};
-    writeRecord(recordPath(directory, PREFIXES[0], version), {...base, startedAt: timestamp()});
-    try { transmit(); } catch (error) {
-      writeRecord(recordPath(directory, PREFIXES[1], version), {...base, finishedAt: timestamp(), status: "ambiguous"});
-      throw error;
-    }
-    writeRecord(recordPath(directory, PREFIXES[1], version), {...base, finishedAt: timestamp(), status: "accepted"});
-  });
-}
-
 /** Records an operator-inspected remote result, preserving the original uncertain attempt. */
 export function resolveRedditPlaytest({directory, version, status, confirmVersion}) {
   validateRedditPlaytestVersion(version);

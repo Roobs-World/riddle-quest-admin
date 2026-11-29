@@ -91,7 +91,9 @@ export async function installLiveRematchJourney(page: Page, target: "Facebook" |
     await page.locator(".live-race-history .live-race-rematch").click();
     await page.locator(".race-error").waitFor();
     expect(await page.locator(".race-error").innerText()).not.toContain("private rematch diagnostic");
+    const retriedRematch = page.waitForResponse(response => response.url().endsWith(target === "Reddit" ? "/api/game/race.live.join" : "/joinLiveRace") && response.status() === 200);
     await page.locator(".race-error button").click();
+    await retriedRematch;
     await ownedSeat.waitFor();
     expect(await page.locator('.friend-lobby-seat[data-occupied="true"]').count()).toBe(1);
     expect(await page.locator(".friend-lobby-play").isDisabled()).toBe(true);
@@ -109,7 +111,9 @@ export async function installLiveRematchJourney(page: Page, target: "Facebook" |
       if (!image.naturalWidth) throw new Error("Race coin asset did not render");
     });
     await page.screenshot({path: `/tmp/live-race-rematch-${target.toLowerCase()}.png`});
+    const nextRematch = page.waitForResponse(response => response.url().endsWith(target === "Reddit" ? "/api/game/race.live.join" : "/joinLiveRace") && response.status() === 200);
     await page.locator(".live-race-victory .live-race-rematch").click();
+    await nextRematch;
     await ownedSeat.waitFor();
     expect(joins.at(-1)).toMatchObject({locale, categoryId: "history", rematchOfTicketId: "e".repeat(64)});
     expect(joins.at(-1)!.requestId).not.toBe(joins[0].requestId);
@@ -119,7 +123,9 @@ export async function installLiveRematchJourney(page: Page, target: "Facebook" |
     await page.locator(".live-race-invitation").getByText(/RematchInviter/).waitFor();
     expect(await page.locator(".live-race-invitation").count()).toBe(1);
     expect(accepts).toHaveLength(0); expect(previewReads).toBe(0);
+    const acceptedInvitation = page.waitForResponse(response => response.url().endsWith(target === "Reddit" ? "/api/game/race.live.join" : "/joinLiveRace") && response.status() === 200);
     await page.locator(".live-race-invitation button").click();
+    await acceptedInvitation;
     await ownedSeat.waitFor();
     expect(await page.locator('.friend-lobby-seat[data-occupied="true"]').count()).toBe(2);
     expect(await page.locator(".friend-lobby-play").getAttribute("aria-busy")).toBe("true");

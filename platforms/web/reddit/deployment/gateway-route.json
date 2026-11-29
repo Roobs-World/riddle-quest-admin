@@ -1,0 +1,15 @@
+{
+  "projectId": "prj_ePBIvzdYBmEXARehORy9MExKUlRQ",
+  "teamId": "team_Q3bXo2jPBKdjs3tuoKLtqUe2",
+  "routeId": "77e0cd56-d1ff-4f97-b667-6b8c0d0ed704",
+  "name": "Reddit signed gateway on approved www host",
+  "srcSyntax": "regex",
+  "route": {
+    "src": "^/api/reddit-gateway/(exchangeRedditIdentity|deleteRedditAccount|redditStorage|redditGameplay)$",
+    "has": [{"type": "host", "value": "www.roobsworld.com"}],
+    "methods": ["POST"],
+    "dest": "https://roobsworld.com/api/reddit-gateway/$1",
+    "respectOriginCacheControl": true,
+    "headers": {"cache-control": "no-store"}
+  }
+}

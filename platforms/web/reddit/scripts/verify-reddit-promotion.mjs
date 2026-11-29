@@ -12,13 +12,14 @@ export async function verifyRedditPromotion({
   evidencePath = path.join(repositoryDirectory, "docs/reddit/evidence/reddit-hosted-evidence.json"),
   receiptPath = path.join(packageDirectory, "build/.reddit-release-receipts/gated-artifact.json"),
   receiptsDirectory = path.dirname(receiptPath),
+  capabilities,
 } = {}) {
   assertRedditBuildStateMigrated(receiptsDirectory);
   const [evidenceText, receiptText] = await Promise.all([
     readFile(evidencePath, "utf8"),
     readFile(receiptPath, "utf8"),
   ]);
-  const evidence = validateRedditHostedEvidence(JSON.parse(evidenceText));
+  const evidence = validateRedditHostedEvidence(JSON.parse(evidenceText), capabilities);
   const receipt = JSON.parse(receiptText);
   if (
     receipt?.schemaVersion !== 1 ||
