@@ -2,6 +2,18 @@
 
 The current accepted private version **0.0.1.26** is installed in `r/riddle_quest_dev`, but normal desktop and Android launches display **“Could not connect.”** Desktop diagnostics identify a session gateway HTTP 502 response. The exact-artifact evidence below proves deployment; playable startup and public publication remain incomplete. The earlier [version 25 deployment receipt](reddit-private-deployment-2026-11-29.md) is historical.
 
+## Deployment recheck at 10:17 UTC
+
+The owner requested checking out or creating `reddit` and deploying to Reddit. The repository was already clean on `reddit`, tracking `origin/reddit`, at `6a039bacc`. Its changes since the deployed source `5ae9402767588feec7f461bc7be2fd871ad2fea3` were documentation only; the game runtime had not changed.
+
+At **10:17:04.382 UTC**, the official Devvit client confirmed the same version **0.0.1.26**, READY/private, actively installed in `r/riddle_quest_dev`. The `roobsworld.com` fetch request was still **PENDING**, last updated **04:06:29.806 UTC**; the older Cloud Functions host remained denied. The [sanitized provider readback](reddit-deployment-recheck-2026-11-29.json) records this observation.
+
+`pnpm --filter @riddle-quest/reddit-app check:hosted-gateway` passed: the existing route is reachable and rejects unsigned requests. This does not prove valid signed forwarding or fix the earlier hosted session failure. No new gameplay check, tests, build, upload, installation change, backend change or publication was performed. The existing private deployment already contains this branch's runtime; another identical upload would not establish approval or successful startup.
+
+Reddit's [HTTP Fetch documentation](https://developers.reddit.com/docs/capabilities/server/http-fetch) confirms that configured domain requests enter review during upload or playtest. The request is already pending. Public release still requires the provider's domain decision and successful hosted acceptance; no review gate was bypassed.
+
+## Earlier provider readback at 06:09 UTC
+
 At **06:09:17.057 UTC**, a fresh read through the official Devvit client confirmed version 26 is still **READY / PRIVATE**, with the same active installation and provider version ID. The normalized `roobsworld.com` external-fetch request remains **PENDING**, last updated **04:06:29.806 UTC**. No newer version appeared in the ten newest results. The [sanitized readback](reddit-release-gate-audit-2026-11-29.json) retains the exact provider fields. No build, upload, installation change, startup retry or publication was performed by this check. Domain approval, successful hosted acceptance and the remaining public-release requirements are still outstanding.
 
 ## Earlier version 25 configuration and normal retry

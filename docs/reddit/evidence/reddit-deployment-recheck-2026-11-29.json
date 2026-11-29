@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-11-29T10:17:04.382Z",
+  "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+  "fetchDomainRequests": [
+    {
+      "domain": "roobsworld.com",
+      "status": "PENDING",
+      "updatedAt": "2026-11-29T04:06:29.806Z"
+    },
+    {
+      "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+      "status": "DENIED",
+      "updatedAt": "2026-08-21T19:53:24.204Z"
+    }
+  ],
+  "installedVersion": {
+    "id": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+    "version": "0.0.1.26",
+    "buildStatus": 1,
+    "visibility": 1
+  },
+  "installation": {
+    "id": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+    "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+    "versionId": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+    "state": 0,
+    "subreddit": "riddle_quest_dev"
+  },
+  "scope": "Read-only provider verification; no build, upload, installation change, hosted gameplay check or publication."
+}
