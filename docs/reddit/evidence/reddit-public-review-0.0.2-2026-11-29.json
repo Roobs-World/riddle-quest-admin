@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "provider": "reddit",
+  "version": "0.0.2",
+  "sourceCommit": "bdbbff23697276c3188ea1944543c27c579ab110",
+  "archiveSha256": "d5cc48425b2f588e42f1790617e0f513c91472458d49222ee26e3b2adaff8547",
+  "archiveBytes": 3292069,
+  "archiveEntries": 440,
+  "buildStatus": "READY",
+  "actualVisibility": "PRIVATE",
+  "review": {
+    "method": "authenticated-owner-review-status-page",
+    "observedDate": "2026-11-29",
+    "url": "https://developers.reddit.com/apps/riddle-quest/review-status",
+    "status": "In Review",
+    "requestedVisibility": "Public",
+    "message": "Your submission is waiting for the app review team."
+  },
+  "sourceUpload": {
+    "officialCliSucceeded": true,
+    "remoteSourceArchiveKeyPresent": true,
+    "independentRemoteSourceBytesVerified": false
+  },
+  "runtime": {
+    "verifiedAt": "2026-11-29T14:45:38.859Z",
+    "remoteVersionId": "3108c423-3fa8-4879-b991-90bfd10bd4d6",
+    "serverSha256": "b77f7db22836c5d42f5a63c3bd2f7c858b8d14b5c376965999019fcf366ce2fd",
+    "clientFiles": 430,
+    "clientManifestSha256": "1be7a9f9c9143f317a380b7dcd09db9a2f5d5004f7af4dbbb3595e167603cdba",
+    "appContentSignaturesVerified": 430,
+    "installationId": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+    "installationVerifiedAt": "2026-11-29T14:45:07.801Z",
+    "hostObservation": {
+      "schemaVersion": 1,
+      "provider": "reddit",
+      "method": "canonical-reddit-post-iframe",
+      "appSlug": "riddle-quest",
+      "version": "0.0.2",
+      "observedAt": "2026-11-29T14:45:04.406Z",
+      "postUrl": "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/play_riddle_quest/",
+      "iframeUrl": "https://riddle-quest-jkd778-0-0-2-webview.devvit.net/splash.html",
+      "previous": {
+        "version": "0.0.1.30",
+        "postUrl": "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/play_riddle_quest/",
+        "iframeUrl": "https://riddle-quest-jkd778-0-0-1-30-webview.devvit.net/splash.html"
+      }
+    },
+    "receiptSha256": "4b319c14d1b9dbe3e8d672f581a6140daafa4a1f6527e31000a77675632897db"
+  },
+  "fetch": {
+    "observedAt": "2026-11-29T14:41:26.682Z",
+    "configuredDomain": "www.roobsworld.com",
+    "request": {
+      "domain": "roobsworld.com",
+      "status": "PENDING",
+      "updatedAt": "2026-11-29T04:06:29.806Z"
+    }
+  },
+  "acceptance": {
+    "publicAvailability": "not-established",
+    "signedInGameplay": "not-established",
+    "hostedRoleAndDeviceAcceptance": "incomplete",
+    "testSuiteRun": false,
+    "browserHarnessRun": false,
+    "paymentsEnabled": false,
+    "notificationsEnabled": false
+  }
+}

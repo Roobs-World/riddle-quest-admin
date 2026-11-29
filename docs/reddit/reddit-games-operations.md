@@ -41,40 +41,41 @@ provider's actual review request and exact uploaded bytes before reporting a
 submitted candidate. Only Reddit approval and verified visibility establish
 public release; working authenticated gameplay remains a separate requirement.
 
-### Installed private candidate
+### Stable candidate submitted for public review
 
-Reddit private prerelease `0.0.1.30` is uploaded, READY and installed in
-`r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
-gateway. The authenticated provider readback at 14:23:07.719 UTC on 29 November
-lists the normalized `roobsworld.com` fetch request as PENDING; the older Cloud
-Functions host remains denied. An ordinary desktop launch at 12:08 UTC still
-shows “Could not connect”. The official CLI log at 12:07:59.515 UTC records the
-version 30 session failure with status 502 and category `gateway-unavailable`:
-`source: transport`, `stage: fetch`, `cause: domain-not-allowed`. The outbound
-request was rejected before an HTTP response.
-The pending domain decision belongs to Reddit. Deployment does not establish
-playable startup or public approval. The [fresh live-readiness check](evidence/reddit-live-readiness-2026-11-29.md)
-confirms the same pending domain and private installation in the API and browser;
-the hosted gateway route is available, while auth/realtime acceptance remains
-missing. No public version was submitted during that check.
+Stable `0.0.2` was submitted through the guarded `submit-review` command. At
+14:43 UTC on 29 November, the authenticated owner dashboard showed **In Review**,
+requested visibility **Public**, and actual visibility **Private**. The official
+CLI upgraded `r/riddle_quest_dev` to `0.0.2`; the same canonical post displayed
+`https://riddle-quest-jkd778-0-0-2-webview.devvit.net/splash.html` at
+14:45:04.406 UTC. Exact verification passed at 14:45:38.859 UTC, confirming the
+active installation, remote server and all 430 hosted client files against the
+retained candidate. This is byte acceptance, not gameplay or public approval.
 
-The exact remote server and all 430 transformed browser files match the retained
-candidate from source `ec9072a8d9979649c66ed4d4bc6a99321f2d059a`, verified at
-12:08:56.852 UTC. Host-origin acceptance uses the canonical Reddit post iframe observed
-before and after the exact installation, its version-encoded hostname, and fresh
-provider installation readback. It does not claim unavailable SDK context fields
-or a formal SDK origin-generation contract. Public publication, host approval,
-policy review and remaining hosted acceptance are still outstanding. Physical
-iOS acceptance is unavailable; Android checks and their limits are recorded
-separately. Payments are ineligible and disabled in the manifest; notifications
-remain disabled. See the [version 30 deployment evidence](evidence/reddit-private-version-30-2026-11-29.md).
+The submitted candidate was built from clean source
+`bdbbff23697276c3188ea1944543c27c579ab110`, archive SHA-256
+`d5cc48425b2f588e42f1790617e0f513c91472458d49222ee26e3b2adaff8547`.
+The verifier also matched all 430 app-media signatures. Its hosted-byte proof is
+bound to the observed canonical-post frame and exact active installation.
+See the [public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md).
 
-Version 30 adds confirmed-win sharing through the native share sheet, the
+The authenticated provider readback at 14:41:26.682 UTC still lists normalized
+`roobsworld.com` as PENDING for configured `www.roobsworld.com`. The last observed
+desktop startup failure belongs to version `0.0.1.30`: its official CLI log at
+12:07:59.515 UTC recorded status 502, category `gateway-unavailable`,
+`source: transport`, `stage: fetch`, `cause: domain-not-allowed`, before an HTTP
+response. No new successful signed-in gameplay or auth/realtime acceptance is
+claimed. The older Cloud Functions denial is historical. Reddit review, domain
+approval and hosted role/device acceptance remain outstanding; physical iOS
+acceptance is unavailable. Payments are ineligible and disabled in the manifest;
+notifications remain disabled.
+
+Version `0.0.2` retains confirmed-win sharing through the native share sheet, the
 `_direct_launch` alias for the existing expanded game, and protected native
 product discovery with server reconciliation and a fresh check before checkout.
 The build and type/package checks passed: 431 regular package files totaling
 7.68 MiB, with 430 client files totaling 3.98 MB and 0.66 MB of initial resources.
-No new test suite or physical-device check ran. This does not establish live
+No new test suite, browser harness or physical-device check ran. This does not establish live
 gameplay, mobile direct-launch behavior or working payments.
 
 The [earlier hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)

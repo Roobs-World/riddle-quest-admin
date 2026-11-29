@@ -123,16 +123,25 @@ Configuration and review references: [Devvit Web configuration](https://develope
 
 ## Current follow-up validation and deployment
 
-The clean-source build at `ec9072a8d9979649c66ed4d4bc6a99321f2d059a` passed type,
+The clean-source build at `bdbbff23697276c3188ea1944543c27c579ab110` passed type,
 platform-boundary, locale, license, client-artifact and package checks. It produced
 430 client files / 3.98 MB with 0.66 MB initial resources, and a 431-file / 7.68 MiB
 Devvit package. No test suite or browser harness ran for this follow-up.
 
-Private version **0.0.1.30** is installed and exactly verified against that
-candidate, including the server and every hosted client file. Ordinary launch
-still fails because Reddit rejects the pending backend domain. This does not
-prove live victory sharing, product checkout or mobile Direct Launch behavior.
-See the [version 30 deployment evidence](evidence/reddit-private-version-30-2026-11-29.md)
+Stable version **0.0.2** was submitted for public-listing review. The owner
+dashboard at **14:43 UTC** showed **In Review**, requested visibility **Public**
+and actual visibility **Private**. The official CLI upgraded the private test
+installation, and its canonical post displayed the version-0.0.2 frame at
+**14:45:04.406 UTC**. At **14:45:38.859 UTC**, exact verification confirmed the
+active installation, remote server and all 430 hosted client files against the
+retained candidate. The app-media signatures also match. This establishes byte
+identity, not public approval or gameplay acceptance.
+
+The backend-domain request remained **PENDING** at **14:41:26.682 UTC**. The last
+observed `domain-not-allowed` startup failure belongs to private `0.0.1.30`;
+no new successful gameplay, live victory sharing, product checkout or mobile
+Direct Launch acceptance is claimed. See the
+[public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md)
 for the hashes, observations and remaining acceptance gates.
 
 ## Historical verification of the earlier native-integration baseline

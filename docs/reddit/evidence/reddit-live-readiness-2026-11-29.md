@@ -1,5 +1,11 @@
 # Reddit live-release readiness — 29 November 2026
 
+Later that day, stable **0.0.2** was submitted for Public review and installed in
+the private development community. The owner dashboard confirms **In Review**;
+actual visibility remains **Private**. See the
+[new submission and exact-runtime evidence](reddit-public-review-0.0.2-2026-11-29.md).
+The observations below describe the earlier 14:23 check and are retained as history.
+
 At **14:23:07.719 UTC**, a fresh authenticated read through the pinned official
 Devvit client confirmed that **0.0.1.30** remains READY, private and actively
 installed in `r/riddle_quest_dev`. Its provider version and installation IDs
