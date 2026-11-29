@@ -67,3 +67,26 @@ export async function readExactRemoteBundle(cli, version) {
   if (response.actorBundles.length !== 1 || response.actorBundles[0].actor !== "main") throw new Error("Unexpected remote Reddit actor inventory");
   return {appVersion, bundle: response.actorBundles[0].bundle};
 }
+
+/** A network error or empty response is never sufficient to settle an uncertain attempt. */
+export async function proveRemoteVersionAbsent({cli, version, appId}) {
+  try {
+    await cli.clients.createAppVersionClient().GetBySlugAndVersionNumber({slug: "riddle-quest", version});
+  } catch (error) {
+    if (error.code !== "not_found" || error.message !== `Unable to find version "${version}" of "riddle-quest"`) throw new Error("Exact provider lookup did not authoritatively confirm absence", {cause: error});
+    const token = await cli.auth.getAccessToken();
+    if (!token) throw new Error("Absence resolution requires the authenticated app owner");
+    const [identity, result] = await Promise.all([cli.user.fetchUserDisplayName(token), cli.clients.createAppClient().GetBySlug({slug: "riddle-quest"})]);
+    if (!identity.ok || !identity.value || result.app?.owner?.displayName !== identity.value) throw new Error("Absence resolution account does not own the Reddit app");
+    if (!appId || result.app?.id !== appId || !Array.isArray(result.versions)) throw new Error("Provider app version inventory does not match the retained attempt");
+    const versions = result.versions.map(row => {
+      const parts = [row.majorVersion, row.minorVersion, row.patchVersion, ...(row.prereleaseVersion === undefined ? [] : [row.prereleaseVersion])];
+      if (!parts.every(part => Number.isSafeInteger(part) && part >= 0)) throw new Error("Invalid provider version inventory");
+      return parts.join(".");
+    }).sort();
+    if (versions.includes(version)) throw new Error("Provider app inventory still contains the attempted version");
+    return {appId, version, ownerVerified: true, checkedAt: new Date().toISOString(), exactLookup: "not_found", appList: "absent",
+      listedVersions: versions.length, versionListSha256: sha256(JSON.stringify(versions))};
+  }
+  throw new Error("Exact provider version exists or absence was not proven");
+}

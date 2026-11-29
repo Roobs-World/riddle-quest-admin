@@ -33,6 +33,7 @@
     "release:upload": "node scripts/release/reddit-transport.mjs upload",
     "release:publish": "node scripts/release/reddit-transport.mjs publish",
     "release:verify-remote": "node scripts/release/reddit-transport.mjs verify",
+    "release:resolve-absent": "node scripts/release/reddit-transport.mjs resolve-absent",
     "prepublishOnly": "node scripts/direct-release-guard.mjs publish"
   },
   "dependencies": {

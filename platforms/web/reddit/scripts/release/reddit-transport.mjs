@@ -8,7 +8,7 @@ import {assertDevvitReleaseAccount, loadDevvitCli, releaseEnvironment, sha256} f
 import {createTransportStage} from "./transport-stage.mjs";
 import {exportReviewedSource} from "./source-export.mjs";
 import {assertNoUnresolvedLegacyPlaytests, assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersion, withTransportLock, writeTransportRecord} from "./transport-journal.mjs";
-import {readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
+import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./remote-proof.mjs";
 import {verifyStage} from "./verify-stage.mjs";
 import {assertPublicAcceptance} from "./public-acceptance.mjs";
 
@@ -20,22 +20,23 @@ const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"
 
 export function parseTransportArguments(args) {
   const [action, version, archiveSha256, ...options] = args;
-  if (!["upload", "publish", "verify"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify <explicit-version> <candidate-sha256> [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
-  if (action !== "verify") validateReleaseVersion(version, action);
-  if (action === "verify" && !/^[0-9]+(?:\.[0-9]+){2,3}$/u.test(version)) throw new Error("Invalid exact Reddit version");
+  if (!["upload", "publish", "verify", "resolve-absent"].includes(action) || !version || !/^[0-9a-f]{64}$/u.test(archiveSha256 ?? "")) throw new Error("Usage: reddit-transport.mjs upload|publish|verify|resolve-absent <explicit-version> <candidate-sha256> [--asset-origin <observed-origin>]. First run pnpm release:reddit.");
+  if (["upload", "publish"].includes(action)) validateReleaseVersion(version, action);
+  else validateReleaseVersion(version, version.split(".").length === 4 ? "upload" : "publish");
   let assetOrigin;
   if (options.length) {
     if (options.length !== 2 || options[0] !== "--asset-origin") throw new Error("Unsupported release options");
     assetOrigin = validateAssetOrigin(options[1]);
   }
   if (action === "verify" && !assetOrigin) throw new Error("Verification needs the observed exact-version asset origin");
+  if (action === "resolve-absent" && options.length) throw new Error("Absence resolution accepts no override options");
   return {action, version, archiveSha256, assetOrigin};
 }
 
 async function verifyAttempt({version, archiveSha256, assetOrigin}, cli) {
   const row = readTransportRecords(receipts).get(version);
   if (!row?.attempt || row.attempt.archiveSha256 !== archiveSha256) throw new Error("No matching retained Reddit transmission attempt");
-  if (row.verified) throw new Error("Exact Reddit transmission is already verified");
+  if (row.verified || row.resolution) throw new Error("Exact Reddit transmission is already settled");
   const manifest = await verifyStage(row.attempt.stage);
   if (manifest.version !== version || manifest.archiveSha256 !== archiveSha256 || manifest.sourceCommit !== row.attempt.sourceCommit) throw new Error("Transport proof does not match the retained candidate identity");
   if (sha256(JSON.stringify(manifest)) !== row.attempt.manifestSha256) throw new Error("Retained transport manifest changed");
@@ -50,6 +51,15 @@ async function verifyAttempt({version, archiveSha256, assetOrigin}, cli) {
   return proof;
 }
 
+export async function resolveAbsentAttempt({version, archiveSha256}, cli, directory = receipts) {
+  const row = readTransportRecords(directory).get(version);
+  if (!row?.attempt || row.attempt.archiveSha256 !== archiveSha256 || row.outcome?.status !== "ambiguous" || row.verified || row.resolution) throw new Error("Absence resolution requires one matching unresolved ambiguous attempt");
+  const absence = await proveRemoteVersionAbsent({cli, version, appId: row.attempt.appId});
+  const resolution = {...row.attempt, status: "confirmed-absent", resolvedAt: new Date().toISOString(), absence};
+  writeTransportRecord(path.join(directory, `transport-resolution-${version}.json`), resolution);
+  return resolution;
+}
+
 /** Only an explicit candidate hash/version can reach the official CLI, once. */
 export async function runRedditTransport(args) {
   const request = parseTransportArguments(args);
@@ -57,6 +67,7 @@ export async function runRedditTransport(args) {
   return withTransportLock(receipts, async () => {
     const cli = await loadDevvitCli(packageRoot);
     if (request.action === "verify") return verifyAttempt(request, cli);
+    if (request.action === "resolve-absent") return resolveAbsentAttempt(request, cli);
     assertNoUnresolvedTransport(receipts);
     const legacyVersions = assertNoUnresolvedLegacyPlaytests(receipts);
     if (legacyVersions.has(request.version)) throw new Error("Reddit version was already attempted by the legacy uploader");

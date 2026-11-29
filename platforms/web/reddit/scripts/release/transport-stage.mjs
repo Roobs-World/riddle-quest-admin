@@ -62,6 +62,7 @@ export async function createTransportStage({directory, archivePath, contents, so
   await writeFile(path.join(root, "package.json"), JSON.stringify({name: "riddle-quest-reviewed-transport", private: true, type: "module",
     scripts: {build: "node verify-stage.mjs"}, dependencies: {devvit: pinnedDevvitVersion, "@devvit/client": pinnedDevvitVersion,
       "@devvit/server": pinnedDevvitVersion, "@devvit/web": pinnedDevvitVersion, "@devvit/payments": pinnedDevvitVersion}}, null, 2));
+  await writeFile(path.join(root, "pnpm-workspace.yaml"), "packages: []\nverifyDepsBeforeRun: false\n", {flag: "wx", mode: 0o400});
   await symlink(path.join(packageRoot, "node_modules"), path.join(root, "node_modules"), "dir");
   if (sourceExport) await sourceExport(root);
   const files = await inventoryStage(root);

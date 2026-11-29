@@ -275,7 +275,9 @@ pnpm --filter @riddle-quest/reddit-app release:upload <major.minor.patch.prerele
 ```
 
 The adapter extracts the immutable handoff into a private stage, checks its
-manifest instead of recompiling, and invokes the pinned official CLI. Normal
+manifest instead of recompiling, and invokes the pinned official CLI. Its local
+pnpm workspace disables dependency verification/automatic installation before
+scripts; `pnpm build` runs only the manifest verifier. Normal
 Reddit HTML host-script injection remains enabled; its transformed bytes are
 hashed separately. The exact server, entry documents, products file and runtime
 assets remain bound to the reviewed candidate. No automatic retry is allowed.
@@ -360,6 +362,21 @@ transmission the adapter flushes an immutable attempt record. Missing/ambiguous
 outcomes and `awaiting-host-proof` block every later transmission. Read-only
 verification can settle the exact recorded version; it never uploads again.
 Unexpected provider results remain unresolved for inspection.
+
+If a failed command never created its version, use
+`release:resolve-absent <exact-version> <candidate-sha256>`. This read-only provider
+check requires both authoritative `not_found` for that exact version and its
+absence from the same app's version inventory before recording an immutable
+`confirmed-absent` resolution. The original attempt, ambiguous outcome, logs and
+stage remain intact. That version can never be reused; a later attempt requires
+a new explicit version. Network failures, denied access and incomplete responses
+cannot clear the barrier.
+
+After committing later documentation or evidence, retain the candidate's source
+revision. Future publication must use a clean checkout of that exact revision
+with its candidate, receipts and acceptance evidence restored to their private
+locations. An evidence-only commit does not authorize rebuilding or uploading a
+replacement candidate merely to advance the release checkout's HEAD.
 
 `release:publish <major.minor.patch> <candidate-sha256>` requires real enabled
 contract fixtures, hosted acceptance, and a verified private candidate with the

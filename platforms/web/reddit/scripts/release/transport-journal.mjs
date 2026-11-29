@@ -18,7 +18,7 @@ export function readTransportRecords(directory) {
   const rows = new Map();
   for (const name of readdirSync(directory)) {
     if (!name.startsWith("transport-" ) || !name.endsWith(".json")) continue;
-    const match = /^transport-(attempt|outcome|verified)-([0-9.]+)\.json$/u.exec(name);
+    const match = /^transport-(attempt|outcome|verified|resolution)-([0-9.]+)\.json$/u.exec(name);
     if (!match) throw new Error("Invalid transport journal filename");
     const file = path.join(directory, name);
     const metadata = lstatSync(file);
@@ -31,7 +31,10 @@ export function readTransportRecords(directory) {
     rows.set(record.version, row);
   }
   for (const row of rows.values()) {
-    if (!row.attempt || (row.verified && row.verified.status !== "accepted") ||
+    if (!row.attempt || (row.verified && row.verified.status !== "accepted") || (row.verified && row.resolution) ||
+      (row.resolution && (row.resolution.status !== "confirmed-absent" || row.outcome?.status !== "ambiguous" ||
+        row.resolution.absence?.ownerVerified !== true || row.resolution.absence?.exactLookup !== "not_found" || row.resolution.absence?.appList !== "absent" ||
+        row.resolution.absence?.appId !== row.attempt.appId || row.resolution.absence?.version !== row.attempt.version)) ||
       Object.values(row).some(record => record.archiveSha256 !== row.attempt.archiveSha256 || record.action !== row.attempt.action ||
         record.sourceCommit !== row.attempt.sourceCommit || record.manifestSha256 !== row.attempt.manifestSha256 || record.stage !== row.attempt.stage)) throw new Error("Orphaned or inconsistent transport journal");
   }
@@ -41,7 +44,7 @@ export function readTransportRecords(directory) {
 /** Shared with the legacy uploader so another command cannot bypass an uncertain transmission. */
 export function assertNoUnresolvedTransport(directory) {
   for (const [version, row] of readTransportRecords(directory)) {
-    if (!row.verified) throw new Error(`Unresolved Reddit transport ${version}; verify that exact version before another transmission`);
+    if (!row.verified && !row.resolution) throw new Error(`Unresolved Reddit transport ${version}; verify that exact version before another transmission`);
   }
 }
 

@@ -3,24 +3,26 @@ import {mkdtemp, readFile, rm, writeFile, chmod, symlink, mkdir} from "node:fs/p
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {execFileSync} from "node:child_process";
 import test from "node:test";
 import {loadDevvitCli, releaseEnvironment, sha256} from "./release/devvit-cli.mjs";
 import {createTransportStage, safeArchivePath} from "./release/transport-stage.mjs";
 import {verifyStage} from "./release/verify-stage.mjs";
 import {assertNoUnresolvedTransport, readTransportRecords, validateReleaseVersion, withTransportLock, writeTransportRecord} from "./release/transport-journal.mjs";
-import {parseTransportArguments} from "./release/reddit-transport.mjs";
-import {readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./release/remote-proof.mjs";
+import {parseTransportArguments, resolveAbsentAttempt} from "./release/reddit-transport.mjs";
+import {proveRemoteVersionAbsent, readExactRemoteBundle, validateAssetOrigin, verifyRemoteAssets, verifyRemoteAssetSignatures, verifyRemoteBundle} from "./release/remote-proof.mjs";
 import {allowedReviewSource} from "./release/source-export.mjs";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const cli = await loadDevvitCli(packageRoot);
-const temporary = async context => {
-  const directory = await mkdtemp(path.join(tmpdir(), "reddit-transport-test-"));
+const temporary = async (context, parent = tmpdir()) => {
+  await mkdir(parent, {recursive: true});
+  const directory = await mkdtemp(path.join(parent, "reddit-transport-test-"));
   context.after(() => rm(directory, {recursive: true, force: true}));
   return directory;
 };
-const fixture = async context => {
-  const directory = await temporary(context);
+const fixture = async (context, parent) => {
+  const directory = await temporary(context, parent);
   const zip = new cli.JSZip();
   zip.file("devvit.json", JSON.stringify({name: "riddle-quest", scripts: {build: "pnpm build"}, dev: {subreddit: "riddle_quest_dev"},
     post: {dir: "build/devvit/client"}, server: {dir: "build/devvit/server", entry: "index.cjs"}, permissions: {payments: false}}));
@@ -48,6 +50,18 @@ test("transport preserves reviewed runtime bytes and hashes normal official HTML
   await chmod(path.join(stage.root, "build/devvit/client/app.js"), 0o600);
   await writeFile(path.join(stage.root, "build/devvit/client/app.js"), "changed");
   await assert.rejects(verifyStage(stage.root), /Transport file changed/u);
+});
+
+test("the actual configured pnpm build only verifies the nested stage and never installs dependencies", async context => {
+  const stage = await fixture(context, path.join(packageRoot, "build"));
+  const moduleMetadata = [path.join(packageRoot, "node_modules/.modules.yaml"), path.resolve(packageRoot, "../../../node_modules/.modules.yaml")];
+  const before = await Promise.all(moduleMetadata.map(file => readFile(file)));
+  const result = execFileSync("pnpm", ["build"], {cwd: stage.root, env: releaseEnvironment(), encoding: "utf8", timeout: 30_000});
+  assert.match(result, /Reviewed Reddit transport files verified; no application build performed/u);
+  assert.doesNotMatch(result, /installing|downloaded|Packages:|Progress:|ignored builds/iu);
+  assert.deepEqual(await verifyStage(stage.root), stage.manifest);
+  assert.deepEqual(await Promise.all(moduleMetadata.map(file => readFile(file))), before);
+  await assert.rejects(readFile(path.join(stage.root, "pnpm-lock.yaml")), {code: "ENOENT"});
 });
 
 test("stage verifier rejects added files and linked runtime entries", async context => {
@@ -141,4 +155,47 @@ test("exact-version asset mappings must match provider signatures even when anot
 test("source review includes shared production code and excludes backend, credentials, and private outputs", () => {
   for (const file of ["src/gameplay/controllers/GameEngine.ts", "platforms/web/reddit/src/server/index.ts", "pnpm-lock.yaml", "platforms/web/reddit/devvit.json", "licenses/three.txt", "scripts/web/generate-third-party-licenses.mjs"]) assert.equal(allowedReviewSource(file), true, file);
   for (const file of ["firebase-functions/src/index.ts", "platforms/web/reddit/server/index.ts", "platforms/web/reddit/.env.production", "platforms/web/reddit/build/.reddit-release-receipts/token.json", "platforms/web/reddit/node_modules/secret.txt", "config/service-account.json"]) assert.equal(allowedReviewSource(file), false, file);
+});
+
+test("absence requires authoritative exact-version not_found plus matching app inventory, never a network failure", async () => {
+  const version = "0.0.1.24";
+  let error = Object.assign(new Error(`Unable to find version "${version}" of "riddle-quest"`), {code: "not_found"});
+  let versions = [{majorVersion: 0, minorVersion: 0, patchVersion: 1, prereleaseVersion: 23}];
+  let identity = "reviewed-owner";
+  const fakeCli = {auth: {getAccessToken: async () => "test-token"}, user: {fetchUserDisplayName: async () => ({ok: true, value: identity})}, clients: {
+    createAppVersionClient: () => ({GetBySlugAndVersionNumber: async request => {assert.equal(request.version, version); throw error;}}),
+    createAppClient: () => ({GetBySlug: async () => ({app: {id: "reviewed-app", owner: {displayName: "reviewed-owner"}}, versions})}),
+  }};
+  const request = {cli: fakeCli, version, appId: "reviewed-app"};
+  assert.equal((await proveRemoteVersionAbsent(request)).appList, "absent");
+  await assert.rejects(proveRemoteVersionAbsent({...request, appId: "wrong-app"}), /inventory/u);
+  identity = "another-account";
+  await assert.rejects(proveRemoteVersionAbsent(request), /does not own/u);
+  identity = "reviewed-owner";
+  versions.push({majorVersion: 0, minorVersion: 0, patchVersion: 1, prereleaseVersion: 24});
+  await assert.rejects(proveRemoteVersionAbsent(request), /still contains/u);
+  for (const code of ["unavailable", "permission_denied", undefined]) {
+    error = Object.assign(new Error(`Unable to find version "${version}" of "riddle-quest"`), {code});
+    await assert.rejects(proveRemoteVersionAbsent(request), /authoritatively/u);
+  }
+});
+
+test("confirmed absence preserves attempt and uncertainty, clears only the barrier, and permanently retains the attempted version", async context => {
+  const directory = await temporary(context);
+  const record = {schemaVersion: 1, provider: "reddit", action: "upload", version: "0.0.1.24", archiveSha256: "a".repeat(64), appId: "reviewed-app"};
+  const attemptFile = path.join(directory, `transport-attempt-${record.version}.json`);
+  const outcomeFile = path.join(directory, `transport-outcome-${record.version}.json`);
+  writeTransportRecord(attemptFile, record);
+  writeTransportRecord(outcomeFile, {...record, status: "ambiguous"});
+  const before = await Promise.all([readFile(attemptFile), readFile(outcomeFile)]);
+  const fakeCli = {auth: {getAccessToken: async () => "test-token"}, user: {fetchUserDisplayName: async () => ({ok: true, value: "reviewed-owner"})}, clients: {
+    createAppVersionClient: () => ({GetBySlugAndVersionNumber: async () => {throw Object.assign(new Error(`Unable to find version "${record.version}" of "riddle-quest"`), {code: "not_found"});}}),
+    createAppClient: () => ({GetBySlug: async () => ({app: {id: record.appId, owner: {displayName: "reviewed-owner"}}, versions: []})}),
+  }};
+  assert.throws(() => assertNoUnresolvedTransport(directory), /Unresolved/u);
+  assert.equal((await resolveAbsentAttempt(record, fakeCli, directory)).status, "confirmed-absent");
+  assert.doesNotThrow(() => assertNoUnresolvedTransport(directory));
+  assert.equal(readTransportRecords(directory).has(record.version), true);
+  assert.deepEqual(await Promise.all([readFile(attemptFile), readFile(outcomeFile)]), before);
+  await assert.rejects(resolveAbsentAttempt(record, fakeCli, directory), /unresolved ambiguous/u);
 });
