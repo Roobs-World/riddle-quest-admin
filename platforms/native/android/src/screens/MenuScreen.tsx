@@ -37,11 +37,13 @@ export type MenuScreenProps = Readonly<{
   text: (key: YouTubeCopyKey) => string;
   /** Opens the progress screen. */
   onShowProgress: () => void;
+  /** Resumes the current local puzzle without changing its durable state. */
+  onShowGame: () => void;
   /** Returns to hosted play, when the build has it. */
   online?: OnlineAction;
 }>;
 /** Mode selection with recovery, guidance, and save-status banners. */
-export function MenuScreen({locale, content, authority, snapshot, today, notice, run, text, onShowProgress, online}: MenuScreenProps) {
+export function MenuScreen({locale, content, authority, snapshot, today, notice, run, text, onShowProgress, onShowGame, online}: MenuScreenProps) {
   /** Durable progression. */
   const progression = snapshot.save.progression;
   /** Whether material transitions are unavailable. */
@@ -87,9 +89,10 @@ export function MenuScreen({locale, content, authority, snapshot, today, notice,
           glyph="🪐"
           title={text("classic")}
           caption={classicComplete ? text("classicComplete") : `${progression.classicIndex + 1}/${content.classicOrder.length}`}
-          disabled={materialDisabled || classicComplete}
+          disabled={materialDisabled || classicComplete || snapshot.save.activeGame?.mode === "daily"}
           onPress={() => {
-            void run(() => trackOfflineGameAction(authority, "start", () => authority.start("classic"), "classic"));
+            if (snapshot.save.activeGame) onShowGame();
+            else void run(async () => {await trackOfflineGameAction(authority, "start", () => authority.start("classic"), "classic"); onShowGame();});
           }}
           testID="start-classic"
         />
@@ -97,9 +100,10 @@ export function MenuScreen({locale, content, authority, snapshot, today, notice,
           glyph="☀️"
           title={text("daily")}
           caption={dailyComplete ? text("dailyComplete") : today}
-          disabled={materialDisabled || dailyComplete}
+          disabled={materialDisabled || dailyComplete || snapshot.save.activeGame?.mode === "classic"}
           onPress={() => {
-            void run(() => trackOfflineGameAction(authority, "start", () => authority.start("daily"), "daily"));
+            if (snapshot.save.activeGame) onShowGame();
+            else void run(async () => {await trackOfflineGameAction(authority, "start", () => authority.start("daily"), "daily"); onShowGame();});
           }}
           testID="start-daily"
         />

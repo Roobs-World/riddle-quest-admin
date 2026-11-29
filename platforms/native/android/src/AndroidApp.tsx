@@ -74,7 +74,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   /** Which surface the player is on. */
   const [surface, setSurface] = useState<"online" | "offline">("online");
   /** Hosted route while the account is confirmed. */
-  const [route, setRoute] = useState<HostedRoute>("home");
+  const [route, setRoute] = useState<HostedRoute>({hosted: "classic"});
   /** Retains [account return route, set account return route] for this operation. */
   const [accountReturnRoute, setAccountReturnRoute] = useState<HostedRoute>("home");
   /** Retains route ref for this operation. */
@@ -86,8 +86,9 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   useLayoutEffect(() => {routeRef.current = route;}, [route]);
   /** Retains [incoming route, set incoming route] for this operation. */
   const [incomingRoute, setIncomingRoute] = useState<HostedRoute | null>(null);
-  /** Native reads are optional and never hold up authentication or the hosted home. */
-  const {pending, acknowledge} = useAndroidEntries({
+  const routedEntryId = useRef<string | null>(null);
+  /** Initial invitations take precedence over starting the default puzzle. */
+  const {pending, ready: entriesReady, acknowledge} = useAndroidEntries({
     ignoreEntry: entry => {
       /** Current native route checked before a duplicate invitation can replace queued work. */
       const active = routeRef.current;
@@ -97,6 +98,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   });
   useEffect(() => {
     if (!pending) return;
+    routedEntryId.current = pending.id;
     setIncomingRoute(pending.entry.kind === "race"
       ? {race: pending.entry.challengeId, entryId: pending.id}
       : {referral: pending.entry.token, entryId: pending.id});
@@ -115,7 +117,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   useEffect(() => {
     /** Retains subscription for this operation. */
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (surface === "offline") { setSurface("online"); return true; }
+      if (surface === "offline") return false;
       if (typeof route === "object" && "race" in route) return false;
       if (route === "home") return false;
       if (typeof route === "object" && "referral" in route && route.entryId) void acknowledge(route.entryId);
@@ -179,7 +181,11 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
     return <SoloPlayableApp sdk={sdk} contentSource={contentSource} online={{label: hostedText(locale, "playOnline"), onPress: () => setSurface("online")}} />;
   }
   if (account.state.kind !== "ready") {
-    return <HostedConnectScreen locale={locale} client={client} state={account.state} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
+    return <HostedConnectScreen locale={locale} state={account.state} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
+  }
+  if (typeof route === "object" && "hosted" in route &&
+      ((route.hosted === "classic" && !entriesReady) || incomingRoute || (pending && routedEntryId.current !== pending.id))) {
+    return <HostedConnectScreen locale={locale} state={{kind: "connecting"}} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
   }
   if (route === "notifications") {
     return <HostedNotificationScreen locale={locale} controller={notifications} onBack={() => setRoute("home")} />;
@@ -207,7 +213,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
         onBack={() => setRoute("home")}
         onDeleted={() => {
           // The shared services signed the deleted account out; provision a fresh anonymous one.
-          setRoute("home");
+          setRoute({hosted: "classic"});
           account.connect();
         }}
       />

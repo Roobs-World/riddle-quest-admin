@@ -31,13 +31,12 @@ before(() => {
   if (process.env.RIDDLE_QUEST_SKIP_INSTALL !== "1") driver.install(process.env.RIDDLE_QUEST_APK ?? defaultApk);
 });
 
-/** Clears data, launches hosted-first, and switches to the offline menu; the offline button is available while connecting and once connected. */
+/** Clears data, launches hosted-first, and switches to the offline menu; offline recovery is available after a connection failure or through the hosted menu. */
 const freshMenu = async (driver) => {
   driver.stop();
   driver.clearData();
   driver.launch();
-  if (process.env.RIDDLE_QUEST_HOSTED_EMULATOR === "1") await driver.waitForId("screen-hosted-home", 60_000);
-  await driver.tapIdUntil("play-offline", "menu-heading");
+  await driver.openOffline();
   assert.equal(await driver.readCoins(), STARTING_COINS);
 };
 /** Clears data, launches, and waits for the hosted home once the account is confirmed against the emulators. */
@@ -45,7 +44,7 @@ const freshHosted = async (driver) => {
   driver.stop();
   driver.clearData();
   driver.launch();
-  await driver.waitForId("screen-hosted-home", 60_000);
+  await driver.openHostedHome();
 };
 /** Submits wrong guesses until the attempt limit offers a continue. */
 const exhaustAttempts = async (driver, length) => {
@@ -79,8 +78,7 @@ describe("Android app on device", () => {
     await driver.waitForId("menu-heading");
     driver.stop();
     driver.launch();
-    if (process.env.RIDDLE_QUEST_HOSTED_EMULATOR === "1") await driver.waitForId("screen-hosted-home", 60_000);
-    await driver.tapIdUntil("play-offline", "menu-heading");
+    await driver.openOffline();
     assert.equal(await driver.readCoins(), rewarded);
     assert.match(await driver.readText("start-classic"), /2\/\d+$/u);
     await driver.tapId("show-progress");
@@ -158,8 +156,7 @@ describe("Android app on device", () => {
     driver.capture("preferences");
     driver.stop();
     driver.launch();
-    if (process.env.RIDDLE_QUEST_HOSTED_EMULATOR === "1") await driver.waitForId("screen-hosted-home", 60_000);
-    await driver.tapIdUntil("play-offline", "menu-heading");
+    await driver.openOffline();
     assert.equal(driver.isEnabled(await driver.waitForId("start-daily")), false);
     await driver.tapId("show-progress");
     await driver.waitFor("reduced motion persisted", (node) => node.id === "preference-reduced-motion" && node.checked === "true");
@@ -237,7 +234,7 @@ describe("Android app on device", () => {
     await driver.waitForId("screen-hosted-home");
     driver.stop();
     driver.launch();
-    await driver.waitForId("screen-hosted-home", 60_000);
+    await driver.openHostedHome();
     await driver.tapId("show-account");
     await driver.waitForId("account-ready", 60_000);
     assert.equal(await driver.readText("account-status"), "Account confirmed.");
@@ -263,7 +260,7 @@ describe("Android app on device", () => {
     driver.capture("profile-renamed");
     driver.tap(await driver.findScrolling("profile-delete"));
     driver.tap(await driver.findScrolling("profile-delete-confirm-button"));
-    await driver.waitForId("screen-hosted-home", 60_000);
+    await driver.openHostedHome();
     await driver.tapId("show-account");
     await driver.waitForId("account-ready", 60_000);
     driver.capture("profile-deleted-fresh-account");
@@ -297,7 +294,7 @@ describe("Android app on device", () => {
     await driver.waitForId("profile-avatar");
     driver.capture("avatar-server-confirmed");
     driver.stop(); driver.launch();
-    await driver.waitForId("screen-hosted-home", 60_000);
+    await driver.openHostedHome();
     await driver.tapId("show-profile");
     await driver.waitForId("profile-avatar");
     driver.capture("avatar-persisted");
@@ -347,8 +344,6 @@ describe("Android app on device", () => {
     }
     driver.stop();
     driver.launch();
-    await driver.waitForId("screen-hosted-home", 60_000);
-    await driver.tapId("hosted-play-classic");
     await driver.waitForId("screen-hosted-game", 60_000);
     await driver.waitForId("hosted-guess-row-0", 60_000);
     driver.capture("hosted-redelivered-guess");
@@ -358,8 +353,6 @@ describe("Android app on device", () => {
     driver.capture("hosted-draft-before-kill");
     driver.stop();
     driver.launch();
-    await driver.waitForId("screen-hosted-home", 60_000);
-    await driver.tapId("hosted-play-classic");
     await driver.waitForId("screen-hosted-game", 60_000);
     // Slots render letters in upper case, so read the slot's accessible description rather than its glyph.
     await driver.waitFor("restored first draft letter", (node) => node.id === "hosted-slot-0" && (node.label ?? "").endsWith(`1: ${seeded[0][0]}`));
@@ -390,11 +383,10 @@ describe("Android app on device", () => {
     driver.home();
     await driver.waitForAbsence("app in foreground", driver.byId("riddle-text"));
     driver.launch();
-    await driver.tapIdUntil("play-offline", "guess-row-0");
+    await driver.openOffline("guess-row-0");
     driver.stop();
     driver.launch();
-    if (process.env.RIDDLE_QUEST_HOSTED_EMULATOR === "1") await driver.waitForId("screen-hosted-home", 60_000);
-    await driver.tapIdUntil("play-offline", "riddle-text");
+    await driver.openOffline("riddle-text");
     await driver.waitForId("guess-row-0");
     driver.capture("restored");
     await driver.typeAnswer(answers.classic[0]);
@@ -423,7 +415,7 @@ describe("Android app on device", () => {
     await driver.typeAnswer(nextAnswer.slice(0, 1));
     driver.capture("live-race-draft");
     driver.stop(); driver.launch();
-    await driver.waitForId("screen-hosted-home", 60_000);
+    await driver.openHostedHome();
     await driver.tapId("show-race");
     await driver.waitForId("race-riddle", 60_000);
     assert.equal(await driver.readText("race-riddle"), nextClue, "cold recovery resumes the acknowledged seat's current question");
@@ -435,7 +427,7 @@ describe("Android app on device", () => {
     await driver.waitForId("race-riddle");
     await driver.tapId("race-close");
     await driver.tapId("race-quit-confirm");
-    await driver.waitForId("screen-hosted-home", 60_000);
+    await driver.openHostedHome();
   });
 
   it("restores an unaccepted invitation after an ordinary cold launch and remembers explicit dismissal", {
@@ -465,7 +457,7 @@ describe("Android app on device", () => {
     await recipient.waitForId(`race-accept-${challengeId}`, 60_000); recipient.capture("pending-preview-restored");
     assert.ok(!recipient.dumpUi().some(node => node.id === "race-riddle"), "cold entry never autojoins");
     await recipient.tapIdUntil("race-close", "screen-hosted-home");
-    recipient.stop(); recipient.launch(); await recipient.waitForId("screen-hosted-home", 60_000);
+    recipient.stop(); recipient.launch(); await recipient.openHostedHome();
     assert.ok(!recipient.dumpUi().some(node => node.id === `race-accept-${challengeId}`), "dismissed preview stays dismissed");
     recipient.capture("pending-preview-dismissed");
     await creator.tapIdUntil("race-close", "screen-hosted-home");

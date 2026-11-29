@@ -4,6 +4,7 @@ import {type YouTubeContentSource} from "../../../../src/content/catalog/bundled
 import {type YouTubeSdkPort} from "../../../../src/gameplay/local/types";
 import {useYouTubePlayableBoot, useYouTubeReadySession, type YouTubeRuntime} from "../../../../src/gameplay/local/hooks/index";
 import {useEffect, useRef, useState} from "react";
+import {BackHandler} from "react-native";
 import type {AnswerEditor} from "./screens/AnswerInput";
 import {FailureScreen, LoadingScreen, ResetScreen} from "./screens/BootScreens";
 import {GameScreen} from "./screens/GameScreen";
@@ -74,6 +75,7 @@ function ReadySoloApp({runtime, sdk, online}: ReadySoloAppProps) {
   const {locale, content, authority} = runtime;
   /** Secondary screen selection while no puzzle is active. */
   const [screen, setScreen] = useState<ReadyScreen>("menu");
+  const [showActiveGame, setShowActiveGame] = useState(true);
   /** Native answer editor. */
   const inputRef = useRef<AnswerEditor | null>(null);
   /** Shared ready-session controller. */
@@ -84,7 +86,7 @@ function ReadySoloApp({runtime, sdk, online}: ReadySoloAppProps) {
   const text = (key: YouTubeCopyKey): string => youtubeText(locale, key);
   /** Active puzzle state. */
   const active = snapshot.save.activeGame;
-  const analyticsScreen = snapshot.lastResult ? "offline_result" : active ? `offline_game_${active.mode}` : `offline_${screen}`;
+  const analyticsScreen = snapshot.lastResult ? "offline_result" : active && showActiveGame ? `offline_game_${active.mode}` : `offline_${screen}`;
   const analyticsMode = active?.mode ?? snapshot.lastResult?.mode;
   useEffect(() => {trackScreen(analyticsScreen, {play_surface: "offline", game_mode: analyticsMode === "daily" ? "challenge" : analyticsMode});}, [analyticsScreen, analyticsMode]);
   const resumed = useRef(false);
@@ -93,10 +95,20 @@ function ReadySoloApp({runtime, sdk, online}: ReadySoloAppProps) {
     resumed.current = true;
     if (active) trackEvent("game_resumed", {game_mode: active.mode === "daily" ? "challenge" : active.mode, play_surface: "offline"});
   }, [active]);
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (snapshot.busy || snapshot.paused || snapshot.saveBlocked) return true;
+      if (snapshot.lastResult) {authority.clearResult(); setScreen("menu"); return true;}
+      if (active && showActiveGame) {setShowActiveGame(false); setScreen("menu"); return true;}
+      if (screen === "progress") {setScreen("menu"); return true;}
+      return false;
+    });
+    return () => subscription.remove();
+  }, [active, authority, screen, showActiveGame, snapshot.busy, snapshot.lastResult, snapshot.paused, snapshot.saveBlocked]);
   if (snapshot.lastResult) {
     return <ResultScreen locale={locale} authority={authority} snapshot={snapshot} result={snapshot.lastResult} run={run} text={text} />;
   }
-  if (active && snapshot.activeRiddle && snapshot.displayLetters) {
+  if (showActiveGame && active && snapshot.activeRiddle && snapshot.displayLetters) {
     return (
       <GameScreen
         locale={locale}
@@ -136,6 +148,7 @@ function ReadySoloApp({runtime, sdk, online}: ReadySoloAppProps) {
       run={run}
       text={text}
       onShowProgress={() => setScreen("progress")}
+      onShowGame={() => setShowActiveGame(true)}
       online={online}
     />
   );

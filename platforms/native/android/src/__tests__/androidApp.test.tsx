@@ -3,7 +3,7 @@ import type {BridgeProfile} from "../../../../../src/platform/bridge/messages";
 import type {AuthSnapshot, HostServices} from "../../../../../src/platform/contracts/hostServices";
 import {type YouTubeLocale, type YouTubeSdkPort} from "../../../../../src/gameplay/local/types";
 import {act, fireEvent, render, screen, waitFor} from "@testing-library/react-native";
-import {Linking} from "react-native";
+import {BackHandler, Linking} from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ANDROID_ENTRY_INBOX_KEY} from "../entries/androidEntryInbox";
 import {readPlayInstallReferrer} from "../hosted/playInstallReferrer";
@@ -34,7 +34,7 @@ type NativeLinkEvent = Parameters<Parameters<typeof Linking.addEventListener>[1]
 /** Scripted outcomes of the fake client's connection attempts. */
 type ClientScript = {
   /** Results of successive provisioning calls; an Error rejects that call. */
-  provisioning: (ProvisionedAccount | Error)[];
+  provisioning: (ProvisionedAccount | Error | Promise<ProvisionedAccount>)[];
   /** Whether the first anonymous sign-in fails before provisioning is reached. */
   signInFailsOnce?: boolean;
 };
@@ -101,15 +101,17 @@ describe("AndroidApp", () => {
     subscribers.clear();
   });
 
-  it("connects on launch and routes between the hosted home, server play, and the account", async () => {
+  it("opens the Classic riddle, answer slots and keyboard directly, with modes and account behind Back", async () => {
     /** Client that provisions on the first attempt. */
     const client = createClient({provisioning: [created]});
     await renderRoot(client);
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     expect(client.recorded).toEqual(["signIn", "provision"]);
     expect(screen.getByTestId("hosted-coins")).toHaveTextContent(/300$/u);
-    await press("hosted-play-classic");
-    await expectScreen("screen-hosted-game");
+    expect(screen.getByTestId("hosted-riddle-text")).toHaveTextContent(/Augustus/u);
+    expect(screen.getByTestId("hosted-slot-0")).toBeTruthy();
+    expect(screen.getByTestId("key-R")).toBeTruthy();
+    expect(screen.queryByTestId("screen-hosted-home")).toBeNull();
     expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual(["loadRiddle:classic:authoritative"]);
     await press("hosted-back");
     await expectScreen("screen-hosted-home");
@@ -126,19 +128,60 @@ describe("AndroidApp", () => {
     expect(client.recorded).toEqual(["signIn", "provision"]);
   });
 
+  it("keeps startup neutral and waits for provisioning and profile authority before loading a riddle", async () => {
+    let finishProvision: (value: ProvisionedAccount) => void = () => {};
+    let finishProfile: (value: null) => void = () => {};
+    const client = createClient({provisioning: [new Promise(resolve => {finishProvision = resolve;})]});
+    const loadProfile = jest.fn<HostServices["loadProfile"]>(() => new Promise(resolve => {finishProfile = resolve;}));
+    const services = {...createFakeHostServices(), loadProfile};
+    await render(<SafeAreaProvider><AndroidApp sdk={createPort()} contentSource={contentSource} client={client} services={services} /></SafeAreaProvider>);
+    await waitFor(() => expect(client.recorded).toEqual(["signIn", "provision"]));
+    expect(screen.getByTestId("account-status")).toHaveTextContent(/Loading/u);
+    expect(screen.queryByText(/riddle-quest-test|Firebase|Global Game Account/u)).toBeNull();
+    expect(screen.queryByTestId("account-connect")).toBeNull();
+    expect(screen.queryByTestId("play-offline")).toBeNull();
+    expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+    await act(() => {finishProvision(created);});
+    await waitFor(() => expect(loadProfile).toHaveBeenCalledWith("device-uid"));
+    expect(screen.queryByTestId("screen-hosted-game")).toBeNull();
+    expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+    await act(() => {finishProfile(null);});
+    await expectScreen("screen-hosted-game");
+    expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual(["loadRiddle:classic:authoritative"]);
+  });
+
+  it("uses hardware Back to reveal the secondary menu and leaves its exit behavior intact", async () => {
+    let back: Parameters<typeof BackHandler.addEventListener>[1] | undefined;
+    const subscription = jest.spyOn(BackHandler, "addEventListener").mockImplementation((_event, listener) => {
+      back = listener;
+      return {remove: () => {if (back === listener) back = undefined;}};
+    });
+    try {
+      await renderRoot(createClient({provisioning: [created]}));
+      await expectScreen("screen-hosted-game");
+      await act(() => {expect(back?.({type: "hardwareBackPress", timeStamp: 0})).toBe(true);});
+      await expectScreen("screen-hosted-home");
+      expect(back?.({type: "hardwareBackPress", timeStamp: 0})).toBe(false);
+    } finally {
+      subscription.mockRestore();
+    }
+  });
+
   it("offers offline play when the connection fails and keeps the failed state until a retry succeeds", async () => {
     /** Client whose first sign-in fails and whose first provisioning then succeeds. */
     const client = createClient({provisioning: [created], signInFailsOnce: true});
     await renderRoot(client);
     await expectScreen("screen-hosted-connect");
     await waitFor(() => expect(screen.getByTestId("account-status")).toHaveTextContent(/Sign-in failed/u));
+    expect(screen.queryByTestId("screen-menu")).toBeNull();
+    expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
     await press("play-offline");
     await expectScreen("screen-menu");
     expect(screen.getByTestId("play-online")).toHaveTextContent("Play online");
     await press("play-online");
     await expectScreen("screen-hosted-connect");
     await press("account-connect");
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     expect(client.recorded).toEqual(["signIn", "signIn", "provision"]);
   });
 
@@ -148,14 +191,98 @@ describe("AndroidApp", () => {
     await renderRoot(client);
     await waitFor(() => expect(screen.getByTestId("account-status")).toHaveTextContent(/could not be confirmed/u));
     expect(screen.getByTestId("account-connect")).toHaveTextContent("Retry");
+    expect(screen.getByTestId("play-offline")).toBeTruthy();
+    expect(screen.queryByTestId("screen-hosted-game")).toBeNull();
+    expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+  });
+
+  it("keeps offline Back on the local menu and resumes the same puzzle without changing saved progress", async () => {
+    const listeners = new Set<Parameters<typeof BackHandler.addEventListener>[1]>();
+    const subscription = jest.spyOn(BackHandler, "addEventListener").mockImplementation((_event, listener) => {
+      listeners.add(listener);
+      return {remove: () => {listeners.delete(listener);}};
+    });
+    const back = () => [...listeners].reverse().some(listener => listener({type: "hardwareBackPress", timeStamp: 0}) === true);
+    try {
+      const port = createPort();
+      await renderRoot(createClient({provisioning: [new Error("unavailable")]}), port);
+      await waitFor(() => expect(screen.getByTestId("play-offline")).toBeTruthy());
+      await press("play-offline");
+      await expectScreen("screen-menu");
+      await press("start-classic");
+      await expectScreen("screen-game");
+      await press("key-R");
+      const saved = port.saved();
+      await act(() => {expect(back()).toBe(true);});
+      await expectScreen("screen-menu");
+      expect(screen.queryByTestId("screen-hosted-connect")).toBeNull();
+      expect(screen.getByTestId("start-daily")).toBeDisabled();
+      expect(port.saved()).toBe(saved);
+      await press("show-progress");
+      await expectScreen("screen-progress");
+      await act(() => {expect(back()).toBe(true);});
+      await expectScreen("screen-menu");
+      await press("start-classic");
+      await expectScreen("screen-game");
+      expect(screen.getByTestId("slot-0")).toHaveTextContent("r");
+      expect(port.saved()).toBe(saved);
+      await act(() => {expect(back()).toBe(true);});
+      expect(back()).toBe(false);
+    } finally {subscription.mockRestore();}
+  });
+
+  it.each(["initial URL", "stored preview", "Play referrer"])("waits for a delayed %s before default play and never accepts a referral automatically", async source => {
+    const token = "a".repeat(43), url = `riddlequest://referral?token=${token}`;
+    let deliver: (value: string | null) => void = () => {};
+    const deferred = new Promise<string | null>(resolve => {deliver = resolve;});
+    if (source === "stored preview") await AsyncStorage.setItem(ANDROID_ENTRY_INBOX_KEY, JSON.stringify({version: 1, pending: {id: "stored-referral", url}, consumedInstallEntryUrl: null}));
+    const originalRead = AsyncStorage.getItem;
+    const read = source === "stored preview" ? jest.spyOn(AsyncStorage, "getItem").mockImplementation(key => key === ANDROID_ENTRY_INBOX_KEY ? deferred : originalRead(key)) : null;
+    if (source === "initial URL") jest.spyOn(Linking, "getInitialURL").mockReturnValue(deferred);
+    if (source === "Play referrer") jest.mocked(readPlayInstallReferrer).mockReturnValue(deferred);
+    const bind = jest.fn(async () => ({alreadyBound: false, expiresAtMs: Date.now() + 60_000}));
+    const client = {...createClient({provisioning: [created]}), referrals: {
+      status: async () => ({kind: "ready" as const, canBind: true, bound: false, settled: false, rewardCoins: 100}),
+      create: async () => ({token, expiresAtMs: Date.now() + 60_000, rewardCoins: 100}), bind,
+    }};
+    try {
+      await renderRoot(client);
+      await waitFor(() => expect(calls).toContain("loadProfile:device-uid"));
+      expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+      await act(() => {deliver(source === "stored preview"
+        ? JSON.stringify({version: 1, pending: {id: "stored-referral", url}, consumedInstallEntryUrl: null})
+        : source === "Play referrer" ? `rq_entry=${encodeURIComponent(url)}` : url);});
+      await expectScreen("referral-accept");
+      expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+      expect(bind).not.toHaveBeenCalled();
+      expect(await originalRead(ANDROID_ENTRY_INBOX_KEY)).toContain(url);
+    } finally {read?.mockRestore();}
+  });
+
+  it("bounds optional startup reads and ignores initial URLs arriving after the deadline", async () => {
+    jest.useFakeTimers();
+    let deliver: (value: string | null) => void = () => {};
+    jest.spyOn(Linking, "getInitialURL").mockImplementation(() => new Promise(resolve => {deliver = resolve;}));
+    try {
+      await renderRoot(createClient({provisioning: [created]}));
+      expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual([]);
+      await act(async () => {await jest.advanceTimersByTimeAsync(6_000);});
+      await expectScreen("screen-hosted-game");
+      expect(calls.filter(call => call.startsWith("loadRiddle:"))).toEqual(["loadRiddle:classic:authoritative"]);
+      await act(() => {deliver(`riddlequest://race?challengeId=live_${"b".repeat(64)}`);});
+      expect(screen.queryByTestId("route-race")).toBeNull();
+    } finally {jest.useRealTimers();}
   });
 
   it("renders the device locale across the hosted screens and reports it to the host", async () => {
     /** Locale reported to the root's owner. */
     const resolved = jest.fn<(locale: YouTubeLocale) => void>();
     await renderRoot(createClient({provisioning: [created]}), createPort("", "es-ES"), resolved);
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     expect(resolved).toHaveBeenCalledWith("es");
+    expect(screen.getByTestId("hosted-submit")).toHaveTextContent("Enviar");
+    await press("hosted-back");
+    await expectScreen("screen-hosted-home");
     expect(screen.getByTestId("hosted-home-heading")).toHaveTextContent("Elige un acertijo");
     expect(screen.getByTestId("play-offline")).toHaveTextContent("Jugar sin conexión");
     await press("hosted-play-classic");
@@ -172,8 +299,8 @@ describe("AndroidApp", () => {
       },
     };
     await renderRoot(createClient({provisioning: [created]}), port);
-    await expectScreen("screen-hosted-home");
-    expect(screen.getByTestId("hosted-home-heading")).toHaveTextContent("Choose a puzzle");
+    await expectScreen("screen-hosted-game");
+    expect(screen.getByTestId("hosted-submit")).toHaveTextContent("Submit");
   });
   it("defers a second race invitation until the active race confirms retirement", async () => {
     /** Installed native URL callbacks receive the same event as the root adapter. */
@@ -182,7 +309,7 @@ describe("AndroidApp", () => {
     const listenerSpy = jest.spyOn(Linking, "addEventListener").mockImplementation((_kind, callback) => {
       listeners.add(callback); return {remove: () => {listeners.delete(callback);}};
     });
-    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-home");
+    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-game"); await press("hosted-back"); await expectScreen("screen-hosted-home");
     await press("show-race"); await expectScreen("route-race");
     /** New invitation remains queued until the active race retires. */
     const challengeId = `live_${"a".repeat(64)}`;
@@ -200,7 +327,7 @@ describe("AndroidApp", () => {
     const listenerSpy = jest.spyOn(Linking, "addEventListener").mockImplementation((_kind, callback) => {
       listeners.add(callback); return {remove: () => {listeners.delete(callback);}};
     });
-    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-home");
+    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-game"); await press("hosted-back"); await expectScreen("screen-hosted-home");
     await press("show-race");
     await act(() => {for (const listener of listeners) listener({url: "riddlequest://daily"});});
     expect(screen.getByTestId("route-race")).toBeTruthy();
@@ -218,7 +345,7 @@ describe("AndroidApp", () => {
     });
     /** Current and queued invitation handles remain distinct. */
     const first = `live_${"b".repeat(64)}`, second = `live_${"c".repeat(64)}`;
-    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-home");
+    await renderRoot(createClient({provisioning: [created]})); await expectScreen("screen-hosted-game");
     /** Delivers one native invitation to every installed root listener. */
     const receive = async (challengeId: string) => act(() => {
       for (const listener of listeners) listener({url: `riddlequest://race?challengeId=${challengeId}`});
@@ -244,7 +371,7 @@ describe("AndroidApp", () => {
     await press("route-race-retired"); await expectScreen("screen-hosted-home");
     await screen.unmount();
     await renderRoot(createClient({provisioning: [created]}));
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     expect(screen.queryByTestId("route-race")).toBeNull();
   });
 
@@ -276,6 +403,35 @@ describe("AndroidApp", () => {
     expect(screen.queryByTestId("route-race")).toBeNull();
   });
 
+  it("opens a newer Daily link without consuming or being blocked by an unaccepted invitation", async () => {
+    const challengeId = `live_${"3".repeat(64)}`;
+    let receive: (event: NativeLinkEvent) => void = () => {};
+    jest.spyOn(Linking, "addEventListener").mockImplementation((_event, listener) => {receive = listener; return {remove: () => undefined};});
+    await AsyncStorage.setItem(ANDROID_ENTRY_INBOX_KEY, JSON.stringify({version: 1, pending: {id: "pending-preview", url: `riddlequest://race?challengeId=${challengeId}`}, consumedInstallEntryUrl: null}));
+    await renderRoot(createClient({provisioning: [created]}));
+    await expectScreen("route-race");
+    await act(() => {receive({url: "riddlequest://daily"});});
+    await expectScreen("screen-hosted-game");
+    expect(calls).toContain("loadRiddle:challenge:buffered");
+    expect(calls).not.toContain("loadRiddle:classic:authoritative");
+    expect(await AsyncStorage.getItem(ANDROID_ENTRY_INBOX_KEY)).toContain(challengeId);
+  });
+
+  it("lets a dismissed preview return to Classic even when its receipt cannot be saved", async () => {
+    const challengeId = `live_${"4".repeat(64)}`;
+    await AsyncStorage.setItem(ANDROID_ENTRY_INBOX_KEY, JSON.stringify({version: 1, pending: {id: "pending-preview", url: `riddlequest://race?challengeId=${challengeId}`}, consumedInstallEntryUrl: null}));
+    await renderRoot(createClient({provisioning: [created]}));
+    await expectScreen("route-race");
+    const write = jest.spyOn(AsyncStorage, "setItem").mockRejectedValue(new Error("storage unavailable"));
+    try {
+      await press("route-race-retired");
+      await expectScreen("screen-hosted-home");
+      await press("hosted-play-classic");
+      await expectScreen("screen-hosted-game");
+      expect(await AsyncStorage.getItem(ANDROID_ENTRY_INBOX_KEY)).toContain(challengeId);
+    } finally {write.mockRestore();}
+  });
+
   it("refreshes a pre-provision placeholder balance even when Play Billing is unavailable", async () => {
     /** Fresh account provisioning returns the actual starting balance. */
     const client = createClient({provisioning: [created]});
@@ -299,7 +455,7 @@ describe("AndroidApp", () => {
       observers.add(listener); listener(snapshot); return () => {observers.delete(listener);};
     }}};
     await render(<SafeAreaProvider><AndroidApp sdk={createPort()} contentSource={contentSource} client={client} services={services} billing={null} /></SafeAreaProvider>);
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     await waitFor(() => expect(screen.getByTestId("hosted-coins")).toHaveTextContent(/300$/u));
     expect(loadProfile).toHaveBeenCalledWith("device-uid");
   });

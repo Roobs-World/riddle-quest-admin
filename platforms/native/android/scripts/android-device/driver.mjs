@@ -227,6 +227,18 @@ export const createDriver = ({serial, evidenceDirectory}) => {
     }
     throw new Error(`Timed out waiting for ${targetId} after tapping ${id}. Visible nodes:\n${summarize(nodes)}`);
   };
+  /** Opens secondary navigation from the default hosted puzzle after account confirmation. */
+  const openHostedHome = async () => {
+    const entry = await waitFor("hosted puzzle or menu", node => ["hosted-back", "screen-hosted-home"].includes(node.id), 60_000);
+    if (entry.id === "hosted-back") await tapIdUntil("hosted-back", "screen-hosted-home");
+  };
+  /** Explicitly chooses offline play after confirmed hosted entry or a real connection failure. */
+  const openOffline = async (targetId = "menu-heading") => {
+    const entry = await waitFor("offline recovery or hosted puzzle", node => [targetId, "hosted-back", "screen-hosted-home", "account-connect", "play-offline"].includes(node.id), 60_000);
+    if (entry.id === targetId) return;
+    if (entry.id === "hosted-back") await openHostedHome();
+    await tapIdUntil("play-offline", targetId);
+  };
   /** Reads a node's text or label by identifier. */
   const readText = async (id) => {
     const node = await waitForId(id);
@@ -245,5 +257,5 @@ export const createDriver = ({serial, evidenceDirectory}) => {
   /** Whether a node reports the enabled state. */
   const isEnabled = (node) => node.enabled === "true";
 
-  return {adb, devices, install, launch, stop, clearData, home, rotate, resetRotation, capture, dumpUi, waitFor, waitForAbsence, waitForId, findScrolling, byId, tap, tapId, tapIdUntil, readText, readCoins, typeAnswer, isEnabled};
+  return {adb, devices, install, launch, stop, clearData, home, rotate, resetRotation, capture, dumpUi, waitFor, waitForAbsence, waitForId, findScrolling, byId, tap, tapId, tapIdUntil, openHostedHome, openOffline, readText, readCoins, typeAnswer, isEnabled};
 };
