@@ -1,5 +1,7 @@
 # Android connected-device verification — 2026-11-29
 
+Historical attempts before 10:20 UTC. The later [Expo physical-device acceptance](android-expo-device-acceptance-2026-11-29.md) completed the development-client and offline checks after reconnection; hosted account confirmation remains unresolved.
+
 Status: partial. Standalone deployment and save preservation passed, and 12 focused automated tests passed. The latest physical-device continuation stopped when the USB target disconnected before the Expo development-client installation.
 
 - Branch: `android-expo`, HEAD `43611be3a6d4bd2e83ded7bb92ff8e383defdad9`.

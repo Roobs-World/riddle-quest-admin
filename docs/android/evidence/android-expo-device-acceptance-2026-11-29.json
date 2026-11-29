@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-29",
+  "branch": "android-expo",
+  "head": "997b6d23570e1b35d9c3c19d43b9987b242f8f31",
+  "status": "Expo device checks completed; hosted account connection failed separately",
+  "artifacts": {
+    "debugSha256": "099141164c49b7cb9d29eb96929559926d3a663b87a7c2d098dfa0780cfc7790",
+    "verificationSha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+    "installedSha256": "10e76c6d554b64934e9c8d7888335adb1fb1699a5e176abb66b297a1ffcea63a",
+    "signerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "package": "com.roobsworld.riddlequest",
+    "versionCode": 1,
+    "versionName": "1.0.0"
+  },
+  "observations": [
+    {
+      "timeUtc": "2026-11-29T10:37:32.730001Z",
+      "check": "Fresh reconnect inspection",
+      "status": "blocked",
+      "observed": "ADB target unavailable; device inventory empty. No UI input, install or reverse mapping occurred."
+    },
+    {
+      "timeUtc": "2026-11-29T10:38:21.362504Z",
+      "check": "Delayed transport diagnosis",
+      "status": "blocked",
+      "observed": "ADB inventory still empty; no Samsung or Google/Android USB device enumerates on host."
+    },
+    {
+      "timeUtc": "2026-11-29T10:38:21.362504Z",
+      "check": "Host ADB health",
+      "status": "passed",
+      "observed": "Client/server37.0.1 from same SDK binary, native USB backend, server-status successful, localhost5037 accepting, no relevant ADB environment override."
+    },
+    {
+      "timeUtc": "2026-11-29T10:40:02.650641+00:00",
+      "check": "Final delayed ADB inventory",
+      "status": "blocked",
+      "observed": "No connected targets; stopped polling pending user reconnection notice."
+    }
+  ],
+  "mutations": "Authorized same-version debug and verification package updates without clearing; owned reverse8088 added/removed; ordinary offline answer earned65coins; reduced motion toggled and restoredfalse. No purchases, currency spend, identity/security/privacy/notification changes, server restart or backend change.",
+  "remaining": "Hosted account confirmation remains unresolved. Daily gameplay, purchases, identity linking, notifications and online/race features were not exercised. Cold launch verified completed progression/coins/preferences; unsubmitted in-progress draft was verified across Home/resume only.",
+  "interpretation": "Earlier10:37–10:40 USB absence was transient and superseded by successful authorized target detection10:55:13. No new unexpected foreground switch occurred during successful test.",
+  "finalizedAtUtc": "2026-11-29T11:03:05.792070+00:00",
+  "device": {
+    "model": "Samsung Galaxy S22 (SM-S901U)",
+    "android": "16",
+    "api": 36
+  },
+  "completedChecks": [
+    {
+      "timeUtc": "2026-11-29T10:55:13Z",
+      "check": "Fresh authorized target",
+      "status": "passed",
+      "observed": "Expected Samsung device appeared in standard ADB inventory; resumed latest user-authorized task."
+    },
+    {
+      "timeUtc": "2026-11-29T10:55:30Z",
+      "check": "Save-preserving Expo installation",
+      "status": "passed",
+      "observed": "Compatible debug APK installed with adb install -r; no clearing, uninstall or downgrade. Owned USB reverse8088 created only when absent."
+    },
+    {
+      "timeUtc": "2026-11-29T10:55:44Z",
+      "check": "Real Expo development-client launch",
+      "status": "passed",
+      "observed": "Hostless exp+riddle-quest URL opened MainActivity cold. Parent observed Metro Android bundle2069ms/1059modules. App-owned first-run developer menu identified runtime exposdk:58.0.0 and was dismissed through normal UI."
+    },
+    {
+      "timeUtc": "2026-11-29T10:57:09Z",
+      "check": "Expo offline render and save",
+      "status": "passed",
+      "observed": "Game screen rendered ROME clue with300coins. Prior unsubmitted draftRO was cleared by package update as expected for transient draft state; durable puzzle and coins persisted."
+    },
+    {
+      "timeUtc": "2026-11-29T10:57:27Z",
+      "check": "Visual inspection",
+      "status": "passed",
+      "observed": "Target-guarded game screenshot captured; parent directly inspected text, slots, keyboard, controls and300coin display. Expo floating gear was development chrome."
+    },
+    {
+      "timeUtc": "2026-11-29T10:58:07Z",
+      "check": "Keyboard and backspace",
+      "status": "passed",
+      "observed": "Guarded on-screen R then O produced slot labelsR/RO; backspace removedO and retainedR. Submit stayed disabled while incomplete."
+    },
+    {
+      "timeUtc": "2026-11-29T10:58:20Z",
+      "check": "Home and resume",
+      "status": "passed",
+      "observed": "Intentional Home at10:58:16; HOT MainActivity resume retained draftR, same puzzle and300coins."
+    },
+    {
+      "timeUtc": "2026-11-29T10:59:01Z",
+      "check": "Normal solve and reward accounting",
+      "status": "passed",
+      "observed": "Completed ROME with on-screen keys; submit enabled at four letters. Solved in1attempt, coins300→365, result Coins earned65 matching balance delta; XP earned100. No hint, skip or paid operation."
+    },
+    {
+      "timeUtc": "2026-11-29T10:59:17Z",
+      "check": "Menu and Daily card",
+      "status": "passed",
+      "observed": "Continue returned to menu. Classic2/180, enabled Daily2026-11-29 and Progress visible. Daily inspected read-only, not started."
+    },
+    {
+      "timeUtc": "2026-11-29T10:59:27Z",
+      "check": "Progress navigation",
+      "status": "passed",
+      "observed": "Progress screen opened with365coins. Reduced motion initially false."
+    },
+    {
+      "timeUtc": "2026-11-29T11:00:19Z",
+      "check": "Cold save and preference persistence",
+      "status": "passed",
+      "observed": "Reduced motion settrue; app force-stopped10:59:58 and cold-launched through Expo URL11:00:04. Offline menu retained365coins/Classic2/180; Progress retained reduced motiontrue. Parent observed cold Metro rebundle27ms."
+    },
+    {
+      "timeUtc": "2026-11-29T11:00:29Z",
+      "check": "Preference restoration",
+      "status": "passed",
+      "observed": "Reduced motion restoredfalse through visible control. No privacy or notification settings changed."
+    },
+    {
+      "timeUtc": "2026-11-29T11:00:51Z",
+      "check": "Standalone restoration",
+      "status": "passed",
+      "observed": "Exact verification APK reinstalled with -r; owned8088reverse removed. Parent stopped Metro and confirmed no8088listener before final launch."
+    },
+    {
+      "timeUtc": "2026-11-29T11:01:24Z",
+      "check": "Standalone operation without Metro",
+      "status": "passed",
+      "observed": "COLD standalone launch11:01:00 succeeded. Offline menu retained365coins/Classic2/180; Progress confirmed reduced motionfalse and Back returned to usable menu. Final screenshot inspected directly by parent."
+    },
+    {
+      "timeUtc": "2026-11-29T11:02:03Z",
+      "check": "Installed artifact and cleanup",
+      "status": "passed",
+      "observed": "Installed base APK read back; SHA256 exactly matches verification artifact. Zero target crash-buffer markers since10:55. Reverse8088 absent. Only test-owned captures/helpers/owned device XML removed; prior private rollback retained."
+    }
+  ],
+  "hostedConnection": {
+    "status": "failed",
+    "observed": "The account could not be confirmed. Try again.",
+    "parentMetroObservation": "exchangeAndroidAttestation-failed",
+    "scope": "Hosted failure reproduced in real Expo runtime; no Retry loop, security bypass or backend change. Offline device checks are independent."
+  },
+  "finalState": {
+    "installedVariant": "verification (standalone, embedded JS)",
+    "coins": 365,
+    "classicCard": "2/180",
+    "dailyCard": "2026-11-29",
+    "reducedMotion": false,
+    "screen": "offline menu",
+    "metroStopped": true,
+    "ownedReverseRemoved": true,
+    "targetCrashMarkersSince1055": 0,
+    "installedHashReadbackVerified": true
+  },
+  "cleanup": "Removed test-owned device XML, all three temporary screenshots after direct parent inspection, final APK hash-check copy, guarded helper and action log. Retained sanitized receipts and private prior-APK rollback. No unrelated mapping/capture touched.",
+  "runtimeSourceCommit": "881642595b361b37bb9d5fe977eb551870bcc19d",
+  "automatedTests": {
+    "command": "pnpm --filter @riddle-quest/android test --runInBand --runTestsByPath src/__tests__/SoloPlayableApp.test.tsx src/__tests__/androidSdkPort.test.ts src/__tests__/androidApp.test.tsx --testNamePattern='SoloPlayableApp|createAndroidSdkPort|connects on launch|offers offline play|reports a provisioning failure'",
+    "exitCode": 0,
+    "suitesPassed": 3,
+    "testsPassed": 12,
+    "testsExcludedByNameFilter": 9,
+    "logSha256": "fbe201d0827405a4d5957ff7edc21cec0071378f46ab1022a2f956efafcdf231",
+    "scope": "Mocked startup, offline gameplay, save storage and lifecycle. Does not verify real Expo development-client entry or hosted/device acceptance.",
+    "repeatedDuringDeviceAcceptance": false
+  },
+  "metro": {
+    "command": "EXPO_OFFLINE=1 pnpm start --port 8088",
+    "statusEndpointResult": "packager-status:running",
+    "initialBundle": {
+      "milliseconds": 2069,
+      "modules": 1059
+    },
+    "coldLaunchBundle": {
+      "milliseconds": 27,
+      "modules": 1
+    },
+    "logSha256": "0a8aeb321a2820e731b004b56cd1d4de4c20c82216dda0d7364deea38ee006be",
+    "stoppedCleanly": true,
+    "portConfirmedFree": true
+  },
+  "nonfatalDevelopmentWarnings": [
+    "Expo manifest-asset resolution aborted; app config has no icon/font/splash fields, and native/bundled assets rendered.",
+    "Babel root runtime regenerator export fallback; native runtime supplies the subpath, and bundle completed."
+  ],
+  "repositoryChange": "Ignore platform-local .expo/ device cache; no runtime or APK modification."
+}
