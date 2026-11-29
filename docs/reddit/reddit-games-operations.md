@@ -18,7 +18,7 @@ Last updated: 2026-11-29
 
 Reddit private prerelease `0.0.1.30` is uploaded, READY and installed in
 `r/riddle_quest_dev`. Its runtime calls the first-party `www.roobsworld.com`
-gateway. The authenticated provider readback at 12:07:01.336 UTC on 29 November
+gateway. The authenticated provider readback at 14:23:07.719 UTC on 29 November
 lists the normalized `roobsworld.com` fetch request as PENDING; the older Cloud
 Functions host remains denied. An ordinary desktop launch at 12:08 UTC still
 shows “Could not connect”. The official CLI log at 12:07:59.515 UTC records the
@@ -26,7 +26,10 @@ version 30 session failure with status 502 and category `gateway-unavailable`:
 `source: transport`, `stage: fetch`, `cause: domain-not-allowed`. The outbound
 request was rejected before an HTTP response.
 The pending domain decision belongs to Reddit. Deployment does not establish
-playable startup or public approval.
+playable startup or public approval. The [fresh live-readiness check](evidence/reddit-live-readiness-2026-11-29.md)
+confirms the same pending domain and private installation in the API and browser;
+the hosted gateway route is available, while auth/realtime acceptance remains
+missing. No public version was submitted during that check.
 
 The exact remote server and all 430 transformed browser files match the retained
 candidate from source `ec9072a8d9979649c66ed4d4bc6a99321f2d059a`, verified at

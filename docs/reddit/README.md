@@ -99,7 +99,7 @@ sessions use isolated local classic play without an identity exchange.
 
 ### Current review status
 
-The latest authenticated API readback at **12:07:01.336 UTC on November 29, 2026**
+The latest authenticated API readback at **14:23:07.719 UTC on November 29, 2026**
 reports the normalized `roobsworld.com` fetch request as **PENDING**.
 Private version **0.0.1.30** is READY, private and installed in
 `r/riddle_quest_dev`. At **12:08:56.852 UTC**, the exact remote server and all
@@ -107,7 +107,10 @@ Private version **0.0.1.30** is READY, private and installed in
 The ordinary desktop launch still shows “Could not connect”; the official CLI
 log at **12:07:59.515 UTC** records an outbound `domain-not-allowed` rejection
 before an HTTP response. See the [latest deployment evidence](evidence/reddit-private-version-30-2026-11-29.md).
-The dashboard observations below are earlier history.
+The [latest live-readiness check](evidence/reddit-live-readiness-2026-11-29.md)
+also confirms the dashboard's Pending domain status and Private / Playtest
+version 30. Auth/realtime acceptance remains missing. The dashboard observations
+below are earlier history.
 
 On November 29, 2026, the authenticated owner browser opened
 [Developer Settings](https://developers.reddit.com/apps/riddle-quest/developer-settings).

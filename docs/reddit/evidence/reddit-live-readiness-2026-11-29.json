@@ -1,0 +1,66 @@
+{
+  "observedAt": "2026-11-29T14:23:07.719Z",
+  "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+  "fetchDomainRequests": [
+    {
+      "domain": "roobsworld.com",
+      "status": "PENDING",
+      "updatedAt": "2026-11-29T04:06:29.806Z"
+    },
+    {
+      "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+      "status": "DENIED",
+      "updatedAt": "2026-08-21T19:53:24.204Z"
+    }
+  ],
+  "exactVersion": {
+    "id": "62113343-a95c-4e37-959b-80be6b9b140d",
+    "version": "0.0.1.30",
+    "buildStatus": 1,
+    "visibility": 1
+  },
+  "installedVersion": {
+    "id": "62113343-a95c-4e37-959b-80be6b9b140d",
+    "version": "0.0.1.30",
+    "buildStatus": 1,
+    "visibility": 1
+  },
+  "installation": {
+    "id": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+    "state": 0,
+    "subreddit": "riddle_quest_dev"
+  },
+  "recentVersions": [
+    {
+      "id": "62113343-a95c-4e37-959b-80be6b9b140d",
+      "version": "0.0.1.30",
+      "buildStatus": 1,
+      "visibility": 1
+    },
+    {
+      "id": "9f1d9c6d-67e9-48f2-8678-86259c2d4701",
+      "version": "0.0.1.29",
+      "buildStatus": 1,
+      "visibility": 1
+    },
+    {
+      "id": "b8601b9c-5b1b-4f24-ac03-c3c21c6bd924",
+      "version": "0.0.1.28",
+      "buildStatus": 1,
+      "visibility": 1
+    },
+    {
+      "id": "7b1756f4-6d43-451f-8b47-399ba4e391d6",
+      "version": "0.0.1.27",
+      "buildStatus": 1,
+      "visibility": 1
+    },
+    {
+      "id": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+      "version": "0.0.1.26",
+      "buildStatus": 1,
+      "visibility": 1
+    }
+  ],
+  "scope": "Read-only official Devvit provider state; no upload, installation change or publication."
+}
