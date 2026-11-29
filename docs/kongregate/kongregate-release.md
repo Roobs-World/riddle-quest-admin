@@ -9,6 +9,9 @@ Developer approval is unverified. No upload, private preview, review submission
 or public publication has been established. The build results and hosted
 acceptance must be recorded separately; this runbook is not a passing receipt.
 
+The [29 November candidate evidence](release-evidence-2026-11-29.md) records the
+completed production package and the remaining portal steps.
+
 ## Source and artifact
 
 Work from `main`. Provider code and packaging belong in
