@@ -1,6 +1,7 @@
 import {beforeEach, describe, expect, it, jest} from "@jest/globals";
 import {act, fireEvent, render, renderHook, screen, waitFor} from "@testing-library/react-native";
 import {SafeAreaProvider} from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /** Recorded Firebase SDK calls. */
 const mockCalls: string[] = [];
@@ -27,20 +28,46 @@ type FakeAppOptions = {
 };
 /** Options the fake `initializeAuth` receives. */
 type FakeAuthOptions = {
-  /** Persistence token produced by the fake React Native persistence. */
-  persistence: string;
+  /** Fresh persistence constructor, matching the React Native SDK's factory. */
+  persistence: new () => object;
 };
+/** SDK state outlives repeated client construction and refreshed app components. */
+const mockApp = {name: "[DEFAULT]"};
+/** Dependencies retained by Firebase Auth after its first initialization. */
+let mockInitialAuthOptions: FakeAuthOptions | null = null;
+/** Persistence stores supplied during this test. */
+const mockPersistenceStores: unknown[] = [];
+/** Unrelated initialization failure injected by a regression case. */
+let mockAuthInitializationError: Error | null = null;
+
+beforeEach(() => {
+  mockInitialAuthOptions = null;
+  mockPersistenceStores.length = 0;
+  mockAuthInitializationError = null;
+});
 
 jest.mock("firebase/app", () => ({
   initializeApp: (options: FakeAppOptions) => {
     mockCalls.push(`initializeApp:${options.projectId}`);
-    return {name: "[DEFAULT]"};
+    return mockApp;
   },
 }));
 jest.mock("firebase/auth", () => ({
-  getReactNativePersistence: () => "rn-persistence",
+  getReactNativePersistence: (storage: unknown) => {
+    mockPersistenceStores.push(storage);
+    return class {};
+  },
   initializeAuth: (_app: unknown, options: FakeAuthOptions) => {
-    mockCalls.push(`initializeAuth:${options.persistence}`);
+    mockCalls.push("initializeAuth:rn-persistence");
+    if (mockAuthInitializationError) throw mockAuthInitializationError;
+    if (mockInitialAuthOptions && mockInitialAuthOptions.persistence !== options.persistence) {
+      throw Object.assign(new Error("Firebase: Error (auth/already-initialized)."), {code: "auth/already-initialized"});
+    }
+    mockInitialAuthOptions = options;
+    return mockAuth;
+  },
+  getAuth: (_app: unknown) => {
+    mockCalls.push("getAuth");
     return mockAuth;
   },
   connectAuthEmulator: (_auth: unknown, url: string) => {
@@ -159,6 +186,56 @@ describe("createHostedFirebaseClient", () => {
       "connectFunctionsEmulator:europe-west1:10.0.2.2:5001",
       "connectFirestoreEmulator:10.0.2.2:8099",
     ]));
+  });
+
+  it("reuses the SDK's persisted Auth after repeated client construction with fresh persistence classes", async () => {
+    mockAuth.currentUser = mockUser;
+    const first = createHostedFirebaseClient(productionConfig);
+    const originalOptions = mockInitialAuthOptions;
+    const second = createHostedFirebaseClient(productionConfig);
+    expect(mockPersistenceStores).toEqual([AsyncStorage, AsyncStorage]);
+    expect(mockInitialAuthOptions).toBe(originalOptions);
+    expect(mockCalls.filter(call => call === "getAuth")).toHaveLength(1);
+    expect(first.currentUser()).toBe(mockUser);
+    expect(second.currentUser()).toBe(mockUser);
+    await expect(second.signInAnonymously()).resolves.toBe(mockUser);
+    expect(mockCalls).not.toContain("signInAnonymously");
+    mockAuth.currentUser = {...mockUser, uid: "same-sdk-new-owner"};
+    expect(first.currentUser()).toBe(mockAuth.currentUser);
+    expect(second.currentUser()).toBe(mockAuth.currentUser);
+  });
+
+  it("propagates unrelated Auth initialization failures instead of falling back", () => {
+    for (const failure of [Object.assign(new Error("invalid config"), {code: "auth/invalid-api-key"}), new Error("auth/already-initialized")]) {
+      mockAuthInitializationError = failure;
+      expect(() => createHostedFirebaseClient(productionConfig)).toThrow(failure);
+      expect(mockCalls).not.toContain("getAuth");
+    }
+  });
+
+  it("confirms the installed React Native SDK requires reusing Auth across fresh persistence constructors", async () => {
+    const sdkApp = jest.requireActual<typeof import("firebase/app")>("firebase/app");
+    /** Jest supplies Node resolution; the app's React Native require type omits it. */
+    const testRequire = require as typeof require & {resolve: (specifier: string) => string};
+    const resolveFromFirebase = require("node:module").createRequire(testRequire.resolve("firebase/auth"));
+    const authDirectory = require("node:path").dirname(resolveFromFirebase.resolve("@firebase/auth/package.json"));
+    const sdkAuth = jest.requireActual<typeof import("firebase/auth")>(`${authDirectory}/dist/rn/index.js`);
+    const app = sdkApp.initializeApp({apiKey: "test-key", appId: "test-app", projectId: "demo-auth-reload"}, "native-auth-reload");
+    const storage = {getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined};
+    try {
+      const firstPersistence = sdkAuth.getReactNativePersistence(storage);
+      const secondPersistence = sdkAuth.getReactNativePersistence(storage);
+      expect(firstPersistence).not.toBe(secondPersistence);
+      const auth = sdkAuth.initializeAuth(app, {persistence: firstPersistence});
+      await auth.authStateReady();
+      expect(() => sdkAuth.initializeAuth(app, {persistence: secondPersistence})).toThrow(
+        expect.objectContaining({code: "auth/already-initialized"}),
+      );
+      expect(sdkAuth.getAuth(app)).toBe(auth);
+      expect(auth.currentUser).toBeNull();
+    } finally {
+      await sdkApp.deleteApp(app);
+    }
   });
 
   it("reuses a persisted session instead of signing in again", async () => {

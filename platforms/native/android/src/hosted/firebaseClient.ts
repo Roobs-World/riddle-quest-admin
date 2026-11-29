@@ -7,6 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {initializeApp, type FirebaseApp} from "firebase/app";
 import {
   connectAuthEmulator,
+  getAuth,
   getReactNativePersistence,
   initializeAuth,
   onAuthStateChanged,
@@ -90,7 +91,14 @@ export function createHostedFirebaseClient(config: HostedConfig, storage = Async
   // Production callables enforce App Check; attest with Play Integrity before the first call.
   enableAndroidAppCheck(app, config);
   /** Auth with the device-private persisted session. */
-  const auth: Auth = initializeAuth(app, {persistence: getReactNativePersistence(storage)});
+  let auth: Auth;
+  try {
+    auth = initializeAuth(app, {persistence: getReactNativePersistence(storage)});
+  } catch (error) {
+    if (typeof error !== "object" || error === null || !("code" in error) || error.code !== "auth/already-initialized") throw error;
+    // Fast Refresh retains Firebase Auth while the persistence factory creates a fresh class.
+    auth = getAuth(app);
+  }
   /** Account callables. */
   const accountFunctions: Functions = getFunctions(app, config.firebase.functionsRegion);
   /** Solo gameplay callables, kept separate so the region can differ. */
