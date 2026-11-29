@@ -1,0 +1,94 @@
+{
+  "observedAt": "2026-11-29T06:09:17.057Z",
+  "app": {
+    "id": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+    "fetchDomainRequests": [
+      {
+        "domain": "roobsworld.com",
+        "status": "PENDING",
+        "updatedAt": "2026-11-29T04:06:29.806Z"
+      },
+      {
+        "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+        "status": "DENIED",
+        "updatedAt": "2026-08-21T19:53:24.204Z"
+      }
+    ],
+    "versions": [
+      {
+        "id": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+        "version": "0.0.1.26",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "9cee3147-b91d-498a-ae6f-44dd69bce3d7",
+        "version": "0.0.1.25",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "57aad50b-8831-40d3-b3cb-7a33e6181a02",
+        "version": "0.0.1.23",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "5fb167b7-ce55-419a-bc1d-7ec92918c678",
+        "version": "0.0.1.22",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "ffd94141-b0f7-4495-b0c6-d93ac56e7cc1",
+        "version": "0.0.1.21",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "99ef43f5-2d2d-42c0-a1cc-15fb56f7f5b4",
+        "version": "0.0.1.20",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "bbd3b479-f6cb-4734-a00a-73d205e17177",
+        "version": "0.0.1.19",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "913686f3-154c-406a-bc4e-837c8bad781c",
+        "version": "0.0.1.18",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "21712f5c-86e8-49fc-9c25-1cbb4529f43e",
+        "version": "0.0.1.17",
+        "buildStatus": 1,
+        "visibility": 1
+      },
+      {
+        "id": "faec2286-c809-4253-9425-a548c2af6802",
+        "version": "0.0.1.16",
+        "buildStatus": 1,
+        "visibility": 1
+      }
+    ]
+  },
+  "exactVersion": {
+    "id": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+    "buildStatus": 1,
+    "visibility": 1,
+    "version": "0.0.1.26"
+  },
+  "installation": {
+    "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+    "versionId": "6a0e60e4-23d0-4bb4-a0a7-ae001f8b9659",
+    "id": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+    "state": 0,
+    "type": 1,
+    "subreddit": "riddle_quest_dev"
+  }
+}

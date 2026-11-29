@@ -1,8 +1,10 @@
 # Reddit hosted startup diagnosis — 29 November 2026
 
-The accepted private version **0.0.1.25** reaches the normal Reddit game frame but displays **“Could not connect.”**. Its [deployment receipt](reddit-private-deployment-2026-11-29.md) proves installation and matching hosted bytes; it does not prove playable startup.
+The current accepted private version **0.0.1.26** is installed in `r/riddle_quest_dev`, but normal desktop and Android launches display **“Could not connect.”** Desktop diagnostics identify a session gateway HTTP 502 response. The exact-artifact evidence below proves deployment; playable startup and public publication remain incomplete. The earlier [version 25 deployment receipt](reddit-private-deployment-2026-11-29.md) is historical.
 
-## Configuration and normal retry
+At **06:09:17.057 UTC**, a fresh read through the official Devvit client confirmed version 26 is still **READY / PRIVATE**, with the same active installation and provider version ID. The normalized `roobsworld.com` external-fetch request remains **PENDING**, last updated **04:06:29.806 UTC**. No newer version appeared in the ten newest results. The [sanitized readback](reddit-release-gate-audit-2026-11-29.json) retains the exact provider fields. No build, upload, installation change, startup retry or publication was performed by this check. Domain approval, successful hosted acceptance and the remaining public-release requirements are still outstanding.
+
+## Earlier version 25 configuration and normal retry
 
 - At **04:35:27.291 UTC**, the official Devvit API still reported the exact version 25 installation active, with the normalized `roobsworld.com` fetch request pending and the old Cloud Functions host denied.
 - Two ordinary desktop Retry actions returned to the same friendly error. The first briefly displayed Loading 20%. No direct application API call, SDK injection, access bypass or phone input was used.
