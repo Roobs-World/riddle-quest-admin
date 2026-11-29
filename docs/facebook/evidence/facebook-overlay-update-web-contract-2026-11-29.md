@@ -4,6 +4,8 @@ Generic profile overlays now recover a failed photo by updating application-owne
 
 The transition is one-shot, scoped to the owned view, and checks the account, surface and cancellation lifetime around asynchronous work. Closing or retiring the surface prevents late update results from showing or creating another frame. Each of the four generic factory variants receives fresh `{photoState: "visible"}` creation data; the separate name-only template uses `{}`.
 
+The change was subsequently uploaded once as [Testing version 27](facebook-testing-version-27-2026-11-29.json), with every runtime file matched. That record includes separate version27 desktop startup, profile fallback, multiplayer-tab and normal-Quit acceptance; actual Meta overlay updates remain unverified.
+
 ## Contract and verification
 
 Meta documents [conditional XML components](https://developers.facebook.com/documentation/games/build/zero-permissions/overlay-view-components) and [image-error events, updateAsync and subsequent showAsync](https://developers.facebook.com/documentation/games/sdk-reference/v8.0/overlayViews). The [migration guide](https://developers.facebook.com/documentation/games/build/zero-permissions/onboarding-and-migration/migrating-to-nezp) says updates re-render the complete view, so the conditional excludes the failed image rather than repeatedly requesting it. It explicitly includes Facebook web in overlay testing; an omitted factory in one WEB session is not a platform-wide exclusion.

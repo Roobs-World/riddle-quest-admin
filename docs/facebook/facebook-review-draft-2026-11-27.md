@@ -1,25 +1,31 @@
-# Review Riddle Quest Testing version 26
+# Review Riddle Quest Testing version 27
 
 **Submission target: Facebook Instant Games on the web (`WEB`), confirmed by the owner on 29 November.** Review the candidate inside desktop Facebook. Historical Android records below retain their diagnostic scope and are not phone or native-app acceptance requirements for this submission. Method availability and fallback must be verified for the actual web host.
 
-**Current source revision:** the owner has removed Facebook tournaments and the separate Play on Facebook disclosure. The revised multiplayer page uses its existing Play with friends/Find opponent controls plus available room/solo actions. Tournament/session-score journeys below describe the earlier candidate and are excluded from the revised scope. Version 26 is the uploaded Testing candidate and adds caller cancellation and explicit direct-invitation delivery to the prior startup recovery. Current source coverage is 51 W, 10 C, 6 G and 12 X entries; these classifications do not establish acceptance.
+**Current source revision:** the owner has removed Facebook tournaments and the separate Play on Facebook disclosure. The revised multiplayer page uses its existing Play with friends/Find opponent controls plus available room/solo actions. Tournament/session-score journeys below describe the earlier candidate and are excluded from the revised scope. Version 27 is the uploaded Testing candidate and adds same-view generic profile recovery through overlay data updates. Earlier social cancellation, explicit context invitations and startup recovery remain included. Current source coverage is 51 W, 10 C, 6 G and 12 X entries; these classifications do not establish acceptance.
 
-Updated **29 November 2026** for developer-role testing of Riddle Quest. Version 26 is in **Testing**, with the exact assignment and all 421 runtime files verified. The [desktop check](evidence/facebook-web-host-version-26-2026-11-29.md) launched successfully after switching from the Page profile to the personal profile, restored progress, cancelled the native chooser and completed normal Quit. Version 25 and older results below retain their historical scope. Remaining API prerequisites and complete web acceptance are open. No review submission, Production promotion or publication was requested.
+Updated **29 November 2026** for developer-role testing. Version 27 is in **Testing** with its exact assignment and all 421 runtime files verified. Desktop startup, profile fallback, multiplayer tabs and normal Quit passed. Actual Meta overlay update execution and complete WEB acceptance remain open. Earlier versions retain their historical scope. No review submission, Production promotion or publication was requested.
 
 Use the [API submission checklist](facebook-api-submission-checklist-2026-11-27.md) as the authoritative record of coverage, prerequisites, and acceptance journeys. The [September handoff](facebook-review-draft-2026-09-19.md) is historical and does not describe this candidate's current configuration.
 
 ## Select the exact candidate
 
 1. Open Meta's Web Hosting page for Riddle Quest, app `1748953042991569`, with an authorized developer-role account.
-2. Select version **26**, bundle `28955429127490009`. The Testing-only API assignment and all 421 runtime files are verified; a separate dashboard processing field was not read.
+2. Select version **27**, bundle `29926171390301542`. The Testing-only API assignment and all 421 runtime files are verified; a separate dashboard processing field was not read.
 3. Confirm that its SDK selector is **8.0 [Network Enabled Zero Permissions]**.
 4. Launch that Testing candidate. Do not select Production as a substitute.
 
-[Exact version 26 acceptance record](evidence/facebook-testing-version-26-2026-11-29.json): clean source `1ff797a802fbdde0e2743ca3c6b940db86b58444`, archive SHA-256 `f07cc087154d365ed8e4b39fee3eb6be38408631d9a42b3d2950dc99c27b4d92`, 2,856,252 bytes, 423 ZIP entries and 421 runtime files. The upload occurred once on 29 November at 00:24:02.408 UTC; exact Testing assignment was confirmed at 00:24:31.622 UTC, and all 421 runtime files matched at 00:24:54.811960 UTC. No provider ZIP-container hash or fresh Production assignment is claimed. Last verified Production remains version 9.
+[Exact version 27 acceptance record](evidence/facebook-testing-version-27-2026-11-29.json): clean source `320e4e72637c59cdd9564f7f46b89aabac64cd33`, archive SHA-256 `f90103fe30a49963c0dbd30f142d642a700b4043f1c40ae70667e1b4e71181b1`, 2,856,370 bytes, 423 ZIP entries and 421 runtime files. Uploaded once at 00:48:11.007 UTC; exact Testing assignment confirmed at 00:48:40.365 UTC; all files matched at 00:49:29.090853 UTC. An initial 420/421 comparison included one empty HTTP200 response, resolved on full recheck without retransmission. Production9 was read in the dashboard before this upload; no promotion followed.
 
 The historical [dashboard follow-up](evidence/facebook-dashboard-followup-2026-11-28.md), before the version 24 upload, at **08:27:19.956 UTC** independently confirmed **Testing 23** and **Production 9**, bundle `29168977262783270`, with SDK **8.0 NEZP**. The later labeled-control read confirmed Debug Mode enabled. Product review still shows Business Verification Verified and In App Ads Approved, with the other listed reviews Not Submitted and submission controls aria-disabled; Cross-Play remains Not Linked. No setting or assignment changed. The earlier release receipt retains its original no-fresh-Production-read scope, and general App Review contradictions remain unresolved. Authenticated Firefox showed an unsupported-browser game route, not a loaded candidate; separate Chrome sign-in remained pending. BASIC role-account access and tester overrides do not establish public availability or product approval.
 
-## Current version 26 verification
+## Current version 27 verification
+
+The [overlay recovery record](evidence/facebook-overlay-update-web-contract-2026-11-29.md) covers 44 focused tests, shared TypeScript, independent review and the full built-entry regression. Conditional photo removal uses app-owned data and retains replacement when updates fail. Three optional overlay read methods have no demonstrated consumer and remain unused.
+
+The [exact hosted evidence](evidence/facebook-testing-version-27-2026-11-29.json) records SDK8.0/WEB, 50 advertised APIs with no overlay factories, usable Profile and Play/Activity controls, and normal Quit to Gaming with zero game iframes. This does not certify actual overlay updates. The dashboard already selects Zero Permissions and enables the tester override, while normal Play still produces standard mode. No setting was changed, and rejected Advanced access alone does not explain the observed test environment.
+
+## Retained version 26 verification
 
 The [web social correction](evidence/facebook-web-social-admission-2026-11-29.md) passed 76 focused tests, the cancellation browser journey and the full integrated web regression. Closing the initiating surface cannot admit new native social UI after asynchronous preparation. An admitted action still reconciles its actual context. Direct context invitations require the separate translated button after joining; they are not posted automatically.
 
