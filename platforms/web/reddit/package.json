@@ -20,6 +20,7 @@
     "test": "node --experimental-strip-types --test src/server/*.test.ts scripts/*.test.mjs",
     "capture:contract": "node scripts/capture-reddit-contract-fixture.mjs",
     "validate:contracts": "node scripts/validate-reddit-contract-fixtures.mjs ../../../docs/reddit/evidence/reddit-contracts",
+    "validate:release-contracts": "node scripts/validate-reddit-contract-fixtures.mjs build/.reddit-release-receipts/contracts --manifest devvit.json",
     "validate:hosted": "node scripts/validate-reddit-hosted-evidence.mjs ../../../docs/reddit/evidence/reddit-hosted-evidence.json",
     "check:hosted-gateway": "node scripts/check-hosted-gateway.mjs",
     "test:release": "node --test scripts/reddit-release-artifact.test.mjs",

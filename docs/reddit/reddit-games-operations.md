@@ -253,14 +253,22 @@ together and collect real signed post-entry/first-win acceptance; local emulator
 and injected browser checks do not establish hosted approval. See
 [Live PvP referral evidence](evidence/reddit-live-referrals-2026-10-02.md).
 
-Capture each real `auth`, `payment`, `refund`, `post-entry`, `realtime`, and
-`notification` JSON payload without writing its raw bytes to the repository. Pipe
-it through `pnpm --filter @riddle-quest/reddit-app capture:contract <type> -` and store
-only the resulting sanitized JSON under `docs/reddit/evidence/reddit-contracts`. The
-capture command strips credentials, provider IDs, profiles, and URL query data and
-records a source digest and timestamp. Run
-`pnpm --filter @riddle-quest/reddit-app validate:contracts`; the immutable release gate
-will fail until all six provenance-bound fixture types pass validation.
+Capture real JSON for the active contracts without writing raw credentials or
+account data to the repository. Pipe it through
+`pnpm --filter @riddle-quest/reddit-app capture:contract <type> -`; standard input
+and file input are bounded to 256 KiB. Retain only sanitized output in the private
+receipt directory's `contracts/` until release completes. The capture command
+strips credentials, provider IDs, profiles and URL query data and records a source
+digest and timestamp.
+
+Run `pnpm --filter @riddle-quest/reddit-app validate:release-contracts` to select
+the same active types as publication: currently auth, post-entry and realtime.
+The legacy `validate:contracts` checks all six types in the public evidence
+directory. Structural validation does not establish successful provider behavior;
+retain the real observation method, source version and scope. The
+[29 November entry capture](evidence/reddit-entry-capture-2026-11-29.md) records
+the normal inline-to-expanded transition while authentication and realtime
+remain blocked by domain approval.
 
 Create an immutable private candidate from a clean committed worktree:
 
