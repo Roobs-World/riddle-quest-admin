@@ -34,7 +34,7 @@ const expectedCommands = new Map([
   ["addictinggames", ["scripts/release/package-html5-platform.mjs", "addictinggames"]],
   ["htmlgames", ["scripts/release/package-html5-platform.mjs", "htmlgames"]],
   ["playkovo", ["scripts/release/package-html5-platform.mjs", "playkovo"]],
-  ["kongregate", ["--filter", "@riddle-quest/web-kongregate", "release:candidate"]],
+  ["kongregate", ["platforms/web/kongregate/scripts/prepare-kongregate-release.mjs"]],
   ["lagged", ["scripts/release/package-html5-platform.mjs", "lagged"]],
   ["gamedistribution", ["scripts/release/package-html5-platform.mjs", "gamedistribution"]],
   ["gamemonetize", ["scripts/release/package-html5-platform.mjs", "gamemonetize"]],
