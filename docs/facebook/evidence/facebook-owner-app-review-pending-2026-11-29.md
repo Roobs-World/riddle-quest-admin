@@ -1,5 +1,7 @@
 # Owner-submitted Meta App Review — 29 November 2026
 
+**Later status:** the [publication follow-up](facebook-publication-status-2026-11-29.md) confirms the general App Review is approved and the data-use checkup complete. Separate Partner, Policy and Quality reviews still block public publication. The observations below retain their original historical scope.
+
 The owner's reported App Review submission is now confirmed **Pending**. This replaces the earlier general-review `UNSUBMITTED` / `is_pending: false` observation as the current status. It does not establish public approval or submission of the separate Instant Games product reviews.
 
 At **03:16:26 UTC**, the Meta review-status connector returned submission **`1748953122991561`**, `PENDING`, `is_pending: true`, `submitted_time: 1795922121` (**03:15:21 UTC**) and no review-completion timestamp. A generic `is_approved` field must not be interpreted as approval of this pending submission, Instant Games product review, or public release.
