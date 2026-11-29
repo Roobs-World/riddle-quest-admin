@@ -119,6 +119,31 @@ export async function verifyBannerActivation(page: Page, origin: string, subscri
   await expectBrowser(layout).not.toHaveAttribute("data-banner-reserved", "true");
   await page.locator(".keyboard").getByRole("button", {name: "A", exact: true}).click();
 
+  await page.locator(".game-bottom-navigation button").last().click();
+  await page.locator('[data-tooltip="profileStatistics"]').click();
+  const statistics = page.locator(".modal-statistics");
+  await statistics.waitFor();
+  await nativeBanner.waitFor();
+  await expectBrowser(statistics.locator(".full-stat-grid > div")).toHaveCount(14);
+  for (const viewport of [{width: 360, height: 660}, {width: 390, height: 844}]) {
+    await page.setViewportSize(viewport);
+    await expectBrowser.poll(async () => {
+      const [panelBounds, gridBounds, lastStatBounds, closeBounds, bannerBounds] = await Promise.all([
+        statistics.boundingBox(), statistics.locator(".statistics-page").boundingBox(),
+        statistics.locator(".full-stat-grid > div").last().boundingBox(),
+        statistics.locator(".modal-x").boundingBox(), nativeBanner.boundingBox(),
+      ]);
+      return Boolean(panelBounds && gridBounds && lastStatBounds && closeBounds && bannerBounds &&
+        panelBounds.y >= 0 && panelBounds.y + panelBounds.height <= bannerBounds.y + 1 &&
+        lastStatBounds.y + lastStatBounds.height <= gridBounds.y + gridBounds.height + 1 &&
+        lastStatBounds.y + lastStatBounds.height <= bannerBounds.y + 1 &&
+        closeBounds.y >= 0 && closeBounds.y + closeBounds.height <= bannerBounds.y);
+    }).toBe(true);
+  }
+  await statistics.locator(".modal-x").click();
+  await statistics.waitFor({state: "detached"});
+  await expectBrowser(nativeBanner).toHaveCount(0);
+
   // A provider no-fill response releases space and leaves ordinary Settings/gameplay controls usable.
   await page.evaluate(() => {
     Reflect.get(window, "__bannerEvents").length = 0;

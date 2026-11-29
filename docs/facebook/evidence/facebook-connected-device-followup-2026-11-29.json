@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-29",
-  "status": "partial-paused-foreground-changed",
+  "status": "completed-with-bounded-gaps",
   "device": {
     "model": "Samsung Galaxy S22 (SM-S901U)",
     "os": "Android 16",
@@ -45,27 +45,103 @@
         "timePrecision": "minute",
         "check": "Continuation/remaining checks",
         "result": "PAUSED: after Next Level input, foreground was an existing Chrome local website privacy page; no privacy/browser link had been requested. Cause not established. No further phone input."
+      },
+      {
+        "at": "2026-11-29T04:50:00Z",
+        "timePrecision": "minute",
+        "check": "Fresh default launch restore",
+        "result": "PASS: after preparation and Lets Play, RABBIT clue and1730 balance restored."
+      },
+      {
+        "at": "2026-11-29T04:50:00Z",
+        "timePrecision": "minute",
+        "check": "Settings and reversible preferences",
+        "result": "PASS: Settings reachable/readable. Sound On→Off→On and Reduced motion Off→On→Off observed and original values restored. Analytics/notifications/security untouched."
+      },
+      {
+        "at": "2026-11-29T04:51:00Z",
+        "timePrecision": "minute",
+        "check": "Help",
+        "result": "PASS: complete Goal/ColorClues content and Got It visible, no horizontal clipping; Got It closed normally."
+      },
+      {
+        "at": "2026-11-29T04:52:07Z",
+        "check": "Profile scrolling and live banner",
+        "result": "PASS: Profile header Close reachable, upward content swipe revealed stats and menu buttons. Native Meta banner was served at bottom with space above; no CTA clicked."
+      },
+      {
+        "at": "2026-11-29T04:53:00Z",
+        "timePrecision": "minute",
+        "check": "Statistics modal layout",
+        "result": "PARTIAL/DEFECT OBSERVATION: Statistics opened with reachable Close and readable cards, but bottom XP/Lv row appeared clipped behind native banner. One in-modal upward swipe did not reveal the clipped row. No runtime instrumentation; cause unestablished."
+      },
+      {
+        "at": "2026-11-29T04:54:00Z",
+        "timePrecision": "minute",
+        "check": "Continuation",
+        "result": "PAUSED: after observed Statistics Close tap, foreground unexpectedly changed to existing Chrome task. No browser/privacy link selected. Input stopped and parent informed."
+      },
+      {
+        "at": "2026-11-29T05:03:00Z",
+        "check": "Rewarded offer",
+        "result": "Five normal incorrect six-letter guesses exhausted RABBIT. Out of Attempts exposed optional Watch an ad for another attempt alongside paid alternatives. Balance1730."
+      },
+      {
+        "at": "2026-11-29T05:04:16Z",
+        "check": "One rewarded request",
+        "result": "Clicked Watch once. Loading appeared, then same Out of Attempts/ad action returned. No video observed. No extra attempt or reward acknowledged. Balance1730 unchanged. No coin action selected. Cause of unavailability not exposed."
+      },
+      {
+        "at": "2026-11-29T05:05:00Z",
+        "timePrecision": "minute",
+        "check": "Decline and normal recovery",
+        "result": "Close dismissed loss offer. A transient Service temporarily unavailable screen appeared, then a fresh five-row RABBIT board with no earlier guesses appeared without reload. No paid recovery/skip used. This is not evidence of a sixth rewarded attempt."
+      },
+      {
+        "at": "2026-11-29T05:07:44Z",
+        "check": "Subsequent normal win",
+        "result": "Fresh RABBIT attempt completed through normal letter keys/Submit; +25Coins acknowledged and1755 balance. Next Level reached APRON clue."
+      },
+      {
+        "at": "2026-11-29T05:08:39Z",
+        "check": "Normal Quit",
+        "result": "Settings scrolled to in-game Quit; selected. Facebook main activity subsequently confirmed."
+      },
+      {
+        "at": "2026-11-29T05:10:05Z",
+        "check": "Fresh default launch save restoration",
+        "result": "PASS: ordinary link and Lets Play restored APRON/1755."
+      },
+      {
+        "at": "2026-11-29T05:10:57Z",
+        "check": "Final Facebook cleanup",
+        "result": "In-game Settings Quit selected again; Facebook main activity confirmed before opening Chrome."
       }
     ],
     "hostDebugLimitation": "Developer IGD floating control overlapped Backspace center; debug popup was closed normally and upper part of Backspace successfully exercised. No SDK or configuration changes.",
-    "pending": [
-      "new progress final Quit/relaunch",
-      "Settings/Profile/Help/modal layout",
-      "reversible preferences",
-      "current banner delivery/removal",
-      "rewarded video",
-      "interstitial"
-    ],
+    "pending": [],
     "notPerformed": [
       "purchases",
+      "paid coin recovery or skip actions",
       "ad CTA clicks",
       "social sends",
       "permanent deletion",
       "security changes",
       "SDK injection"
+    ],
+    "gaps": [
+      "Rewarded delivery/completion/extra-attempt claim not established; one request unavailable.",
+      "Interstitial cadence not reached in bounded visit; no delivery claim.",
+      "All possible modes, multiplayer/account/economy variants, accessibility configurations, and network failures were not exhaustively exercised.",
+      "Statistics clipping remains an observed defect in deployed version 29. A separate local source fix and browser regression passed; no replacement candidate was tested on the phone in this record."
+    ],
+    "automationLimitations": [
+      "Developer IGD control overlaps Backspace. Accidental debug panel openings were closed normally; one tournament read panel appeared, no Go/debug mutation command selected. Android Delete key cleared one incidental draft letter before normal play.",
+      "UIAutomator idle capture sometimes failed during animated native banner; stale dumps were not treated as new proof."
     ]
   },
-  "recordedAt": "2026-11-29T04:30:40.092784+00:00",
+  "recordedAt": "2026-11-29T05:13:56.332198+00:00",
+  "resumedAt": "2026-11-29T04:48:57Z",
   "scope": {
     "physicalAndroid": true,
     "completeAcceptance": false,
@@ -73,5 +149,26 @@
     "publicAccessTested": false,
     "runtimeChanged": false,
     "newUpload": false
+  },
+  "foregroundChangeFollowup": {
+    "observedAt": "2026-11-29T04:55:10Z",
+    "method": "Read-only ActivityTaskManager log filtered to activity component, timestamp and launch caller UID; no URL/header/body content retained.",
+    "facts": [
+      "Chrome Main START at04:29:19.184 originated from Android shell UID2000.",
+      "Chrome Main START at04:53:06.442 originated from Android shell UID2000.",
+      "This testing agent issued no Chrome launch intent at either time."
+    ],
+    "conclusion": "External shell activity is established; whether another user session or automation originated it is unknown. The transition is not attributed to the game or Statistics Close.",
+    "ownerResolution": "The owner confirmed competing automation had stopped, and the bounded checks resumed. The external Chrome transitions are not attributed to the game or Statistics Close."
+  },
+  "statisticsScreenshot": {
+    "path": "/tmp/rq-facebook29-statistics-clipping-sanitized-2026-11-29.png",
+    "sha256": "5fc4e2d08ac7fd837a3ad8f1ef53bb32f4a589ae6d283f5e48f2d982397f93a9",
+    "redaction": "Cropped out provider profile header and Android system UI; game/banner pixels unchanged."
+  },
+  "cleanup": {
+    "at": "2026-11-29T05:12:29Z",
+    "rawCapturesRemoved": true,
+    "preserved": "Unrelated user apps/tabs, legitimate game progress and sanitized reports/crops. Final Facebook in-game Quit confirmed the Facebook main activity."
   }
 }
