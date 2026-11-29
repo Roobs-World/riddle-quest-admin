@@ -30,11 +30,13 @@
   "sourceCommit": "8e0a8dd6b7b5138687f9e711b71d238b629bd02d",
   "scope": "exchangeAndroidAttestation only; us-central1 and europe-west1",
   "temporaryDiagnostic": true,
-  "cleanupPending": true,
-  "deviceVerification": "Awaiting normal secure unlock; no matching diagnostics in 11:31:40\u201311:34:15 UTC window.",
+  "cleanupPending": false,
+  "deviceVerification": "Fresh post-fix Retry passed nonce comparison and failed app-not-recognized; offline365coins/Classic2/180 preserved.",
   "tests": {
     "node": "22.23.2",
     "passed": 12,
     "failed": 0
-  }
+  },
+  "cleanupDeploymentSourceCommit": "1e4139967ec01381b42fd3aa4c5a1296cc8c7f98",
+  "cleanupEvidence": "android-attestation-canonical-fix-2026-11-29.json"
 }

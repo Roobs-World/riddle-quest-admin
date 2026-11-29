@@ -12,6 +12,14 @@ account and review channel but did not specify a time. The cron command requests
 draft in that chat. It has no publishing operation or social credentials.
 Publication happens only after the owner approves the exact draft and destination.
 
+On 29 November 2026 the local cron job was installed and read back with the
+existing unrelated job preserved. The owner approved the first exact draft in
+chat; Meta confirmed the [Roobs World update](https://business.facebook.com/latest/insights/object_insights/?asset_id=780398588501222&content_id=122146917993097774)
+published at 12:05 UK time. Its private publication receipt prevents another
+request for that date. The next eligible draft is 30 November at 18:00 UK time.
+Configuration validation and static review passed; end-to-end scheduled chat
+delivery has not yet been checked. See the [sanitized installation receipt](evidence/daily-updates-2026-11-29.json).
+
 ## What runs
 
 [`queue_daily_draft.py`](../../../tooling/daily-updates/queue_daily_draft.py) uses

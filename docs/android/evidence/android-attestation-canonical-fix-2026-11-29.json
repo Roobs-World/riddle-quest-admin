@@ -1,0 +1,126 @@
+{
+  "sourceCommit": "1e4139967ec01381b42fd3aa4c5a1296cc8c7f98",
+  "implementationCommit": "6cd0845dd",
+  "deployment": {
+    "checked_at": "2026-11-29T12:14:02.182372+00:00",
+    "source_commit": "1e4139967ec01381b42fd3aa4c5a1296cc8c7f98",
+    "deployment_started_at": "2026-11-29T12:11:24.374700Z",
+    "regions": [
+      {
+        "region": "us-central1",
+        "active": true,
+        "updated": "2026-11-29T12:12:46.845760063Z",
+        "fresh_update": true,
+        "runtime_node22": true,
+        "entrypoint_matches": true,
+        "custom_environment_matches_staged": true,
+        "custom_variable_count": 28,
+        "effective_min_instances": 0,
+        "secret_bindings_unchanged_empty": true,
+        "production_enforcement_disabled": false,
+        "deployed_source_hashes": {
+          "lib/platforms/native/android/server/playIntegrity.js": "3e2f66b2ee1161fd524abaf4d35c1cc6d137e8298a1e29f796fda7935fd7ca11",
+          "lib/platforms/native/android/server/androidAttestation.js": "1092dfb992b5a23537524208d4b0a4a50d8a01c9ca9ef5d253568438859b7673",
+          "lib/firebase-functions/src/shared/callableSecurity.js": "c51b918861fe1b8eb78953bd10ac474d69305142ead26ab86ba6193243d0991b"
+        },
+        "source_hash_matches": {
+          "lib/platforms/native/android/server/playIntegrity.js": true,
+          "lib/platforms/native/android/server/androidAttestation.js": true,
+          "lib/firebase-functions/src/shared/callableSecurity.js": true
+        },
+        "temporary_diagnostic_marker_file_count": 0,
+        "passed": true
+      },
+      {
+        "region": "europe-west1",
+        "active": true,
+        "updated": "2026-11-29T12:12:47.871871138Z",
+        "fresh_update": true,
+        "runtime_node22": true,
+        "entrypoint_matches": true,
+        "custom_environment_matches_staged": true,
+        "custom_variable_count": 28,
+        "effective_min_instances": 0,
+        "secret_bindings_unchanged_empty": true,
+        "production_enforcement_disabled": false,
+        "deployed_source_hashes": {
+          "lib/platforms/native/android/server/playIntegrity.js": "3e2f66b2ee1161fd524abaf4d35c1cc6d137e8298a1e29f796fda7935fd7ca11",
+          "lib/platforms/native/android/server/androidAttestation.js": "1092dfb992b5a23537524208d4b0a4a50d8a01c9ca9ef5d253568438859b7673",
+          "lib/firebase-functions/src/shared/callableSecurity.js": "c51b918861fe1b8eb78953bd10ac474d69305142ead26ab86ba6193243d0991b"
+        },
+        "source_hash_matches": {
+          "lib/platforms/native/android/server/playIntegrity.js": true,
+          "lib/platforms/native/android/server/androidAttestation.js": true,
+          "lib/firebase-functions/src/shared/callableSecurity.js": true
+        },
+        "temporary_diagnostic_marker_file_count": 0,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "staged_env_mode_0600": true
+  },
+  "freshPhoneRepro": {
+    "startedAtUtc": "2026-11-29T12:13:34.653896+00:00",
+    "actions": [
+      "account-connect"
+    ],
+    "outcome": "account-confirmation-failed",
+    "freshRetryRequested": true,
+    "fixedError": "The account could not be confirmed. Try again.",
+    "finishedAtUtc": "2026-11-29T12:13:43.156620+00:00",
+    "exitCode": 1,
+    "offlineSaveCheck": {
+      "checkedAtUtc": "2026-11-29T12:14:11.053559+00:00",
+      "screen": "offline-menu",
+      "coinsLabel": "Coins: 365",
+      "classicLabel": "Classic: 2/180",
+      "actions": [
+        "play-offline"
+      ],
+      "savePreserved": true
+    },
+    "cleanup": "Owned hierarchy XML removed; no screenshots or identifiers retained"
+  },
+  "fixedRejectionWindow": {
+    "read_status": "completed",
+    "window_start": "2026-11-29T12:13:34.653896Z",
+    "window_end": "2026-11-29T12:13:43.156620Z",
+    "entry_count": 2,
+    "limit_reached": false,
+    "unmatched_error_count": 0,
+    "temporary_debug_marker_count": 0,
+    "records": [
+      {
+        "timestamp": "2026-11-29T12:13:40.622140Z",
+        "region": "us-central1",
+        "category": "app-not-recognized"
+      }
+    ]
+  },
+  "tests": {
+    "node": "22.23.2",
+    "passed": 12,
+    "failed": 0,
+    "regressionRedCaptured": true,
+    "canonicalProductionBuild": "passed",
+    "independentReview": "passed"
+  },
+  "temporaryDiagnosticsRemoved": true,
+  "remainingFailure": "app-not-recognized: Play recognition verdict OR appIntegrity package mismatch; exact operand not logged",
+  "playConsole": {
+    "observedDate": "2026-11-29",
+    "accountName": "Grindhead Games",
+    "publishingDisabled": true,
+    "profileRemovedDate": "2026-01-16",
+    "requirements": [
+      "identity verification",
+      "organisation name/address verification",
+      "phone verification",
+      "trader-status declaration"
+    ],
+    "riddleQuestListedInThisAccount": false,
+    "otherAccountsNotInspected": true,
+    "readOnly": true
+  }
+}
