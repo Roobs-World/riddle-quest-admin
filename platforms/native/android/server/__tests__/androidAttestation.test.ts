@@ -1,5 +1,6 @@
 import {describe, expect, it, jest} from "@jest/globals";
 import type {Firestore} from "firebase-admin/firestore";
+import {logger} from "firebase-functions/v2";
 import {
   ANDROID_NONCE_TTL_MS,
   allowAttestationRequest,
@@ -7,7 +8,7 @@ import {
   exchangeAndroidAttestationToken,
   issueAndroidNonce,
 } from "../androidAttestation";
-import {createPlayIntegrityDecoder, rejectIntegrityVerdict, type IntegrityVerdict} from "../playIntegrity";
+import {createPlayIntegrityDecoder, describeIntegrityNonceComparison, rejectIntegrityVerdict, type IntegrityVerdict} from "../playIntegrity";
 
 /** Fixed server clock. */
 const NOW = Date.parse("2026-11-02T12:00:00Z");
@@ -90,6 +91,89 @@ describe("rejectIntegrityVerdict", () => {
     expect(rejectIntegrityVerdict(genuine("n", {appIntegrity: {appRecognitionVerdict: "UNRECOGNIZED_VERSION", packageName: "com.roobsworld.riddlequest"}}), {nonce: "n", now: NOW})).toBe("app-not-recognized");
     expect(rejectIntegrityVerdict(genuine("n", {deviceIntegrity: {deviceRecognitionVerdict: ["MEETS_VIRTUAL_INTEGRITY"]}}), {nonce: "n", now: NOW})).toBe("device-not-trusted");
     expect(rejectIntegrityVerdict(genuine("n", {deviceIntegrity: {}}), {nonce: "n", now: NOW})).toBe("device-not-trusted");
+  });
+});
+
+describe("temporary nonce comparison diagnostics", () => {
+  it("distinguishes exact equality from correctly padded equivalent bytes without exposing values", () => {
+    const nonce = Buffer.alloc(32, 251).toString("base64url");
+    const exact = describeIntegrityNonceComparison(nonce, nonce);
+    expect(exact).toEqual({noncePresent: true, nonceType: "string", expectedLength: 43, actualLength: 43,
+      expectedPaddingCount: 0, actualPaddingCount: 0, exactEquality: true, strictCanonicalDecodedByteEquality: true});
+    const padded = describeIntegrityNonceComparison(`${nonce}=`, nonce);
+    expect(padded).toEqual({...exact, actualLength: 44, actualPaddingCount: 1, exactEquality: false});
+    expect(describeIntegrityNonceComparison(nonce, `${nonce}=`)).toEqual({...exact, expectedLength: 44,
+      expectedPaddingCount: 1, exactEquality: false});
+    expect(describeIntegrityNonceComparison("AA==", "AA").strictCanonicalDecodedByteEquality).toBe(true);
+    expect(describeIntegrityNonceComparison("AAAA", "AAAA").strictCanonicalDecodedByteEquality).toBe(true);
+    expect(JSON.stringify({exact, padded})).not.toContain(nonce);
+  });
+
+  it("reports absent and non-string values only as fixed categories", () => {
+    const expected = Buffer.alloc(32, 251).toString("base64url");
+    for (const [actual, category] of [[undefined, "undefined"], [null, "null"], [7, "number"], [false, "boolean"], [{secret: expected}, "object"]] as const) {
+      const diagnostic = describeIntegrityNonceComparison(actual, expected);
+      expect(diagnostic).toEqual({noncePresent: actual !== undefined, nonceType: category, expectedLength: 43,
+        actualLength: null, expectedPaddingCount: 0, actualPaddingCount: null, exactEquality: false,
+        strictCanonicalDecodedByteEquality: false});
+      expect(JSON.stringify(diagnostic)).not.toContain(expected);
+    }
+  });
+
+  it("rejects different bytes, invalid padding, non-URL input and noncanonical trailing bits in diagnostics", () => {
+    const nonce = Buffer.alloc(32, 251).toString("base64url");
+    const different = Buffer.alloc(32, 250).toString("base64url");
+    for (const actual of [different, `${nonce}==`, `${nonce}===`, `${nonce}=\n`, nonce.replaceAll("-", "+"), `${nonce.slice(0, -1)}t`, "", "A", "AA="]) {
+      const diagnostic = describeIntegrityNonceComparison(actual, nonce);
+      expect(diagnostic.exactEquality).toBe(false);
+      expect(diagnostic.strictCanonicalDecodedByteEquality).toBe(false);
+      expect(JSON.stringify(diagnostic)).not.toContain(nonce);
+      if (actual.length > 10) expect(JSON.stringify(diagnostic)).not.toContain(actual);
+    }
+    expect(describeIntegrityNonceComparison("AB", "AA").strictCanonicalDecodedByteEquality).toBe(false);
+    expect(describeIntegrityNonceComparison("AA", "AB").strictCanonicalDecodedByteEquality).toBe(false);
+    expect(describeIntegrityNonceComparison("AAAA=", "AAAA").strictCanonicalDecodedByteEquality).toBe(false);
+    expect(describeIntegrityNonceComparison("AA==", "AA=").strictCanonicalDecodedByteEquality).toBe(false);
+  });
+
+  it("bounds lengths, padding and decoding work for oversized values", () => {
+    expect(describeIntegrityNonceComparison("=".repeat(5_000), "A".repeat(5_000))).toEqual({
+      noncePresent: true, nonceType: "string", expectedLength: 512, actualLength: 512,
+      expectedPaddingCount: 0, actualPaddingCount: 512, exactEquality: false, strictCanonicalDecodedByteEquality: false,
+    });
+  });
+
+  it("logs only nonce mismatch metadata while preserving decoder, rejection and single-use behavior", async () => {
+    const warn = jest.spyOn(logger, "warn").mockImplementation(() => undefined);
+    try {
+      const {db} = createMemoryFirestore();
+      const {nonce} = await issueAndroidNonce(db, NOW);
+      const minted = jest.fn(async () => ({token: "never-mint-this", ttlMillis: 1_000}));
+      const decode = createPlayIntegrityDecoder({getAccessToken: async () => "private-access-token", fetch: async () =>
+        new Response(JSON.stringify({tokenPayloadExternal: genuine(`${nonce}=`)}), {status: 200})});
+      const deps = {db, decode, mint: minted, now: () => NOW};
+      expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "private-integrity-token"}))
+        .toEqual({ok: false, reason: "nonce-mismatch"});
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith("[DEBUG-rq-attestation] Nonce comparison", describeIntegrityNonceComparison(`${nonce}=`, nonce));
+      expect(warn.mock.calls[0]?.[1]).toMatchObject({exactEquality: false, strictCanonicalDecodedByteEquality: true});
+      expect(JSON.stringify(warn.mock.calls)).not.toMatch(new RegExp(`${nonce}|private-access-token|private-integrity-token|never-mint-this`, "u"));
+      expect(await exchangeAndroidAttestationToken(deps, {nonce, integrityToken: "private-integrity-token"}))
+        .toEqual({ok: false, reason: "nonce-rejected"});
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(minted).not.toHaveBeenCalled();
+
+      const matching = await issueAndroidNonce(db, NOW);
+      expect(await exchangeAndroidAttestationToken({...deps, decode: async () => genuine(matching.nonce)}, {nonce: matching.nonce, integrityToken: "t"}))
+        .toEqual({ok: true, appCheckToken: "never-mint-this", ttlMillis: 1_000});
+      const wrongPackage = await issueAndroidNonce(db, NOW);
+      expect(await exchangeAndroidAttestationToken({...deps, decode: async () => genuine(wrongPackage.nonce, {
+        requestDetails: {requestPackageName: "wrong-package", nonce: wrongPackage.nonce},
+      })}, {nonce: wrongPackage.nonce, integrityToken: "t"})).toEqual({ok: false, reason: "package-mismatch"});
+      expect(warn).toHaveBeenCalledTimes(1);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
 

@@ -5,7 +5,7 @@ import {logger} from "firebase-functions/v2";
 import type {HttpsOptions} from "firebase-functions/v2/https";
 import {admin} from "../../../../firebase-functions/src/shared/firebaseAdmin";
 import {onRequestWithSentry} from "../../../../firebase-functions/src/shared/sentryHandlers";
-import {createPlayIntegrityDecoder, rejectIntegrityVerdict, type PlayIntegrityDecoder} from "./playIntegrity";
+import {createPlayIntegrityDecoder, describeIntegrityNonceComparison, rejectIntegrityVerdict, type PlayIntegrityDecoder} from "./playIntegrity";
 
 /** Nonce records, one per issued nonce, removed by the `expiresAt` TTL policy. */
 export const ANDROID_ATTESTATION_NONCES = "androidAttestationNonces";
@@ -142,6 +142,9 @@ export async function exchangeAndroidAttestationToken(
   if (!verdict) return {ok: false, reason: "integrity-decode-failed"};
   /** Why the verdict fails, if it does. */
   const reason = rejectIntegrityVerdict(verdict, {nonce: input.nonce, now: now()});
+  if (reason === "nonce-mismatch") {
+    logger.warn("[DEBUG-rq-attestation] Nonce comparison", describeIntegrityNonceComparison(verdict.requestDetails?.nonce, input.nonce));
+  }
   if (reason) return {ok: false, reason};
   /** Minted token. */
   const minted = await mint();

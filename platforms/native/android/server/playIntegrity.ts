@@ -6,6 +6,44 @@ const PLAY_INTEGRITY_SCOPE = "https://www.googleapis.com/auth/playintegrity";
 /** Longest age of a verdict the backend accepts. */
 export const MAX_VERDICT_AGE_MS = 2 * 60 * 1_000;
 
+/** Maximum input length inspected or reported by temporary nonce diagnostics. */
+const NONCE_DIAGNOSTIC_LIMIT = 512;
+
+/** Counts trailing padding without retaining or reporting nonce content. */
+const diagnosticPaddingCount = (value: string): number => value.slice(-NONCE_DIAGNOSTIC_LIMIT).match(/=+$/u)?.[0].length ?? 0;
+
+/** Strictly decodes canonical URL-safe base64, accepting only its optional correct padding. */
+function decodeCanonicalNonceForDiagnostics(value: unknown): Buffer | null {
+  if (typeof value !== "string" || value.length === 0 || value.length > NONCE_DIAGNOSTIC_LIMIT ||
+    /[^A-Za-z0-9_=-]/u.test(value) || !/^[A-Za-z0-9_-]+={0,2}$/u.test(value)) return null;
+  /** Unpadded text used for the canonical round trip. */
+  const unpadded = value.replace(/=+$/u, "");
+  /** Padding supplied by the decoded verdict. */
+  const padding = value.length - unpadded.length;
+  if (unpadded.length % 4 === 1 || (padding !== 0 && padding !== (4 - unpadded.length % 4) % 4)) return null;
+  /** Bytes compared only inside this diagnostic helper. */
+  const decoded = Buffer.from(unpadded, "base64url");
+  return decoded.toString("base64url") === unpadded ? decoded : null;
+}
+
+/** Temporary, content-free metadata; these comparisons never participate in acceptance. */
+export function describeIntegrityNonceComparison(actual: unknown, expected: string) {
+  /** Strictly decoded issued nonce, retained only for this comparison. */
+  const expectedBytes = decodeCanonicalNonceForDiagnostics(expected);
+  /** Strictly decoded Google nonce, retained only for this comparison. */
+  const actualBytes = decodeCanonicalNonceForDiagnostics(actual);
+  return {
+    noncePresent: actual !== undefined,
+    nonceType: actual === null ? "null" : typeof actual,
+    expectedLength: Math.min(expected.length, NONCE_DIAGNOSTIC_LIMIT),
+    actualLength: typeof actual === "string" ? Math.min(actual.length, NONCE_DIAGNOSTIC_LIMIT) : null,
+    expectedPaddingCount: diagnosticPaddingCount(expected),
+    actualPaddingCount: typeof actual === "string" ? diagnosticPaddingCount(actual) : null,
+    exactEquality: actual === expected,
+    strictCanonicalDecodedByteEquality: expectedBytes !== null && actualBytes !== null && expectedBytes.equals(actualBytes),
+  };
+}
+
 /** Fields the backend reads from a decoded Play Integrity verdict. */
 export type IntegrityVerdict = {
   /** Request the token was issued for. */
