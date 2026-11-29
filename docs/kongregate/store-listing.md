@@ -1,8 +1,9 @@
 # Kongregate store listing draft
 
 This is prepared text for the Kongregate-specific release. It has not been
-uploaded. The owner account is not yet signed in and developer approval has not
-been verified. Confirm the final build's visible behavior before submitting it.
+uploaded. The owner signed in and the developer application was submitted;
+developer approval is pending. Confirm the final build's visible behavior before
+submitting the game for review.
 
 ## Game information
 

@@ -4,9 +4,10 @@ Riddle Quest's Kongregate target uses the shared local game with an isolated
 Kongregate adapter. It must build its own SDK-integrated artifact; the older
 provider-neutral review ZIP is not this release.
 
-As of 29 November 2026, the browser visit reached a signed-out Kongregate page.
-Developer approval is unverified. No upload, private preview, review submission
-or public publication has been established. The build results and hosted
+As of 29 November 2026, the owner signed in and the developer application for
+Riddle Quest / Roobs World was submitted. Kongregate displayed **Application
+Submitted**; developer approval is pending. No game upload, private preview,
+game review submission or public publication has been established. Build and hosted
 acceptance must be recorded separately; this runbook is not a passing receipt.
 
 The [29 November candidate evidence](release-evidence-2026-11-29.md) records the
