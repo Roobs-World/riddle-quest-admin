@@ -22,7 +22,8 @@ class GatewayFailure extends Error {
 const failure = (error: FailureCode) => ({payload: {ok: false, error}, status: error === "gateway-timeout" ? 504 : 502});
 
 type GatewayStage = "fetch" | "headers" | "body" | "decode";
-type GatewayCause = "permission-denied" | "connection-failed" | "tls-failed" | "type-error" | "unknown";
+type GatewayCause = "permission-denied" | "domain-not-allowed" | "fetch-not-enabled" | "unsupported-request-option" |
+  "connection-failed" | "tls-failed" | "type-error" | "unknown";
 type GatewayDiagnostic = {source: "transport" | "upstream-response"; stage: GatewayStage; cause?: GatewayCause};
 const diagnostics = new WeakMap<object, GatewayDiagnostic>();
 
@@ -37,8 +38,15 @@ function transportCause(error: unknown): GatewayCause {
   try {
     const field = (value: unknown, key: string): unknown => value && typeof value === "object"
       ? Object.getOwnPropertyDescriptor(value, key)?.value : undefined;
-    const codes = [field(error, "code"), field(field(error, "cause"), "code")];
+    const cause = field(error, "cause");
+    const codes = [field(error, "code"), field(cause, "code")];
     if (codes.includes("permission_denied")) return "permission-denied";
+    const messages = [typeof error === "string" ? error : field(error, "message"), field(cause, "message")]
+      .filter((message): message is string => typeof message === "string").map(message => message.slice(0,1024));
+    if (messages.some(message => /(?:unapproved|unallowlisted) domain|domain.{0,160}(?:not.{0,24}(?:allow|approv)|disallow|denied|forbidden)|(?:not.{0,24}(?:allow|approv)|disallow|denied|forbidden).{0,160}domain/iu.test(message))) return "domain-not-allowed";
+    if (messages.some(message => /fetch is not enabled|http.{0,24}not enabled/iu.test(message))) return "fetch-not-enabled";
+    if (messages.some(message => /(?:redirect|signal).{0,80}(?:unsupported|not supported|invalid)|(?:unsupported|not supported|invalid).{0,80}(?:redirect|signal)/iu.test(message))) return "unsupported-request-option";
+    if (messages.some(message => /permission[_ ]denied/iu.test(message))) return "permission-denied";
     if (codes.some(code => typeof code === "string" && ["ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT"].includes(code))) return "connection-failed";
     if (codes.some(code => typeof code === "string" && ["CERT_HAS_EXPIRED", "ERR_TLS_CERT_ALTNAME_INVALID", "UNABLE_TO_VERIFY_LEAF_SIGNATURE", "DEPTH_ZERO_SELF_SIGNED_CERT"].includes(code))) return "tls-failed";
     return error instanceof TypeError ? "type-error" : "unknown";

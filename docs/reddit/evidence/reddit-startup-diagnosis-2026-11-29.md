@@ -36,6 +36,19 @@ approval, role, device and artifact requirements remain enforced. Type checks,
 syntax checks and tracker validation passed; no test suite was run in this
 follow-up.
 
+Private **0.0.1.28**, source `a73ece74dc3edef64d2d47b430aa780cf64c59e7`,
+was installed and accepted by exact remote verification at
+**11:03:41.232 UTC**. Candidate SHA-256:
+`065c6863873df41b7676ab3a091bf943d62882fafad5adadec9c120cfb6a0dde`.
+All 430 hosted client files and the updated server matched. The ordinary launch
+still failed; the log at **11:02:53.064 UTC** now identified
+`source: transport`, `stage: fetch`, `cause: unknown`. This rules out a received
+proxy HTTP 502 for that attempt: Devvit's Fetch rejected before returning a
+response. The next diagnostic refinement maps bounded exception text to closed
+permission/domain/unsupported-option categories without retaining that text.
+The accepted version 28 receipt remains in the private receipt directory;
+its SHA-256 is `d48efed3485ee25d9fdfa44d909581e87b770594d5416709540cb8be4f014d62`.
+
 ## Deployment recheck at 10:17 UTC
 
 The owner requested checking out or creating `reddit` and deploying to Reddit. The repository was already clean on `reddit`, tracking `origin/reddit`, at `6a039bacc`. Its changes since the deployed source `5ae9402767588feec7f461bc7be2fd871ad2fea3` were documentation only; the game runtime had not changed.
