@@ -37,6 +37,10 @@ separately. Payments are ineligible and disabled in the manifest; notifications
 remain disabled. See the [version 29 deployment evidence](evidence/reddit-private-version-29-2026-11-29.md).
 The [hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
 records normal retries, configuration checks and bounded failure diagnostics.
+The [domain review readiness check](evidence/reddit-domain-review-2026-11-29.md)
+confirms Devvit's intentional `www` normalization, the submitted exception
+details and current policy-page availability. Release account reports now match
+the provider's normalized request while retaining the configured hostname.
 
 The game Terms are now published at https://roobsworld.com/riddle-quest/terms.
 The Reddit app details contain that Terms URL and the general website Privacy

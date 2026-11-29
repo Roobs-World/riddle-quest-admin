@@ -26,7 +26,9 @@ export async function loadDevvitCli(packageRoot) {
     importCli("util/auth.js"), importCli("util/r2Api/user.js"),
   ]);
   const {default: JSZip} = await import(pathToFileURL(cliRequire.resolve("jszip")).href);
-  return {cliRoot, cliBin: path.join(cliRoot, "bin/devvit.js"), toolchain, queryAssets, clients, auth, user, JSZip};
+  const buildPackRequire = createRequire(cliRequire.resolve("@devvit/build-pack/esbuild/ESBuildPack.js"));
+  const {normalizeDomains: normalizeFetchDomains} = await import(pathToFileURL(buildPackRequire.resolve("@devvit/shared-types/fetch-domains.js")).href);
+  return {cliRoot, cliBin: path.join(cliRoot, "bin/devvit.js"), toolchain, queryAssets, clients, auth, user, JSZip, normalizeFetchDomains};
 }
 
 /** Refuses hidden routing/injection overrides; authentication stays with the normal CLI store. */
@@ -64,5 +66,8 @@ export async function assertDevvitReleaseAccount(cli, appName, version, {publish
   const statuses = {0: "PENDING", 1: "APPROVED", 2: "DENIED"};
   const fetchRequests = (app.fetchDomainRequests ?? []).map(({domain, status, updatedAt}) => ({domain, status: statuses[status] ?? "UNKNOWN", updatedAt}));
   return {appId: app.app.id, ownerVerified: true, fetchApprovalObservedAt: new Date().toISOString(), fetchRequests,
-    configuredFetchDomains: domains.map(domain => ({domain, status: fetchRequests.find(row => row.domain === domain)?.status ?? "NOT_REPORTED"}))};
+    configuredFetchDomains: domains.map(domain => {
+      const [requestedDomain] = cli.normalizeFetchDomains([domain]);
+      return {domain, requestedDomain, status: fetchRequests.find(row => row.domain === requestedDomain)?.status ?? "NOT_REPORTED"};
+    })};
 }
