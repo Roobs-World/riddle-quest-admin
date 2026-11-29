@@ -126,11 +126,19 @@ the same canonical post displayed its version-0.0.2 frame at
 the server and all 430 hosted client files match the retained candidate.
 See the [public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md).
 
-No new gameplay acceptance is claimed. The latest observed desktop startup
-failure belongs to the previous private version **0.0.1.30**: its official CLI
-log at **12:07:59.515 UTC** recorded an outbound `domain-not-allowed` rejection
-before an HTTP response. See the [version 30 evidence](evidence/reddit-private-version-30-2026-11-29.md)
-and [earlier live-readiness check](evidence/reddit-live-readiness-2026-11-29.md).
+The existing public `r/RiddleQuestGame` community was subsequently upgraded from
+**0.0.1.20** to **0.0.2**, preserving its sole game post. Exact hosted verification
+passed at **16:15:08.425 UTC**, so both installations now serve the submitted
+candidate. The app remains **Private / In Review**, the domain request remains
+**PENDING**, and the existing deployment environment remains **sandbox**. See the
+[community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md).
+
+No successful gameplay acceptance is claimed. The upgraded community post's
+version **0.0.2** expanded game still displayed **Could not connect**. The earlier
+version **0.0.1.30** CLI log at **12:07:59.515 UTC** recorded an outbound
+`domain-not-allowed` rejection before an HTTP response; that remains historical
+server-cause evidence, not a fresh version-0.0.2 diagnosis. See the
+[version 30 evidence](evidence/reddit-private-version-30-2026-11-29.md).
 Auth/realtime and role/device acceptance remain missing. The dashboard
 observations below are earlier history.
 

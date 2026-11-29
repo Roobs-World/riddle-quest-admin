@@ -59,9 +59,18 @@ The verifier also matched all 430 app-media signatures. Its hosted-byte proof is
 bound to the observed canonical-post frame and exact active installation.
 See the [public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md).
 
+The existing public `r/RiddleQuestGame` installation was later upgraded from
+`0.0.1.20` to the same `0.0.2` candidate. Its sole canonical post was preserved;
+fresh provider readback confirmed both communities on `0.0.2`. Additional-community
+verification passed at **16:15:08.425 UTC**, matching the server and all 430 client
+files at that post's actual versioned origin. The app remains Private / In Review,
+the domain request remains Pending, and the global environment remains sandbox.
+See the [community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md).
+
 The authenticated provider readback at 14:41:26.682 UTC still lists normalized
-`roobsworld.com` as PENDING for configured `www.roobsworld.com`. The last observed
-desktop startup failure belongs to version `0.0.1.30`: its official CLI log at
+`roobsworld.com` as PENDING for configured `www.roobsworld.com`; the same state
+was confirmed at **16:12:30.114 UTC**. The upgraded community's version `0.0.2`
+expanded game still displayed **Could not connect**. The earlier `0.0.1.30` CLI log at
 12:07:59.515 UTC recorded status 502, category `gateway-unavailable`,
 `source: transport`, `stage: fetch`, `cause: domain-not-allowed`, before an HTTP
 response. No new successful signed-in gameplay or auth/realtime acceptance is
