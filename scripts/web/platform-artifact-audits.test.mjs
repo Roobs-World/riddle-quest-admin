@@ -150,7 +150,7 @@ test("Vite configuration requires an explicit known Web Target for build and ser
   for (const command of ["build", "serve"]) {
     assert.throws(
       () => createWebTargetViteConfig({command, mode: "unknown-target", environment: {}}),
-      /Unknown Web Target mode: unknown-target; expected jest, facebook, reddit, youtube, netflix, yahoo, or gamesnacks/u,
+      /Unknown Web Target mode: unknown-target; expected jest, facebook, reddit, youtube, netflix, yahoo, gamesnacks, or kongregate/u,
     );
   }
   assert.throws(
@@ -402,7 +402,7 @@ test("the build contract rejects roots, repository paths, and another target's c
 
 test("explicit development profiles serve their owned HTML without redirecting signed query parameters", async () => {
   const {createWebTargetViteConfig} = await import("./build/webTargetViteConfig.ts");
-  for (const mode of ["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks"]) {
+  for (const mode of ["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"]) {
     const development = createWebTargetViteConfig({command: "serve", mode, environment: {}});
     const plugin = development.plugins.flat(Infinity).find(
       (candidate) => candidate?.name === "riddle-quest-web-target-html",
@@ -447,6 +447,7 @@ test("each target-owned HTML document imports one explicit target main and only 
     },
     {file: "platforms/web/netflix/index.html", module: "/src/main.tsx", externalScripts: []},
     {file: "platforms/web/yahoo/index.html", module: "/src/main.tsx", externalScripts: []},
+    {file: "platforms/web/kongregate/index.html", module: "/src/main.tsx", externalScripts: []},
   ];
 
   for (const document of documents) {

@@ -1,4 +1,5 @@
 import {releaseRegistry} from "./release-registry.mjs";
+import {assertPlatformApiReleaseBoundary, platformApiPolicy} from "./platform-api-policy.mjs";
 import {spawn} from "node:child_process";
 import {constants as osConstants} from "node:os";
 import {fileURLToPath} from "node:url";
@@ -14,6 +15,7 @@ function clonePlan(plan) {
   const {command: _command, ...publicPlan} = plan;
   return {
     ...publicPlan,
+    platformApi: platformApiPolicy(plan),
   };
 }
 
@@ -36,6 +38,7 @@ export function formatPlatformReleasePlan(plan) {
   return [
     `Release target: ${plan.title}`,
     `Boundary: ${plan.boundary}`,
+    `Platform API: ${plan.platformApi?.status ?? "unverified"}${plan.platformApi?.runtime ? ` — ${plan.platformApi.runtime}` : ""}`,
     `Action: ${plan.summary}`,
     `External effect: ${plan.externalEffect}`,
     `Command: ${plan.publicCommand}`,
@@ -136,9 +139,12 @@ export async function runPlatformRelease(
       "JEST_CONFIRM_ACTIVATION instead of overriding the committed release policy",
     );
   }
+  const platformApi = assertPlatformApiReleaseBoundary(definition);
   await commandRunner({...definition.command, cwd: repositoryDirectory, environment});
   log(`Release handoff ready for ${plan.title}. ${plan.handoff}`);
-  return {target, status: "handoff-ready", boundary: plan.boundary};
+  if (platformApi.status === "unverified") log(platformApi.requirement);
+  else log(`Platform API contract: ${platformApi.contract}. Hosted acceptance and provider approval remain separate.`);
+  return {target, status: "handoff-ready", boundary: plan.boundary, platformApi};
 }
 
 /** Verifies once, then executes every target-specific release adapter in a deterministic order. */

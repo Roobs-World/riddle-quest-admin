@@ -15,5 +15,11 @@
   "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
   "displayName": "Google GameSnacks",
   "delivery": "web-target",
-  "artifact": "build-gamesnacks.zip"
+  "artifact": "build-gamesnacks.zip",
+  "platformApi": {
+    "status": "integrated",
+    "runtime": "GameSnacks SDK",
+    "contract": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+    "auditCommand": "node platforms/web/gamesnacks/scripts/package-gamesnacks.mjs"
+  }
 }

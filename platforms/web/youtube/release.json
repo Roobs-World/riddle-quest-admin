@@ -16,5 +16,11 @@
   "handoff": "Upload platforms/web/youtube/build/build-youtube.zip and retain its manifest and build/audit report for manual certification.",
   "runbook": "docs/youtube/youtube-playables-operations.md",
   "displayName": "YouTube",
-  "delivery": "web-target"
+  "delivery": "web-target",
+  "platformApi": {
+    "status": "integrated",
+    "runtime": "YouTube Playables SDK",
+    "contract": "docs/youtube/youtube-playables-operations.md",
+    "auditCommand": "pnpm audit:youtube-artifact"
+  }
 }

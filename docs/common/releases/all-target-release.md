@@ -14,6 +14,21 @@ The command first runs `pnpm verify:all-targets`. No target release adapter star
 
 Single-target and combined releases perform their build, type, security, artifact and packaging checks without starting local unit suites, emulators or browser harnesses. A successful handoff records those checks only. Gameplay acceptance remains a separate manual procedure against the exact uploaded private version on the provider's supported hosts.
 
+Every deployment must use the destination's relevant supported official APIs.
+Targets with an implemented adapter declare `platformApi` in their release
+definition: the runtime, contract document and artifact audit. The release plan
+prints this status, and automated remote actions reject an unverified API
+contract. Generic review archives explicitly retain `deploymentReady: false`
+and an unverified API status; copying a neutral ZIP does not complete an SDK
+integration. A documented `not-required` decision needs current official
+evidence. Unavailable or approval-gated services remain disabled.
+
+Kongregate now has a dedicated SDK build and immutable package rather than a
+copy of Netflix's neutral archive. Use `pnpm release:kongregate` and follow the
+[Kongregate release guide](../../kongregate/kongregate-release.md) for its account,
+statistics, upload agreement and hosted preview requirements. An integrated API
+status records source support, not provider approval or successful live delivery.
+
 Review the complete plan without building, uploading, packaging, or publishing:
 
 ```bash

@@ -3,13 +3,20 @@ import {useEffect, useRef, useState, type ReactNode} from "react";
 import {YOUTUBE_CLASSIC_SKIP_COST, YOUTUBE_CONTINUE_COST, YOUTUBE_HINT_COST} from "../../../progression/economy/localEconomy";
 import {youtubeDirection, youtubeText, type YouTubeCopyKey} from "../../../localization/copy/localGameCopy";
 import {canShowLatinShortcut, normalizeLatinShortcutKey} from "../../input/localInput";
-import type {YouTubeLocale, YouTubeSdkPort} from "../../../platform/contracts/localGamePolicy";
+import type {YouTubeLocale, YouTubeSdkPort, YouTubeResult, YouTubeProgress} from "../../../platform/contracts/localGamePolicy";
 import {YouTubeNativeAnswerInput} from "./LocalAnswerInput";
 import {AchievementIcon, SaveBanner, StatusHeader} from "./LocalGameViews";
 import {useYouTubePlayableBoot, type YouTubeRuntime} from "../../hooks/browser/useLocalGameBoot";
 import {useYouTubeReadySession} from "../../hooks/browser/useLocalReadySession";
 /** Fixed Latin shortcut letters do not need splitting again for each answer or save projection. */
 const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
+/** A saved round's non-sensitive progress, suitable for optional host statistics. */
+export type LocalGameCompletion = Readonly<{
+  kind: YouTubeResult["kind"];
+  totalWins: YouTubeProgress["totalWins"];
+  highestClassicLevel: YouTubeProgress["highestClassicLevel"];
+  bestDailyStreak: YouTubeProgress["bestDailyStreak"];
+}>;
 /** Optional host presentation remains outside the local game's platform policy. */
 export type LocalGameAppProps = {
   /** Local storage and lifecycle adapter. */
@@ -18,12 +25,15 @@ export type LocalGameAppProps = {
   renderSettings?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
   /** Reports the resolved content language to an optional host. */
   onLocaleReady?: (locale: YouTubeLocale) => void;
+  /** Reports a newly completed round only after its exact save has succeeded. */
+  onCompletionCommitted?: (completion: LocalGameCompletion) => void;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
   sdk,
   renderSettings,
   onLocaleReady,
+  onCompletionCommitted,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -133,7 +143,8 @@ export function YouTubePlayableApp({
       </main>
     );
   }
-  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings} onLocaleReady={onLocaleReady} />;
+  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -141,6 +152,7 @@ function ReadyYouTubeApp({
   sdk,
   renderSettings,
   onLocaleReady,
+  onCompletionCommitted,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -163,6 +175,17 @@ function ReadyYouTubeApp({
   const displayLetters = snapshot.displayLetters;
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
+  const reportedResult = useRef<YouTubeResult | null>(null);
+  useEffect(() => {
+    const result = snapshot.lastResult;
+    if (!result || result === reportedResult.current || snapshot.busy || snapshot.paused ||
+      snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
+    reportedResult.current = result;
+    try {
+      onCompletionCommitted?.({kind: result.kind, totalWins: progression.totalWins,
+        highestClassicLevel: progression.highestClassicLevel, bestDailyStreak: progression.bestDailyStreak});
+    } catch { /* Optional host statistics cannot roll back an already saved round. */ }
+  }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
   const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;

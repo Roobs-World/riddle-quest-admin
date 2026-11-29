@@ -11,6 +11,12 @@ Each release owns its provider SDK and exposes only capabilities approved for th
 | Netflix | Partner contract required | Engineering-only local save adapter | Blocked until the private Netflix Games SDK and credentials are supplied | No ads unless Netflix's partner contract explicitly approves them |
 | Yahoo | Partner contract required | Engineering-only local save adapter | Provider identity, commerce and social features stay absent until an approved contract is available | No approved Yahoo in-game ad integration |
 | GameSnacks | GameSnacks SDK | Target-owned save and lifecycle adapter | Only capabilities permitted by the self-contained target | No Facebook ad integration |
+| Kongregate | Kongregate JavaScript API | Native player/guest presentation, native login and identity-scoped local saves | Statistics from committed progress; Kreds remains disabled pending approval and authoritative integration | No ads |
+
+For every release, provider API readiness is recorded separately from packaging
+and hosted acceptance. Unverified neutral archives remain review-only. See the
+[release policy](../releases/all-target-release.md) and
+[Kongregate contract](../../kongregate/kongregate-release.md).
 
 The [platform layout](platform-layout.md) defines canonical source ownership. A retained provider-only server module does not authorize adding its capability to a self-contained browser artifact.
 

@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 import ts from "typescript";
 
 const defaultSourceDirectory = fileURLToPath(new URL("../../src", import.meta.url));
-const targetOwners = new Set(["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks"]);
+const targetOwners = new Set(["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"]);
 const repositoryDirectory = fileURLToPath(new URL("../../", import.meta.url));
 const sharedOwner = "shared";
 const externalOwner = "external";
@@ -235,7 +235,7 @@ export async function auditWebTargetBoundaries({sourceDirectory = defaultSourceD
         });
       }
 
-      if ((["reddit", "youtube", "netflix", "yahoo", "gamesnacks"].includes(owner)) &&
+      if ((["reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(owner)) &&
           (isFirebasePackage(specifier) || isSentryPackage(specifier))) {
         addViolation({
           code: "FORBIDDEN_PROVIDER_IMPORT",

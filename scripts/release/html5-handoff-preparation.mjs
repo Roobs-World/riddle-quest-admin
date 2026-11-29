@@ -5,6 +5,7 @@ import {promisify} from 'node:util';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {getWebBuildPaths} from './release-registry.mjs';
+import {platformApiPolicy} from './platform-api-policy.mjs';
 
 const execute = promisify(execFile);
 export const releaseRepository = fileURLToPath(new URL('../..', import.meta.url));
@@ -67,7 +68,7 @@ export async function copyPreparedHtml5Handoff(definition, source, {root = relea
     await rename(temporary, artifact);
     const manifest = {schemaVersion: 1, platform: definition.target, artifact: definition.artifact, sha256: source.sha256,
       sourceArtifact: source.artifact, sourceRevision: source.revision, sourcePreparedAt: source.preparedAt,
-      releaseBoundary: definition.releaseGate};
+      releaseBoundary: definition.releaseGate, platformApi: platformApiPolicy(definition), deploymentReady: false};
     await writeFile(`${artifact}.manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
     return manifest;
   } finally { await rm(temporary, {force: true}); }

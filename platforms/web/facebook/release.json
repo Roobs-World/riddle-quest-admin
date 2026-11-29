@@ -16,5 +16,11 @@
   "handoff": "Upload only the printed read-only archive to Meta as a non-production Draft.",
   "runbook": "docs/facebook/facebook-instant-games-operations.md",
   "displayName": "Facebook",
-  "delivery": "web-target"
+  "delivery": "web-target",
+  "platformApi": {
+    "status": "integrated",
+    "runtime": "Facebook Instant Games SDK",
+    "contract": "docs/facebook/facebook-instant-games-operations.md",
+    "auditCommand": "pnpm audit:facebook-artifact"
+  }
 }

@@ -16,5 +16,11 @@
   "handoff": "Confirm authoritative completion and exact build activation, then run the Simulator and sandbox checks. Game publication remains held.",
   "runbook": "docs/jest/jest-html5-operations.md",
   "displayName": "Jest",
-  "delivery": "web-target"
+  "delivery": "web-target",
+  "platformApi": {
+    "status": "integrated",
+    "runtime": "Jest HTML5 SDK",
+    "contract": "docs/jest/jest-html5-operations.md",
+    "auditCommand": "pnpm audit:jest-artifact"
+  }
 }

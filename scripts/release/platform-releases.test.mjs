@@ -34,7 +34,7 @@ const expectedCommands = new Map([
   ["addictinggames", ["scripts/release/package-html5-platform.mjs", "addictinggames"]],
   ["htmlgames", ["scripts/release/package-html5-platform.mjs", "htmlgames"]],
   ["playkovo", ["scripts/release/package-html5-platform.mjs", "playkovo"]],
-  ["kongregate", ["scripts/release/package-html5-platform.mjs", "kongregate"]],
+  ["kongregate", ["--filter", "@riddle-quest/web-kongregate", "release:candidate"]],
   ["lagged", ["scripts/release/package-html5-platform.mjs", "lagged"]],
   ["gamedistribution", ["scripts/release/package-html5-platform.mjs", "gamedistribution"]],
   ["gamemonetize", ["scripts/release/package-html5-platform.mjs", "gamemonetize"]],
@@ -85,7 +85,7 @@ const expectedRunbooks = new Map([
   ["addictinggames", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
   ["htmlgames", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
   ["playkovo", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
-  ["kongregate", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
+  ["kongregate", "docs/kongregate/kongregate-release.md"],
   ["lagged", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
   ["gamedistribution", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
   ["gamemonetize", "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md"],
@@ -278,6 +278,12 @@ test("the Facebook adapter performs only the local preflight and immutable hando
     target: "facebook",
     status: "handoff-ready",
     boundary: "local-immutable-handoff",
+    platformApi: {
+      status: "integrated",
+      runtime: "Facebook Instant Games SDK",
+      contract: "docs/facebook/facebook-instant-games-operations.md",
+      auditCommand: "pnpm audit:facebook-artifact",
+    },
   });
   assert.match(getPlatformReleasePlan("facebook").externalEffect, /^None;/u);
 });

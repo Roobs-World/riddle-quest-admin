@@ -1,21 +1,28 @@
 {
   "target": "kongregate",
   "title": "Kongregate",
-  "boundary": "local-manual-handoff",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:kongregate",
-  "summary": "Create a provider-neutral HTML5 archive for Kongregate developer review.",
+  "summary": "Build and package the isolated Kongregate SDK target from a clean main commit.",
   "externalEffect": "None; developer approval, agreement acceptance, upload and publication remain authenticated portal steps.",
   "command": {
-    "executable": "node",
+    "executable": "pnpm",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "kongregate"
+      "--filter",
+      "@riddle-quest/web-kongregate",
+      "release:candidate"
     ]
   },
-  "handoff": "Apply for developer status, review the upload agreement, then upload platforms/web/kongregate/build/build-kongregate.zip for review.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "handoff": "Use the hash-bound build-kongregate.zip in the approved developer portal, configure its named statistics, and verify the private preview before review/publication.",
+  "runbook": "docs/kongregate/kongregate-release.md",
   "displayName": "Kongregate",
-  "delivery": "neutral-html5",
+  "delivery": "web-target",
   "artifact": "build-kongregate.zip",
-  "releaseGate": "Kongregate developer approval, upload agreement, portal upload and publication remain manual."
+  "releaseGate": "Kongregate developer approval, upload agreement, portal upload and publication remain manual.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/kongregate/kongregate-release.md",
+    "runtime": "Kongregate JavaScript API",
+    "auditCommand": "pnpm audit:kongregate-artifact"
+  }
 }

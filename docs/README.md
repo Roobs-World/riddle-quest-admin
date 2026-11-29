@@ -21,6 +21,9 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).
 
+Kongregate has a [dedicated SDK release guide](kongregate/kongregate-release.md)
+and [prepared store listing](kongregate/store-listing.md).
+
 ## Monitoring
 
 The background Sentry worker has its own [runbook](sentry-worker/README.md) and [evidence](sentry-worker/evidence/).
