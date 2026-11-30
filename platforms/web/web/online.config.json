@@ -1,4 +1,13 @@
 {
-  "status": "disabled",
-  "reason": "Google OAuth client, exact web origin, Firebase web application and deployed generation-safe backend are not configured. Stripe requires separate server credentials, approved catalog and explicit tax policy."
+  "status": "configured",
+  "origin": "https://riddle-quest-web.vercel.app",
+  "googleClientId": "329028367192-slf5nnfa6hshmovd3cv1d9bch2qv8vls.apps.googleusercontent.com",
+  "firebase": {
+    "apiKey": "AIzaSyB_ie9S8gNt3WT3nNPivZA5_B_BgMs8PR4",
+    "appId": "1:329028367192:web:66da1ec73a6ba743b7eb2d",
+    "projectId": "riddle-quest-ec2b2",
+    "authDomain": "riddle-quest-ec2b2.firebaseapp.com",
+    "messagingSenderId": "329028367192",
+    "databaseUrl": "https://riddle-quest-ec2b2-default-rtdb.europe-west1.firebasedatabase.app"
+  }
 }

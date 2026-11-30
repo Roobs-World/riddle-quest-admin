@@ -10,7 +10,7 @@ const OnlineApp = lazy(() => import("./WebOnlineApp").then(module => ({default: 
 
 export function WebPlatformEntry({sdk, beforeResultContinue}: {sdk: YouTubeSdkPort; beforeResultContinue?: () => Promise<void>}) {
   const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
-  const [online, setOnline] = useState(false);
+  const [online, setOnline] = useState(() => __WEB_ONLINE_CONFIG__.status === "configured" && location.origin === __WEB_ONLINE_CONFIG__.origin);
   const exitOnline = useCallback(() => {window.google?.accounts.id.disableAutoSelect(); setOnline(false);}, []);
   const copy = webCopy(locale);
   if (online) return <Suspense fallback={<div aria-busy="true">Riddle Quest</div>}><OnlineApp locale={locale} onLocaleReady={setLocale} onExit={exitOnline} /></Suspense>;
