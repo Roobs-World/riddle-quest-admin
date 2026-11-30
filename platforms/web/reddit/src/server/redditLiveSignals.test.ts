@@ -18,6 +18,20 @@ test("only acknowledged live mutations can trigger public invalidation", () => {
   assert.equal(shouldSignalRedditLiveMutation("profile.load", {}, success), false);
 });
 
+test("acknowledged retirement wakes opponents without signaling superseded cleanup", () => {
+  const response = (status: unknown) => ({status: 200, payload: {ok: true, result: {status}}});
+  assert.equal(shouldSignalRedditLiveMutation("race.live.retire", {}, response("retired")), true);
+  for (const status of ["superseded", "pending", undefined]) {
+    assert.equal(shouldSignalRedditLiveMutation("race.live.retire", {}, response(status)), false);
+  }
+  for (const result of [
+    {status: 503, payload: {ok: true, result: {status: "retired"}}},
+    {status: 200, payload: {ok: false, result: {status: "retired"}}},
+    {status: 200, payload: {ok: true}},
+    {status: 200, payload: {ok: true, result: null}},
+  ]) assert.equal(shouldSignalRedditLiveMutation("race.live.retire", {}, result), false);
+});
+
 test("concurrent mutations publish one generic message per installation throttle window", async () => {
   let claimed = false;
   const sent: unknown[] = [];

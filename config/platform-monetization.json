@@ -3,9 +3,9 @@
   "platforms": [
     {
       "platform": "Reddit",
-      "iap": "Implemented with Reddit Gold; production approval required",
-      "ads": "Unavailable \u2014 no supported Devvit in-game ad API",
-      "gate": "Complete payment verification, product review and public app review"
+      "iap": "Reddit Gold integration implemented; disabled pending payment eligibility and product approval",
+      "ads": "Google ads unsupported in standard Devvit Web: external ad scripts and requests are blocked; getAdPayload is promoted-post metadata only",
+      "gate": "Free-play launch requires app review and backend permission; Gold requires separate approval; third-party ads require written Reddit approval and a supported runtime contract"
     },
     {
       "platform": "YouTube",

@@ -51,6 +51,10 @@ to be recorded after permission is granted.
 
 ## Implementation and review notes
 
+The [API and Google ads audit](reddit-api-ads-audit-2026-11-30.md) records the
+latest useful API improvements and why Google ads cannot be served in the
+standard Devvit Web runtime. No Google ads are active in this build.
+
 See the [stable SDK API integration inventory (29 November 2026)](reddit-api-integration-2026-11-29.md) for the current branch's implementation scope, native API contracts, unsupported ads and provider approval gates.
 
 Stable version **0.0.2** retains an explicit native Share action after a

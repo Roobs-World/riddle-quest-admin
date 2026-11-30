@@ -30,7 +30,11 @@ export async function auditPlatformMonetization() {
   }
   const redditConfig = JSON.parse(redditConfigSource);
   const redditProducts = JSON.parse(redditProductsSource);
-  if (redditConfig.permissions?.payments !== true || !redditConfig.payments?.endpoints?.fulfillOrder || !redditConfig.payments?.endpoints?.refundOrder) failures.push("Reddit payment permissions and handlers must be configured.");
+  if (typeof redditConfig.permissions?.payments !== "boolean") failures.push("Reddit payment permission must be explicitly enabled or disabled.");
+  if (redditConfig.permissions?.payments === false && redditConfig.payments !== undefined) failures.push("Reddit free-play deployments must not register payment products or handlers.");
+  if (redditConfig.permissions?.payments === true && (redditConfig.payments?.productsFile !== "products.json" ||
+      redditConfig.payments?.endpoints?.fulfillOrder !== "/internal/payments/fulfill" ||
+      redditConfig.payments?.endpoints?.refundOrder !== "/internal/payments/refund")) failures.push("Enabled Reddit payments require the exact product catalog and fulfillment/refund handlers.");
   if (!Array.isArray(redditProducts.products) || redditProducts.products.length < 1 || !/purchase\(productId/u.test(redditClient)) failures.push("Reddit Gold products or client purchase flow is missing.");
   if (!/purchase integration/u.test(youtubeAudit)) failures.push("YouTube artifact audit must continue rejecting purchase integration.");
   if (!/import\s*\{YahooApp\}\s*from\s*"\.\/YahooApp"/u.test(yahooEntry) || !/<YahooApp\s*\//u.test(yahooEntry) ||

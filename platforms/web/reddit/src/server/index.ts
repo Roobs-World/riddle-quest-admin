@@ -1,10 +1,10 @@
 import {context, createServer, getServerPort, payments, reddit, redis, settings, realtime} from "@devvit/web/server";
 import {serve} from "@hono/node-server";
-import {Hono} from "hono";
+import {Hono, type Context} from "hono";
 import {createSignedGatewayAssertion} from "./gatewayAssertion";
 import {normalizeIdentitySessionResult} from "./featureFallback";
 import {normalizeRedditAvatar} from "./redditProfile";
-import type {PaymentHandlerResponse} from "@devvit/web/server";
+import type {PaymentHandlerResponse, SettingsValues} from "@devvit/web/server";
 import type {MenuItemRequest, UiResponse} from "@devvit/web/shared";
 import {parseRedditPaymentHook} from "./redditPaymentOrder";
 import {attachRedditReferralEnvironment} from "./redditReferralRequest";
@@ -20,8 +20,9 @@ import {createRedditStartupDiagnostics} from "./redditStartupDiagnostics";
 import {REDDIT_GOLD_PRODUCTS} from "../shared/redditCatalog";
 import {reconcileRedditProducts} from "./redditProducts";
 
-/** Provides app behavior. */
-const app = new Hono();
+type RedditRequestEnvironment = {Variables: {settingsSnapshot?: Promise<SettingsValues>}};
+
+const app = new Hono<RedditRequestEnvironment>();
 app.onError((_error, request) => request.json({ok: false, error: "gateway-unavailable"}, 500));
 const startupDiagnostics = createRedditStartupDiagnostics();
 app.use("/api/*", startupDiagnostics.middleware);
@@ -30,6 +31,17 @@ const commerceEnabled = redditDeploymentCommerceEnabled(deploymentConfig);
 app.use("/api/commerce/*", redditCommerceGate(commerceEnabled));
 app.use("/api/purchases/*", redditCommerceGate(commerceEnabled));
 app.use("/internal/payments/*", redditCommerceGate(commerceEnabled));
+
+/** Share one lazy settings read within a request, including concurrent order recovery. */
+function getRequestSettings(request: Context<RedditRequestEnvironment>): Promise<SettingsValues> {
+  let snapshot = request.get("settingsSnapshot");
+  if (!snapshot) {
+    snapshot = settings.getAll();
+    request.set("settingsSnapshot", snapshot);
+  }
+  return snapshot;
+}
+
 /** Ensures riddle quest post. */
 async function ensureRiddleQuestPost() {
   /** Capture the installation scope before the asynchronous creation claim. */
@@ -48,6 +60,7 @@ async function ensureRiddleQuestPost() {
 
 /** Provides call firebase behavior. */
 async function callFirebase(
+  request: Context<RedditRequestEnvironment>,
   operation: string,
   functionName: string,
   payload: unknown = {},
@@ -70,7 +83,7 @@ async function callFirebase(
   if (!userId) return {payload: {ok: false, error: "login-required"}, status: 401};
   if (!postId) return {payload: {ok: false, error: "post-context-required"}, status: 400};
   /** Provides gateway secret behavior. */
-  const gatewaySecret = await settings.get<string>("redditGatewaySecret");
+  const gatewaySecret = (await getRequestSettings(request)).redditGatewaySecret;
   if (typeof gatewaySecret !== "string" || Buffer.byteLength(gatewaySecret, "utf8") < 32) {
     return {payload: {ok: false, error: "gateway-not-configured"}, status: 503};
   }
@@ -119,7 +132,7 @@ app.post("/internal/triggers/app-upgrade", () => ensurePostForLifecycle());
 app.post("/api/session", async (request) => {
   if (!context.userId) return request.json({ok: true, authenticated: false});
   /** Provides environment behavior. */
-  const environment = await settings.get<string>("redditEnvironment");
+  const environment = (await getRequestSettings(request)).redditEnvironment;
   if (environment !== "sandbox" && environment !== "production") {
     startupDiagnostics.observeResult(request, {status: 503, payload: {error: "reddit-environment-not-configured"}});
     return request.json({ok: false, error: "reddit-environment-not-configured"}, 503);
@@ -146,7 +159,7 @@ app.post("/api/session", async (request) => {
   }
   /** Provides result behavior. */
   const result = projectRedditSessionCapabilities(normalizeIdentitySessionResult(
-    await callFirebase("identity.exchange", "exchangeRedditIdentity", payload),
+    await callFirebase(request, "identity.exchange", "exchangeRedditIdentity", payload),
   ), commerceEnabled);
   startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
@@ -175,7 +188,7 @@ app.post("/api/account/delete", async (request) => {
     return request.json({ok: false, error: "invalid-account-generation"}, 400);
   }
   /** Provides result behavior. */
-  const result = await callFirebase("account.delete", "deleteRedditAccount", payload);
+  const result = await callFirebase(request, "account.delete", "deleteRedditAccount", payload);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
@@ -183,7 +196,7 @@ app.post("/api/account/delete", async (request) => {
 });
 app.post("/api/storage/read", async (request) => {
   /** Provides result behavior. */
-  const result = await callFirebase("storage.read", "redditStorage");
+  const result = await callFirebase(request, "storage.read", "redditStorage");
   startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
@@ -199,26 +212,26 @@ app.post("/api/storage/write", async (request) => {
     return request.json({ok: false, error: "invalid-json"}, 400);
   }
   /** Provides result behavior. */
-  const result = await callFirebase("storage.write", "redditStorage", payload);
+  const result = await callFirebase(request, "storage.write", "redditStorage", payload);
   startupDiagnostics.observeResult(request, result);
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
   });
 });
-app.post("/api/storage/clear", async () => {
+app.post("/api/storage/clear", async (request) => {
   /** Provides result behavior. */
-  const result = await callFirebase("storage.clear", "redditStorage");
+  const result = await callFirebase(request, "storage.clear", "redditStorage");
   return new Response(JSON.stringify(result.payload), {
     status: result.status,
     headers: {"content-type": "application/json", "cache-control": "no-store"},
   });
 });
 /** Provides recovery scope behavior. */
-const recoveryScope = async () => {
+const recoveryScope = async (request: Context<RedditRequestEnvironment>) => {
   if (!context.userId) throw new Error("login-required");
   /** Provides secret behavior. */
-  const secret = await settings.get<string>("redditGatewaySecret");
+  const secret = (await getRequestSettings(request)).redditGatewaySecret;
   if (typeof secret !== "string") throw new Error("gateway-not-configured");
   return {userId: context.userId, key: redditCommerceRecoveryKey(context.appSlug, context.userId, secret)};
 };
@@ -227,7 +240,7 @@ app.post("/api/commerce/products", async (request) => {
   if (!context.userId) return request.json({ok: false, error: "login-required"}, 401);
   if (!context.postId) return request.json({ok: false, error: "post-context-required"}, 400);
   try {
-    const environment = await settings.get<string>("redditEnvironment");
+    const environment = (await getRequestSettings(request)).redditEnvironment;
     if (environment !== "sandbox" && environment !== "production") {
       return request.json({ok: false, error: "commerce-environment-not-configured"}, 503);
     }
@@ -241,7 +254,7 @@ app.post("/api/commerce/products", async (request) => {
 app.post("/api/commerce/key", async (request) => {
   try {
     /** Provides {key} behavior. */
-    const {key} = await recoveryScope();
+    const {key} = await recoveryScope(request);
     return request.json({ok: true, key, metadataKey: REDDIT_RECOVERY_METADATA_KEY});
   } catch {
     return request.json({ok: false, error: "commerce-recovery-unavailable"}, 503);
@@ -250,12 +263,12 @@ app.post("/api/commerce/key", async (request) => {
 app.post("/api/commerce/recover", async (request) => {
   try {
     /** Provides {user id, key} behavior. */
-    const {userId, key} = await recoveryScope();
+    const {userId, key} = await recoveryScope(request);
     /** Provides post id behavior. */
     const postId = context.postId;
     if (!postId) throw new Error("post-context-required");
     /** Provides configured environment behavior. */
-    const configuredEnvironment = await settings.get<string>("redditEnvironment");
+    const configuredEnvironment = (await getRequestSettings(request)).redditEnvironment;
     if (configuredEnvironment !== "sandbox" && configuredEnvironment !== "production") {
       throw new Error("commerce-environment-not-configured");
     }
@@ -267,6 +280,7 @@ app.post("/api/commerce/recover", async (request) => {
       grant: async (order) => {
         /** Provides result behavior. */
         const result = await callFirebase(
+          request,
           "gameplay.commerce.fulfill",
           "redditGameplay",
           {
@@ -355,7 +369,7 @@ app.post("/api/game/:operation", async (request) => {
   }
   if (operation === "referral.issue" || operation === "referral.bind") {
     /** Provides environment behavior. */
-    const environment = await settings.get<string>("redditEnvironment");
+    const environment = (await getRequestSettings(request)).redditEnvironment;
     try {
       payload = attachRedditReferralEnvironment(operation, payload, environment);
     } catch {
@@ -363,7 +377,7 @@ app.post("/api/game/:operation", async (request) => {
     }
   }
   /** Provides result behavior. */
-  const result = await callFirebase(`gameplay.${operation}`, "redditGameplay", payload);
+  const result = await callFirebase(request, `gameplay.${operation}`, "redditGameplay", payload);
   if (shouldSignalRedditLiveMutation(operation, payload, result)) {
     await publishRedditLiveSignal({redis, send: (channel, message) => realtime.send(channel, message)});
   }
@@ -373,10 +387,10 @@ app.post("/api/game/:operation", async (request) => {
   });
 });
 /** Handles payment. */
-const handlePayment = async (request: Parameters<typeof app.fetch>[0], kind: "fulfill" | "refund") => {
+const handlePayment = async (request: Context<RedditRequestEnvironment>, kind: "fulfill" | "refund") => {
   try {
     /** Provides order behavior. */
-    const order = parseRedditPaymentHook(await request.json(), kind);
+    const order = parseRedditPaymentHook(await request.req.json(), kind);
     if (context.userId && context.userId !== order.userId) {
       return Response.json({success: false, reason: "Payment identity mismatch"} satisfies PaymentHandlerResponse, {
         status: 403,
@@ -384,6 +398,7 @@ const handlePayment = async (request: Parameters<typeof app.fetch>[0], kind: "fu
     }
     /** Provides result behavior. */
     const result = await callFirebase(
+      request,
       `gameplay.commerce.${kind}`,
       "redditGameplay",
       kind === "fulfill"
@@ -422,8 +437,8 @@ const handlePayment = async (request: Parameters<typeof app.fetch>[0], kind: "fu
     });
   }
 };
-app.post("/internal/payments/fulfill", (request) => handlePayment(request.req.raw, "fulfill"));
-app.post("/internal/payments/refund", (request) => handlePayment(request.req.raw, "refund"));
+app.post("/internal/payments/fulfill", (request) => handlePayment(request, "fulfill"));
+app.post("/internal/payments/refund", (request) => handlePayment(request, "refund"));
 app.notFound((request) => request.json({ok: false, error: "route-not-found"}, 404));
 
 serve({fetch: app.fetch, createServer, port: getServerPort()});

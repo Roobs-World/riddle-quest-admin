@@ -37,7 +37,7 @@ it("retires late share results and prevents duplicate or stale host actions", as
   active = false;
   resolve();
   await expect(pending).resolves.toBe("cancelled");
-  actions.sharing.shareInvite(); await actions.openCommunity(); await actions.openTerms();
+  actions.sharing.shareInvite(); await actions.openCommunity(); await actions.openTerms(); await actions.openPrivacy();
   await actions.returnToPost(click);
   expect(showShareSheet).toHaveBeenCalledTimes(1);
   expect(navigateTo).not.toHaveBeenCalled();
@@ -89,7 +89,7 @@ it("flushes guest progress before the native login reload and never retries a fa
   expect(showLoginPrompt).toHaveBeenCalledTimes(1);
 });
 
-it.each(["returnToPost", "login", "openTerms", "openCommunity"] as const)("retires pending %s when the host collapses without changing visibility", async action => {
+it.each(["returnToPost", "login", "openTerms", "openPrivacy", "openCommunity"] as const)("retires pending %s when the host collapses without changing visibility", async action => {
   let resolve!: () => void;
   const actions = createRedditNativeActions({isActive: () => true,
     flush: () => new Promise<void>(done => {resolve = done;}), liveSharing: false});
@@ -102,14 +102,15 @@ it.each(["returnToPost", "login", "openTerms", "openCommunity"] as const)("retir
   expect(showToast).not.toHaveBeenCalled();
 });
 
-it("restricts native navigation to the configured legal page and current Reddit community", async () => {
+it("restricts native navigation to the configured legal pages and current Reddit community", async () => {
   const actions = createRedditNativeActions({isActive: () => true, flush: async () => undefined, liveSharing: false});
-  await actions.openTerms(); await actions.openCommunity();
+  await actions.openTerms(); await actions.openPrivacy(); await actions.openCommunity();
   expect(navigateTo).toHaveBeenNthCalledWith(1, "https://roobsworld.com/riddle-quest/terms");
-  expect(navigateTo).toHaveBeenNthCalledWith(2, "https://www.reddit.com/r/riddle_quest_dev/");
+  expect(navigateTo).toHaveBeenNthCalledWith(2, "https://roobsworld.com/privacy");
+  expect(navigateTo).toHaveBeenNthCalledWith(3, "https://www.reddit.com/r/riddle_quest_dev/");
   (context as {subredditName: string}).subredditName = "../attacker";
   expect(actions.communityAvailable).toBe(false);
   await actions.openCommunity();
-  expect(navigateTo).toHaveBeenCalledTimes(2);
+  expect(navigateTo).toHaveBeenCalledTimes(3);
   (context as {subredditName: string}).subredditName = "riddle_quest_dev";
 });

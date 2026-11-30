@@ -9,6 +9,11 @@ export function shouldSignalRedditLiveMutation(operation: string, input: unknown
   if (result.status < 200 || result.status >= 300 || typeof result.payload !== "object" ||
       result.payload === null || !("ok" in result.payload) || result.payload.ok !== true) return false;
   if (operation === "race.live.join") return true;
+  if (operation === "race.live.retire") {
+    const acknowledgement = "result" in result.payload ? result.payload.result : undefined;
+    return typeof acknowledgement === "object" && acknowledgement !== null &&
+      "status" in acknowledgement && acknowledgement.status === "retired";
+  }
   return operation === "race.live.update" && typeof input === "object" && input !== null &&
     "action" in input && ["ready", "guess", "hint", "skip", "leave"].includes(String(input.action));
 }

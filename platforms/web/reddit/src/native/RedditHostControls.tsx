@@ -16,6 +16,7 @@ export function RedditHostControls({actions}: {actions: RedditNativeActions}) {
       <div className="reddit-host-menu">
         {actions.communityAvailable && <button type="button" onClick={() => actions.openCommunity()}>{tr("RedditPlatform.COMMUNITY")}</button>}
         <button type="button" onClick={() => actions.openTerms()}>{tr("Settings.TERMS_BUTTON")}</button>
+        <button type="button" onClick={() => actions.openPrivacy()}>{tr("RedditPlatform.PRIVACY_POLICY")}</button>
       </div>
     </details>
   </nav>;

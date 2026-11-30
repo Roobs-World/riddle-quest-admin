@@ -4,6 +4,7 @@ import type {ReferralSharingCapability, ReferralShareOutcome} from "../../../../
 import {encodeRedditShareEntry, type RedditShareEntry} from "./RedditShareEntry";
 
 const TERMS_URL = "https://roobsworld.com/riddle-quest/terms";
+const PRIVACY_URL = "https://roobsworld.com/privacy";
 
 export function createRedditNativeActions(options: {isActive: () => boolean; flush: () => Promise<void>; liveSharing: boolean}) {
   let busy = false;
@@ -65,6 +66,9 @@ export function createRedditNativeActions(options: {isActive: () => boolean; flu
     },
     async openTerms(): Promise<void> {
       await afterSave(() => navigateTo(TERMS_URL));
+    },
+    async openPrivacy(): Promise<void> {
+      await afterSave(() => navigateTo(PRIVACY_URL));
     },
     async login(): Promise<void> {
       await afterSave(() => showLoginPrompt());

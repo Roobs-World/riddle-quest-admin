@@ -1,5 +1,5 @@
 import {getWebViewMode, requestExpandedMode} from "@devvit/client";
-import {lazy, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent} from "react";
+import {lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent} from "react";
 import type {
   CommerceProduct,
   PlatformPreferences,
@@ -65,14 +65,14 @@ export function RedditPlatformEntry() {
   const [presenceEnabled, setPresenceEnabled] = useState(false);
   /** Provides player persistence ref behavior. */
   const playerPersistenceRef = useRef<PlayerProjectionPersistence | null>(null);
-  const nativeLifetime = useMemo(() => ({active: false}), [startup.state === "ready" ? startup.session : undefined, expanded]);
+  const nativeLifetime = useMemo(() => ({active: false}), [startup.state, startup.state === "ready" ? startup.session : undefined, expanded]);
   const nativeLifetimeRef = useRef(nativeLifetime);
   const nativeActions = useMemo(() => createRedditNativeActions({
     isActive: () => nativeLifetime.active && document.visibilityState === "visible",
     flush: async () => {await playerPersistenceRef.current?.flush();},
     liveSharing: startup.state === "ready" && Boolean(startup.session.capabilities.matchmaking?.live),
   }), [nativeLifetime, locale, startup.state === "ready" ? startup.session.capabilities.matchmaking?.live : undefined]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     nativeLifetimeRef.current = nativeLifetime;
     nativeLifetime.active = true;
     return () => {nativeLifetime.active = false;};
@@ -253,22 +253,23 @@ export function RedditPlatformEntry() {
     [startup],
   );
 
-  if (startup.state === "loading")
-    return (
-      <main className="reddit-entry">
+  if (startup.state !== "ready") {
+    const diagnostic = startup.state === "error" ? startup.diagnostic : undefined;
+    const content = (
+      <main className="reddit-entry" data-reddit-startup-phase={diagnostic?.phase}
+        data-reddit-startup-stage={diagnostic?.stage} data-reddit-startup-status={startup.state === "error" ? diagnostic?.status ?? "unknown" : undefined}>
         <h1>Riddle Quest</h1>
-        <p role="status">{tr("RedditPlatform.LOADING", {progress: startup.progress})}</p>
+        {startup.state === "loading" ? <p role="status">{tr("RedditPlatform.LOADING", {progress: startup.progress})}</p> : <>
+          <p role="alert">{tr("RedditPlatform.CONNECT_ERROR")}</p>
+          <button type="button" onClick={() => window.location.reload()}>{tr("CommonButtons.RETRY")}</button>
+        </>}
       </main>
     );
-  if (startup.state === "error")
-    return (
-      <main className="reddit-entry" data-reddit-startup-phase={startup.diagnostic?.phase}
-        data-reddit-startup-stage={startup.diagnostic?.stage} data-reddit-startup-status={startup.diagnostic?.status ?? "unknown"}>
-        <h1>Riddle Quest</h1>
-        <p role="alert">{tr("RedditPlatform.CONNECT_ERROR")}</p>
-        <button onClick={() => window.location.reload()}>{tr("CommonButtons.RETRY")}</button>
-      </main>
-    );
+    return expanded ? <div className="reddit-host-layout">
+      <RedditHostControls actions={nativeActions} />
+      {content}
+    </div> : content;
+  }
 
   if (expanded) {
     if (startup.session.playerId !== "reddit-guest") {
