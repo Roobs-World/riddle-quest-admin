@@ -27,7 +27,7 @@ claim of parity with the Firebase-backed Jest, Facebook or Reddit versions.
 | `game.reportGameCompletedPercentage` | Reports committed classic progress against the actual content length at load and after changes; 100 means finishing the classic sequence. Daily play remains replayable. |
 | `game.setGameContext`, `clearGameContext` | Supplies only mode, classic level and locale for support feedback; no answers, input text, credentials or personal identity. |
 | `game.isOfflineMode` | Suppresses unavailable login and ad opportunities in the provider's offline mode. |
-| `ad.requestAd("midgame")` and callbacks | Offers a natural break after a saved win/loss. Interaction and audio pause during the request/ad and recover on either finish or error. No ad callback grants coins or other rewards. |
+| `ad.requestAd("midgame")` and callbacks | Offers a natural break after a saved win/loss. Interaction pauses from the request; audio mutes only when `adStarted` fires. Both recover on finish or error while respecting the latest host mute, visibility and session state. No ad callback grants coins or other rewards. |
 
 CrazyGames owns guest-to-account migration and reload behavior. The app never
 copies another account's save, uses `__dangerousUserId` as authorization, or keeps
@@ -89,5 +89,6 @@ them, consistent with repository instructions.
 - [User, locale and authentication events](https://docs.crazygames.com/sdk/user/)
 - [Game lifecycle, settings, completion and support context](https://docs.crazygames.com/sdk/game/)
 - [Native video ads and terminal callbacks](https://docs.crazygames.com/sdk/video-ads/)
+- [Ad interaction and audio timing requirements](https://docs.crazygames.com/requirements/ads/)
 - [Technical requirements and launch stages](https://docs.crazygames.com/requirements/technical/)
 - [Publishing and monetization requirements](https://docs.crazygames.com/requirements/intro/)

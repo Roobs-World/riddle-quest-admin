@@ -297,7 +297,7 @@ export function useYouTubePlayableBoot(
     /** Applies audio state without resuming paused media. */
     const setAudio = (enabled: boolean): void => {
       pendingAudioRef.current = enabled;
-      if (!pausedRef.current) presentationRef.current.onAudioChange?.(enabled);
+      if (!enabled || !pausedRef.current) presentationRef.current.onAudioChange?.(enabled);
     };
     setAudio(sdk.isAudioEnabled());
     /** Removes the audio listener. */

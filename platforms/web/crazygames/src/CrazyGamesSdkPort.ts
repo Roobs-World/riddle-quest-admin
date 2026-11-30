@@ -12,6 +12,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
   let gameplayWanted = false;
   let gameplayReported = false;
   let adPending = false;
+  let adPlaying = false;
   let authPending = false;
   let background = document.visibilityState !== "visible";
   let paused = background;
@@ -20,7 +21,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
   const resumeListeners = new Set<() => void>();
   const audioListeners = new Set<(enabled: boolean) => void>();
   const assertCurrent = () => { if (!active) throw new Error("crazygames-session-retired"); };
-  const audioEnabled = () => active && !paused && settings.muteAudio !== true;
+  const audioEnabled = () => active && !background && !adPlaying && !authPending && settings.muteAudio !== true;
   const publishState = () => {
     const nextPaused = !active || background || adPending || authPending;
     if (paused !== nextPaused) {
@@ -123,11 +124,12 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
         if (ended) return;
         ended = true;
         adPending = false;
+        adPlaying = false;
         if (active) { publishState(); reportGameplay(); }
       };
       try {
         api.ad.requestAd("midgame", {
-          adStarted() { if (!ended && active) { publishState(); reportGameplay(); } },
+          adStarted() { if (!ended && active) { adPlaying = true; publishState(); reportGameplay(); } },
           adFinished: end,
           adError: end,
         });
