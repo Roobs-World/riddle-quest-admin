@@ -1218,9 +1218,21 @@
           "runtimeBytes": 1991272,
           "runtimeFileCount": 25,
           "manifestSha256": "69dd7012e068ed579e8bda726708284c975d4cb92cdd38cd4b8e4745bdbd1dff"
+        },
+        {
+          "path": "dist/web/fc8e6d80692ddf1bf8d6b9cb5d31db93f5be4270/a7228cf56d398630d097ae1e5aa82c33f66ec21971db8a184814444548d2cfd1",
+          "sourceCommit": "fc8e6d80692ddf1bf8d6b9cb5d31db93f5be4270",
+          "sourceCommitTime": 1796013696,
+          "artifactIdentity": "a7228cf56d398630d097ae1e5aa82c33f66ec21971db8a184814444548d2cfd1",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T04:43:50.792Z",
+          "archiveBytes": 3657452,
+          "runtimeBytes": 5963720,
+          "runtimeFileCount": 395,
+          "manifestSha256": "9effb9c3ffa0c8989af03188f4394a479571fbc6f1d453343632f718914cd703"
         }
       ],
-      "latest": "dist/web/0a64e94000a612fabade1222b3f23e1102dc78f9/2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+      "latest": "dist/web/fc8e6d80692ddf1bf8d6b9cb5d31db93f5be4270/a7228cf56d398630d097ae1e5aa82c33f66ec21971db8a184814444548d2cfd1",
       "rejected": []
     }
   ]

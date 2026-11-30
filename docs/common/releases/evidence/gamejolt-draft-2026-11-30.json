@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T04:43:26Z",
+  "platform": "gamejolt",
+  "gameId": 1124209,
+  "title": "Riddle Quest",
+  "developmentStage": "Early Access",
+  "dashboardUrl": "https://gamejolt.com/dashboard/games/1124209/design",
+  "accountAccess": "Authenticated existing developer account",
+  "savedFields": {
+    "path": "riddle-quest",
+    "website": "https://riddle-quest-web.vercel.app/",
+    "engine": "HTML 5/JS",
+    "partnerReferralProgram": false
+  },
+  "descriptionSaved": true,
+  "confirmation": "Description Saved \u2014 Your game description has been saved.",
+  "descriptionScope": "Classic/Daily word puzzle, 180 riddles, keyboard/touch, 16 languages; clearly labels the Game Jolt edition as in preparation.",
+  "remaining": [
+    "Thumbnail/header and media",
+    "Package and exact build upload",
+    "Maturity questionnaire",
+    "Real Game Jolt private key and canonical backend configuration",
+    "Native API hosted acceptance",
+    "Publication"
+  ],
+  "buildUploaded": false,
+  "published": false,
+  "publicUrl": null,
+  "note": "Observed through the signed-in developer UI. Created one new game draft; no paid sale, partner commission enrollment or publication performed."
+}
