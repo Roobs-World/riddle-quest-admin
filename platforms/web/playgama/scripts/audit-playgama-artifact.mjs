@@ -5,6 +5,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {inspectWebTargetArtifact} from "../../../../scripts/web/web-target-artifact-inventory.mjs";
 import {assertTargetDependency, targetDependencyEvidencePath} from "../../../../scripts/web/build/webTargetDependencies.ts";
+import {auditPlaygamaContent} from "./audit-playgama-content.mjs";
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const canonicalOutput = path.join(repository, "platforms/web/playgama/build/dist");
@@ -81,10 +82,7 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     }
   }
   const content = JSON.parse(await readFile(path.join(root, "youtube-content-manifest.json"), "utf8"));
-  if (content.target !== "playgama" || content.fixture !== false || content.releaseReady !== true ||
-      !Array.isArray(content.locales) || content.locales.length !== 16 || content.classicRiddleCount !== 180) {
-    throw new Error("Playgama must contain the complete audited release content");
-  }
+  const contentReview = await auditPlaygamaContent(content, textFiles);
   const dependencyFile = targetDependencyEvidencePath("playgama", root);
   const dependencies = JSON.parse(await readFile(dependencyFile, "utf8"));
   if (dependencies.schemaVersion !== 1 || dependencies.target !== "playgama" ||
@@ -113,7 +111,7 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     }
   }
   for (const module of dependencies.modules) assertTargetDependency("playgama", path.resolve(repository, module));
-  for (const required of ["main.tsx", "mountPlaygamaGame.tsx", "playgamaStartupError.ts", "playgamaSdk.ts", "playgamaConfig.ts", "PlaygamaSdkPort.ts", "PlaygamaPlatformEntry.tsx"]) {
+  for (const required of ["main.tsx", "mountPlaygamaGame.tsx", "playgamaStartupError.ts", "playgamaSdk.ts", "playgamaConfig.ts", "PlaygamaSdkPort.ts", "PlaygamaPlatformEntry.tsx", "ReadyPlaygamaGame.tsx", "audio/PlaygamaAudio.ts", "audio/PlaygamaAudioToggle.tsx"]) {
     if (!dependencies.modules.includes(`platforms/web/playgama/src/${required}`)) {
       throw new Error(`Playgama emitted graph is missing its native consumer: ${required}`);
     }
@@ -128,8 +126,18 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     if (row.sha256 !== sha256) throw new Error(`Playgama audited bytes changed: ${row.file}`);
     fileHashes.push({file: row.file, sha256});
   }
+  for (const audio of ["cozy-puzzle", "action", "win", "loss"]) {
+    const sourceHash = hash(await readFile(new URL(`../src/audio/assets/${audio}.mp3`, import.meta.url)));
+    if (!fileHashes.some(row => row.file.startsWith(`assets/${audio}-`) && row.file.endsWith(".mp3") && row.sha256 === sourceHash)) {
+      throw new Error(`Playgama licensed audio is missing or changed in emitted bytes: ${audio}`);
+    }
+  }
+  const audioNotice = await readFile(new URL("../src/audio/assets/AUDIO-NOTICES.txt", import.meta.url), "utf8");
+  if (!(await readFile(path.join(root, "third-party-licenses.txt"), "utf8")).includes(audioNotice)) {
+    throw new Error("Playgama audio license notice is missing from the artifact");
+  }
   return {root, files: fileHashes.sort((a, b) => a.file.localeCompare(b.file)), totalBytes, sdkUrl, configuration, configurationReady,
-    contentSha256: content.contentSha256, dependencyEvidenceSha256: hash(await readFile(dependencyFile))};
+    contentSha256: content.contentSha256, contentReview, dependencyEvidenceSha256: hash(await readFile(dependencyFile))};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

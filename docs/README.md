@@ -49,3 +49,5 @@ The root `readme.md` and `SECURITY.md` are discovery links. `AGENTS.md` and `.ag
 The [marketing kit](common/marketing/README.md) includes [daily update drafts and chat approval](common/marketing/daily-updates.md) for the Roobs World Facebook Page.
 
 Playgama has a [dedicated Bridge release guide](playgama/playgama-release.md), covering native lifecycle, player storage, safe interstitial boundaries and the real project configuration gate.
+Its [curated-content review](playgama/content-review-2026-11-30.md) and [audio asset provenance](playgama/audio-assets.md) record the target-specific content and licensed recordings used for the QA candidate.
+The [corrected QA-candidate review](playgama/qa-candidate-review-2026-11-30.md) separates addressed source issues from pending provider and device acceptance.

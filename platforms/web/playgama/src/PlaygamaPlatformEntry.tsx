@@ -1,11 +1,11 @@
 import {useEffect, useRef, useState} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import type {PlaygamaBridge} from "./playgamaSdk";
 import {createPlaygamaSession, type PlaygamaSession} from "./PlaygamaSdkPort";
 import {playgamaCopy} from "./PlaygamaCopy";
+import {ReadyPlaygamaGame} from "./ReadyPlaygamaGame";
 
 type Startup = {kind: "loading"} | {kind: "error"} |
   {kind: "ready"; session: PlaygamaSession; bridge: PlaygamaBridge; revision: number};
@@ -60,12 +60,12 @@ export function PlaygamaPlatformEntry({bridge: initializedBridge}: {bridge: Play
       </div>}
     </header>
     {loginFailed && <p className="playgama-notice" role="alert">{youtubeText(locale, "operationFailed")}</p>}
-    <div className="playgama-game">
-      {startup.kind === "ready" ? <YouTubePlayableApp key={`${startup.session.identity.key}:${startup.revision}`} sdk={startup.session.sdk} onLocaleReady={setLocale}
-        onCompletionCommitted={startup.session.onCompletionCommitted}
-        onNaturalBreak={startup.session.onNaturalBreak} onGameplayStateChange={startup.session.onGameplayStateChange}
-        renderSettings={startup.session.identity.guest && startup.bridge.player.isAuthorizationSupported ? ({disabled}) =>
-          <button type="button" disabled={disabled} onClick={() => login(startup.bridge)}>{copy.login}</button> : undefined} />
+    <div className="playgama-game" onContextMenu={event => {
+      if (!(event.target instanceof Element) || !event.target.closest("input, textarea, [contenteditable=true]")) event.preventDefault();
+    }}>
+      {startup.kind === "ready" ? <ReadyPlaygamaGame key={`${startup.session.identity.key}:${startup.revision}`}
+        session={startup.session} bridge={startup.bridge} locale={locale} onLocaleReady={setLocale}
+        onLogin={() => login(startup.bridge)} />
         : <main className="yt-shell yt-center" aria-busy={startup.kind === "loading"}>
           <h1>{youtubeText(locale, "title")}</h1>
           <p role={startup.kind === "error" ? "alert" : "status"}>{youtubeText(locale, startup.kind === "error" ? "operationFailed" : "loading")}</p>

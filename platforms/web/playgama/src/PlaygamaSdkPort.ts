@@ -9,7 +9,10 @@ const MAX_SAVE_BYTES = 1_000_000;
 export function createPlaygamaSession(bridge: PlaygamaBridge, onFatal: () => void) {
   const identity = readPlaygamaIdentity(bridge);
   const saveKey = `riddle-quest:playgama:save:v1:${identity.key}`;
+  const muteKey = `riddle-quest:playgama:muted:v1:${identity.key}`;
   let active = true, loaded = false, fatal = false, checking = false, adPending = false, adEligible = false;
+  let muted = true;
+  let muteWrites: Promise<void> = Promise.resolve();
   let desiredGameplay = false, reportedGameplay = false;
   let verification: Promise<void> | undefined;
   let adResolve: (() => void) | undefined;
@@ -20,7 +23,7 @@ export function createPlaygamaSession(bridge: PlaygamaBridge, onFatal: () => voi
     try { return readPlaygamaIdentity(bridge).key === identity.key; } catch { return false; }
   };
   const paused = () => !current() || checking || adPending || bridge.platform.isPaused || document.visibilityState !== "visible";
-  const audioEnabled = () => !paused() && bridge.platform.isAudioEnabled;
+  const audioEnabled = () => loaded && !paused() && bridge.platform.isAudioEnabled;
   const assertCurrent = () => { if (!current()) throw new Error("playgama-session-retired"); };
   const message = (value: Parameters<PlaygamaBridge["platform"]["sendMessage"]>[0], world?: string) => {
     try { void bridge.platform.sendMessage(value, world ? {world} : undefined).catch(() => {}); } catch { /* Lifecycle reporting never grants game rewards. */ }
@@ -83,18 +86,21 @@ export function createPlaygamaSession(bridge: PlaygamaBridge, onFatal: () => voi
     },
     async loadData() {
       await verify(); assertCurrent();
-      const data = await bridge.storage.get(saveKey, false);
+      const values = await bridge.storage.get([saveKey, muteKey], false);
       assertCurrent();
+      if (!Array.isArray(values) || values.length !== 2) throw new Error("playgama-save-invalid");
+      const [data, storedMute] = values;
       if (data !== null && data !== undefined && typeof data !== "string") throw new Error("playgama-save-invalid");
       const value = data ?? "";
       if (new TextEncoder().encode(value).byteLength > MAX_SAVE_BYTES) throw new Error("playgama-save-too-large");
-      loaded = true; return value;
+      muted = storedMute === null || storedMute === undefined || storedMute === "0" ? false : true;
+      loaded = true; publish(); return value;
     },
     async saveData(data) {
       if (!loaded) throw new Error("playgama-save-before-load");
       if (new TextEncoder().encode(data).byteLength > MAX_SAVE_BYTES) throw new Error("playgama-save-too-large");
       await verify(); assertCurrent();
-      await bridge.storage.set(saveKey, data);
+      await bridge.storage.set([saveKey], [data]);
       assertCurrent();
     },
     async getLanguage() { assertCurrent(); return bridge.platform.language || "en"; },
@@ -112,6 +118,21 @@ export function createPlaygamaSession(bridge: PlaygamaBridge, onFatal: () => voi
   };
   return {
     identity, sdk,
+    canChangePreferences: () => loaded && !paused(),
+    isMuted: () => !loaded || muted,
+    onMutedChange(callback: (value: boolean) => void) { return subscribe(() => callback(!loaded || muted)); },
+    setMuted(value: boolean): Promise<void> {
+      assertCurrent();
+      if (!loaded || paused()) return Promise.reject(new Error("playgama-preferences-unavailable"));
+      muted = value; publish();
+      const write = muteWrites.catch(() => {}).then(async () => {
+        await verify(); assertCurrent();
+        await bridge.storage.set([muteKey], [value ? "1" : "0"]);
+        assertCurrent();
+      });
+      muteWrites = write;
+      return write;
+    },
     onGameplayStateChange(value: boolean) { desiredGameplay = value; updateGameplay(); },
     onCompletionCommitted(completion: LocalGameCompletion) {
       if (!current()) return;

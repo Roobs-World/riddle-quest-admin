@@ -1,4 +1,5 @@
 import {playgamaConfigPlugin} from "../../../platforms/web/playgama/tooling/playgamaConfigPlugin.ts";
+import {preparePlaygamaContent} from "../../../platforms/web/playgama/tooling/playgamaContent.ts";
 import {jestShaderIndentationPlugin, jestFirebaseScriptPolicyPlugin} from "../../../platforms/web/jest/tooling/jestArtifactPlugins.ts";
 import {redditArtifactPlugin} from "../../../platforms/web/reddit/tooling/redditArtifactPlugin.ts";
 import {facebookArtifactPlugin} from "../../../platforms/web/facebook/tooling/facebookArtifactPlugin.ts";
@@ -510,7 +511,8 @@ export function createWebTargetViteConfig({
     throw new Error("The bundled engineering content fixture can only be used with a self-contained Web Target");
   }
   /** Provides youtube content behavior. */
-  const youtubeContent = allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
+  const youtubeContent = profile.id === "playgama" ? preparePlaygamaContent(youtubeReleaseContent)
+    : allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
   /** Provides upload sentry source maps behavior. */
   const uploadSentrySourceMaps = environment.SENTRY_UPLOAD_SOURCEMAPS === "1";
   if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "playgama"].includes(profile.id) && uploadSentrySourceMaps) {
@@ -554,7 +556,9 @@ export function createWebTargetViteConfig({
   const plugins: PluginOption[] = [
     webTargetBuildContractPlugin(profile.id, selectedBuildOutDir),
     targetHtmlPlugin(profile, targetRoot),
-    webTargetDependencyPlugin(profile.id),
+    webTargetDependencyPlugin(profile.id, profile.id === "playgama" ? {
+      assetNoticeFile: path.join(targetRoot, "src/audio/assets/AUDIO-NOTICES.txt"),
+    } : {}),
     ...(profile.id === "jest" ? [jestShaderIndentationPlugin(), jestFirebaseScriptPolicyPlugin()] : []),
     react(),
     babel({presets: [reactCompilerPreset()]}),

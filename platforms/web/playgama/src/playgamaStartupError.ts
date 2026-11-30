@@ -1,8 +1,8 @@
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 
-export function showPlaygamaStartupError(root: HTMLElement): void {
-  const locale = resolveYouTubeLocale(navigator.language);
+export function showPlaygamaStartupError(root: HTMLElement, language = "en"): void {
+  const locale = resolveYouTubeLocale(language);
   root.lang = locale;
   root.dir = youtubeDirection(locale);
   const message = document.createElement("p");

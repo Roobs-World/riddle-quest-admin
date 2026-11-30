@@ -8,5 +8,5 @@ void Promise.resolve().then(() => initializePlaygama(readPlaygamaConfig())).then
   mountPlaygamaGame(root, bridge);
 }).catch(async () => {
   const {showPlaygamaStartupError} = await import("./playgamaStartupError");
-  showPlaygamaStartupError(root);
+  showPlaygamaStartupError(root, window.bridge?.isInitialized ? window.bridge.platform.language : "en");
 });

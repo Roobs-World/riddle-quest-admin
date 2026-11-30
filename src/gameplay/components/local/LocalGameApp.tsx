@@ -5,7 +5,8 @@ import {youtubeDirection, youtubeText, type YouTubeCopyKey} from "../../../local
 import {canShowLatinShortcut, normalizeLatinShortcutKey} from "../../input/localInput";
 import type {YouTubeLocale, YouTubeSdkPort, YouTubeResult, YouTubeProgress} from "../../../platform/contracts/localGamePolicy";
 import {YouTubeNativeAnswerInput} from "./LocalAnswerInput";
-import {AchievementIcon, SaveBanner, StatusHeader} from "./LocalGameViews";
+import {AchievementIcon, LocalGameGuidance, SaveBanner, StatusHeader} from "./LocalGameViews";
+import {LocalGameIcon} from "./LocalGameIcon";
 import {useYouTubePlayableBoot, type YouTubeRuntime} from "../../hooks/browser/useLocalGameBoot";
 import {useYouTubeReadySession} from "../../hooks/browser/useLocalReadySession";
 /** Fixed Latin shortcut letters do not need splitting again for each answer or save projection. */
@@ -22,6 +23,10 @@ export type LocalGameCompletion = Readonly<{
 export type LocalGameAppProps = {
   /** Local storage and lifecycle adapter. */
   sdk: YouTubeSdkPort;
+  /** A host's device classification controls the optional touch letter grid. */
+  inputDevice?: "desktop" | "touch";
+  /** A host may enable the interactive tutorial without changing the save contract. */
+  enableInteractiveGuidance?: boolean;
   /** A host may add its own settings without exposing provider code to this view. */
   renderSettings?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
   /** Reports the resolved content language to an optional host. */
@@ -36,6 +41,8 @@ export type LocalGameAppProps = {
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
   sdk,
+  inputDevice,
+  enableInteractiveGuidance = false,
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
@@ -150,13 +157,16 @@ export function YouTubePlayableApp({
       </main>
     );
   }
-  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
+  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} inputDevice={inputDevice}
+    enableInteractiveGuidance={enableInteractiveGuidance} renderSettings={renderSettings}
     onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} onNaturalBreak={onNaturalBreak} onGameplayStateChange={onGameplayStateChange} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
   runtime,
   sdk,
+  inputDevice,
+  enableInteractiveGuidance,
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
@@ -169,7 +179,7 @@ function ReadyYouTubeApp({
   /** Provides {locale, content, authority} behavior. */
   const {locale, content, authority} = runtime;
   /** Provides [screen, set screen] behavior. */
-  const [screen, setScreen] = useState<"menu" | "progress" | "settings">("menu");
+  const [screen, setScreen] = useState<"menu" | "progress" | "settings" | "guidance">("menu");
   /** Provides input ref behavior. */
   const inputRef = useRef<HTMLInputElement>(null);
   /** Ready-session lifecycle and authority projection. */
@@ -248,7 +258,7 @@ function ReadyYouTubeApp({
         {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
         <section className="yt-panel yt-result" aria-live="polite">
           <div className="yt-result-icon" aria-hidden="true">
-            {result.kind === "win" ? "✨" : result.kind === "skip" ? "⏭" : "🌙"}
+            <LocalGameIcon kind={result.kind === "win" ? "trophy" : result.kind === "skip" ? "skip" : "moon"} />
           </div>
           <h1>{text(result.kind === "win" ? "victory" : result.kind === "skip" ? "skipped" : "loss")}</h1>
           <dl className="yt-result-stats">
@@ -344,7 +354,7 @@ function ReadyYouTubeApp({
               if (!materialDisabled) void run(() => authority.submitGuess());
             }}
           />
-          {latinShortcut && (
+          {latinShortcut && inputDevice !== "desktop" && (
             <div className="yt-keyboard" aria-hidden="true">
               {LATIN_SHORTCUT_KEYS.map((letter) => (
                 <button
@@ -363,7 +373,7 @@ function ReadyYouTubeApp({
                 backspace();
                 focusAnswerInput();
               }}>
-                ⌫
+                <LocalGameIcon kind="backspace" />
               </button>
             </div>
           )}
@@ -425,6 +435,23 @@ function ReadyYouTubeApp({
     );
   }
 
+  if (enableInteractiveGuidance && (screen === "guidance" ||
+    (screen === "menu" && !snapshot.save.preferences.guidanceComplete))) {
+    return <main className="yt-shell" data-youtube-playable-root lang={locale}
+      dir={youtubeDirection(locale)} inert={snapshot.paused}>
+      <StatusHeader snapshot={snapshot} locale={locale} />
+      {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
+      {notice && <p className="yt-notice" role="alert">{text(notice)}</p>}
+      <LocalGameGuidance locale={locale} inputDevice={inputDevice} disabled={materialDisabled}
+        onComplete={() => {
+          void run(async () => {
+            await authority.completeGuidance();
+            setScreen("menu");
+          });
+        }} />
+    </main>;
+  }
+
   if (screen === "settings" && renderSettings) {
     return (
       <main
@@ -442,6 +469,8 @@ function ReadyYouTubeApp({
           </button>
           <h1>{text("settings")}</h1>
           {renderSettings({locale, disabled: materialDisabled})}
+          {enableInteractiveGuidance && <button className="yt-progress-button" disabled={materialDisabled}
+            onClick={() => setScreen("guidance")}>{text("howToPlay")}</button>}
         </section>
       </main>
     );
@@ -542,7 +571,7 @@ function ReadyYouTubeApp({
           <button onClick={() => authority.dismissRecoveryNotice()}>{text("dismiss")}</button>
         </div>
       )}
-      {!snapshot.save.preferences.guidanceComplete && (
+      {!enableInteractiveGuidance && !snapshot.save.preferences.guidanceComplete && (
         <div className="yt-banner" role="status">
           <span>
             {text("chooseMode")}: {text("classic")} · {text("daily")}
@@ -575,7 +604,7 @@ function ReadyYouTubeApp({
               void run(() => authority.start("classic"));
             }}
           >
-            <span aria-hidden="true">🪐</span>
+            <span aria-hidden="true"><LocalGameIcon kind="classic" /></span>
             <strong>{text("classic")}</strong>
             <small>
               {classicComplete
@@ -590,7 +619,7 @@ function ReadyYouTubeApp({
               void run(() => authority.start("daily"));
             }}
           >
-            <span aria-hidden="true">☀️</span>
+            <span aria-hidden="true"><LocalGameIcon kind="daily" /></span>
             <strong>{text("daily")}</strong>
             <small>{dailyComplete ? text("dailyComplete") : today}</small>
           </button>
@@ -601,6 +630,8 @@ function ReadyYouTubeApp({
         {renderSettings && <button className="yt-progress-button" disabled={materialDisabled} onClick={() => setScreen("settings")}>
           {text("settings")}
         </button>}
+        {enableInteractiveGuidance && <button className="yt-progress-button" disabled={materialDisabled}
+          onClick={() => setScreen("guidance")}>{text("howToPlay")}</button>}
       </section>
     </main>
   );

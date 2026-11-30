@@ -54,6 +54,7 @@ try {
     schemaVersion: 1, platform: "playgama", artifact: "build-playgama.zip", sourceCommit,
     sha256, archiveBytes: archive.byteLength, entrypoint: "index.html", files: report.files,
     runtimeBytes: report.totalBytes, sdkUrl: report.sdkUrl, contentSha256: report.contentSha256,
+    contentReview: report.contentReview,
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
     configuration, bridgeMinimumVersion: "2.4.4",
     validation: {types: true, content: true, artifact: true, hostedPreview: false},

@@ -7,6 +7,7 @@ export type PlaygamaBridge = Readonly<{
   isInitialized: boolean;
   initialize(options: Record<string, unknown>): Promise<void>;
   setGameLoadingProgress(percent: number): void;
+  device: Readonly<{type: "mobile" | "tablet" | "desktop" | "tv"}>;
   platform: Emitter & Readonly<{
     id: string; language: string; isAudioEnabled: boolean; isPaused: boolean; isExternalLinksAllowed: boolean;
     sdk: unknown;
@@ -14,7 +15,7 @@ export type PlaygamaBridge = Readonly<{
   }>;
   player: Readonly<{isAuthorizationSupported: boolean; isAuthorized: boolean; isGuest: boolean;
     id: string | null; name: string | null; authorize(): Promise<unknown>}>;
-  storage: Readonly<{get(key: string, tryParseJson?: boolean): Promise<unknown>; set(key: string, value: string): Promise<void>; flush(): Promise<void>}>;
+  storage: Readonly<{get(keys: string[], tryParseJson?: boolean): Promise<unknown>; set(keys: string[], values: string[]): Promise<void>; flush(): Promise<void>}>;
   advertisement: Emitter & Readonly<{isInterstitialSupported: boolean; interstitialState: string; showInterstitial(): void}>;
   EVENT_NAME: Readonly<{PAUSE_STATE_CHANGED: string; AUDIO_STATE_CHANGED: string; INTERSTITIAL_STATE_CHANGED: string}>;
 }>;
@@ -60,7 +61,7 @@ export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBrid
         if (bridge.platform.id !== config.channel || !bridge.isInitialized || version[0] !== 2 ||
           !version.every(Number.isSafeInteger) || version[1] < 4 || (version[1] === 4 && version[2] < 4) ||
           typeof bridge.platform.sendMessage !== "function" || typeof bridge.platform.on !== "function" ||
-          typeof bridge.platform.off !== "function" || typeof bridge.storage.get !== "function" ||
+          typeof bridge.platform.off !== "function" || !["mobile", "tablet", "desktop", "tv"].includes(bridge.device?.type) || typeof bridge.storage.get !== "function" ||
           typeof bridge.storage.set !== "function" || typeof bridge.storage.flush !== "function" ||
           typeof bridge.advertisement.showInterstitial !== "function" || typeof bridge.advertisement.on !== "function" ||
           typeof bridge.advertisement.off !== "function") { fail(); return; }
