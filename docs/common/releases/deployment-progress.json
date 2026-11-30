@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T10:00:23.774Z",
+  "updatedAt": "2026-11-30T10:07:37.906Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -3314,12 +3314,12 @@
       "portalUrl": "https://developer.playkovo.com/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
-        "sourceUrl": "https://developer.playkovo.com/"
+        "sourceUrl": "https://developer.playkovo.com/sdk",
+        "note": "Official PlayKovo SDK 2.0 documents a single hosted script, init, ad callbacks, pause/audio, gameplay/loading and storage/cloud-save APIs. The existing neutral review artifact has not been shown to implement this SDK; adapt and verify native behavior before treating it as an integrated release."
       },
       "account": {
         "status": "available",
-        "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified.",
+        "note": "An authenticated developer workspace was previously observed. The current browser session reaches the login page; the welcome email links to the existing workspace and submission rules, without an account sign-in token. Reauthenticate the existing account rather than register a duplicate.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developer.playkovo.com/developer",
@@ -3348,11 +3348,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "PlayKovo submission review and publication remain manual.",
+      "nextAction": "Sign in to the existing Studio workspace, integrate and verify the official PlayKovo SDK where applicable, build a current ZIP with index.html at its root and accurate 512×512 thumbnail and 16:9 cover, then submit for automated and human review. The current session is logged out; no game upload or approval is verified.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T10:07:37.906Z",
+        "note": "Official submission rules and SDK 2.0 reviewed; existing Studio welcome email and a fresh logged-out submission route checked. Historical authenticated workspace observation is retained."
       },
       "evidence": [
         {
@@ -3384,6 +3384,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:27:52.748Z"
+        },
+        {
+          "label": "Official PlayKovo submission rules",
+          "url": "https://developer.playkovo.com/submission-rules",
+          "kind": "official-source",
+          "date": "2026-11-30T10:07:37.906Z"
+        },
+        {
+          "label": "Official PlayKovo SDK 2.0 guide",
+          "url": "https://developer.playkovo.com/sdk",
+          "kind": "official-source",
+          "date": "2026-11-30T10:07:37.906Z"
         }
       ],
       "website": {
@@ -4915,7 +4927,7 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Archive cmx2vh4zu4nnyn50hrkvr45r9 passed automatic QA and was published to the unmoderated sandbox on owner approval. Human certification and catalog moderation submission have not occurred."
+        "note": "Archive cmx2vh4zu4nnyn50hrkvr45r9 passed automatic QA and is public in the unmoderated sandbox. The current provider submission-state readback says MODERATION_UNAVAILABLE and catalogAvailable false for this draft; human certification and catalog moderation have not occurred."
       },
       "live": {
         "status": "verified-live",
@@ -4925,8 +4937,8 @@
       "nextAction": "Complete human QA/certification and native account/save/audio/ad/device acceptance; capture real gameplay screenshots, review rights/distribution declarations, then submit to catalog moderation in the provider console. No traffic campaign has started.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T08:49:05.423Z",
-        "note": "Authenticated Playgama readback confirms the exact approved archive is PUBLISHED to the public sandbox with all three covers. Human certification, catalog approval, mobile acceptance and campaign traffic remain outstanding."
+        "date": "2026-11-30T10:07:37.906Z",
+        "note": "Authenticated Playgama readback reconfirms sandbox ACTIVE/VISIBLE on the approved archive. Catalog submission is currently unavailable (MODERATION_UNAVAILABLE); human certification and catalog approval remain outstanding."
       },
       "evidence": [
         {
