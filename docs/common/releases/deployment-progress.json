@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T14:22:30.089Z",
+  "updatedAt": "2026-11-30T15:08:10.953Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -10561,8 +10561,8 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "9c0d4693576a723fc341d7ce3ed836243d629778",
-        "observedOn": "2026-11-30T14:22:30.089Z",
+        "commit": "1fc2517eb7d893847a0f78a8bde0c559e4a01e6d",
+        "observedOn": "2026-11-30T15:08:10.953Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/web"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
@@ -10591,7 +10591,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Live deployment dpl_59kCk9YicwVjFLzuz6ZLiTsZFnr7 from deploy/web 9c0d4693 (ZIP 79b3423c…7c13, 395 files, all public bytes matched). Online mode is configured: the site opens Google sign-in and then the full Jest-style game (PlayHostApp) on the web identity backend; Back still offers guest Classic/Daily."
+        "note": "Live deployment dpl_7GqJwiMGk7zcDmS2eBJK7D9ETBQN from deploy/web 1fc2517e (ZIP f1434822…f594, 423 files, all public bytes matched). Guests now get the full Jest-style game on browser-local services (shared save); Play online adds Google sign-in on the web identity backend."
       },
       "submission": {
         "status": "accepted",
@@ -10600,13 +10600,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://riddle-quest-web.vercel.app/",
-        "note": "Public at riddle-quest-web.vercel.app. Owner-approved Google sign-in reached the full game UI (solar-system board, Classic riddle, Hint/Submit/Skip, Settings/Profile) at about 14:20 UTC on 30 November. Multiplayer rollout and Stripe remain disabled."
+        "note": "Public at riddle-quest-web.vercel.app. Fresh guest visit shows the full game with the solar-system scene, Classic riddle, Hint/Submit/Skip and Settings/Profile, no page errors (about 15:05 UTC, 30 November). Multiplayer and Stripe remain disabled."
       },
       "nextAction": "Verify signed-in Daily, profile, deletion and recovery journeys on desktop and phone. Then decide on web multiplayer rollout (redeploy race functions from deploy/web) and Stripe setup (account, prices, tax policy, secrets, webhook) before enabling the shop.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T14:22:30.089Z",
-        "note": "Web identity functions (beginWebIdentity, exchangeWebIdentity, renewWebAppCheck) deployed in us-central1 and europe-west1, deleteAccount updated, Google OAuth app published, and the signed-in full game verified on the live origin. Stripe catalog functions are not deployed, so the shop stays empty."
+        "date": "2026-11-30T15:08:10.953Z",
+        "note": "Full game UI for guests verified on the live origin; signed-in path verified earlier. Multiplayer needs the race functions redeployed with web admission; Stripe is not configured."
       },
       "evidence": [
         {
@@ -10692,14 +10692,20 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/web-full-ui-2026-11-30.png",
           "kind": "provider-observation",
           "date": "2026-11-30T14:22:30.089Z"
+        },
+        {
+          "label": "Guest full game on the live origin",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/web-full-ui-guest-2026-11-30.png",
+          "kind": "provider-observation",
+          "date": "2026-11-30T15:08:10.953Z"
         }
       ],
       "website": {
         "status": "verified-public",
         "url": "https://riddle-quest-web.vercel.app/",
-        "observedAt": "2026-11-30T14:22:30.089Z",
+        "observedAt": "2026-11-30T15:08:10.953Z",
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/phone-fix-release-2026-11-30.md",
-        "note": "Public at riddle-quest-web.vercel.app. Owner-approved Google sign-in reached the full game UI (solar-system board, Classic riddle, Hint/Submit/Skip, Settings/Profile) at about 14:20 UTC on 30 November. Multiplayer rollout and Stripe remain disabled."
+        "note": "Public at riddle-quest-web.vercel.app. Fresh guest visit shows the full game with the solar-system scene, Classic riddle, Hint/Submit/Skip and Settings/Profile, no page errors (about 15:05 UTC, 30 November). Multiplayer and Stripe remain disabled."
       },
       "metrics": [
         {
