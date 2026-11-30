@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:22:00Z",
+  "updatedAt": "2026-11-30T04:29:35Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -3417,7 +3417,7 @@
       },
       "account": {
         "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "note": "Account and registration state remain unverified. Official support describes invite-code requests with links to a game portfolio and games, prioritizing original, high-quality games.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -3439,11 +3439,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Lagged developer approval, SDK credentials, integration review and publication remain manual.",
+      "nextAction": "Inspect the existing Lagged account first. If an invite is needed, request one through https://lagged.dev/support with https://roobsworld.com/projects/riddle-quest-coming-soon and https://jest.com/g/riddle-q. Then confirm developer access and the supported SDK contract; no request has been sent.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "user-report",
+        "date": "2026-11-30T04:29:35Z",
+        "note": "Owner supplied invite-request guidance, corroborated by the official support page. This records the support route only; account access, an invite request, submission and publication remain unverified."
       },
       "evidence": [
         {
@@ -3469,6 +3469,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Official invite-request guidance",
+          "url": "https://lagged.dev/support",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Invite guidance and remaining account checks",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/lagged-invite-guidance-2026-11-30.md",
+          "kind": "repository",
+          "date": "2026-11-30"
         }
       ],
       "website": {
