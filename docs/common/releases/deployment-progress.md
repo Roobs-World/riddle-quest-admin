@@ -1,7 +1,7 @@
 # Deployment progress tracker
 
 The owner-designated canonical progress page is
-[roobsworld.com/deployment-progress.html](https://www.roobsworld.com/deployment-progress.html).
+[roobsworld.com/deployment-progress.html](https://roobsworld.com/deployment-progress.html).
 Publish each accepted status update there and verify the public response against
 the generated file. A local or downloaded copy is a dated snapshot. Git retains
 the editable source and evidence; the public page is the rollout's point of truth.
