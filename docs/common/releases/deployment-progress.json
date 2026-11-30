@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T01:39:53+00:00",
+  "updatedAt": "2026-11-30T02:09:11+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -524,14 +524,14 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "b5ace0fe99feeb9a322146c73c400acd6c7358b2",
-        "observedOn": "2026-11-30"
+        "commit": "b0e7917e847b6fcee095cd3adb4452a620ca0842",
+        "observedOn": "2026-11-30T02:09:11+00:00"
       },
       "portalUrl": "https://developer.crazygames.com/",
       "api": {
-        "status": "integrated",
-        "note": "Official SDK v3 Data Module saves, account/login transitions, identity display, locale, mute, loading/gameplay signals, progression, support context and native interstitial callbacks are implemented. Existing classic/daily solo modes remain; full online parity is not claimed.",
-        "sourceUrl": "https://docs.crazygames.com/sdk/html5/intro/"
+        "status": "needs-integration",
+        "note": "Native SDK checkpoint is implemented and pushed: Data saves/auth/lifecycle, optional rewarded hints, midgame ads on result dismissal, visible menu banners, ad-block handling and friends. Encrypted leaderboard source is disabled pending provider invitation. The owner explicitly added full online multiplayer and paid shop; verified backend identity/App Check, race admission, rooms and Store/Xsolla fulfillment are now being implemented. Full online parity is not yet complete.",
+        "sourceUrl": "https://docs.crazygames.com/sdk/intro/"
       },
       "account": {
         "status": "available",
@@ -539,22 +539,22 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source 242e5025ed82a2084603f6a4c51dc4c91ae44c52 produced a 24-file, 1,031,182-byte ZIP, SHA-256 2b008e40b8a312e1e61d420e80419cc4cf31b321b7f17189113ab54cc9bb9fde. Type/content/boundary/dependency/artifact checks passed after correcting ad audio timing. No hosted preview yet."
+        "note": "Expanded native SDK checkpoint b0e7917e847b6fcee095cd3adb4452a620ca0842 passed production compilation, types, 16-locale/content/boundary checks and 24-file artifact audit in an engineering output. Shared YouTube regression build also passed. No new upload package or hosted verification is claimed. Earlier source 242e5025 and ZIP 2b008e40… are retained historical candidates and superseded for the full online release."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No account, upload or submission is confirmed. Portal must enable Progress Save using SDK Data Module."
+        "note": "Developer account is confirmed and the owner confirmed an independent playtest. No completed upload or submission is confirmed. Portal requires a folder (rejects ZIP); earlier folder-selection handoff is superseded by the full online scope."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Complete technical preflight, upload the SDK ZIP, enable SDK Data Module saves, verify the provider preview and submit for review.",
+      "nextAction": "Complete and review the signed-in online game, multiplayer and native shop; obtain the real portal game ID and provider Store activation; verify the exact new folder in the hosted preview before review submission.",
       "record": {
-        "basis": "provider-observation",
-        "date": "2026-11-30T01:32:39+00:00",
-        "note": "Signed-in developer dashboard and pre-submission checklist observed. Registration is complete; game upload and review remain outstanding."
+        "basis": "repository",
+        "date": "2026-11-30T02:09:11+00:00",
+        "note": "Owner explicitly confirmed online multiplayer and paid shop. Native SDK checkpoint pushed and build/audit reviewed; online implementation is in progress. Live provider acceptance remains unverified."
       },
       "evidence": [
         {
@@ -580,6 +580,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/crazygames/docs/crazygames/release-evidence-2026-11-30.md",
           "kind": "release-evidence",
           "date": "2026-11-30"
+        },
+        {
+          "label": "Complete SDK coverage and activation gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/b0e7917e847b6fcee095cd3adb4452a620ca0842/docs/crazygames/sdk-api-inventory.md",
+          "kind": "repository",
+          "date": "2026-11-30T02:09:11+00:00"
         }
       ]
     },
