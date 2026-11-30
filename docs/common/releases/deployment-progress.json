@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T09:23:27.361Z",
+  "updatedAt": "2026-11-30T09:32:10.008Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2909,7 +2909,7 @@
       },
       "account": {
         "status": "available",
-        "note": "The official developer page links a public Zendesk request form with contact email, product, ticket type, subject and description fields. Sign-in is optional for opening this submission route. Submitting would accept the User Submission Agreement, which was not done during this verification.",
+        "note": "Existing developer submission route is accessible. The contact email was verified through the provider confirmation flow for this request; no game-publisher dashboard or payout verification is claimed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -2930,19 +2930,19 @@
         "note": "Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "Official Addicting Games Game Submissions request 405933 was received by Zendesk after email verification at 2026-11-30T09:29:33Z. Submitted the already public itch.io playable link for non-exclusive review; editorial acceptance, integration and publication remain separate."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Addicting Games submission and licensing review remain manual.",
+      "nextAction": "Await response on Addicting Games request 405933; confirm any SDK, licensing and exact hosted build requirements before upload or public release.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:32:10.008Z",
+        "note": "Official request confirmation and provider email state ticket 405933 received. The public itch.io game was offered for review; no Addicting Games release is claimed."
       },
       "evidence": [
         {
@@ -2974,6 +2974,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Official Addicting Games game submission route",
+          "url": "https://www.addictinggames.com/about/upload",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:32:10.008Z"
         }
       ],
       "website": {
@@ -7085,7 +7091,7 @@
       },
       "account": {
         "status": "available",
-        "note": "The official Shockwave Developer Center sends submissions to a public Zendesk request form with contact email and description fields. No developer login is required to open this initial submission route. SDK integration and game review remain required separately.",
+        "note": "Official developer intake is accessible, and the request contact email was verified for ticket 364134. No authenticated publisher console or payout setup is claimed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -7106,19 +7112,19 @@
         "note": "Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "Official Shockwave developer-linked form received request 364134 after email verification at 2026-11-30T09:31:44Z. The request offers the existing playable itch.io game for editorial consideration and asks for current SDK/delivery terms; no SDK-integrated build was uploaded."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Prepare the official SDK candidate and agreement details for the public submission form; verify provider acceptance, any later onboarding, and publication separately.",
+      "nextAction": "Await Shockwave response on developer request 364134, obtain current SDK and agreement requirements, build and verify an exact native candidate, then upload and seek publication if accepted.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:32:10.008Z",
+        "note": "Official Zendesk confirmation and provider email show request 364134 received. This is developer intake only; game integration, review approval and publication remain outstanding."
       },
       "evidence": [
         {
@@ -7150,6 +7156,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Official Shockwave developer submission route",
+          "url": "https://developers.shockwave.com/",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:32:10.008Z"
         }
       ],
       "website": {
