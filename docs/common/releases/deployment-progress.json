@@ -349,7 +349,7 @@
       },
       "account": {
         "status": "available",
-        "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact grindheadgames@gmail.com has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
+        "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact the existing contact mailbox has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
@@ -361,7 +361,7 @@
           "status": "owner-action",
           "observedAt": "2026-11-30T09:02:05.714Z",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
-          "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact grindheadgames@gmail.com has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
+          "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact the existing contact mailbox has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
           "nextAction": "Verify the configured contact mailbox in Meta, then resolve Instant Games publication requirements in the existing app."
         }
       },
