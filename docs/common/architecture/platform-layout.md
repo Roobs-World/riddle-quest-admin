@@ -1,6 +1,18 @@
 # Platform source ownership
 
-Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
+The owner's 30 November 2026 deployment instruction supersedes the earlier
+main-only policy: maintain a dedicated deployment branch for each destination.
+The branch registry is [deployment-branches.json](../releases/deployment-branches.json).
+Preserve the existing Reddit, Facebook, itch.io and Kongregate release branches;
+other destinations use `deploy/<target>`. Confirm the assigned branch before
+editing, building or releasing, then commit and push completed units there.
+`release-progress` owns the cross-platform tracker and branch registry.
+
+A platform's folder identifies its code owner within each branch. Shared game
+controllers remain in their canonical feature folders; review shared changes
+and their consumers together. Reconcile shared changes deliberately across
+deployment branches instead of merging unrelated provider releases wholesale.
+A branch alone establishes neither SDK integration nor publication.
 
 ## Target roots
 
@@ -15,9 +27,15 @@ Use `main` for every platform, shared source folder, release, Jest upload and mo
 | Yahoo | `platforms/web/yahoo` | Local game and optional hosted push client; no partner SDK, identity or commerce |
 | GameSnacks | `platforms/web/gamesnacks` | Self-contained target entry and GameSnacks adapter |
 | Kongregate | `platforms/web/kongregate` | Native identity/login and statistics SDK, account-scoped local saves and dedicated upload package |
-| 41 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
+| Additional release destinations | `platforms/web/<target>` | Target-specific SDK/runtime, hosted-link contract or provider-review metadata, according to the actual destination requirements |
 
-Each of the 49 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
+Each registered web destination owns its release definition in `release.json`.
+`scripts/release/release-targets.json` is the ordered list loaded by
+`release-registry.mjs`; the cross-platform tracker additionally records Android,
+Poki, Discord and standalone web. A neutral handoff is only a provider-review
+artifact. Replace it with a real destination runtime and API consumers where
+required, or document the current official no-SDK hosted-link contract. Reuse
+the canonical shared game rather than creating a separate copy of its rules.
 
 Platform-only source, tests, HTML, SDK code, views, native bridges, provider server integration and release scripts belong beneath the corresponding root. Browser source uses `src`. Firebase-side provider code uses `server`. Reddit's Devvit `src/server` is a separate trusted runtime from its Firebase-side `server` directory.
 
