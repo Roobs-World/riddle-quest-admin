@@ -1,37 +1,40 @@
 # CrazyGames release
 
-The owner requested a dedicated `deploy/crazygames` branch on 30 November 2026.
-This branch contains a real CrazyGames SDK v3 build, replacing the neutral review
-ZIP previously assigned to this target. New account registration is owned by the
-release coordinator. Registration, a package, and SDK source support are separate
-from a reviewed or public game.
+The dedicated branch is `deploy/crazygames`. The owner subsequently requested the
+full online game and shop, so the earlier guest-only upload candidate is
+historical evidence. It must not be submitted as the expanded release.
+Registration, a package, hosted acceptance and public availability are separate
+release states.
 
-## Scope and supported APIs
+## Game and SDK scope
 
-This release preserves the existing distributor game's classic and daily solo
-modes, 180 classic riddles and 16 bundled languages. The cross-platform Firebase
-account, economy, purchases, multiplayer races, messaging and notifications are
-not in this artifact. Its progress belongs to the CrazyGames game. This is not a
-claim of parity with the Firebase-backed Jest, Facebook or Reddit versions.
+Guests can play Classic/Daily with 180 bundled classic riddles and 16 languages.
+Native sign-in switches to the existing authoritative game through a dedicated
+verified CrazyGames identity: online game/economy, recorded/live races, private
+invitations, history/rematches, account deletion and opt-in presence. Guest coins
+and results are not imported into the backend, and automatic account merging is
+not offered. Signed-in players see an honest unavailable state if online
+configuration or identity exchange is unavailable.
 
-The [current SDK inventory](sdk-api-inventory.md) maps every official v3
-module to its real consumer or explicit capability gate. This build supports
-Data Module saves, native identity/login, lifecycle/settings/progress/context,
-optional rewarded hints, result-dismissal midgame ads, visible menu banners,
-and a paginated friends panel. A committed-score leaderboard consumer is
-implemented but disabled until the invited game has validated portal settings.
-See [leaderboard activation](leaderboard-integration.md).
+The [SDK inventory](sdk-api-inventory.md) records real consumers for loading,
+gameplay, audio/settings, Data Module saves, native authentication/friends,
+rooms/invites, ads/banners, configured leaderboard submission and native Store.
+The [online runbook](online-integration.md), [shop runbook](commerce.md) and
+[leaderboard setup](leaderboard-integration.md) separate shipped source from
+provider activation. Native Store and leaderboards remain invitation/configuration
+gated. Strict instant-multiplayer placement is not ready: its launch hint opens
+the race lobby but does not automatically create a room.
 
-CrazyGames owns guest-to-account migration and reload behavior. The app never
-copies another account's save, uses a display ID as authorization, or keeps an
-independent localStorage fallback. SDK Data Module failures remain visible as
-save failures. Its synchronous write acceptance is not a cloud durability receipt.
+CrazyGames Data owns guest progress and signed-in preferences/recovery keys.
+The backend owns online outcomes, currency and paid grants. SDK synchronous save
+acceptance is not a cloud durability receipt. Account retirement prevents stale
+callbacks from saving, granting or publishing into a different account.
 
-Ad serving is controlled by CrazyGames: **Basic Launch has no monetization**.
-These native calls do not establish Full Launch selection or ad delivery.
-The optional rewarded hint is granted only after the SDK reports completion
-and the same game session commits its reserved hint. Errors do not grant rewards.
-The player can continue the core game when ads are blocked or unavailable.
+Basic Launch has no monetization. Guest rewarded hints require SDK completion
+and the same reserved local save; online rewarded continuation additionally
+requires an eligible authoritative game session and the real server switch.
+Result-boundary midgame requests respect verified ad removal. Source calls do
+not establish live ads, Full Launch selection or payment availability.
 
 ## Build and immutable package
 
@@ -41,54 +44,82 @@ pnpm audit:crazygames-artifact
 pnpm release:crazygames
 ```
 
-The last command requires the exact `deploy/crazygames` branch and a clean commit.
-It builds from that commit, verifies the full file/dependency inventory, rejects
-foreign SDKs, server code, credentials and unapproved direct network calls, then
-writes a source-bound upload folder and locked ZIP/receipt before updating the convenience paths:
+Engineering compilation is allowed before a portal game ID exists. For interim
+verification, set `CRAZYGAMES_BUILD_OUT_DIR` to an external temporary directory;
+leave the previous manually selected upload folder untouched.
 
-- `platforms/web/crazygames/build/candidates/<sourceCommit>/dist/` (folder selected in the portal)
+The portal can require an initial upload before issuing a game ID. The packager's
+explicit `--portal-bootstrap` mode produces a separately identified setup artifact
+only while that ID is missing. Its seal and ZIP identify the setup purpose; it is
+not eligible for review submission. Obtain the real game ID, configure the target,
+then make a normal full release package for hosted acceptance and submission.
+
+Release packaging requires the exact branch, clean committed source and the real
+online configuration checked by `check-crazygames-online.mjs`. Provide the actual
+CrazyGames game ID and consistent public Firebase project/app/region settings.
+Never put backend secrets, webhook secrets or a private game API key into Vite
+environment values. Optional paid-commerce and leaderboard activation each have
+their own provider settings and evidence requirements.
+
+The packager builds and audits a source-bound candidate, including complete file
+and dependency inventory, content/locales and the provider-specific network/runtime
+boundary. It writes the retained upload folder, ZIP and manifest/receipt:
+
+- `platforms/web/crazygames/build/candidates/<sourceCommit>/dist/`
 - `platforms/web/crazygames/build/build-crazygames.zip`
 - `platforms/web/crazygames/build/build-crazygames.zip.manifest.json`
 - `platforms/web/crazygames/build/.crazygames-release-receipts/`
 
-The packager never overwrites the previous `build/dist` folder. Existing candidate
-folders are reused only after their sealed inventory and dependency evidence match.
-The current portal rejects ZIP files; retain the ZIP for integrity/history, and
-select the exact folder printed by the packager for upload.
+The previous `build/dist` remains untouched. Sealed candidate folders cannot be
+rebuilt in place and are reused only when their recorded source, inventory and
+dependency evidence match. The current portal rejects ZIP files: select the exact
+folder printed by the packager; retain its ZIP for integrity and history.
 
-Each receipt binds the source commit, archive digest, complete runtime file
-digests, content digest and bundler dependency evidence. Rebuilding `dist` does
-not delete receipts. Packaging performs no upload or account operation.
+Receipts bind source commit, archive/file digests, content and dependency evidence.
+Packaging performs no upload. Build/type/static checks do not establish browser
+or provider behavior. Do not run unit tests or browser harnesses without the
+owner's explicit request; ordinary authorized hosted verification is separate.
 
-Build/type/content/dependency/artifact checks do not establish hosted behavior.
-Unit tests and browser harnesses run only when the owner explicitly requests
-them, consistent with repository instructions.
+## Deployment and acceptance
 
-## Portal settings and release acceptance
+1. Create the real portal game and record its ID. Enable Progress Save as
+   **Yes, using the Data Module from the CrazyGames SDK**. Do not bypass this
+   setting with another local save authority.
+2. Configure and deploy the provider-specific backend with actual game/app/origin
+   values, authentication secret, required indexes/rules and bounded rewarded
+   settings. Follow the online/commerce runbooks; keep unprovisioned services
+   disabled. A native display ID is never a backend credential.
+3. Build/package the clean source only after the online release guard passes.
+   Upload the retained candidate folder and genuine required assets. Describe
+   guest solo and signed-in online features honestly; do not claim Store,
+   leaderboard, instant-entry or ads are active before provider acceptance.
+4. Verify the exact hosted candidate: startup, default locale/onboarding, guest
+   save/return, login/account transitions, verified online profile, deletion and
+   stale-token handling, two-player public/private races, invitation join/resume,
+   history/rematch, audio/mute, consent-based presence, friends, reward/error/no-fill
+   behavior, result-boundary ads, banner fit and cleanup, and provider offline
+   restrictions. Bind observations to source/hash and preview URL.
+5. Once invited and provisioned, separately verify personalized catalog, native
+   checkout, signed fulfillment/refunds and uncertain-order recovery. Leaderboard
+   activation also requires its actual configured game/key and hosted acceptance.
+6. Submit Basic Launch review when all required checks/assets pass. Record the
+   actual portal receipt/state. Upload or submission alone is not a public launch;
+   Full Launch and monetization require provider selection/acceptance.
 
-1. Complete the developer account and review the applicable non-exclusive terms.
-2. Create the Riddle Quest submission and select the exact retained candidate folder.
-   The portal rejects archives; do not select the earlier `build/dist` candidate.
-3. Set Progress Save to **Yes, using the Data Module from the CrazyGames SDK**.
-   The SDK disables the data module without this setting; do not bypass it.
-4. Supply controls, game description and required cover/video assets. Identify
-   the release as the classic/daily solo game, without purchases or multiplayer.
-5. In the real CrazyGames preview, verify startup, gameplay events, saved return,
-   guest login, pre-existing-account saves, logout, locale, provider mute,
-   achievement celebration, rewarded-hint success/error/account-change behavior,
-   midgame requests only after Continue, banner visibility/cleanup, friends paging,
-   offline restrictions and ad success/error/no-fill transitions. Bind the
-   result to the candidate hash and preview URL.
-6. Submit for Basic Launch review. Full Launch and monetization require selection
-   and applicable provider acceptance; do not mark either live from an upload.
+Current browser control remains with the user for the earlier manual handoff.
+Do not resume that older upload or claim new browser evidence until control has
+returned and the expanded candidate is ready.
 
-## Official contracts checked on 30 November 2026
+## Official contracts reviewed on 30 November 2026
 
-- [SDK v3 initialization and environments](https://docs.crazygames.com/sdk/intro/)
-- [Data Module, account behavior and limits](https://docs.crazygames.com/sdk/data/)
-- [User, locale and authentication events](https://docs.crazygames.com/sdk/user/)
-- [Game lifecycle, settings, completion and support context](https://docs.crazygames.com/sdk/game/)
-- [Native video ads and terminal callbacks](https://docs.crazygames.com/sdk/video-ads/)
-- [Ad interaction and audio timing requirements](https://docs.crazygames.com/requirements/ads/)
-- [Technical requirements and launch stages](https://docs.crazygames.com/requirements/technical/)
-- [Publishing and monetization requirements](https://docs.crazygames.com/requirements/intro/)
+- [SDK initialization](https://docs.crazygames.com/sdk/intro/)
+- [Data Module](https://docs.crazygames.com/sdk/data/)
+- [User identity, tokens and friends](https://docs.crazygames.com/sdk/user/)
+- [Game lifecycle, settings and multiplayer](https://docs.crazygames.com/sdk/game/)
+- [Video ads](https://docs.crazygames.com/sdk/video-ads/)
+- [Banners](https://docs.crazygames.com/sdk/banners/)
+- [Native Store beta](https://docs.crazygames.com/sdk/store/)
+- [In-game purchase program](https://docs.crazygames.com/sdk/in-game-purchases/)
+- [Leaderboards](https://docs.crazygames.com/sdk/leaderboards/)
+- [Technical requirements](https://docs.crazygames.com/requirements/technical/)
+- [Publishing requirements](https://docs.crazygames.com/requirements/intro/)

@@ -70,6 +70,7 @@ function LiveRaceEntry(props: RaceTo10GameProps) {
   if (playing && props.matchmaking?.live) return <LiveRaceGame key={JSON.stringify(playing)} transport={playing.transport ?? props.matchmaking.live}
     locale={playing.locale} categoryId={playing.categoryId} createChallenge={playing.createChallenge} challengeId={playing.challengeId} resumeChallenge={playing.resumeChallenge}
     resumeTicketId={playing.resumeTicketId} rematchOfTicketId={playing.rematchOfTicketId} coins={props.coins} ownerId={props.ownerId} localPlayer={props.localPlayer} onCompleted={props.onLiveResult}
+    onGameplayActivityChange={props.onGameplayActivityChange}
     onRematch={rematchOfTicketId => setPlaying({locale: playing.locale, categoryId: playing.categoryId, rematchOfTicketId})}
     onClose={() => setPlaying(null)} />;
   if (!incomingConsumed && props.challengeId && /^live_[a-f0-9]{64}$/.test(props.challengeId) && props.matchmaking?.live?.challenge)

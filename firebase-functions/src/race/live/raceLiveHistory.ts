@@ -8,6 +8,7 @@ import {assertJestAccountActive, getJestAccountDeletionRef} from "../../shared/a
 import {resolveLiveRaceSafetyTarget} from "../../social/liveRaceSafetyTarget";
 import {raceProviderScope} from "../access/raceProviderScope";
 import type {LiveMatch, LiveTicket} from "./raceLiveState";
+import {assertCrazyGamesRaceAccount} from "../../../../platforms/web/crazygames/server/auth/identity";
 
 /** Public result history uses a bounded private read, never a second settlement path. */
 export async function listLiveRaceHistoryForUser(userId: string, request: ListLiveRaceHistoryRequest,
@@ -21,13 +22,14 @@ export async function listLiveRaceHistoryForUser(userId: string, request: ListLi
   const input = ListLiveRaceHistoryRequestSchema.parse(request), provider = raceProviderScope(userId);
   /** All ownership, privacy and logical retention checks share one snapshot. */
   const db = options.db ?? admin.firestore(), nowMs = options.nowMs ?? Date.now();
-  if (!["facebook", "reddit"].includes(provider ?? "") || !Number.isSafeInteger(nowMs) || nowMs < 0 || nowMs > 8_640_000_000_000_000)
+  if (!["facebook", "reddit", "crazygames"].includes(provider ?? "") || !Number.isSafeInteger(nowMs) || nowMs < 0 || nowMs > 8_640_000_000_000_000)
     throw new HttpsError("permission-denied", "Live history unavailable.");
   return db.runTransaction(async tx => {
     /** A deletion that commits before this read cannot expose retained private results. */
     const [owner, deletion] = await Promise.all([tx.get(db.doc(`users/${userId}`)), tx.get(getJestAccountDeletionRef(db, userId))]);
     assertJestAccountActive(deletion);
     if (!owner.exists) throw new HttpsError("not-found", "Player profile unavailable.");
+    assertCrazyGamesRaceAccount(userId, owner.data());
     /** Forty recent owned tickets bound cost while omitting searching and unsettled matches. */
     const rows = await tx.get(db.collection("liveRaceTickets").where("userId", "==", userId).where("run.locale", "==", input.locale)
       .where("createdAtMs", ">=", Math.max(0, nowMs - LIVE_RACE_HISTORY_MS)).where("createdAtMs", "<=", nowMs)

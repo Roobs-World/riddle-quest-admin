@@ -1,15 +1,16 @@
-import {useEffect, useState, useSyncExternalStore} from "react";
+import {lazy, Suspense, useEffect, useState, useSyncExternalStore} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
 import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import {createCrazyGamesSession, type CrazyGamesSession} from "./CrazyGamesSdkPort";
-import {crazyGamesAvatar, initializeCrazyGames, type CrazyGamesUser} from "./crazyGamesSdk";
+import {crazyGamesAvatar, initializeCrazyGames, type CrazyGamesApi, type CrazyGamesUser} from "./crazyGamesSdk";
 import {crazyGamesCopy} from "./crazyGamesCopy";
 import {CrazyGamesMenu} from "./CrazyGamesMenu";
+const HostedGame = lazy(() => import("./hosted/CrazyGamesHostedGame").then(module => ({default: module.CrazyGamesHostedGame})));
 
 type Startup = {kind: "loading" | "error"} | {
-  kind: "ready"; generation: number; session: CrazyGamesSession; user: CrazyGamesUser | null; accountAvailable: boolean;
+  kind: "ready"; generation: number; api: CrazyGamesApi; session: CrazyGamesSession; user: CrazyGamesUser | null; accountAvailable: boolean;
 };
 
 function ReadyGame({startup, locale, onLocaleReady}: {
@@ -31,14 +32,16 @@ function ReadyGame({startup, locale, onLocaleReady}: {
     </header>}
     {loginFailed && <p role="alert" className="crazygames-notice">{youtubeText(locale, "operationFailed")}</p>}
     {state.adStatus && <p role="status" className="crazygames-notice">{state.adStatus === "blocked" ? copy.adBlocked : copy.adUnavailable}</p>}
-    <YouTubePlayableApp sdk={session.sdk} onLocaleReady={onLocaleReady}
+    {user ? <Suspense fallback={<main className="yt-shell yt-center" aria-busy="true"><p role="status">{youtubeText(locale, "loading")}</p></main>}>
+      <HostedGame api={startup.api} session={session} user={user} locale={locale} onLocaleReady={onLocaleReady} />
+    </Suspense> : <YouTubePlayableApp sdk={session.sdk} onLocaleReady={onLocaleReady}
       onGameplayActivityChange={session.onGameplayActivityChange}
       onProgressCommitted={session.onProgressCommitted}
       onCompletionCommitted={session.onCompletionCommitted}
       onBeforeResultDismiss={session.onBeforeResultDismiss}
       rewardedHint={state.rewardedAvailable ? {label: copy.rewardedHint, request: session.requestRewardedHint} : undefined}
       renderMenuFooter={({locale: menuLocale, disabled}) => <CrazyGamesMenu session={session} locale={menuLocale}
-        disabled={disabled || state.paused} showBanner={state.bannerAvailable} />} />
+        disabled={disabled || state.paused} showBanner={state.bannerAvailable} />} />}
   </>;
 }
 
@@ -58,7 +61,7 @@ export function CrazyGamesPlatformEntry() {
         session?.retire();
         generation += 1;
         session = createCrazyGamesSession(api, Boolean(user));
-        setStartup({kind: "ready", generation, session, user,
+        setStartup({kind: "ready", generation, api, session, user,
           accountAvailable: api.user.isUserAccountAvailable && !api.game.isOfflineMode});
       };
       if (!api.user.isUserAccountAvailable) { update(null); return; }

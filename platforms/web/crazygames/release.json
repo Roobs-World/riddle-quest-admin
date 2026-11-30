@@ -3,7 +3,7 @@
   "title": "CrazyGames",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:crazygames",
-  "summary": "Build and package the isolated CrazyGames SDK v3 target from a clean deploy/crazygames commit.",
+  "summary": "Build and package the CrazyGames SDK v3 online multiplayer target from a clean deploy/crazygames commit with a real portal game ID.",
   "externalEffect": "None; developer approval, agreement acceptance, upload and publication remain authenticated portal steps.",
   "command": {
     "executable": "node",
@@ -11,12 +11,12 @@
       "platforms/web/crazygames/scripts/prepare-crazygames-release.mjs"
     ]
   },
-  "handoff": "Select the source-bound build/candidates/<sourceCommit>/dist folder printed by the packager in the Developer Portal (ZIPs are rejected), enable SDK Data Module progress saving, and verify the exact hosted preview before submission.",
+  "handoff": "Select the source-bound build/candidates/<sourceCommit>/dist folder printed by the packager in the Developer Portal (ZIPs are rejected), configure verified backend-associated accounts, and verify the exact hosted preview before submission. The explicit --portal-bootstrap mode is setup-only for obtaining the game ID; never submit that artifact as an online release.",
   "runbook": "docs/crazygames/crazygames-release.md",
   "displayName": "CrazyGames",
   "delivery": "web-target",
   "artifact": "build-crazygames.zip",
-  "releaseGate": "Account setup, portal configuration, exact hosted preview and provider selection/review remain outstanding; Basic Launch has no ad monetization.",
+  "releaseGate": "Real game ID, backend configuration/deployment, hosted identity and multiplayer acceptance, Store/Xsolla activation and provider selection/review remain outstanding; Basic Launch has no ad monetization.",
   "platformApi": {
     "status": "integrated",
     "contract": "docs/crazygames/sdk-api-inventory.md",

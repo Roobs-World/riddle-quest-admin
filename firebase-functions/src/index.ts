@@ -18,6 +18,11 @@ if (getApps().length === 0) initializeApp();
 
 import {getHint, spendCoins, skipRiddle} from "./gameplay/callables/gameLogic";
 import {grantFacebookRewardedContinue} from "../../platforms/web/facebook/server/facebookRewardedContinueCallable";
+export {exchangeCrazyGamesIdentity} from "../../platforms/web/crazygames/server/auth/exchange";
+export {getCrazyGamesClientConfiguration, grantCrazyGamesRewardedContinue} from "../../platforms/web/crazygames/server/auth/onlineCapabilities";
+export {getCrazyGamesCommerceConfig, prepareCrazyGamesPurchase, reconcileCrazyGamesPurchases,
+  cancelCrazyGamesPurchase, acknowledgeCrazyGamesPurchase, claimCrazyGamesConsumption,
+  completeCrazyGamesConsumption, crazyGamesXsollaWebhook} from "../../platforms/web/crazygames/server/commerce/index";
 import {getCurrentDailyChallenge, getCurrentClassicRiddle} from "./daily/dailyChallenge";
 import {getClassicRiddleBuffer} from "./daily/classicRiddleBuffer";
 import {deleteAccount, getPlayerProfile, syncJestAvatar, updateAvatar, updateUsername} from "./profile/index";

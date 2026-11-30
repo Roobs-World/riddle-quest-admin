@@ -398,7 +398,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   crazygames: Object.freeze({
     id: "crazygames",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: sharedShopModalPage,
     publicDirectory: false,
     input: crazyGamesHtmlEntry,
     htmlOutputs: Object.freeze([{source: crazyGamesHtmlEntry, fileName: "index.html"}] as const),
@@ -603,7 +603,7 @@ export function createWebTargetViteConfig({
         JSON.parse(readFileSync(new URL("../../../platforms/web/crazygames/leaderboard.config.json", import.meta.url), "utf8")).enabled === true,
       )} : {}),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
-      ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
+      ...(["jest", "facebook", "crazygames"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },
     envDir: targetRoot,
     envPrefix: "VITE_",

@@ -1,0 +1,82 @@
+import type {PlatformPreferences, PlatformStorage, PlayerData} from "../../../../../src/platform/contracts/capabilities";
+import {parsePlayerData} from "../../../../../src/accounts/browser/playerState/playerDataValidation";
+import {LocalAccountDeletionGate} from "../../../../../src/accounts/browser/deletion/LocalAccountDeletionGate";
+import type {AccountDeletionServiceGate} from "../../../../../src/accounts/browser/deletion/accountDeletionServiceGate";
+import {resolveYouTubeLocale} from "../../../../../src/content/catalog/bundledContent";
+import type {CrazyGamesApi} from "../crazyGamesSdk";
+
+/** Client preferences and recovery projection only; backend profile/economy remain authoritative. */
+export function createCrazyGamesHostedStorage(api: CrazyGamesApi, owner: {
+  uid: string; accountGeneration: number; isCurrent: () => boolean;
+}): {storage: PlatformStorage; gate: AccountDeletionServiceGate & {isOpen(): boolean; close(): void}} {
+  const prefix = `riddle-quest:hosted:${owner.uid}:${owner.accountGeneration}:`;
+  const preferenceKey = `${prefix}preferences`;
+  const playerKey = `${prefix}player`;
+  const epochKey = `${prefix}deletion`;
+  const loaded = new Set<string>();
+  const assertCurrent = () => { if (!owner.isCurrent()) throw new Error("crazygames-storage-retired"); };
+  const read = (key: string): unknown => {
+    assertCurrent();
+    const raw = api.data.getItem(key);
+    loaded.add(key);
+    if (!raw) return null;
+    if (typeof raw !== "string" || raw.length > 250_000) throw new Error("crazygames-hosted-save-limit");
+    try { return JSON.parse(raw) as unknown; } catch { return null; }
+  };
+  const write = (key: string, value: unknown) => {
+    assertCurrent();
+    if (!loaded.has(key)) throw new Error("crazygames-save-before-load");
+    const raw = JSON.stringify(value);
+    if (new TextEncoder().encode(raw).byteLength > 250_000) throw new Error("crazygames-hosted-save-limit");
+    api.data.setItem(key, raw);
+  };
+  const preferences = (value: unknown): PlatformPreferences => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+    const input = value as Record<string, unknown>;
+    const result: PlatformPreferences = {};
+    if (typeof input.locale === "string") result.locale = resolveYouTubeLocale(input.locale);
+    for (const field of ["muted", "reducedMotion", "onboardingComplete", "presenceEnabled"] as const) {
+      if (typeof input[field] === "boolean") result[field] = input[field];
+    }
+    if (typeof input.registrationPromptDismissedAt === "number" && Number.isSafeInteger(input.registrationPromptDismissedAt) &&
+      input.registrationPromptDismissedAt >= 0) result.registrationPromptDismissedAt = input.registrationPromptDismissedAt;
+    return result;
+  };
+  const storage: PlatformStorage = {
+    async readPreferences() { return preferences(read(preferenceKey)); },
+    async writePreferences(value) { write(preferenceKey, preferences(value)); },
+    async readPlayerData() {
+      const result = await parsePlayerData(read(playerKey));
+      assertCurrent();
+      return result;
+    },
+    async writePlayerData(value: PlayerData) {
+      assertCurrent();
+      const parsed = await parsePlayerData(value);
+      assertCurrent();
+      if (!parsed) throw new Error("crazygames-invalid-player-projection");
+      write(playerKey, parsed);
+    },
+    async clear() {
+      assertCurrent();
+      api.data.removeItem(preferenceKey); api.data.removeItem(playerKey);
+    },
+    async flush() { assertCurrent(); },
+  };
+  const locks = navigator.locks;
+  const gate = new LocalAccountDeletionGate({
+    crossContextLock: locks ? {
+      runShared: operation => locks.request(prefix, {mode: "shared"}, operation),
+      runExclusive: operation => locks.request(prefix, {mode: "exclusive"}, operation),
+    } : null,
+    requireCrossContextLock: true,
+    readEpoch: () => owner.isCurrent() ? api.data.getItem(epochKey) : "crazygames-retired",
+    writeEpoch: epoch => { if (owner.isCurrent()) api.data.setItem(epochKey, epoch); },
+  });
+  return {storage, gate: {
+    isOpen: () => owner.isCurrent() && gate.isOpen(),
+    close: () => gate.close(),
+    run: operation => gate.run(() => { assertCurrent(); return operation(); }),
+    runExclusive: operation => gate.runExclusive(() => { assertCurrent(); return operation(); }),
+  }};
+}

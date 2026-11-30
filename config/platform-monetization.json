@@ -45,9 +45,9 @@
     },
     {
       "platform": "CrazyGames",
-      "iap": "Disabled for Basic Launch; partner-selected options only later",
-      "ads": "CrazyGames SDK v3 midgame opportunities only; no external ad provider or rewarded grants.",
-      "gate": "Basic Launch has no monetization. Full Launch requires CrazyGames selection, account/terms, hosted SDK acceptance and provider ad activation."
+      "iap": "Native Store beta catalog, checkout, inventory and consumption; verified Xsolla fulfillment and refunds for signed-in accounts. Disabled until invited project/catalog/webhook activation.",
+      "ads": "Native SDK v3 result-boundary midgame ads, menu banners and optional rewarded hints or server-bounded extra attempts; no external ad provider or client-granted currency.",
+      "gate": "Basic Launch has no monetization. Full Launch requires provider selection and hosted acceptance; paid checkout additionally requires native Store/Xsolla activation and verified settlement."
     },
     {
       "platform": "Newgrounds",

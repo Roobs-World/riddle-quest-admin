@@ -36,7 +36,7 @@ export async function sendLiveRaceChallengeForUser(db: Firestore, userId: string
     /** Raw provider IDs and Firebase UIDs are never accepted from the browser. */
     const ticket = seat.data() as LiveTicket | undefined, recipientId = reservation.data()?.userId;
     if (!ticket?.privateChallenge || ticket.userId !== userId || typeof recipientId !== "string" || recipientId === userId ||
-        !["jest", "facebook", "android"].includes(raceProviderScope(userId) ?? "") || raceProviderScope(recipientId) !== raceProviderScope(userId))
+        !["jest", "facebook", "android", "crazygames"].includes(raceProviderScope(userId) ?? "") || raceProviderScope(recipientId) !== raceProviderScope(userId))
       throw new HttpsError("not-found", "Invitation recipient unavailable.");
     /** Accounts, blocks and rate receipts share the recipient binding transaction. */
     const rateRef = db.doc(`users/${userId}/liveChallengeRate/current`);
@@ -81,7 +81,7 @@ export async function sendLiveRaceChallengeForUser(db: Firestore, userId: string
     tx.set(db.doc(`users/${recipientId}/liveRaceInvitations/${seat.id}`), {challengeId: input.challengeId,
       createdAtMs: nowMs, expiresAt: Timestamp.fromMillis(expiresAtMs)});
     tx.create(eventRef, {challengeId: input.challengeId, creatorId: userId, recipientId, expiresAtMs,
-      status: raceProviderScope(userId) === "jest" ? "skipped" : "queued", createdAtMs: nowMs,
+      status: ["jest", "crazygames"].includes(raceProviderScope(userId) ?? "") ? "skipped" : "queued", createdAtMs: nowMs,
       expiresAt: Timestamp.fromMillis(expiresAtMs + 86_400_000)} satisfies LiveChallengePushEvent & Record<string, unknown>);
     return {status: "queued" as const};
   });

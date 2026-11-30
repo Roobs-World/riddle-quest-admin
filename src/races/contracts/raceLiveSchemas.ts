@@ -56,6 +56,7 @@ export const LiveRacePlayerSchema = z.object({displayName: z.string().min(1).max
   avatarUrl: z.string().url().nullable(), bot: z.boolean(), correctCount: z.number().int().min(0).max(10)}).strict();
 /** Answer-free, viewer-specific live state. */
 export const LiveRaceViewSchema = z.object({ticketId: z.string().regex(/^[a-f0-9]{64}$/),
+  providerRoomId: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   waitForPlayer: z.literal(true).optional(),
   /** Present only for explicit-start seats; confirmed by the authority, never by a share dialog. */
   ready: z.boolean().optional(),

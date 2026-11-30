@@ -11,6 +11,8 @@ import {deleteJestAccountGeneration} from "../../../../platforms/web/jest/server
 import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/facebookSecurity";
 import {deleteFacebookAccountGeneration} from "../../../../platforms/web/facebook/server/facebookAccountDeletion";
 import {defineSecret} from "firebase-functions/params";
+import {isCrazyGamesUid, assertCrazyGamesClaims} from "../../../../platforms/web/crazygames/server/auth/identity";
+import {deleteCrazyGamesAccountGeneration} from "../../../../platforms/web/crazygames/server/auth/deletion";
 
 /** Provides facebook uid secret behavior. */
 const facebookUidSecret = defineSecret("FACEBOOK_UID_SECRET");
@@ -48,7 +50,10 @@ export const deleteAccount = onCallWithSentry(
       throw new HttpsError("failed-precondition", "The authenticated Facebook identity is inconsistent.");
     }
     try {
-      if (facebookGeneration !== undefined) {
+      if (isCrazyGamesUid(request.auth.uid) || request.auth.token.provider === "crazygames") {
+        const accountGeneration = assertCrazyGamesClaims(request.auth.uid, request.auth.token);
+        await deleteCrazyGamesAccountGeneration({uid: request.auth.uid, accountGeneration});
+      } else if (facebookGeneration !== undefined) {
         await deleteFacebookAccountGeneration(
           {uid: request.auth.uid, accountGeneration: facebookGeneration},
           {uidSecret: facebookUidSecret.value()},

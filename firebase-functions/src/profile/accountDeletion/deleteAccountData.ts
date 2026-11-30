@@ -1,4 +1,5 @@
 import {deleteAndroidReferralData} from "../../../../platforms/native/android/server/androidReferralDeletion";
+import {anonymizeCrazyGamesCommerce} from "../../../../platforms/web/crazygames/server/commerce/deletion";
 import {anonymizeFacebookPaymentTokens} from "../../../../platforms/web/facebook/server/facebookPaymentDeletion";
 import {anonymizeAndroidPurchaseGrants} from "../../../../platforms/native/android/server/androidPurchaseDeletion";
 import {admin} from "../../shared/firebaseAdmin";
@@ -302,6 +303,7 @@ export async function deleteAccountForUser(userId: string, jestPlayerId?: string
     db.collection("redditReferralBindings").doc(userId).delete(),
     anonymizePurchaseGrantDocuments(userId),
     anonymizeAndroidPurchaseGrants(userId),
+    anonymizeCrazyGamesCommerce(userId),
     deleteAndroidReferralData(userId),
     anonymizeFacebookCommerceDocuments("facebookCommerceReceipts", userId),
     anonymizeFacebookCommerceDocuments("facebookCommerceRefunds", userId),

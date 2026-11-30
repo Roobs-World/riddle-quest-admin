@@ -26,6 +26,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
   let adBlocked = false;
   let adsDisabled = false;
   let bannersDisabled = false;
+  let interstitialsSuppressed = false;
   let adStatus: CrazyGamesSessionState["adStatus"] = null;
   let cancelAd = () => {};
   let background = document.visibilityState !== "visible";
@@ -91,7 +92,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
 
   const requestVideo = (kind: "midgame" | "rewarded"): Promise<boolean> => {
     if (!active || !ready || adPending || authPending || background || adBlocked || adsDisabled ||
-      (kind === "midgame" && api.game.isOfflineMode)) return Promise.resolve(false);
+      (kind === "midgame" && (api.game.isOfflineMode || interstitialsSuppressed))) return Promise.resolve(false);
     adPending = true;
     adStatus = null;
     reportGameplay(); publishState();
@@ -156,9 +157,17 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
   let friendsRequest: {page: number; result: Promise<CrazyGamesFriendsPage>} | undefined;
   let lastFriendsAt = -Infinity;
   let lastFriendsPage: CrazyGamesFriendsPage | undefined;
+  const reportCompletion = (completion: Pick<LocalGameCompletion, "kind" | "totalWins" | "newlyUnlockedAchievementIds">) => {
+    if (!active) return;
+    leaderboard.onCompletionCommitted(completion);
+    if (completion.kind === "win" && (completion.newlyUnlockedAchievementIds?.length ?? 0) > 0) {
+      try { api.game.happytime(); } catch { /* Celebration is optional. */ }
+    }
+  };
   return {
     sdk,
     subscribe,
+    isCurrent: () => active,
     getState: () => state,
     bannerId: `riddle-quest-cg-menu-${sessionId}`,
     attachMenuBanner: banner.attach,
@@ -192,6 +201,17 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
       return result;
     },
     requestRewardedHint: () => requestVideo("rewarded"),
+    requestRewardedAd: () => requestVideo("rewarded"),
+    setInterstitialsSuppressed(value: boolean) { if (active) interstitialsSuppressed = value; },
+    queueMidgame() { if (active) midgameDue = true; },
+    async runDialog<T>(operation: () => Promise<T>): Promise<T> {
+      assertCurrent();
+      if (adPending || authPending || background) throw new Error("crazygames-dialog-unavailable");
+      authPending = true;
+      reportGameplay(); publishState();
+      try { const result = await operation(); assertCurrent(); return result; }
+      finally { authPending = false; if (active) { publishState(); reportGameplay(); } }
+    },
     async onBeforeResultDismiss() {
       if (!midgameDue) return;
       midgameDue = false;
@@ -230,16 +250,16 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
       try { await api.user.showAuthPrompt(); }
       finally { authPending = false; if (active) { publishState(); reportGameplay(); } }
     },
-    onCompletionCommitted(completion: LocalGameCompletion) {
+    onCompletionCommitted(completion: Pick<LocalGameCompletion, "kind" | "totalWins" | "newlyUnlockedAchievementIds">) {
       if (!active) return;
       gameplayWanted = false;
       midgameDue = completion.kind !== "skip";
       reportGameplay();
-      leaderboard.onCompletionCommitted(completion);
-      if (completion.kind === "win" && (completion.newlyUnlockedAchievementIds?.length ?? 0) > 0) {
-        try { api.game.happytime(); } catch { /* Celebration is optional. */ }
-      }
+      reportCompletion(completion);
     },
+    // Hosted score reads may finish after the player has started another round.
+    // Only the actual activity callback and result boundary own that lifecycle.
+    onHostedCompletionCommitted: reportCompletion,
   };
 }
 

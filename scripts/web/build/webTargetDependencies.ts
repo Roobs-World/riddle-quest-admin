@@ -35,7 +35,7 @@ export function assertTargetDependency(target: string, id: string): void {
   }
   /** Provides name behavior. */
   const name = runtimePackage(id);
-  if ((target === "jest" || target === "facebook") && (name === "@firebase/messaging" || name === "@firebase/messaging-compat" ||
+  if ((target === "jest" || target === "facebook" || target === "crazygames") && (name === "@firebase/messaging" || name === "@firebase/messaging-compat" ||
       /\/node_modules\/firebase\/(?:compat\/)?messaging(?:\/|\?|$)/u.test(portable))) {
     throw new Error(`${target} must enroll push devices on the separate notification page; Firebase Messaging cannot enter the game artifact: ${id}`);
   }
@@ -128,6 +128,7 @@ export function webTargetDependencyPlugin(
         modules: modules.map((id) => path.relative(repository, id).replaceAll("\\", "/")),
         chunks: chunks.map((chunk) => ({
           file: chunk.fileName,
+          modules: Object.keys(chunk.modules).map(id => path.relative(repository, id).replaceAll("\\", "/")).sort(),
           entry: chunk.isEntry,
           dynamicEntry: chunk.isDynamicEntry,
           imports: chunk.imports,

@@ -13,11 +13,12 @@ export type CrazyGamesFriendsPage = Readonly<{
 export type CrazyGamesApi = Readonly<{
   init(): Promise<void>;
   environment: "local" | "crazygames" | "disabled";
-  data: Readonly<{getItem(key: string): string | null; setItem(key: string, value: string): void}>;
+  data: Readonly<{getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void}>;
   user: Readonly<{
     isUserAccountAvailable: boolean;
     systemInfo: Readonly<{locale?: string; applicationType?: "web" | "pwa" | "google_play_store" | "apple_store"}>;
     getUser(): Promise<CrazyGamesUser | null>;
+    getUserToken?(options: {signingKeyType: "IN_GAME_AUTH"}): Promise<string>;
     showAuthPrompt(): Promise<CrazyGamesUser>;
     addAuthListener(listener: (user: CrazyGamesUser | null) => void): void;
     removeAuthListener(listener: (user: CrazyGamesUser | null) => void): void;
@@ -37,6 +38,13 @@ export type CrazyGamesApi = Readonly<{
     reportGameCompletedPercentage(value: number): void;
     setGameContext(context: Record<string, string | number>): void;
     clearGameContext(): void;
+    isInstantMultiplayer?: boolean;
+    inviteParams?: Record<string, string> | null;
+    updateRoom?(room: {roomId?: string; isJoinable?: boolean; inviteParams?: Record<string, string>}): void;
+    leftRoom?(): void;
+    addJoinRoomListener?(listener: (params: Record<string, string>) => void): void;
+    removeJoinRoomListener?(listener: (params: Record<string, string>) => void): void;
+    inviteLink?(params: Record<string, string>): string;
   }>;
   ad: Readonly<{hasAdblock?(): Promise<boolean>; requestAd(kind: "midgame" | "rewarded", callbacks: {
     adStarted(): void; adFinished(): void; adError(error: unknown): void;
@@ -45,6 +53,7 @@ export type CrazyGamesApi = Readonly<{
     requestResponsiveBanner(containerId: string): Promise<void>;
     clearBanner(containerId: string): void;
   }>;
+  store?: import("../shared/commerce/contracts").CrazyGamesStore;
 }>;
 
 declare global {
@@ -72,7 +81,7 @@ export function initializeCrazyGames(): Promise<CrazyGamesApi> {
         await api.init();
         if (settled) return;
         if (!["local", "crazygames"].includes(api.environment) ||
-          typeof api.data?.getItem !== "function" || typeof api.data?.setItem !== "function" ||
+          typeof api.data?.getItem !== "function" || typeof api.data?.setItem !== "function" || typeof api.data?.removeItem !== "function" ||
           typeof api.game?.gameplayStart !== "function" || typeof api.game?.gameplayStop !== "function" ||
           typeof api.game?.loadingStart !== "function" || typeof api.game?.loadingStop !== "function" ||
           typeof api.game?.addSettingsChangeListener !== "function" ||

@@ -5,15 +5,18 @@ import {fileURLToPath} from "node:url";
 import {inspectWebTargetArtifact} from "../../../../scripts/web/web-target-artifact-inventory.mjs";
 import {assertTargetDependency, targetDependencyEvidencePath} from "../../../../scripts/web/build/webTargetDependencies.ts";
 import {checkCrazyGamesLeaderboard} from "./check-crazygames-leaderboard.mjs";
+import {loadEnv} from "vite";
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const canonicalOutput = process.env.CRAZYGAMES_BUILD_OUT_DIR?.trim() || path.join(repository, "platforms/web/crazygames/build/dist");
 const sdkUrl = "https://sdk.crazygames.com/crazygames-sdk-v3.js";
-const fixedRuntimeUrls = new Set([sdkUrl]);
 const hash = value => createHash("sha256").update(value).digest("hex");
 
 /** Checks the actual emitted SDK target and its bundler-owned file inventory. */
 export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
+  const fixedRuntimeUrls = new Set([sdkUrl]);
+  const configuration = {...loadEnv("crazygames", path.join(repository, "platforms/web/crazygames"), "VITE_"), ...process.env};
+  if (configuration.VITE_CRAZYGAMES_BACKEND_URL) fixedRuntimeUrls.add(new URL(configuration.VITE_CRAZYGAMES_BACKEND_URL).origin);
   const leaderboard = await checkCrazyGamesLeaderboard();
   const inventory = await inspectWebTargetArtifact({rootDirectory, target: "crazygames"});
   const {root, files, textFiles, totalBytes} = inventory;
@@ -41,7 +44,10 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
     "isUserAccountAvailable", "getUser", "showAuthPrompt", "addAuthListener", "removeAuthListener",
     "addSettingsChangeListener", "removeSettingsChangeListener", "muteAudio", "getItem", "setItem", "requestAd",
     "adStarted", "adFinished", "adError", "midgame", "rewarded", "hasAdblock", "listFriends", "requestResponsiveBanner", "clearBanner",
-    "--safe-area-inset-top", "reportGameCompletedPercentage", "setGameContext", "clearGameContext", "isOfflineMode", "riddle-quest:progress:v1"]) {
+    "--safe-area-inset-top", "reportGameCompletedPercentage", "setGameContext", "clearGameContext", "isOfflineMode", "riddle-quest:progress:v1",
+    "IN_GAME_AUTH", "getUserToken", "exchangeCrazyGamesIdentity", "getCrazyGamesClientConfiguration",
+    "updateRoom", "leftRoom", "inviteLink", "addJoinRoomListener", "removeJoinRoomListener",
+    "getCatalogItems", "getPlayerInventory", "buyItem", "consumeItem", "setSandbox", "grantCrazyGamesRewardedContinue"]) {
     if (!runtime.includes(marker)) throw new Error(`CrazyGames SDK integration is missing: ${marker}`);
   }
   if (leaderboard.enabled) {
@@ -58,21 +64,12 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
     ["Reddit", /\bdevvit(?:-internal)?\b/iu],
     ["YouTube", /youtube\.com\/game_api|\bytgame\b/iu],
     ["GameSnacks", /\bGameSnacks\b/u],
-    ["Firebase", /firebaseio\.com|googleapis\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
-    ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
-    ["direct network API", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["commerce or foreign ads", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|AdMob)\b/iu],
-    ["backend credentials", /\b(?:getUserToken|game_auth_token|getGameAuthToken)\b/u],
-    ["alternate storage", /\b(?:localStorage|sessionStorage|indexedDB)\b/u],
+    ["external analytics", /google-analytics|\bgtag\s*\(/iu],
+    ["foreign commerce or ads", /\b(?:purchaseAsync|showInterstitialAd|showRewardedAd|AdMob|adsbygoogle)\b|(?:googlesyndication|doubleclick)\.net/iu],
+    ["server credentials", /CRAZYGAMES_UID_SECRET|CRAZYGAMES_XSOLLA_WEBHOOK_SECRET|BEGIN (?:RSA )?PRIVATE KEY/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
   ]) {
     if (pattern.test(runtime)) throw new Error(`${label} found in CrazyGames artifact`);
-  }
-  for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
-    const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev", "images.crazygames.com"].includes(url.hostname)) {
-      throw new Error(`Unreviewed URL in CrazyGames runtime: ${url.origin}`);
-    }
   }
   const content = JSON.parse(await readFile(path.join(root, "youtube-content-manifest.json"), "utf8"));
   if (content.target !== "crazygames" || content.fixture !== false || content.releaseReady !== true ||
@@ -85,8 +82,28 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
       path.resolve(dependencies.outputDirectory) !== root || !Array.isArray(dependencies.modules) ||
       !Array.isArray(dependencies.files)) throw new Error("CrazyGames dependency evidence is missing or mismatched");
   for (const module of dependencies.modules) assertTargetDependency("crazygames", path.resolve(repository, module));
+  if (dependencies.modules.some(module => /(?:@firebase\/(?:analytics|messaging)|src\/observability\/analytics\/(?:googleAnalytics|GoogleAnalyticsConsentRuntime)|platforms\/web\/crazygames\/server\/)/u.test(module))) {
+    throw new Error("External analytics, push or server code reached the CrazyGames runtime");
+  }
+  // Dependency chunks contain SDK endpoint templates, Trusted Types policies and shader citations.
+  // Only pure dependency chunks are exempt from the application URL allowlist.
+  const dependencyChunks = new Set(dependencies.chunks.filter(chunk =>
+    Array.isArray(chunk.modules) && chunk.modules.length > 0 &&
+    chunk.modules.every(module => /(?:^|\/)node_modules\//u.test(module))).map(chunk => chunk.file));
+  for (const {file, source} of textFiles) {
+    const relative = path.relative(root, file).replaceAll("\\", "/");
+    if (path.basename(file) === "third-party-licenses.txt" || dependencyChunks.has(relative)) continue;
+    for (const match of source.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
+      const url = new URL(match[0]);
+      if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev", "images.crazygames.com"].includes(url.hostname)) {
+        throw new Error(`Unreviewed application URL in CrazyGames runtime: ${url.origin}`);
+      }
+    }
+  }
   for (const required of ["main.tsx", "crazyGamesSdk.ts", "CrazyGamesSdkPort.ts", "CrazyGamesPlatformEntry.tsx",
-    "crazyGamesBanner.ts", "CrazyGamesMenu.tsx", "crazyGamesCopy.ts"]) {
+    "crazyGamesBanner.ts", "CrazyGamesMenu.tsx", "crazyGamesCopy.ts", "authenticateCrazyGames.ts",
+    "CrazyGamesFirebaseAppCheck.ts", "hosted/CrazyGamesHostedGame.tsx", "hosted/crazyGamesRooms.ts",
+    "hosted/crazyGamesPresence.ts", "commerce/CrazyGamesCommerce.ts"]) {
     if (!dependencies.modules.includes(`platforms/web/crazygames/src/${required}`)) {
       throw new Error(`CrazyGames emitted graph is missing its native consumer: ${required}`);
     }
@@ -107,5 +124,5 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const report = await auditCrazyGamesArtifact(process.argv[2]);
-  console.log(`CrazyGames artifact audit passed: ${report.files.length} files / ${(report.totalBytes / 1024 / 1024).toFixed(2)} MiB; native SDK, isolated runtime and audited content`);
+  console.log(`CrazyGames artifact audit passed: ${report.files.length} files / ${(report.totalBytes / 1024 / 1024).toFixed(2)} MiB; native SDK, online authority, commerce consumers and audited guest content`);
 }

@@ -50,7 +50,7 @@ export function createCrazyGamesLeaderboard(api: CrazyGamesApi, owner: {
     }
   };
   return {
-    onCompletionCommitted(completion: LocalGameCompletion) {
+    onCompletionCommitted(completion: Pick<LocalGameCompletion, "kind" | "totalWins">) {
       if (!__CRAZYGAMES_LEADERBOARD_ENABLED__ || !available() || completion.kind !== "win" ||
         !Number.isSafeInteger(completion.totalWins) || completion.totalWins < configuration.minValue ||
         completion.totalWins > configuration.maxValue) return;

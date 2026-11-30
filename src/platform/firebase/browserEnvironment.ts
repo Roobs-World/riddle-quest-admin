@@ -15,5 +15,7 @@ export const firebaseEnvironment = {
   gameplayRegion: import.meta.env.VITE_FIREBASE_GAMEPLAY_REGION,
   jestRuntime: import.meta.env.VITE_JEST_RUNTIME,
   platformTarget: import.meta.env.VITE_PLATFORM_TARGET,
+  crazyGamesBackendUrl: import.meta.env.VITE_CRAZYGAMES_BACKEND_URL,
+  crazyGamesGameId: import.meta.env.VITE_CRAZYGAMES_GAME_ID,
   production: import.meta.env.PROD,
 } as const;
