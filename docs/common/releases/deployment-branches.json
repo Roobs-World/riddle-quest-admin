@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-11-30",
+  "registrationEmail": "craigbeswetherick@gmail.com",
+  "targets": [
+    {
+      "target": "jest",
+      "branch": "deploy/jest",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "facebook",
+      "branch": "facebook",
+      "base": "facebook"
+    },
+    {
+      "target": "youtube",
+      "branch": "deploy/youtube",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "reddit",
+      "branch": "reddit",
+      "base": "reddit"
+    },
+    {
+      "target": "netflix",
+      "branch": "deploy/netflix",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yahoo",
+      "branch": "deploy/yahoo",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamesnacks",
+      "branch": "deploy/gamesnacks",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "itch",
+      "branch": "itch-release",
+      "base": "itch-release"
+    },
+    {
+      "target": "crazygames",
+      "branch": "deploy/crazygames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "newgrounds",
+      "branch": "deploy/newgrounds",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamejolt",
+      "branch": "deploy/gamejolt",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "coolmath",
+      "branch": "deploy/coolmath",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "armor",
+      "branch": "deploy/armor",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamepix",
+      "branch": "deploy/gamepix",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "addictinggames",
+      "branch": "deploy/addictinggames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "htmlgames",
+      "branch": "deploy/htmlgames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "playkovo",
+      "branch": "deploy/playkovo",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "kongregate",
+      "branch": "kongregate-release",
+      "base": "kongregate-release"
+    },
+    {
+      "target": "lagged",
+      "branch": "deploy/lagged",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamedistribution",
+      "branch": "deploy/gamedistribution",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamemonetize",
+      "branch": "deploy/gamemonetize",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yandex",
+      "branch": "deploy/yandex",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "telegram",
+      "branch": "deploy/telegram",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "y8",
+      "branch": "deploy/y8",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "playgama",
+      "branch": "deploy/playgama",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "amazon",
+      "branch": "deploy/amazon",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "jiogames",
+      "branch": "deploy/jiogames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "famobi",
+      "branch": "deploy/famobi",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamepush",
+      "branch": "deploy/gamepush",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "softgames",
+      "branch": "deploy/softgames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "wgplayground",
+      "branch": "deploy/wgplayground",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "miniplay",
+      "branch": "deploy/miniplay",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "kizi",
+      "branch": "deploy/kizi",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "huawei",
+      "branch": "deploy/huawei",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gameflare",
+      "branch": "deploy/gameflare",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "shockwave",
+      "branch": "deploy/shockwave",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "airconsole",
+      "branch": "deploy/airconsole",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "world",
+      "branch": "deploy/world",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "farcaster",
+      "branch": "deploy/farcaster",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "pi",
+      "branch": "deploy/pi",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "minipay",
+      "branch": "deploy/minipay",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "zoom",
+      "branch": "deploy/zoom",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "miro",
+      "branch": "deploy/miro",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "greenhouse",
+      "branch": "deploy/greenhouse",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "ozogames",
+      "branch": "deploy/ozogames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "slowden",
+      "branch": "deploy/slowden",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "noadsgames",
+      "branch": "deploy/noadsgames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yalgames",
+      "branch": "deploy/yalgames",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "rando",
+      "branch": "deploy/rando",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "android",
+      "branch": "deploy/android",
+      "base": "android-expo"
+    },
+    {
+      "target": "poki",
+      "branch": "deploy/poki",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "discord",
+      "branch": "deploy/discord",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "web",
+      "branch": "deploy/web",
+      "base": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    }
+  ]
+}
