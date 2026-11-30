@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-11-30",
+  "source": "Authenticated Playgama Developer Console MCP results retained by the coordinating agent; this document is a sanitized summary, not the raw provider response.",
+  "initialApplicationList": {
+    "total": 0
+  },
+  "application": {
+    "id": "cmx2tw0o14lwxn50hu3s20hif",
+    "title": "Riddle Quest",
+    "createdAt": "2026-11-30T05:29:22.274Z",
+    "readBackAt": "2026-11-30T05:30:29.542Z",
+    "state": "DRAFT",
+    "engine": "js",
+    "category": "words"
+  },
+  "savedMetadataSummary": {
+    "publisherName": "Roobs World Limited",
+    "descriptionScope": [
+      "Solo Classic and Daily play",
+      "Hints",
+      "Progression",
+      "Achievements"
+    ],
+    "controlsCopySaved": true,
+    "leaderboards": false,
+    "multiplayer": false,
+    "social": false,
+    "supportedDevicesDeclared": false,
+    "languagesDeclared": false,
+    "orientationDeclared": false,
+    "distributionDecisionsSaved": false
+  },
+  "providerReadbackSummary": {
+    "archives": [],
+    "media": [],
+    "activeArchives": [],
+    "catalogAvailable": false,
+    "sandboxSite": null,
+    "publications": []
+  },
+  "notEstablished": [
+    "Browser dashboard verification",
+    "Organization verification",
+    "Exact hosted archive identity",
+    "Native Bridge runtime acceptance",
+    "Moderation approval",
+    "Sandbox publication",
+    "Catalog publication"
+  ],
+  "localPackage": {
+    "sourceCommit": "595ae6f21cae7c0112a25eb6a9f554eb502f372b",
+    "archiveBytes": 1037142,
+    "runtimeFiles": 29,
+    "runtimeBytes": 2004305,
+    "sha256": "9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+    "structuralChecksPassed": true,
+    "hostedPreview": false,
+    "evidence": "configured-package-2026-11-30.md"
+  },
+  "independentSourceReview": {
+    "report": "pre-upload-checklist-2026-11-30.md",
+    "reportSha256": "dea45dba2d36fa3be08e1695890ec7f8d59b0a84f083b2a5d3b9a3d04b7274df",
+    "scope": "Read-only source and generated-package inspection against current requirements; not runtime, device, editorial, rights or owner acceptance.",
+    "knownGaps": [
+      {
+        "rules": [
+          "3.3.1",
+          "3.3.2",
+          "3.3.3"
+        ],
+        "finding": "Game audio and mute control absent"
+      },
+      {
+        "rules": [
+          "4.3.2"
+        ],
+        "finding": "Emoji used as UI icons"
+      },
+      {
+        "rules": [
+          "1.5.4"
+        ],
+        "finding": "Desktop virtual keyboard is not selected by Bridge device type"
+      },
+      {
+        "rules": [
+          "3.4.2"
+        ],
+        "finding": "Startup failure uses browser-language fallback"
+      },
+      {
+        "rules": [
+          "3.1.3"
+        ],
+        "finding": "Onboarding does not explain the gameplay"
+      },
+      {
+        "rules": [
+          "4.1.2"
+        ],
+        "finding": "War references remain in playable content"
+      }
+    ],
+    "additionalRuntimeAndOwnerChecksPending": true,
+    "fullyCheckedCompliance": false
+  },
+  "nextActionAtCheckpoint": "Await the requested owner scope choice for fixes and a QA upload; approval for those actions had not been received at this checkpoint.",
+  "providerUploadPerformed": false,
+  "moderationSubmitted": false,
+  "publicationPerformed": false,
+  "testsRun": false,
+  "browserHarnessRun": false
+}
