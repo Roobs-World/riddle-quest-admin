@@ -164,9 +164,10 @@ function ReadyYouTubeApp({
   /** Provides {locale, content, authority} behavior. */
   const {locale, content, authority} = runtime;
   /** Provides [screen, set screen] behavior. */
-  const [screen, setScreen] = useState<"menu" | "progress" | "settings">("menu");
+  const [screen, setScreen] = useState<"menu" | "play" | "progress" | "settings">("menu");
   /** Provides input ref behavior. */
   const inputRef = useRef<HTMLInputElement>(null);
+  const resumeRef = useRef<HTMLButtonElement>(null);
   /** Ready-session lifecycle and authority projection. */
   const {snapshot, today, notice, run} = useYouTubeReadySession(authority, sdk, inputRef);
   /** Provides text behavior. */
@@ -216,6 +217,14 @@ function ReadyYouTubeApp({
   const backspace = (): void => authority.backspace();
   /** A user-invoked editing action returns physical typing to the native editor immediately. */
   const focusAnswerInput = (): void => inputRef.current?.focus();
+  const hasActiveGame = Boolean(active);
+  const showingPuzzle = screen === "play" && Boolean(active && riddle && displayLetters) && !snapshot.lastResult;
+  const awaitingContinue = active?.awaitingContinue;
+  useEffect(() => {
+    if (inputDisabled) return;
+    if (showingPuzzle && !awaitingContinue) inputRef.current?.focus();
+    else if (screen === "menu" && hasActiveGame) resumeRef.current?.focus();
+  }, [screen, showingPuzzle, inputDisabled, awaitingContinue, hasActiveGame]);
 
   if (snapshot.lastResult) {
     /** Provides result behavior. */
@@ -267,7 +276,7 @@ function ReadyYouTubeApp({
     );
   }
 
-  if (active && riddle && displayLetters) {
+  if (showingPuzzle && active && riddle && displayLetters) {
     /** Provides latin shortcut behavior. */
     const latinShortcut = canShowLatinShortcut(riddle.answer);
     return (
@@ -285,6 +294,14 @@ function ReadyYouTubeApp({
             {text(notice)}
           </p>
         )}
+        <nav className="yt-run-navigation" aria-label={text("chooseMode")}>
+          <button className="yt-back" disabled={materialDisabled} onClick={() => {
+            inputRef.current?.blur();
+            setScreen("menu");
+          }}>
+            ← {text("back")}
+          </button>
+        </nav>
         <section className="yt-puzzle" aria-busy={snapshot.busy}>
           <p className="yt-eyebrow">
             {text(active.mode === "classic" ? "classic" : "daily")} · {text("riddle")}
@@ -551,11 +568,18 @@ function ReadyYouTubeApp({
           <p className="yt-eyebrow">{text("title")}</p>
           <h1>{text("chooseMode")}</h1>
         </div>
+        {active && (
+          <button ref={resumeRef} className="yt-primary yt-progress-button" disabled={materialDisabled}
+            onClick={() => setScreen("play")}>
+            {text("resume")} · {text(active.mode === "classic" ? "classic" : "daily")}
+          </button>
+        )}
         <div className="yt-mode-grid">
           <button
             className="yt-mode-card"
-            disabled={materialDisabled || classicComplete}
+            disabled={materialDisabled || hasActiveGame || classicComplete}
             onClick={() => {
+              setScreen("play");
               void run(() => authority.start("classic"));
             }}
           >
@@ -569,8 +593,9 @@ function ReadyYouTubeApp({
           </button>
           <button
             className="yt-mode-card"
-            disabled={materialDisabled || dailyComplete}
+            disabled={materialDisabled || hasActiveGame || dailyComplete}
             onClick={() => {
+              setScreen("play");
               void run(() => authority.start("daily"));
             }}
           >

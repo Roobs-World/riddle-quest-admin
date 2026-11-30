@@ -18,3 +18,11 @@ The root `build:web` command retains its pre-existing multi-provider behavior. T
 Deploy only `platforms/web/web/build/dist` to a static HTTPS host; root owns the authorized Vercel project and external deployment. ZIP and manifest are siblings in `build`, with immutable copies in `.web-release-receipts`. Do not ship source, receipt files, credentials or another target. The candidate binds source HEAD, file hashes, content/dependency evidence, online configuration and ad configuration. Verify the public URL and the exact manifest/files after deployment before claiming it is live. Approval-gated ad behavior requires separate provider and hosted verification.
 
 NoAdsGames, itch.io and other platform artifacts remain independent. There is no copied store ZIP or foreign runtime SDK in this target.
+
+## Local navigation and phone keyboard
+
+The 30 November physical Android Chrome pass of the older live source `0a64e94000a612fabade1222b3f23e1102dc78f9` found no menu exit during an unfinished puzzle and a duplicate letter grid alongside the native keyboard. The guest view now offers Back and Resume using existing translations. Navigation changes only the visible screen: the same authority retains the active puzzle, guesses, hints and in-memory draft. New Classic and Daily starts stay disabled while a saved run exists; the authority's existing replacement guard remains unchanged. A reload shows Resume for the saved run without changing the save schema or awarding anything.
+
+Back blurs the native editor before unmounting it. The existing focus hook sees a null editor ref while the menu is visible; Resume remounts and focuses the editable answer, preserving its authority-owned draft. Coarse-pointer devices hide the optional Latin shortcut grid and retain the native input and Submit action. Fine-pointer desktop shortcuts remain available.
+
+Build/type/artifact verification does not establish hosted acceptance. After root deploys the exact new candidate, verify Back, disabled mode starts and Resume against the phone's existing Daily save and 365 coins, including temporary draft entry/deletion, keyboard fit, rotation and resume. Do not reset or replace that save. Hosted identity, multiplayer, Stripe and advertising retain their independent activation gates.
