@@ -1,9 +1,10 @@
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {copyFile, mkdir, mkdtemp, open, readFile, rename, rm, writeFile} from "node:fs/promises";
+import {chmod, copyFile, mkdir, mkdtemp, open, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
 import {auditCrazyGamesArtifact} from "./audit-crazygames-artifact.mjs";
+import {checkCrazyGamesLeaderboard} from "./check-crazygames-leaderboard.mjs";
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const buildDirectory = path.join(repository, "platforms/web/crazygames/build");
@@ -18,15 +19,42 @@ const assertCleanSource = () => {
   }
 };
 assertCleanSource();
+await checkCrazyGamesLeaderboard();
 await mkdir(receipts, {recursive: true, mode: 0o700});
 const lockFile = path.join(receipts, "package.lock");
 const lock = await open(lockFile, "wx", 0o600);
 let temporary;
 try {
   await lock.writeFile(JSON.stringify({pid: process.pid, sourceCommit, startedAt: new Date().toISOString()}));
-  execFileSync("pnpm", ["build:crazygames"], {cwd: repository, stdio: "inherit"});
+  const candidateDirectory = path.join(buildDirectory, "candidates", sourceCommit);
+  const uploadDirectory = path.join(candidateDirectory, "dist");
+  const sealFile = path.join(candidateDirectory, "candidate.json");
+  await mkdir(path.dirname(candidateDirectory), {recursive: true});
+  let created = false;
+  try { await mkdir(candidateDirectory); created = true; }
+  catch (error) { if (error.code !== "EEXIST") throw error; }
+  if (created) {
+    try {
+      execFileSync("pnpm", ["build:crazygames"], {cwd: repository, stdio: "inherit",
+        env: {...process.env, CRAZYGAMES_BUILD_OUT_DIR: uploadDirectory}});
+      assertCleanSource();
+      const candidate = await auditCrazyGamesArtifact(uploadDirectory);
+      await writeFile(sealFile, `${JSON.stringify({sourceCommit, files: candidate.files,
+        dependencyEvidenceSha256: candidate.dependencyEvidenceSha256}, null, 2)}\n`, {flag: "wx", mode: 0o400});
+      for (const {file} of candidate.files) await chmod(path.join(uploadDirectory, file), 0o444);
+    } catch (error) {
+      // Only this invocation's failed candidate is removed. Earlier uploads and receipts are untouched.
+      await rm(candidateDirectory, {recursive: true, force: true});
+      throw error;
+    }
+  }
   assertCleanSource();
-  const report = await auditCrazyGamesArtifact();
+  const report = await auditCrazyGamesArtifact(uploadDirectory);
+  const seal = JSON.parse(await readFile(sealFile, "utf8"));
+  if (seal.sourceCommit !== sourceCommit || JSON.stringify(seal.files) !== JSON.stringify(report.files) ||
+    seal.dependencyEvidenceSha256 !== report.dependencyEvidenceSha256) {
+    throw new Error("Retained CrazyGames candidate has changed; refusing to overwrite or package it");
+  }
   temporary = await mkdtemp(path.join(buildDirectory, ".package-"));
   const temporaryArchive = path.join(temporary, "build-crazygames.zip");
   execFileSync("zip", ["-qX", temporaryArchive, ...report.files.map(({file}) => file)], {cwd: report.root});
@@ -47,8 +75,12 @@ try {
     sha256, archiveBytes: archive.byteLength, entrypoint: "index.html", files: report.files,
     runtimeBytes: report.totalBytes, sdkUrl: report.sdkUrl, contentSha256: report.contentSha256,
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
+    uploadDirectory: path.relative(repository, uploadDirectory).replaceAll("\\", "/"),
     sdkVersion: 3, progressSave: "SDK Data Module", modes: ["classic", "daily"],
-    monetization: {provider: "CrazyGames SDK", format: "midgame", basicLaunchAds: false, rewarded: false},
+    monetization: {provider: "CrazyGames SDK", formats: ["midgame", "rewarded", "responsive-banner"],
+      basicLaunchAds: false, reward: "one free hint after adFinished and the same-session save transaction"},
+    leaderboard: report.leaderboard,
+    social: {friends: "SDK listFriends, signed-in menu only", multiplayer: false},
     validation: {types: true, content: true, artifact: true, hostedPreview: false},
     releaseBoundary: "Account, portal Data Module setting, exact hosted API verification and CrazyGames review/selection remain outstanding. Basic Launch does not monetize ads.",
   };
@@ -64,7 +96,7 @@ try {
   await rename(path.join(temporary, "latest.zip"), path.join(buildDirectory, "build-crazygames.zip"));
   await rename(path.join(temporary, "latest.json"), path.join(buildDirectory, "build-crazygames.zip.manifest.json"));
   console.log(`CrazyGames immutable handoff: ${archive.byteLength} bytes / ${entries.length} files / sha256 ${sha256}`);
-  console.log(`Source: ${sourceCommit}. Upload ${path.join(buildDirectory, "build-crazygames.zip")} through the approved developer portal.`);
+  console.log(`Source: ${sourceCommit}. Select the retained folder ${uploadDirectory} in the approved developer portal; the portal does not accept ZIP uploads.`);
 } finally {
   if (temporary) await rm(temporary, {recursive: true, force: true});
   await lock.close();

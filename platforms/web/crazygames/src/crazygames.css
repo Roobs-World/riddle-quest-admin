@@ -1,7 +1,23 @@
 .crazygames-host { min-height: 100dvh; }
-.crazygames-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left)); }
+.crazygames-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 1rem; }
 .crazygames-header > div { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .crazygames-header strong { overflow-wrap: anywhere; }
 .crazygames-header img { border-radius: 50%; }
 .crazygames-header button { min-height: 44px; padding: .5rem 1rem; border: 1px solid currentColor; border-radius: .7rem; color: inherit; background: transparent; font: inherit; }
 .crazygames-header button:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }
+.crazygames-host { padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) var(--safe-area-inset-right, env(safe-area-inset-right, 0px)) var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); }
+.crazygames-notice { margin: .5rem auto; padding: 0 1rem; max-width: 64rem; font-size: .9rem; text-align: center; }
+.crazygames-menu-footer { width: 100%; margin-top: 1.25rem; display: grid; gap: 1rem; }
+.crazygames-friends { min-width: 0; }
+.crazygames-friends button { min-height: 44px; padding: .6rem 1rem; color: inherit; border: 1px solid #937cb8; border-radius: .7rem; background: #282037; font: inherit; }
+.crazygames-friends button:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }
+.crazygames-host button:disabled { opacity: .5; cursor: not-allowed; }
+.crazygames-friends-panel { padding: 1rem 0; }
+.crazygames-friends ul { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .65rem; }
+.crazygames-friends li { display: flex; gap: .6rem; align-items: center; overflow-wrap: anywhere; }
+.crazygames-friends img { border-radius: 50%; flex-shrink: 0; }
+.crazygames-friends nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.crazygames-ad { margin: 1rem auto 0; width: 100%; max-width: 728px; }
+.crazygames-ad small { display: block; margin-bottom: .4rem; color: #b4a8c2; font-size: .7rem; text-align: center; }
+.crazygames-banner { width: 100%; height: 90px; }
+@media (max-width: 400px) { .crazygames-ad { display: none; } }

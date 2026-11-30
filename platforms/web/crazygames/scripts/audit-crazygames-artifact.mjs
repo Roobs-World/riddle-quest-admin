@@ -4,15 +4,17 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {inspectWebTargetArtifact} from "../../../../scripts/web/web-target-artifact-inventory.mjs";
 import {assertTargetDependency, targetDependencyEvidencePath} from "../../../../scripts/web/build/webTargetDependencies.ts";
+import {checkCrazyGamesLeaderboard} from "./check-crazygames-leaderboard.mjs";
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
-const canonicalOutput = path.join(repository, "platforms/web/crazygames/build/dist");
+const canonicalOutput = process.env.CRAZYGAMES_BUILD_OUT_DIR?.trim() || path.join(repository, "platforms/web/crazygames/build/dist");
 const sdkUrl = "https://sdk.crazygames.com/crazygames-sdk-v3.js";
 const fixedRuntimeUrls = new Set([sdkUrl]);
 const hash = value => createHash("sha256").update(value).digest("hex");
 
 /** Checks the actual emitted SDK target and its bundler-owned file inventory. */
 export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
+  const leaderboard = await checkCrazyGamesLeaderboard();
   const inventory = await inspectWebTargetArtifact({rootDirectory, target: "crazygames"});
   const {root, files, textFiles, totalBytes} = inventory;
   if (totalBytes > 250_000_000 || files.length > 1500) throw new Error("CrazyGames artifact exceeds the 250 MB / 1500 file limits");
@@ -38,8 +40,16 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
   for (const marker of [sdkUrl, "CrazyGames", "gameplayStart", "gameplayStop", "loadingStart", "loadingStop", "happytime",
     "isUserAccountAvailable", "getUser", "showAuthPrompt", "addAuthListener", "removeAuthListener",
     "addSettingsChangeListener", "removeSettingsChangeListener", "muteAudio", "getItem", "setItem", "requestAd",
-    "adStarted", "adFinished", "adError", "midgame", "reportGameCompletedPercentage", "setGameContext", "clearGameContext", "isOfflineMode", "riddle-quest:progress:v1"]) {
+    "adStarted", "adFinished", "adError", "midgame", "rewarded", "hasAdblock", "listFriends", "requestResponsiveBanner", "clearBanner",
+    "--safe-area-inset-top", "reportGameCompletedPercentage", "setGameContext", "clearGameContext", "isOfflineMode", "riddle-quest:progress:v1"]) {
     if (!runtime.includes(marker)) throw new Error(`CrazyGames SDK integration is missing: ${marker}`);
+  }
+  if (leaderboard.enabled) {
+    for (const marker of ["submitScore", "AES-GCM", "getRandomValues", "encryptedScore"]) {
+      if (!runtime.includes(marker)) throw new Error(`Enabled CrazyGames leaderboard consumer is missing: ${marker}`);
+    }
+  } else if (/\bsubmitScore\b/u.test(runtime)) {
+    throw new Error("Unconfigured CrazyGames leaderboard submission reached the runtime");
   }
   for (const [label, pattern] of [
     ["Kongregate", /kongregateAPI|cdn1\.kongregate\.com/iu],
@@ -75,7 +85,8 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
       path.resolve(dependencies.outputDirectory) !== root || !Array.isArray(dependencies.modules) ||
       !Array.isArray(dependencies.files)) throw new Error("CrazyGames dependency evidence is missing or mismatched");
   for (const module of dependencies.modules) assertTargetDependency("crazygames", path.resolve(repository, module));
-  for (const required of ["main.tsx", "crazyGamesSdk.ts", "CrazyGamesSdkPort.ts", "CrazyGamesPlatformEntry.tsx"]) {
+  for (const required of ["main.tsx", "crazyGamesSdk.ts", "CrazyGamesSdkPort.ts", "CrazyGamesPlatformEntry.tsx",
+    "crazyGamesBanner.ts", "CrazyGamesMenu.tsx", "crazyGamesCopy.ts"]) {
     if (!dependencies.modules.includes(`platforms/web/crazygames/src/${required}`)) {
       throw new Error(`CrazyGames emitted graph is missing its native consumer: ${required}`);
     }
@@ -91,7 +102,7 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
     fileHashes.push({file: row.file, sha256});
   }
   return {root, files: fileHashes.sort((a, b) => a.file.localeCompare(b.file)), totalBytes, sdkUrl,
-    contentSha256: content.contentSha256, dependencyEvidenceSha256: hash(await readFile(dependencyFile))};
+    contentSha256: content.contentSha256, dependencyEvidenceSha256: hash(await readFile(dependencyFile)), leaderboard};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,24 +1,50 @@
-import {useEffect, useState} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
 import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import {createCrazyGamesSession, type CrazyGamesSession} from "./CrazyGamesSdkPort";
 import {crazyGamesAvatar, initializeCrazyGames, type CrazyGamesUser} from "./crazyGamesSdk";
+import {crazyGamesCopy} from "./crazyGamesCopy";
+import {CrazyGamesMenu} from "./CrazyGamesMenu";
 
-const loginLabels: Record<YouTubeLocale, string> = {
-  en: "Log in", es: "Iniciar sesión", pt: "Entrar", fr: "Se connecter", de: "Anmelden",
-  ja: "ログイン", ko: "로그인", hi: "लॉग इन करें", ru: "Войти", tr: "Giriş yap",
-  ar: "تسجيل الدخول", id: "Masuk", it: "Accedi", nl: "Inloggen", pl: "Zaloguj się", vi: "Đăng nhập",
-};
 type Startup = {kind: "loading" | "error"} | {
   kind: "ready"; generation: number; session: CrazyGamesSession; user: CrazyGamesUser | null; accountAvailable: boolean;
 };
 
+function ReadyGame({startup, locale, onLocaleReady}: {
+  startup: Extract<Startup, {kind: "ready"}>; locale: YouTubeLocale; onLocaleReady: (locale: YouTubeLocale) => void;
+}) {
+  const {session, user, accountAvailable} = startup;
+  const state = useSyncExternalStore(session.subscribe, session.getState);
+  const [loginFailed, setLoginFailed] = useState(false);
+  const avatar = crazyGamesAvatar(user);
+  const copy = crazyGamesCopy[locale];
+  return <>
+    {accountAvailable && <header className="crazygames-header">
+      <div>{avatar && <img src={avatar} alt="" width="28" height="28" referrerPolicy="no-referrer" />}
+        <strong>{user?.username || "CrazyGames"}</strong></div>
+      {!user && <button type="button" disabled={state.paused} onClick={() => {
+        setLoginFailed(false);
+        void session.login().catch(() => setLoginFailed(true));
+      }}>{copy.login}</button>}
+    </header>}
+    {loginFailed && <p role="alert" className="crazygames-notice">{youtubeText(locale, "operationFailed")}</p>}
+    {state.adStatus && <p role="status" className="crazygames-notice">{state.adStatus === "blocked" ? copy.adBlocked : copy.adUnavailable}</p>}
+    <YouTubePlayableApp sdk={session.sdk} onLocaleReady={onLocaleReady}
+      onGameplayActivityChange={session.onGameplayActivityChange}
+      onProgressCommitted={session.onProgressCommitted}
+      onCompletionCommitted={session.onCompletionCommitted}
+      onBeforeResultDismiss={session.onBeforeResultDismiss}
+      rewardedHint={state.rewardedAvailable ? {label: copy.rewardedHint, request: session.requestRewardedHint} : undefined}
+      renderMenuFooter={({locale: menuLocale, disabled}) => <CrazyGamesMenu session={session} locale={menuLocale}
+        disabled={disabled || state.paused} showBanner={state.bannerAvailable} />} />
+  </>;
+}
+
 export function CrazyGamesPlatformEntry() {
   const [startup, setStartup] = useState<Startup>({kind: "loading"});
   const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
-  const [loginFailed, setLoginFailed] = useState(false);
   useEffect(() => {
     let active = true;
     let generation = 0;
@@ -31,8 +57,7 @@ export function CrazyGamesPlatformEntry() {
         // Invalidate the old authority synchronously, before React commits the next account view.
         session?.retire();
         generation += 1;
-        session = createCrazyGamesSession(api);
-        setLoginFailed(false);
+        session = createCrazyGamesSession(api, Boolean(user));
         setStartup({kind: "ready", generation, session, user,
           accountAvailable: api.user.isUserAccountAvailable && !api.game.isOfflineMode});
       };
@@ -49,22 +74,9 @@ export function CrazyGamesPlatformEntry() {
     }).catch(() => { if (active) { session?.retire(); setStartup({kind: "error"}); } });
     return () => { active = false; unsubscribe(); session?.retire(); };
   }, []);
-  const avatar = startup.kind === "ready" ? crazyGamesAvatar(startup.user) : undefined;
   return <div className="crazygames-host" lang={locale} dir={youtubeDirection(locale)}>
-    {startup.kind === "ready" && startup.accountAvailable && <header className="crazygames-header">
-      <div>{avatar && <img src={avatar} alt="" width="28" height="28" referrerPolicy="no-referrer" />}
-        <strong>{startup.user?.username || "CrazyGames"}</strong></div>
-      {!startup.user && <button type="button" onClick={() => {
-        setLoginFailed(false);
-        void startup.session.login().catch(() => setLoginFailed(true));
-      }}>{loginLabels[locale]}</button>}
-    </header>}
-    {loginFailed && <p role="alert">{youtubeText(locale, "operationFailed")}</p>}
     {startup.kind === "ready"
-      ? <YouTubePlayableApp key={startup.generation} sdk={startup.session.sdk} onLocaleReady={setLocale}
-        onGameplayActivityChange={startup.session.onGameplayActivityChange}
-        onProgressCommitted={startup.session.onProgressCommitted}
-        onCompletionCommitted={startup.session.onCompletionCommitted} />
+      ? <ReadyGame key={startup.generation} startup={startup} locale={locale} onLocaleReady={setLocale} />
       : <main className="yt-shell yt-center" aria-busy={startup.kind === "loading"}>
         <h1>{youtubeText(locale, "title")}</h1>
         <p role={startup.kind === "error" ? "alert" : "status"}>{youtubeText(locale,

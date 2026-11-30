@@ -3,17 +3,26 @@ export const CRAZYGAMES_SDK_URL = "https://sdk.crazygames.com/crazygames-sdk-v3.
 /** Display information only. The SDK owns authentication and save-account selection. */
 export type CrazyGamesUser = Readonly<{username: string; profilePictureUrl: string}>;
 export type CrazyGamesSettings = Readonly<{muteAudio: boolean; disableChat?: boolean}>;
+export type CrazyGamesFriendsPage = Readonly<{
+  friends: readonly (CrazyGamesUser & {id: string})[];
+  page: number;
+  size: number;
+  hasMore: boolean;
+  total: number;
+}>;
 export type CrazyGamesApi = Readonly<{
   init(): Promise<void>;
   environment: "local" | "crazygames" | "disabled";
   data: Readonly<{getItem(key: string): string | null; setItem(key: string, value: string): void}>;
   user: Readonly<{
     isUserAccountAvailable: boolean;
-    systemInfo: Readonly<{locale?: string}>;
+    systemInfo: Readonly<{locale?: string; applicationType?: "web" | "pwa" | "google_play_store" | "apple_store"}>;
     getUser(): Promise<CrazyGamesUser | null>;
     showAuthPrompt(): Promise<CrazyGamesUser>;
     addAuthListener(listener: (user: CrazyGamesUser | null) => void): void;
     removeAuthListener(listener: (user: CrazyGamesUser | null) => void): void;
+    listFriends?(options: {page: number; size: number}): Promise<CrazyGamesFriendsPage>;
+    submitScore?(input: {score: number; encryptedScore: string}): Promise<void>;
   }>;
   game: Readonly<{
     isOfflineMode?: boolean;
@@ -29,9 +38,13 @@ export type CrazyGamesApi = Readonly<{
     setGameContext(context: Record<string, string | number>): void;
     clearGameContext(): void;
   }>;
-  ad: Readonly<{requestAd(kind: "midgame", callbacks: {
+  ad: Readonly<{hasAdblock?(): Promise<boolean>; requestAd(kind: "midgame" | "rewarded", callbacks: {
     adStarted(): void; adFinished(): void; adError(error: unknown): void;
   }): void}>;
+  banner?: Readonly<{
+    requestResponsiveBanner(containerId: string): Promise<void>;
+    clearBanner(containerId: string): void;
+  }>;
 }>;
 
 declare global {

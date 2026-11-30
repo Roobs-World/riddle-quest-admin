@@ -131,7 +131,7 @@
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
     "youtube:preflight": "pnpm release:youtube",
-    "build:crazygames": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && NODE_ENV=production vite build --mode crazygames && pnpm audit:crazygames-artifact",
+    "build:crazygames": "node platforms/web/crazygames/scripts/check-crazygames-leaderboard.mjs && pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && NODE_ENV=production vite build --mode crazygames && pnpm audit:crazygames-artifact",
     "audit:crazygames-artifact": "node platforms/web/crazygames/scripts/audit-crazygames-artifact.mjs"
   },
   "engines": {

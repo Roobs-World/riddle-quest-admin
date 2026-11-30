@@ -39,6 +39,9 @@ export type LocalGameAppProps = {
   onProgressCommitted?: (progress: LocalGameProgress) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  onBeforeResultDismiss?: () => Promise<void>;
+  rewardedHint?: Readonly<{label: string; request: () => Promise<boolean>}>;
+  renderMenuFooter?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
@@ -48,6 +51,9 @@ export function YouTubePlayableApp({
   onCompletionCommitted,
   onGameplayActivityChange,
   onProgressCommitted,
+  onBeforeResultDismiss,
+  rewardedHint,
+  renderMenuFooter,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -159,6 +165,7 @@ export function YouTubePlayableApp({
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
     onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted}
+    onBeforeResultDismiss={onBeforeResultDismiss} rewardedHint={rewardedHint} renderMenuFooter={renderMenuFooter}
     onGameplayActivityChange={onGameplayActivityChange} onProgressCommitted={onProgressCommitted} />;
 }
 /** Provides ready you tube app behavior. */
@@ -170,6 +177,9 @@ function ReadyYouTubeApp({
   onCompletionCommitted,
   onGameplayActivityChange,
   onProgressCommitted,
+  onBeforeResultDismiss,
+  rewardedHint,
+  renderMenuFooter,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -268,7 +278,11 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          {notice && <p className="yt-notice" role="alert">{text(notice)}</p>}
+          <button className="yt-primary" disabled={materialDisabled} onClick={() => {
+            if (onBeforeResultDismiss) void run(() => authority.clearResultAfter(onBeforeResultDismiss));
+            else authority.clearResult();
+          }}>
             {text("continueToMenu")}
           </button>
         </section>
@@ -401,6 +415,9 @@ function ReadyYouTubeApp({
               >
                 {text("hint")} · {YOUTUBE_HINT_COST}
               </button>
+              {rewardedHint && <button disabled={materialDisabled} onClick={() => {
+                void run(() => authority.requestRewardedHint(rewardedHint.request));
+              }}>{rewardedHint.label}</button>}
               {active.mode === "classic" && (
                 <button
                   disabled={materialDisabled || progression.coins < YOUTUBE_CLASSIC_SKIP_COST}
@@ -595,6 +612,7 @@ function ReadyYouTubeApp({
           {text("settings")}
         </button>}
       </section>
+      {renderMenuFooter?.({locale, disabled: materialDisabled})}
     </main>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "metric": "total-wins",
+  "scoreLabel": "POINTS",
+  "scoreSorting": "DESC",
+  "isIncremental": false,
+  "minValue": 1,
+  "maxValue": 1000000000,
+  "cooldownSeconds": 10,
+  "gameId": null,
+  "clientEncryptionKey": null,
+  "activationEvidence": null
+}

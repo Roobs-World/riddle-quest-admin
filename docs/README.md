@@ -18,6 +18,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
 | GameSnacks | [Build and handoff guide](gamesnacks/README.md) |
+| CrazyGames | [SDK release guide](crazygames/crazygames-release.md), [leaderboard activation](crazygames/leaderboard-integration.md) |
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).
 

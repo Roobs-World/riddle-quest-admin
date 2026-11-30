@@ -8,7 +8,7 @@ import react, {reactCompilerPreset} from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import {sentryVitePlugin} from "@sentry/vite-plugin";
 import {createHash} from "node:crypto";
-import {readFileSync} from "node:fs";
+import {existsSync, readFileSync} from "node:fs";
 import path from "node:path";
 import {fileURLToPath, URL} from "node:url";
 import type {ConfigEnv, Plugin, PluginOption, UserConfig} from "vite";
@@ -474,9 +474,14 @@ function webTargetBuildContractPlugin(target: WebTarget, expectedOutDir: string)
             `${target} Web Target output directory must not be the project, repository, or one of their ancestors: ${candidate}`,
           );
         }
+        const crazyGamesCandidate = target === "crazygames" &&
+          /^candidates\/[a-f0-9]{40}\/dist$/u.test(path.relative(path.dirname(selectedCanonical), candidate).replaceAll("\\", "/"));
+        if (crazyGamesCandidate && existsSync(path.join(path.dirname(candidate), "candidate.json"))) {
+          throw new Error("A sealed CrazyGames upload candidate cannot be rebuilt or overwritten");
+        }
         if (
           (containsPath(projectRoot, candidate) || containsPath(repositoryRoot, candidate)) &&
-          candidate !== selectedCanonical
+          candidate !== selectedCanonical && !crazyGamesCandidate
         ) {
           throw new Error(
             `${target} Web Target output inside the project or repository must be its canonical directory ` +
@@ -594,6 +599,9 @@ export function createWebTargetViteConfig({
     devtools: command === "serve",
     define: {
       "import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify(profile.id),
+      ...(profile.id === "crazygames" ? {__CRAZYGAMES_LEADERBOARD_ENABLED__: JSON.stringify(
+        JSON.parse(readFileSync(new URL("../../../platforms/web/crazygames/leaderboard.config.json", import.meta.url), "utf8")).enabled === true,
+      )} : {}),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
       ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },

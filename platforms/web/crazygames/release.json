@@ -11,7 +11,7 @@
       "platforms/web/crazygames/scripts/prepare-crazygames-release.mjs"
     ]
   },
-  "handoff": "Upload build-crazygames.zip in the Developer Portal, enable Progress Save using the SDK Data Module, and verify its hosted preview before submission.",
+  "handoff": "Select the source-bound build/candidates/<sourceCommit>/dist folder printed by the packager in the Developer Portal (ZIPs are rejected), enable SDK Data Module progress saving, and verify the exact hosted preview before submission.",
   "runbook": "docs/crazygames/crazygames-release.md",
   "displayName": "CrazyGames",
   "delivery": "web-target",
@@ -19,7 +19,7 @@
   "releaseGate": "Account setup, portal configuration, exact hosted preview and provider selection/review remain outstanding; Basic Launch has no ad monetization.",
   "platformApi": {
     "status": "integrated",
-    "contract": "docs/crazygames/crazygames-release.md",
+    "contract": "docs/crazygames/sdk-api-inventory.md",
     "runtime": "CrazyGames HTML5 SDK v3",
     "auditCommand": "pnpm audit:crazygames-artifact"
   }

@@ -1,11 +1,19 @@
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
 import type {LocalGameCompletion, LocalGameProgress} from "../../../../src/gameplay/components/local/LocalGameApp";
-import type {CrazyGamesApi, CrazyGamesSettings} from "./crazyGamesSdk";
+import {createCrazyGamesBanner} from "./crazyGamesBanner";
+import {createCrazyGamesLeaderboard} from "./crazyGamesLeaderboard";
+import type {CrazyGamesApi, CrazyGamesFriendsPage, CrazyGamesSettings} from "./crazyGamesSdk";
 
 const SAVE_KEY = "riddle-quest:progress:v1";
+let sessionSequence = 0;
+export type CrazyGamesSessionState = Readonly<{
+  paused: boolean; busy: boolean; rewardedAvailable: boolean; bannerAvailable: boolean;
+  adStatus: "blocked" | "unavailable" | null;
+}>;
 
-/** Owns one account generation. Retired sessions cannot save into a new SDK account. */
-export function createCrazyGamesSession(api: CrazyGamesApi) {
+/** Owns one account generation. Retired sessions cannot save or grant into a new SDK account. */
+export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
+  const sessionId = ++sessionSequence;
   let active = true;
   let loaded = false;
   let ready = false;
@@ -14,14 +22,30 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
   let adPending = false;
   let adPlaying = false;
   let authPending = false;
+  let midgameDue = false;
+  let adBlocked = false;
+  let adsDisabled = false;
+  let bannersDisabled = false;
+  let adStatus: CrazyGamesSessionState["adStatus"] = null;
+  let cancelAd = () => {};
   let background = document.visibilityState !== "visible";
   let paused = background;
   let settings = api.game.settings;
   const pauseListeners = new Set<() => void>();
   const resumeListeners = new Set<() => void>();
   const audioListeners = new Set<(enabled: boolean) => void>();
+  const stateListeners = new Set<() => void>();
+  const subscribe = (callback: () => void) => { stateListeners.add(callback); return () => { stateListeners.delete(callback); }; };
   const assertCurrent = () => { if (!active) throw new Error("crazygames-session-retired"); };
   const audioEnabled = () => active && !background && !adPlaying && !authPending && settings.muteAudio !== true;
+  const snapshot = (): CrazyGamesSessionState => ({
+    paused, busy: adPending || authPending,
+    rewardedAvailable: active && !adBlocked && !adsDisabled && typeof api.ad.requestAd === "function",
+    bannerAvailable: active && !adBlocked && !bannersDisabled && !api.game.isOfflineMode && Boolean(api.banner) &&
+      !["google_play_store", "apple_store"].includes(api.user.systemInfo.applicationType ?? "web"),
+    adStatus,
+  });
+  let state = snapshot();
   const publishState = () => {
     const nextPaused = !active || background || adPending || authPending;
     if (paused !== nextPaused) {
@@ -29,14 +53,25 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
       for (const callback of paused ? pauseListeners : resumeListeners) callback();
     }
     for (const callback of audioListeners) callback(audioEnabled());
+    const next = snapshot();
+    if (Object.keys(next).some(key => next[key as keyof typeof next] !== state[key as keyof typeof state])) {
+      state = next;
+      for (const callback of stateListeners) callback();
+    }
   };
   const reportGameplay = () => {
-    // CrazyGames owns focus/visibility reporting; only real game/modal boundaries emit these events.
+    // CrazyGames owns focus reporting; only real game/modal boundaries emit these events.
     const playing = active && ready && gameplayWanted && !adPending && !authPending;
     if (playing === gameplayReported) return;
     gameplayReported = playing;
     try { if (playing) api.game.gameplayStart(); else api.game.gameplayStop(); } catch { /* Telemetry cannot undo progress. */ }
   };
+  const leaderboard = createCrazyGamesLeaderboard(api, {isCurrent: () => active, isSignedIn: () => signedIn});
+  const banner = createCrazyGamesBanner(api, {
+    isAllowed: () => active && !paused && !gameplayWanted && state.bannerAvailable,
+    subscribe,
+    onUnavailable: () => { bannersDisabled = true; publishState(); },
+  });
   const visibility = () => { background = document.visibilityState !== "visible"; publishState(); };
   const pageHide = () => { background = true; publishState(); };
   const settingsChanged = (next: CrazyGamesSettings) => { settings = next; publishState(); };
@@ -45,6 +80,48 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
   window.addEventListener("pagehide", pageHide);
   window.addEventListener("pageshow", visibility);
   try { api.game.loadingStart(); } catch { /* Loading telemetry does not own gameplay. */ }
+  if (!api.game.isOfflineMode && api.ad.hasAdblock) {
+    void Promise.resolve().then(() => api.ad.hasAdblock!()).then(blocked => {
+      if (!active) return;
+      adBlocked = blocked === true;
+      if (adBlocked) adStatus = "blocked";
+      publishState();
+    }).catch(() => { /* Failed detection never blocks core gameplay or invents an ad result. */ });
+  }
+
+  const requestVideo = (kind: "midgame" | "rewarded"): Promise<boolean> => {
+    if (!active || !ready || adPending || authPending || background || adBlocked || adsDisabled ||
+      (kind === "midgame" && api.game.isOfflineMode)) return Promise.resolve(false);
+    adPending = true;
+    adStatus = null;
+    reportGameplay(); publishState();
+    return new Promise(resolve => {
+      let ended = false;
+      const end = (finished: boolean, error?: unknown) => {
+        if (ended) return;
+        ended = true;
+        adPending = false;
+        adPlaying = false;
+        cancelAd = () => {};
+        if (active && error !== undefined) {
+          const code = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+          if (code === "adsDisabled" || code === "adsDisabledBasicLaunch") adsDisabled = true;
+          if (code === "adblock") adBlocked = true;
+          if (kind === "rewarded") adStatus = adBlocked ? "blocked" : "unavailable";
+        }
+        if (active) { publishState(); reportGameplay(); }
+        resolve(finished && active);
+      };
+      cancelAd = () => end(false);
+      try {
+        api.ad.requestAd(kind, {
+          adStarted() { if (!ended && active) { adPlaying = true; publishState(); } },
+          adFinished() { end(true); },
+          adError(error) { end(false, error ?? {code: "other"}); },
+        });
+      } catch (error) { end(false, error ?? {code: "other"}); }
+    });
+  };
 
   const sdk: YouTubeSdkPort = {
     inPlayablesEnvironment: true,
@@ -76,11 +153,55 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
     logError() {},
     logWarning() {},
   };
+  let friendsRequest: {page: number; result: Promise<CrazyGamesFriendsPage>} | undefined;
+  let lastFriendsAt = -Infinity;
+  let lastFriendsPage: CrazyGamesFriendsPage | undefined;
   return {
     sdk,
+    subscribe,
+    getState: () => state,
+    bannerId: `riddle-quest-cg-menu-${sessionId}`,
+    attachMenuBanner: banner.attach,
+    friendsAvailable: signedIn && api.user.isUserAccountAvailable && !api.game.isOfflineMode && typeof api.user.listFriends === "function",
+    async listFriends(page: number) {
+      assertCurrent();
+      if (!signedIn || !api.user.isUserAccountAvailable || api.game.isOfflineMode || !api.user.listFriends ||
+        !Number.isSafeInteger(page) || page < 1 || background || authPending || adPending) throw new Error("crazygames-friends-unavailable");
+      if (friendsRequest) {
+        if (friendsRequest.page === page) return friendsRequest.result;
+        throw new Error("crazygames-friends-request-in-progress");
+      }
+      const wait = 250 - (performance.now() - lastFriendsAt);
+      if (wait > 0 && lastFriendsPage?.page === page) return lastFriendsPage;
+      const result = Promise.resolve().then(async () => {
+        if (wait > 0) await new Promise<void>(resolve => setTimeout(resolve, Math.ceil(wait)));
+        assertCurrent();
+        if (background || authPending || adPending) throw new Error("crazygames-friends-unavailable");
+        lastFriendsAt = performance.now();
+        return api.user.listFriends!({page, size: 10});
+      }).then(response => {
+        assertCurrent();
+        if (!response || response.page !== page || response.size !== 10 || !Array.isArray(response.friends) ||
+          response.friends.length > 10 || typeof response.hasMore !== "boolean" ||
+          response.friends.some(friend => !friend || typeof friend.id !== "string" || typeof friend.username !== "string" ||
+            typeof friend.profilePictureUrl !== "string")) throw new Error("crazygames-invalid-friends");
+        lastFriendsPage = response;
+        return response;
+      }).finally(() => { if (friendsRequest?.result === result) friendsRequest = undefined; });
+      friendsRequest = {page, result};
+      return result;
+    },
+    requestRewardedHint: () => requestVideo("rewarded"),
+    async onBeforeResultDismiss() {
+      if (!midgameDue) return;
+      midgameDue = false;
+      await requestVideo("midgame");
+    },
     retire() {
       if (!active) return;
       active = false;
+      cancelAd();
+      leaderboard.retire(); banner.retire();
       reportGameplay();
       if (!ready) { try { api.game.loadingStop(); } catch { /* Balance an interrupted load. */ } }
       try { api.game.clearGameContext(); } catch { /* Optional support context. */ }
@@ -89,7 +210,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("pagehide", pageHide);
       window.removeEventListener("pageshow", visibility);
-      pauseListeners.clear(); resumeListeners.clear(); audioListeners.clear();
+      pauseListeners.clear(); resumeListeners.clear(); audioListeners.clear(); stateListeners.clear();
     },
     onGameplayActivityChange(playing: boolean) { if (!active) return; gameplayWanted = playing; reportGameplay(); },
     onProgressCommitted(progress: LocalGameProgress) {
@@ -110,30 +231,14 @@ export function createCrazyGamesSession(api: CrazyGamesApi) {
       finally { authPending = false; if (active) { publishState(); reportGameplay(); } }
     },
     onCompletionCommitted(completion: LocalGameCompletion) {
-      if (!active || adPending || authPending || background) return;
+      if (!active) return;
       gameplayWanted = false;
+      midgameDue = completion.kind !== "skip";
       reportGameplay();
+      leaderboard.onCompletionCommitted(completion);
       if (completion.kind === "win" && (completion.newlyUnlockedAchievementIds?.length ?? 0) > 0) {
         try { api.game.happytime(); } catch { /* Celebration is optional. */ }
       }
-      if (completion.kind === "skip" || api.game.isOfflineMode) return;
-      adPending = true;
-      publishState();
-      let ended = false;
-      const end = () => {
-        if (ended) return;
-        ended = true;
-        adPending = false;
-        adPlaying = false;
-        if (active) { publishState(); reportGameplay(); }
-      };
-      try {
-        api.ad.requestAd("midgame", {
-          adStarted() { if (!ended && active) { adPlaying = true; publishState(); reportGameplay(); } },
-          adFinished: end,
-          adError: end,
-        });
-      } catch { end(); }
     },
   };
 }

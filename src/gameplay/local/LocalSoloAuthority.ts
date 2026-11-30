@@ -58,6 +58,7 @@ export class LocalSoloAuthority {
   private paused = false;
   /** Stores busy. */
   private busy = false;
+  private rewardPending = false;
   /** Stores draft letters. */
   private draftLetters: string[] = [];
   /** Stores active slot index. */
@@ -153,6 +154,20 @@ export class LocalSoloAuthority {
   clearResult(): void {
     this.lastResult = null;
     this.emit();
+  }
+  async clearResultAfter(beforeDismiss: () => Promise<void>): Promise<void> {
+    this.assertMutationAllowed();
+    if (!this.lastResult || this.saveGate.pendingRevision !== null) return;
+    this.busy = true;
+    this.emit();
+    try {
+      await beforeDismiss();
+      await this.waitUntilActive();
+      this.lastResult = null;
+    } finally {
+      this.busy = false;
+      this.emit();
+    }
   }
   /** Sets paused. */
   setPaused(paused: boolean): void {
@@ -352,6 +367,33 @@ export class LocalSoloAuthority {
     /** Provides index behavior. */
     const index = findYouTubeHintIndex(this.draftLetters, active, riddle, this.content.locale);
     if (index < 0) throw new YouTubeAuthorityError("hint-unavailable");
+    return this.commitHint(index, YOUTUBE_HINT_COST);
+  }
+  /** A host-confirmed reward reveals one reserved letter through the ordinary save gate. */
+  async requestRewardedHint(request: () => Promise<boolean>): Promise<readonly string[]> {
+    this.assertMutationAllowed();
+    const active = this.requireEditableGame();
+    const index = findYouTubeHintIndex(this.draftLetters, active, this.requireActiveRiddle(), this.content.locale);
+    if (index < 0) throw new YouTubeAuthorityError("hint-unavailable");
+    this.busy = true;
+    this.rewardPending = true;
+    this.emit();
+    try {
+      if (!await request()) throw new YouTubeAuthorityError("reward-unavailable");
+      await this.waitUntilActive();
+      if (this.save.activeGame?.sessionRevision !== active.sessionRevision) {
+        throw new YouTubeAuthorityError("reward-session-changed");
+      }
+      this.busy = false;
+      return await this.commitHint(index, 0);
+    } finally {
+      this.rewardPending = false;
+      this.busy = false;
+      this.emit();
+    }
+  }
+  private async commitHint(index: number, cost: number): Promise<readonly string[]> {
+    const active = this.requireEditableGame();
     /** Provides operation id behavior. */
     const operationId = `hint:${active.sessionRevision}:${active.hintRevealedIndices.length}:${index}`;
     return this.mutate(operationId, (next) => {
@@ -360,7 +402,7 @@ export class LocalSoloAuthority {
       this.draftLetters[index] = "";
       game.hintRevealedIndices = [...game.hintRevealedIndices, index].sort((left, right) => left - right);
       this.activeSlotIndex = findFirstEditableYouTubeSlot(this.draftLetters, game);
-      next.progression.coins -= YOUTUBE_HINT_COST;
+      next.progression.coins -= cost;
       next.progression.totalHintsUsed += 1;
       /** Provides unlocked behavior. */
       const unlocked = findNewYouTubeAchievements(next.progression, {
@@ -495,7 +537,7 @@ export class LocalSoloAuthority {
   }
   /** Late ephemeral edits require an editable game; ordinary in-flight saves still allow drafting. */
   private inputAllowed(): boolean {
-    return !this.paused && !this.saveGate.blocked && Boolean(this.save.activeGame && !this.save.activeGame.awaitingContinue);
+    return !this.paused && !this.rewardPending && !this.saveGate.blocked && Boolean(this.save.activeGame && !this.save.activeGame.awaitingContinue);
   }
   /** Provides wait until active behavior. */
   private waitUntilActive(): Promise<void> {
