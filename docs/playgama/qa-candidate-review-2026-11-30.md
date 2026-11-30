@@ -2,17 +2,17 @@
 
 This records a source review and the completed package binding for the integrated corrections following the [initial numbered checklist](pre-upload-checklist-2026-11-30.md). It updates the affected items without replacing that historical evidence. Requirements were checked against the official provider checklist retrieved for this task, including its [technical](https://wiki.playgama.com/playgama/game-requirements/technical-requirements.md), [user experience](https://wiki.playgama.com/playgama/game-requirements/user-experience-requirements.md) and [content](https://wiki.playgama.com/playgama/game-requirements/content-requirements.md) pages. The release coordinator refreshed the complete official checklist during integration and confirmed unchanged requirements with no unavailable general pages. Partner-specific requirements remain unresolved until distribution partners are selected.
 
-The changes address the six concrete source gaps and the additional long-press risk. **Source-supported is not a runtime pass or provider acceptance.** The source reviewer ran no builds, tests, browser harnesses, device checks or uploads. The release coordinator subsequently built and uploaded the package below; its first automatic startup check failed as recorded at the end of this document. Public sandbox/catalog publication remains separate.
+The changes address the six concrete source gaps and the additional long-press risk. **Source-supported is not a runtime pass or provider acceptance.** The source reviewer ran no builds, tests, browser harnesses, device checks or uploads. The release coordinator subsequently built and uploaded the first package below; its automatic startup check failed. A replacement SDK package then passed automatic archive/startup processing, as recorded in the final section and [upload report](qa-upload-2026-11-30.md). Public sandbox/catalog publication remains separate.
 
-## Package binding — completed release artifact
+## Package binding — first corrected artifact, rejected at startup
 
-The release coordinator reported a successful release-wrapper exit after building the immutable source revision below. The generated [manifest](../../platforms/web/playgama/build/build-playgama.zip.manifest.json) binds the ZIP, emitted files, content and validation flags to that revision. These values belong to the corrected candidate, not the earlier archive. A later documentation commit does not change the package's source revision.
+The release coordinator reported a successful release-wrapper exit after building the immutable source revision below. The manifest retained in the [first upload receipt](evidence/qa-upload-initial-2026-11-30.json) binds the ZIP, emitted files, content and validation flags to that revision. These values belong to the first corrected candidate, rejected by the provider startup check; they must not be used for the later replacement that passed automatic processing. A later documentation commit does not change the package's source revision.
 
 | Field | Current evidence |
 | --- | --- |
-| Final source revision | `db7e8778774f80997719eb13d54eb005d6c423ec` |
-| Corrected archive path | `platforms/web/playgama/build/build-playgama.zip` |
-| Corrected archive SHA-256 | `156bb9c8097205a52ff61f2ad0eb3b029a2ed428e5af059d103d6d796556d7de` |
+| First corrected source revision | `db7e8778774f80997719eb13d54eb005d6c423ec` |
+| First corrected archive path | `platforms/web/playgama/build/build-playgama.zip` |
+| First corrected archive SHA-256 | `156bb9c8097205a52ff61f2ad0eb3b029a2ed428e5af059d103d6d796556d7de` |
 | Archive inventory and compressed size | 33 files; 6,029,723 archive bytes |
 | Emitted runtime size | 6,901,322 bytes (`runtimeBytes` in the manifest); distinct from compressed ZIP size and from startup peak memory |
 | Entry point and configuration | Root `index.html` and `playgama-bridge-config.json`; project `cmx2tw0o14lwxn50hu3s20hif`, channel `playgama` |
@@ -48,9 +48,8 @@ Unchanged source-supported and not-applicable items retain the initial review's 
 
 | Rules | Evidence still needed |
 | --- | --- |
-| 1.1.1–1.1.3 | Current hosted Bridge detection, required-step timing, accurate publication declarations and discoverability of every declared feature. |
+| 1.1.1–1.1.3 | Required-step timing, accurate publication declarations and discoverability of every declared feature. Automatic Bridge detection passed for the replacement recorded below; that does not complete these runtime checks. |
 | 1.2.3 | Guest continuation after failed/cancelled/stuck sign-in and identity changes, including native authorization and the timeout/retry path. |
-| 1.3.1–1.3.2 | Provider ingestion of the exact corrected ZIP. Package inventory, root HTML/config, filename checks, byte sizes and source/hash binding are recorded above through the completed artifact audit. |
 | 1.3.3 | Provider startup peak-memory result; asset size is not memory evidence. |
 | 1.4.1–1.4.7; 1.5.1, 1.5.3–1.5.4 | Mobile fullscreen, native keyboard, declared orientation, touch reliability, long press, mobile startup, platform-appropriate instructions and desktop/tablet controls. |
 | 1.6.1–1.6.8 | Declared viewport/orientation coverage; no clipping, overlap or unwanted outer scrollbars; readable text; complete pop-up controls; square-window and one-hand play. |
@@ -78,3 +77,11 @@ The authorized upload created archive `cmx2v88744tiin70hvh175827` on 30 November
 The [provider certification page](https://developer.playgama.com/qa-tool/cmx2v88744tiin70hvh175827?mode=certification) showed the missing initialization message. Its game iframe requests the official `qa_tool` adapter. The package forced `playgama`, overriding that SDK selection and bypassing the QA handshake. The native identity escape hatch also needs a QA-specific Bridge identity path because the official QA adapter does not expose the production user service. This is a concrete startup defect, separate from the earlier source/UI fixes. [The first upload receipt](evidence/qa-upload-initial-2026-11-30.json) retains the exact rejected package and provider response.
 
 A corrected SDK candidate must be packaged and uploaded separately; this failed archive must never be described as accepted. Browser use here read the provider startup error and iframe URL; no gameplay test suite or browser harness was run. Public sandbox/catalog publication and moderation submission have not occurred.
+
+## Replacement SDK package — automatic processing passed
+
+At `2026-11-30T06:14:51Z`, the replacement archive `cmx2vh4zu4nnyn50hrkvr45r9` from source `27dc448c6159f1c8d77769e6d9d61b49f603d945` returned `PASSED` / `DONE` / Bridge `FOUND`, with JavaScript Bridge `2.4.4`. Its ZIP SHA-256 is `02d9cc6c2e3fc6d8e2962c531225278f560807cdffe316456696e7b62db83020` (6,029,592 bytes, 33 files). The official QA adapter is now allowed to initialize, with a separate QA identity path; the first rejected archive and its evidence above remain unchanged.
+
+The [replacement upload report](qa-upload-2026-11-30.md) and [provider receipt](evidence/qa-upload-2026-11-30.json) bind the new artifact and returned [QA tool link](https://developer.playgama.com/qa-tool/cmx2vh4zu4nnyn50hrkvr45r9). This later result resolves exact-archive ingestion and automatic Bridge detection from rules 1.1.1–1.1.3 and 1.3.1–1.3.2; required runtime behavior, publication declarations and human certification remain unverified.
+
+The application remains `DRAFT`, with no active archives and no catalog availability. Three required covers are missing; human QA/certification and form completion block the sandbox path. No moderation submission, sandbox/catalog publication, gameplay test suite or browser harness is recorded for the replacement. The current description is **a private QA candidate with successful automatic archive/startup processing and outstanding human/runtime checks**, not a publicly released or fully certified game.
