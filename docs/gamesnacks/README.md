@@ -2,6 +2,8 @@
 
 The `deploy/gamesnacks` branch contains the dedicated provider SDK adapter and an immutable engineering package. It is **not ready for GameSnacks submission or live monetization**: Google requires Canvas or WebGL rendering, while the current game uses React DOM; the inherited marketing images also fail the required dimensions/count. Licensing and exact-artifact hosted validation remain outstanding.
 
+The [2026-11-30 build evidence](release-evidence-2026-11-30.md) records the exact packaged source, ZIP hash and successful checks.
+
 ## Included game and APIs
 
 This target uses the canonical local solo game: 180 classic riddles, the daily puzzle, 16 locales, local progression and achievements. It integrates provider-injected GameSnacks readiness, audio, pause/resume, storage, score, successful/failed completion events and native interstitial opportunities. See the [SDK contract](sdk-contract.md) for exact consumers and official references.
