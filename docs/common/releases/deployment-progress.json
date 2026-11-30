@@ -388,22 +388,22 @@
       "branch": {
         "name": "deploy/gamesnacks",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "5764cb292a30b41914881a64ffc0e701fa6e4e23",
+        "observedOn": "2026-11-30"
       },
       "portalUrl": "https://developers.google.com/gamesnacks/developer/requirements",
       "api": {
-        "status": "needs-integration",
-        "note": "Required score and ad consumers are being added to the existing loading/lifecycle/audio/storage SDK integration. Provider rendering and marketing requirements remain unmet.",
-        "sourceUrl": "https://developers.google.com/gamesnacks/developer/requirements"
+        "status": "integrated",
+        "note": "Official injected SDK: readiness, host lifecycle/audio/storage, scores from committed wins, win/failure events and native ads at result-to-menu boundaries. No fabricated rewards, direct network API, browser storage or foreign SDK. Hosted acceptance still unverified.",
+        "sourceUrl": "https://developers.google.com/gamesnacks/developer/sdk"
       },
       "account": {
         "status": "required",
         "note": "Confirm developer-console access and the game’s distribution agreement before upload."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Source 622652a77e35dd96a5acfadf5d2da4546c114155; ZIP SHA-256 3cc38777d042822964a5fcc67207b23fbd81a8327d4e45929ff04801ede4b457, 1,803,077 bytes/28 files. Build/type/content/isolation/ZIP-byte checks passed. Manifest is explicitly not submission-ready: Canvas/WebGL rendering and compliant marketing assets are still required."
       },
       "submission": {
         "status": "unverified",
@@ -416,14 +416,14 @@
       },
       "nextAction": "Finish score/ad integration, replace DOM rendering with compliant Canvas/WebGL, prepare required marketing assets, then obtain partner console access and hosted acceptance.",
       "record": {
-        "basis": "repository",
+        "basis": "release-evidence",
         "date": "2026-11-30",
-        "note": "Current official requirements also require Canvas/WebGL rendering and compliant marketing assets. Existing React DOM rendering is a submission blocker, separate from SDK source coverage."
+        "note": "Dedicated SDK engineering candidate completed; no licensing acceptance, upload or provider-hosted execution. Required rendering and asset work is recorded, not treated as passed."
       },
       "evidence": [
         {
           "label": "Release definition",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamesnacks/release.json",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamesnacks/platforms/web/gamesnacks/release.json",
           "kind": "repository",
           "date": "2026-11-30"
         },
@@ -437,6 +437,12 @@
           "label": "Verified remote branch",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
           "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "SDK engineering candidate and blockers",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamesnacks/docs/gamesnacks/release-evidence-2026-11-30.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
@@ -580,48 +586,42 @@
       "branch": {
         "name": "deploy/newgrounds",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "c79061f9336e80870feab52195d37b4a42c3fd76",
+        "observedOn": "2026-11-30"
       },
       "portalUrl": "https://www.newgrounds.com/projects/games/new",
       "api": {
-        "status": "needs-integration",
-        "note": "A dedicated Newgrounds.io SDK implementation is underway on deploy/newgrounds. No app ID, medal or scoreboard configuration, completed build or hosted acceptance is claimed.",
-        "sourceUrl": "https://newgrounds.io/"
+        "status": "integrated",
+        "note": "Official Newgrounds.io v3 adapter implements verified Passport sessions, account cloud saves, separate guest saves, catalog validation, medals and high scores from saved gameplay. Real project configuration and hosted acceptance remain outstanding.",
+        "sourceUrl": "https://www.newgrounds.io/help/components/"
       },
       "account": {
         "status": "unverified",
         "note": "Account and registration state have not been checked for this rollout."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Clean source c79061f9336e80870feab52195d37b4a42c3fd76 passed type/content/locale/layout/boundary/build/artifact checks (24 files, 2,004,735 bytes). Packaging correctly rejects absent real project IDs, cloud origin and reviewed settings; no upload ZIP exists yet."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No configured package or Newgrounds submission was made in this rollout."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No public Newgrounds release is verified."
       },
-      "nextAction": "Finish the dedicated SDK adapter, register the account/project and configure actual app, medal and scoreboard identifiers before packaging and upload.",
+      "nextAction": "Create or access the Newgrounds project, configure actual app/cloud/medal/scoreboard IDs and review the encryption setting; then package and verify its hosted preview before publication.",
       "record": {
-        "basis": "repository",
+        "basis": "release-evidence",
         "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "note": "Dedicated API integration and candidate audits completed. Root reviewed account retirement and save/award ownership; wrapper dry-run passes. Required configuration remains deliberately empty."
       },
       "evidence": [
         {
           "label": "Release definition",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/newgrounds/release.json",
-          "kind": "repository",
-          "date": "2026-11-30"
-        },
-        {
-          "label": "Release runbook",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/newgrounds/platforms/web/newgrounds/release.json",
           "kind": "repository",
           "date": "2026-11-30"
         },
@@ -629,6 +629,12 @@
           "label": "Verified remote branch",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
           "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Newgrounds API contract, audit and remaining configuration",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/newgrounds/docs/newgrounds/newgrounds-release.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
@@ -834,7 +840,7 @@
       "portalUrl": "https://partners.gamepix.com/developers",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Dedicated GamePix SDK implementation and current official contract review are underway on deploy/gamepix. No current provider game ID, account or hosted acceptance is claimed.",
         "sourceUrl": "https://partners.gamepix.com/developers"
       },
       "account": {
@@ -1516,7 +1522,7 @@
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Dedicated Playgama Bridge integration and current official contract review are underway. No account, hosted SDK acceptance or publication is claimed.",
         "sourceUrl": "https://wiki.playgama.com/playgama/quick-start"
       },
       "account": {
@@ -2869,60 +2875,66 @@
       "id": "noadsgames",
       "name": "NoAdsGames",
       "kind": "web",
-      "priority": 100,
+      "priority": 7,
       "scope": "release-registry",
       "branch": {
         "name": "deploy/noadsgames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "49de2f188fa30b10c3587cddc6de214723554e5d",
+        "observedOn": "2026-11-30"
       },
       "portalUrl": "https://noadsgames.org/en/publish-game",
       "api": {
-        "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "status": "not-required-with-source",
+        "note": "Current official publishing guide documents no runtime SDK. Dedicated ad-free runtime and the documented multipart publishing API are implemented; the API accepted this candidate for review.",
         "sourceUrl": "https://noadsgames.org/en/publish-game"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout."
+        "status": "available",
+        "note": "The documented public submission API needs no developer account. The request used RoobsWorld and the owner-specified registration email."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Source 07a776ea2c025ee3933f9a6acf74c10b5074f170; 24 files, 1,028,754-byte ZIP, SHA-256 325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b. Type/content/locale/boundary/artifact/ZIP-byte checks passed; hosted gameplay not yet verified."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "Submission 549 accepted with HTTP 202 on 30 November at 01:17 UTC. Provider status pending_review; antivirus, advertising, iframe compatibility and human review remain pending."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified."
       },
-      "nextAction": "NoAdsGames API submission and mandatory human review remain manual; the artifact must remain ad-free.",
+      "nextAction": "Await the decision for submission 549, then verify its public URL and exact hosted build. Do not submit a duplicate; the one-attempt journal is retained.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T01:17:16.078Z",
+        "note": "One publishing request used the owner contact details and inspected hash-bound metadata, ZIP and unchanged gameplay cover; the actual API response is retained."
       },
       "evidence": [
         {
-          "label": "Release definition",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/noadsgames/release.json",
+          "label": "Official publishing API and no-ads requirements",
+          "url": "https://noadsgames.org/en/publish-game",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Dedicated runtime and publisher API contract",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/noadsgames/docs/noadsgames/release.md",
           "kind": "repository",
           "date": "2026-11-30"
         },
         {
-          "label": "Release runbook",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-10-2026-09-21.md",
-          "kind": "repository",
+          "label": "Submission 549 and retained API response",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/noadsgames/docs/noadsgames/submission-2026-11-30.md",
+          "kind": "provider-observation",
           "date": "2026-11-30"
         },
         {
-          "label": "Verified remote branch",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
-          "kind": "repository",
+          "label": "Exact candidate build evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/noadsgames/docs/noadsgames/build-evidence-2026-11-30.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
@@ -3240,12 +3252,12 @@
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
       "api": {
         "status": "needs-integration",
-        "note": "A new maintained standalone release is required; historical generic web/PWA deployments do not establish current readiness. Google H5 Games Ads requires approved AdSense and separate product access before ads can be enabled.",
+        "note": "Dedicated standalone target and Google H5 API adapter are being implemented. Google requests remain disabled unless actual AdSense/H5 approval and required consent configuration are supplied.",
         "sourceUrl": "https://developers.google.com/ad-placement/docs/signup"
       },
       "account": {
         "status": "unverified",
-        "note": "Check the existing Google publisher account before applying. Account approval is not guaranteed."
+        "note": "Existing Vercel team access was verified through its connector. Google H5 product approval and publisher configuration are still unverified."
       },
       "build": {
         "status": "not-started",
@@ -3260,7 +3272,7 @@
         "url": null,
         "note": "No current standalone game release is verified."
       },
-      "nextAction": "Create the maintained standalone target and public hosted game; apply for Google H5 Games Ads with the existing publisher account and integrate only approved services.",
+      "nextAction": "Complete the standalone target, publish its ad-free production build, then obtain verified Google H5 access and consent configuration before enabling Google ads.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
