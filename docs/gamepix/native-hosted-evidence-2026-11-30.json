@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T04:44:15.421517+00:00",
+  "branch": "deploy/gamepix",
+  "sourceCommit": "51c459016203851d4f30b5e9d57278d559193e68",
+  "gameId": "1DE8SQ",
+  "classification": "native-guest-preview-with-gated-hosted-code",
+  "artifact": {
+    "path": "platforms/web/gamepix/build/.gamepix-release-receipts/artifact-2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3.zip",
+    "sha256": "2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
+    "archiveBytes": 3584777,
+    "runtimeBytes": 5735646,
+    "fileCount": 385,
+    "receiptPath": "platforms/web/gamepix/build/.gamepix-release-receipts/artifact-2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3.json",
+    "receiptSha256": "a87fc967ba0d79964f99b5e77b403c9d2c5abf7aadfa3f8c8bcdabff73b9a03d",
+    "dependencyEvidenceSha256": "2f6a56b4b58a5050224c7c8671cf6a4440fbfbb7ff88c05077e208e1ffe92eb7",
+    "emittedModuleCount": 922,
+    "runtimePackages": [
+      "react",
+      "react-dom",
+      "scheduler",
+      "three",
+      "zod"
+    ],
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "entrypoint": "index.html"
+  },
+  "checks": {
+    "cleanSourceThroughoutPackaging": true,
+    "allZipEntryHashesMatchRuntime": true,
+    "sourceAndTargetBoundaries": "passed",
+    "allProjectTypeScript": "passed",
+    "content": "180 Classic riddles per locale; 16 locale packs; Daily retained",
+    "localeKeys": "16 locales x 23 shared namespaces plus 16 native control translations",
+    "nativeAndHostedConsumerAudit": "passed",
+    "firebaseBrowserSdk": "absent",
+    "foreignProviderSdkAdsAndCheckout": "absent",
+    "serverCodeAndSecretsInBrowser": "absent",
+    "backendTypes": "passed",
+    "backendModuleCycles": "294 modules; 1516 runtime references",
+    "backendDeploymentAudit": "294 modules; 1512 dependency references; 590 upload files",
+    "backendCapacity": "zero reserved warm instances; no maximum-instance resets",
+    "localNode": "24.17.0",
+    "deploymentNode": "22",
+    "testsRun": false,
+    "browserHarnessRun": false,
+    "deviceGameplayRun": false
+  },
+  "activation": {
+    "gatewayConfigured": false,
+    "serverDeployed": false,
+    "nativeTokenAndOriginAccepted": false,
+    "commerceEnabled": false,
+    "gameZipUploaded": false,
+    "hostedAcceptance": false,
+    "public": false,
+    "accountAndDashboard": "Created and saved by coordinator; owner dashboard observed 04:05-04:11Z; icon and cover accepted about 04:22Z",
+    "gates": [
+      "Coordinate shared backend changes before deployment",
+      "Bind GAMEPIX_UID_SECRET, exact observed GAMEPIX_GAME_ORIGINS, GAMEPIX_HOSTED_ENABLED switch",
+      "Verify Firestore TTL on gamePixRateLimits.expiresAt and canonical race content/rollout/match policy",
+      "Verify real native JWT and hosted owner/deletion/save/multiplayer flows",
+      "Configure deployed gateway URL and rebuild exact candidate",
+      "Obtain native/Xsolla billing contract and server verification before enabling shop",
+      "Upload exact ZIP; observe provider player; submit review and confirm publication"
+    ]
+  },
+  "warnings": [
+    "Vite reports shared bridge/messages import cannot be split further; build passes",
+    "Node reports typeless package module reparsing in source audit; build passes",
+    "Static evidence is not hosted or physical-device acceptance"
+  ]
+}

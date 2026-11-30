@@ -2,6 +2,8 @@
 
 `deploy/gamepix` owns the native GamePix v3 entry and its isolated HTTPS gateway to the canonical game authority. The verified dashboard game is [Riddle Quest — 1DE8SQ](https://my.gamepix.com/games/riddle-quest). Account, Info, Editorial, icon and cover are saved. No game ZIP has been uploaded or submitted.
 
+The [native and hosted package evidence](native-hosted-evidence-2026-11-30.json) records the exact source and archive.
+
 The current public configuration has `gatewayUrl: null`. Its package runs guest Classic/Daily and contains the complete hosted game behind a visible activation gate. This is a **native guest preview with gated hosted code**, not an accepted online release. Paid shop activation also remains gated; the interface says it is unavailable.
 
 ## Game and native API scope
