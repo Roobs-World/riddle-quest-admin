@@ -21,3 +21,10 @@ No retry, redirect, duplicate request or browser interaction was used.
 The provider documents no submission-status API. Await its decision, then
 verify the public URL and exact hosted artifact before claiming publication.
 [Official publishing contract](https://noadsgames.org/en/publish-game).
+
+## Release wrapper metadata repair
+
+After submission, the release definition gained the contract, runtime and audit
+fields required by the shared release wrapper. The wrapper dry-run then passed.
+This metadata repair does not change the already submitted ZIP or its retained
+source/candidate receipts. No replacement request was sent.

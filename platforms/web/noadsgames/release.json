@@ -23,7 +23,10 @@
       "https://noadsgames.org/en/publish-game"
     ],
     "checkedOn": "2026-11-30",
-    "publisherTransport": "platforms/web/noadsgames/scripts/submit-noadsgames.mjs"
+    "publisherTransport": "platforms/web/noadsgames/scripts/submit-noadsgames.mjs",
+    "contract": "docs/noadsgames/release.md",
+    "runtime": "Self-contained local game; no documented runtime SDK; official multipart publisher API in release tooling",
+    "auditCommand": "node platforms/web/noadsgames/scripts/audit-noadsgames-artifact.mjs"
   },
   "runtime": {
     "entrypoint": "platforms/web/noadsgames/src/main.tsx",
