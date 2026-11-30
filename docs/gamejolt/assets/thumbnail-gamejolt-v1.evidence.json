@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "gameJoltGameId": "1124209",
+  "createdAt": "2026-11-30T04:57:15.757Z",
+  "method": {
+    "thumbnail": "Built-in image_gen image edit, followed by unchanged filesystem copy; no local image editing, resizing or CLI fallback.",
+    "header": "Unchanged filesystem copy from the existing 1600x300 cover."
+  },
+  "prompt": "Use case: precise-object-edit. Asset: Game Jolt game thumbnail. Edit target: the supplied existing 1200x627 Riddle Quest banner. Produce exactly one opaque PNG at 1536 x 864 pixels (exact 16:9). Preserve the existing Riddle Quest logo exactly: the white lettering, dark-purple outline, red and yellow layered shadow, smiling face in the R and question mark in the Q must remain unchanged, with the same letterforms, spacing, color and proportions. Keep the complete logo centered horizontally and vertically. Change only the canvas framing by extending the existing plain dark-purple background to fill the 1536x864 output. Do not redesign, redraw, alter or add any logo detail. Do not add text, slogans, icons, objects, texture, gradient, border or watermark. Preserve a flat uninterrupted background matching the original. No cropping of the logo; keep generous plain purple space around it. Output exactly 1536x864 PNG.",
+  "thumbnail": {
+    "path": "/home/craig-beswetherick/Documents/riddle-quest-gamejolt/docs/gamejolt/assets/thumbnail-gamejolt-v1.png",
+    "sha256": "072e42e5398192b4677a78d156c41dfc1ac4f4066baba867e0a7b67f383910b9",
+    "bytes": 1304358,
+    "width": 1672,
+    "height": 941
+  },
+  "header": {
+    "path": "/home/craig-beswetherick/Documents/riddle-quest-gamejolt/docs/gamejolt/assets/header-gamejolt-v1.png",
+    "sha256": "5b1f2114f0f6dec25a595c2b462e945f6d95223885ef0ef4e39cb7c0a3daca1b",
+    "bytes": 218646,
+    "width": 1600,
+    "height": 300
+  },
+  "generatedSource": {
+    "path": "/home/craig-beswetherick/.codex/generated_images/01a22a69-3440-7172-9bff-e98c900b1618/exec-15614ca0-351f-489e-b34e-b9acd1cba7ba.png",
+    "sha256": "072e42e5398192b4677a78d156c41dfc1ac4f4066baba867e0a7b67f383910b9",
+    "bytes": 1304358,
+    "width": 1672,
+    "height": 941
+  },
+  "editTarget": {
+    "path": "/home/craig-beswetherick/Documents/riddle-quest/docs/facebook/assets/banner-1200x627.png",
+    "sha256": "1182cb12e11fb38108d42e31d0929c4ef3785d9a4a0dbb56b45a82e37e0b97b1",
+    "bytes": 179963,
+    "width": 1200,
+    "height": 627
+  },
+  "headerSource": {
+    "path": "/home/craig-beswetherick/Documents/riddle-quest/docs/facebook/assets/cover-1600x300.png",
+    "sha256": "5b1f2114f0f6dec25a595c2b462e945f6d95223885ef0ef4e39cb7c0a3daca1b",
+    "bytes": 218646,
+    "width": 1600,
+    "height": 300
+  },
+  "validation": {
+    "thumbnailRequestedDimensions": {
+      "width": 1536,
+      "height": 864
+    },
+    "thumbnailActualDimensions": {
+      "width": 1672,
+      "height": 941
+    },
+    "exact16By9": false,
+    "thumbnailMinimum588By331": true,
+    "thumbnailMaximum2000By2000": true,
+    "thumbnailAtMost30MB": true,
+    "headerCopiedByteForByte": true,
+    "visualInspection": "Riddle Quest wording and white/red/yellow logo identity remain centered on dark purple. Generative editing does not establish pixel-identical logo preservation.",
+    "pixelIdenticalLogoPreservation": "not verified",
+    "providerCrop": "Required if the provider requires an exact 16:9 rectangle; no local crop has been applied.",
+    "providerUploaded": false
+  }
+}
