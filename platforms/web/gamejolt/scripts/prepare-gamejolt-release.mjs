@@ -2,6 +2,7 @@ import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {mkdir, mkdtemp, open, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
+import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 import {auditGameJoltArtifact} from "./audit-gamejolt-artifact.mjs";
 import {checkGameJoltOnline} from "./check-gamejolt-online.mjs";
@@ -25,7 +26,7 @@ await mkdir(directory, {recursive: true});
 const lock = await open(path.join(directory, "package.lock"), "wx", 0o600);
 let temporary;
 try {
-  temporary = await mkdtemp(path.join(directory, ".package-"));
+  temporary = await mkdtemp(path.join(tmpdir(), "riddle-quest-gamejolt-package-"));
   const output = path.join(temporary, "dist");
   execFileSync("pnpm", ["build:gamejolt"], {cwd: root, stdio: "inherit", env: {...process.env, GAMEJOLT_BUILD_OUT_DIR: output}});
   assertClean();
