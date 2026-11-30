@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite --mode kongregate",
-    "build": "pnpm build:kongregate",
-    "build:web": "pnpm build:kongregate",
-    "build:kongregate": "pnpm check:target-boundaries && pnpm check:content && pnpm check:locales && pnpm check:types && NODE_ENV=production vite build --mode kongregate && pnpm audit:kongregate-artifact",
+    "dev": "vite --mode itch",
+    "build": "pnpm build:itch",
+    "build:web": "pnpm build:itch",
+    "build:itch": "pnpm check:target-boundaries && pnpm check:content && pnpm check:locales && pnpm check:types && NODE_ENV=production vite build --mode itch && pnpm audit:itch-artifact",
     "check:types": "tsc6 -p tsconfig.json --noEmit",
     "check:platform-layout": "node scripts/audit-platform-layout.mjs",
     "check:target-boundaries": "pnpm check:platform-layout && node scripts/web/audit-web-target-boundaries.mjs",
     "check:content": "node scripts/content/compile-local-content.cjs --check",
     "check:locales": "node scripts/web/audit-locales.mjs",
-    "audit:kongregate-artifact": "node platforms/web/kongregate/scripts/audit-kongregate-artifact.mjs",
-    "release:kongregate": "node platforms/web/kongregate/scripts/prepare-kongregate-release.mjs",
+    "audit:itch-artifact": "node platforms/web/itch/scripts/audit-itch-artifact.mjs",
+    "release:itch": "node platforms/web/itch/scripts/prepare-itch-release.mjs",
     "test": "jest --runInBand"
   },
   "engines": {

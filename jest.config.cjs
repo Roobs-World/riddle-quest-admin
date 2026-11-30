@@ -1,7 +1,7 @@
 module.exports = {
   rootDir: '.',
   testEnvironment: 'node',
-  roots: ['<rootDir>/src', '<rootDir>/platforms/web/kongregate/src'],
+  roots: ['<rootDir>/src', '<rootDir>/platforms/web/itch/src'],
   testMatch: ['**/__tests__/**/*.{test,spec}.{ts,tsx}', '**/*.{test,spec}.{ts,tsx}'],
   transform: {'^.+\\.tsx?$': ['ts-jest', {tsconfig: '<rootDir>/tsconfig.json'}]},
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json'],

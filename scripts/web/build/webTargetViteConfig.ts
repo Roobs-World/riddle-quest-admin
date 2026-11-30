@@ -8,7 +8,7 @@ import type {ConfigEnv, Plugin, UserConfig} from "vite";
 import {playableContentModule, playableContentPlugin} from "./playableContentPlugin.ts";
 import {webTargetDependencyPlugin} from "./webTargetDependencies.ts";
 
-export type WebTarget = "kongregate";
+export type WebTarget = "itch";
 export type WebTargetViteConfigRequest = Readonly<{
   command: ConfigEnv["command"];
   mode: string;
@@ -16,10 +16,10 @@ export type WebTargetViteConfigRequest = Readonly<{
 }>;
 
 const repository = fileURLToPath(new URL("../../../", import.meta.url));
-const targetRoot = path.join(repository, "platforms/web/kongregate");
+const targetRoot = path.join(repository, "platforms/web/itch");
 const canonicalOutput = path.join(targetRoot, "build/dist");
 const contentFile = path.join(repository, "src/content/generated/youtube-content-v1.json");
-const forbiddenShop = "virtual:kongregate-unsupported-shop";
+const forbiddenShop = "virtual:itch-unsupported-shop";
 const locales = ["ar", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "vi"];
 
 type ContentManifest = {
@@ -35,10 +35,10 @@ type ContentManifest = {
 function contentManifestPlugin(): Plugin {
   let manifest = "";
   return {
-    name: "riddle-quest-kongregate-content",
+    name: "riddle-quest-itch-content",
     resolveId: source => source === forbiddenShop ? `\0${source}` : null,
     load(id) {
-      if (id === `\0${forbiddenShop}`) throw new Error("Kongregate cannot import the hosted commerce interface");
+      if (id === `\0${forbiddenShop}`) throw new Error("itch.io cannot import the hosted commerce interface");
       return null;
     },
     buildStart() {
@@ -52,10 +52,10 @@ function contentManifestPlugin(): Plugin {
           !content.dailySchedule.segments.every(segment => typeof segment?.startsOn === "string" &&
             Array.isArray(segment.canonicalIds) && segment.canonicalIds.length > 0 &&
             segment.canonicalIds.every(id => typeof id === "string" && id.length > 0))) {
-        throw new Error("Kongregate requires the complete audited release content for all 16 locales");
+        throw new Error("itch.io requires the complete audited release content for all 16 locales");
       }
       manifest = JSON.stringify({
-        schemaVersion: 1, target: "kongregate", contentVersion: content.contentVersion,
+        schemaVersion: 1, target: "itch", contentVersion: content.contentVersion,
         contentSha256: createHash("sha256").update(source).digest("hex"),
         releaseReady: true, fixture: false, locales: content.locales,
         classicRiddleCount: content.classicOrder.length,
@@ -75,33 +75,33 @@ function containsPath(parent: string, candidate: string): boolean {
 
 function outputBoundaryPlugin(expected: string): Plugin {
   return {
-    name: "riddle-quest-kongregate-output",
+    name: "riddle-quest-itch-output",
     apply: "build",
     enforce: "pre",
     configResolved(config) {
       const output = path.resolve(config.root, config.build.outDir);
       if (output !== expected || containsPath(output, repository) ||
           (containsPath(repository, output) && output !== canonicalOutput)) {
-        throw new Error("Kongregate output must be its canonical build/dist or an explicit directory outside the repository");
+        throw new Error("itch.io output must be its canonical build/dist or an explicit directory outside the repository");
       }
     },
   };
 }
 
 export function createWebTargetViteConfig({command, mode, environment}: WebTargetViteConfigRequest): UserConfig {
-  if (mode !== "kongregate") throw new Error("This branch builds only the kongregate target; use pnpm build");
+  if (mode !== "itch") throw new Error("This branch builds only the itch target; use pnpm build");
   if (environment.YOUTUBE_ALLOW_INCOMPLETE_CONTENT_FIXTURE === "1" || environment.SENTRY_UPLOAD_SOURCEMAPS === "1") {
-    throw new Error("Kongregate release builds require complete content and cannot upload source maps");
+    throw new Error("itch.io release builds require complete content and cannot upload source maps");
   }
-  const output = path.resolve(repository, environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalOutput);
+  const output = path.resolve(repository, environment.ITCH_BUILD_OUT_DIR?.trim() || canonicalOutput);
   return {
     root: targetRoot,
     base: "./",
     devtools: command === "serve",
     envDir: targetRoot,
     publicDir: false,
-    define: {"import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify("kongregate")},
-    plugins: [outputBoundaryPlugin(output), webTargetDependencyPlugin("kongregate"), react(),
+    define: {"import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify("itch")},
+    plugins: [outputBoundaryPlugin(output), webTargetDependencyPlugin("itch"), react(),
       babel({presets: [reactCompilerPreset()]}), contentManifestPlugin(), playableContentPlugin(contentFile)],
     server: {fs: {allow: [repository]}},
     resolve: {

@@ -10,9 +10,9 @@ coverage/
 .husky/_/
 
 # Generated game files, immutable release receipts and local acceptance evidence.
-/platforms/web/kongregate/build/
-build-kongregate.zip
-build-kongregate.zip.manifest.json
+/platforms/web/itch/build/
+build-itch.zip
+build-itch.zip.manifest.json
 artifacts/
 builds/
 gha-creds-*.json

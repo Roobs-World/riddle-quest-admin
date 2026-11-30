@@ -254,7 +254,7 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(@vitejs/devtools@0.8.3)(terser@5.51.4)(yaml@2.9.1)
 
-  platforms/web/kongregate:
+  platforms/web/itch:
     dependencies:
       react:
         specifier: 19.3.1

@@ -1,6 +1,6 @@
 # Bundled local-game content
 
-The Kongregate branch carries its content and compilation tools without requiring a backend project. `src/content/catalog/source` contains the reviewed English seed, canonical source and ordering documents. `src/content/catalog/translations` contains the 15 translated bundles. The compiler in `scripts/content` validates these inputs against the committed runtime document in `src/content/generated/youtube-content-v1.json`.
+The itch.io branch carries its content and compilation tools without requiring a backend project. `src/content/catalog/source` contains the reviewed English seed, canonical source and ordering documents. `src/content/catalog/translations` contains the 15 translated bundles. The compiler in `scripts/content` validates these inputs against the committed runtime document in `src/content/generated/youtube-content-v1.json`.
 
 Run `pnpm check:content` to check the release content without generating puzzles or calling an external service. The production build invokes this check before bundling content. The small engineering fixture under `src/content/catalog/fixtures` is used by type checking and unit tests; production uses the full release document.
 

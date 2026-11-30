@@ -1,17 +1,15 @@
-# Riddle Quest for Kongregate
+# Riddle Quest for itch.io
 
-This branch contains the Kongregate HTML5 game: Classic and Daily riddles, local progress, earned coins and hints, Kongregate sign-in and progress statistics.
+Standalone HTML5 edition of Riddle Quest, maintained on `itch-release`.
 
-The owner requested `kongregate-release` as an isolated branch from the existing Kongregate implementation. Other platform projects and deployment tools are removed here. Their history and deployments are preserved on their existing branches.
+Play Classic riddles or the Daily challenge with keyboard or touch controls. All content ships with the game. Progress stays in the current browser; there are no accounts, ads, purchases or external game SDKs in this edition.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build
-pnpm release:kongregate
+pnpm dev
+pnpm release:itch
 ```
 
-The release command creates `platforms/web/kongregate/build/build-kongregate.zip` and its source/hash manifest. It does not publish the game. Kongregate developer approval, an accepted upload agreement, hosted-preview verification and game approval precede publication.
+Packaging requires a clean `itch-release` commit and writes `platforms/web/itch/build/build-itch.zip`. Upload it as an HTML game. Packaging does not publish a project.
 
-The official SDK requires a Kongregate preview or game frame. A standalone localhost page is not a working provider connection. Progress is saved only in the browser, separately for guests and each Kongregate account; it does not sync across devices.
-
-See the [documentation index](docs/README.md), [release procedure](docs/kongregate/kongregate-release.md) and [listing draft](docs/kongregate/store-listing.md).
+See [release operations](docs/itch/itch-release.md), [listing text](docs/itch/store-listing.md) and the [documentation index](docs/README.md).

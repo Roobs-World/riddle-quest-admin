@@ -1,5 +1,5 @@
 packages:
-  - "platforms/web/kongregate"
+  - "platforms/web/itch"
 
 autoInstallPeers: false
 peerDependencyRules:

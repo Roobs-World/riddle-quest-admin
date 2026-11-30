@@ -43,15 +43,15 @@
     "src",
     "vite.config.ts",
     "scripts/web/build",
-    "platforms/web/kongregate/src",
-    "platforms/web/kongregate/vite.config.ts"
+    "platforms/web/itch/src",
+    "platforms/web/itch/vite.config.ts"
   ],
   "exclude": [
     "src/**/__tests__/**",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "platforms/web/kongregate/src/**/__tests__/**",
-    "platforms/web/kongregate/src/**/*.test.ts",
-    "platforms/web/kongregate/src/**/*.test.tsx"
+    "platforms/web/itch/src/**/__tests__/**",
+    "platforms/web/itch/src/**/*.test.ts",
+    "platforms/web/itch/src/**/*.test.tsx"
   ]
 }

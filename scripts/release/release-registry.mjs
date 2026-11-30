@@ -12,7 +12,7 @@ export function getWebBuildPaths(target) {
 }
 /** Canonical build facts consumed by Vite, dependency enforcement and release evidence. */
 export const webBuildFacts = Object.freeze(Object.fromEntries(
-  ["kongregate"].map(target => [target,
+  ["itch"].map(target => [target,
     Object.freeze({...getWebBuildPaths(target), runtimePackages: Object.freeze([...sharedRuntimePackages])})]),
 ));
 // Canonical release facts consumed by commands, CI, packaging and release evidence.
@@ -37,6 +37,6 @@ export function createReleaseRegistry(plans, html5 = {}) {
 export const releaseRegistry = createReleaseRegistry(definitions);
 export function getReleaseDefinition(target) {
   const definition = releaseRegistry.find(row => row.target === target);
-  if (!definition) throw new Error(`Unknown release target ${JSON.stringify(target)}; this branch supports kongregate only`);
+  if (!definition) throw new Error(`Unknown release target ${JSON.stringify(target)}; this branch supports itch only`);
   return definition;
 }

@@ -1,0 +1,26 @@
+{
+  "target": "itch",
+  "title": "itch.io",
+  "boundary": "local-immutable-handoff",
+  "publicCommand": "pnpm release:itch",
+  "summary": "Build and package the standalone itch.io HTML5 game from a clean itch-release commit.",
+  "externalEffect": "None; the command prepares the archive and evidence. Upload and public visibility are separate authenticated actions.",
+  "command": {
+    "executable": "node",
+    "args": [
+      "platforms/web/itch/scripts/prepare-itch-release.mjs"
+    ]
+  },
+  "handoff": "Upload the hash-bound build-itch.zip as an HTML game, verify the hosted draft and publish the project when ready.",
+  "runbook": "docs/itch/itch-release.md",
+  "displayName": "itch.io",
+  "delivery": "web-target",
+  "artifact": "build-itch.zip",
+  "releaseGate": "Authenticated project upload, hosted acceptance and public project visibility remain separate steps.",
+  "platformApi": {
+    "status": "not-required",
+    "contract": "https://itch.io/docs/creators/html5",
+    "runtime": "Standalone HTML5 iframe; no provider SDK",
+    "auditCommand": "pnpm audit:itch-artifact"
+  }
+}

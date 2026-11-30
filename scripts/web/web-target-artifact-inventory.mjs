@@ -8,7 +8,7 @@ const targetNames = Object.freeze({
   youtube: "YouTube",
   netflix: "Netflix candidate",
   yahoo: "Yahoo candidate",
-  kongregate: "Kongregate",
+  itch: "itch.io",
 });
 
 const inspectableTextExtension = /\.(?:css|html?|js|mjs|cjs|json|svg|xml|txt|webmanifest)$/iu;

@@ -1,13 +1,13 @@
 {
-  "name": "@riddle-quest/web-kongregate",
+  "name": "@riddle-quest/web-itch",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --mode kongregate",
-    "build": "pnpm --filter riddle-quest build:kongregate",
+    "dev": "vite --mode itch",
+    "build": "pnpm --filter riddle-quest build:itch",
     "check:types": "tsc6 -p tsconfig.json --noEmit",
-    "release:candidate": "node scripts/prepare-kongregate-release.mjs"
+    "release:candidate": "node scripts/prepare-itch-release.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
