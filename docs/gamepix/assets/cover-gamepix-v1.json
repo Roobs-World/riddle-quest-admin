@@ -1,0 +1,13 @@
+{
+  "method": "built-in image_gen edit",
+  "reference": "docs/facebook/assets/banner-1200x627.png",
+  "output": "docs/gamepix/assets/cover-gamepix-v1.png",
+  "dimensions": {
+    "width": 1586,
+    "height": 992
+  },
+  "bytes": 1248329,
+  "sha256": "ee775f1d0b3e23bf50a8110f6c785ee054adc523e4d230dc89078b0d3f1d8d3e",
+  "prompt": "Use case: precise-object-edit. Asset type: GamePix Riddle Quest game cover. Edit target: supplied existing branded cover. Preserve the Riddle Quest logo exactly: same lettering, R face, question-mark Q, white fill, deep purple outline and coral/gold layered shadow. Change only canvas sizing/framing: output a landscape cover at 1360 by 850 pixels if supported, otherwise 1600 by 1000 pixels (16:10 aspect, minimum width1360 and height850). Keep the logo centered, completely visible, occupying about80% canvaswidth with ample padding. Extend the existing solid deep-purple background uniformly to fill canvas. No added words, slogans, symbols, decorations, borders or watermark. The sole text is exactly Riddle Quest as supplied. Preserve clean crisp edges. This is the same established brand, not a redesign.",
+  "observed": "CUA GamePix game 1DE8SQ Assets page shows icon and cover with matching rendered branding; observed 2026-11-30T04:22Z. No game build upload or review submission."
+}
