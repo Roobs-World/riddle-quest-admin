@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T10:41:11.974Z",
+  "updatedAt": "2026-11-30T11:09:20.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4939,18 +4939,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Playgama reports sandbox publication cmx34f3eg56yrn70h9da76jsk PUBLISHED on revision cmx34f75y56yxn70hido0v0r1 with archive cmx34cl9i56vrn70h6cfvsw7w. A later session-repair candidate passed QA but is not published. Catalog submission remains unavailable (MODERATION_UNAVAILABLE); human certification and catalog moderation have not occurred."
+        "note": "Playgama's public sandbox now embeds the QA-passed session-repair archive cmx35cd9w58dxn70he953nn3x with patch cmx35gdg1521vn50h6roy7b3k (observed 11:09 UTC). Who published that change is not recorded locally. Catalog submission remains unavailable (MODERATION_UNAVAILABLE); human certification and catalog moderation have not occurred."
       },
       "live": {
         "status": "reported-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "note": "Provider reports sandbox revision PUBLISHED and site ACTIVE/VISIBLE. Fresh public HTML now embeds archive cmx34cl9i56vrn70h6cfvsw7w, but Firefox shows the game session error screen. Public gameplay is not verified. A further QA-passed repair candidate is awaiting publication approval."
+        "note": "Fresh public HTML embeds session-repair archive cmx35cd9w58dxn70he953nn3x. The host page's consent dialog was not accepted on the owner's behalf, so in-host gameplay was not observed; the bare iframe URL loaded outside the host shows the startup error text, which is not conclusive. Public playability remains unverified."
       },
-      "nextAction": "With separate owner approval, publish QA-passed session-repair archive cmx35cd9w58dxn70he953nn3x and verify its exact public iframe reaches the first puzzle. Then complete human certification, native account/save/audio/ad/device acceptance and catalog moderation. Do not claim the sandbox playable until verified.",
+      "nextAction": "Open the public sandbox as a player (accepting the host consent dialog) and verify archive cmx35cd9w58dxn70he953nn3x reaches the first puzzle. If it still errors, report the in-host failure to Playgama support. Then complete human certification, native account/save/audio/ad/device acceptance and catalog moderation. Do not claim the sandbox playable until verified.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T10:50:51.895Z",
-        "note": "Published archive reached the public iframe but fails during game session startup. Later session-repair candidate passed provider QA and is not yet public. Public playability remains unverified."
+        "date": "2026-11-30T11:09:20Z",
+        "note": "Public route now serves the session-repair archive. Reaching the first puzzle inside the Playgama host page still needs an owner-approved browser check (consent acceptance) or Firefox observation."
       },
       "evidence": [
         {
@@ -5054,14 +5054,20 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-session-repair-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T10:50:51.895Z"
+        },
+        {
+          "label": "Anonymous public recheck (Playgama, SlowDen, NoAdsGames, Rando)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T11:09:20Z"
         }
       ],
       "website": {
         "status": "reported",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "observedAt": "2026-11-30T10:50:51.895Z",
-        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-session-repair-2026-11-30.json",
-        "note": "Provider reports sandbox revision PUBLISHED and site ACTIVE/VISIBLE. Fresh public HTML now embeds archive cmx34cl9i56vrn70h6cfvsw7w, but Firefox shows the game session error screen. Public gameplay is not verified. A further QA-passed repair candidate is awaiting publication approval."
+        "observedAt": "2026-11-30T11:09:20Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
+        "note": "Fresh public HTML embeds session-repair archive cmx35cd9w58dxn70he953nn3x. The host page's consent dialog was not accepted on the owner's behalf, so in-host gameplay was not observed; the bare iframe URL loaded outside the host shows the startup error text, which is not conclusive. Public playability remains unverified."
       },
       "metrics": [
         {
@@ -9179,8 +9185,8 @@
       "nextAction": "Recheck the existing submission and public catalog for its assigned game page, then verify the embedded release. Do not submit a duplicate; no owner approval or account step remains for this submission.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T02:53:05+00:00",
-        "note": "Actual browser form result recorded separately from the hash-bound hosted candidate. No provider gameplay acceptance or public listing is claimed."
+        "date": "2026-11-30T11:09:20Z",
+        "note": "Fresh anonymous recheck: expected game pages return 404 and the 3,419-URL sitemap has no Riddle Quest entry. The acknowledged submission remains pending; no duplicate was sent."
       },
       "evidence": [
         {
@@ -9218,6 +9224,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Anonymous public recheck (Playgama, SlowDen, NoAdsGames, Rando)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T11:09:20Z"
         }
       ],
       "website": {
@@ -9363,8 +9375,8 @@
       "nextAction": "Await the decision for submission 549, then verify its public URL and exact hosted build. Do not submit a duplicate; the one-attempt journal is retained.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T01:17:16.078Z",
-        "note": "One publishing request used the owner contact details and inspected hash-bound metadata, ZIP and unchanged gameplay cover; the actual API response is retained."
+        "date": "2026-11-30T11:09:20Z",
+        "note": "Fresh anonymous recheck: no public Riddle Quest page or English sitemap entry. Submission 549 remains pending review; no duplicate was sent."
       },
       "evidence": [
         {
@@ -9402,6 +9414,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Anonymous public recheck (Playgama, SlowDen, NoAdsGames, Rando)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T11:09:20Z"
         }
       ],
       "website": {
@@ -9767,8 +9785,8 @@
       "nextAction": "Wait for Rando to repair its submission form, then first check for an accepted private/public Riddle Quest record before another manual attempt. Refresh the historical pinned inventory to the current maintained web release if needed.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T09:23:27.361Z",
-        "note": "Current web entry was HTTP 200 and embeddable; official Rando form again returned its submission-unavailable error after one retry. Sitemap has no Riddle Quest entry. Provider acceptance and publication remain unverified."
+        "date": "2026-11-30T11:09:20Z",
+        "note": "Fresh anonymous recheck: sitemap still has no Riddle Quest entry. No further form attempt was made, per the retry stop."
       },
       "evidence": [
         {
@@ -9806,6 +9824,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/rando/docs/rando/provider-retry-2026-11-30.md",
           "kind": "provider-observation",
           "date": "2026-11-30T09:23:27.361Z"
+        },
+        {
+          "label": "Anonymous public recheck (Playgama, SlowDen, NoAdsGames, Rando)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T11:09:20Z"
         }
       ],
       "website": {

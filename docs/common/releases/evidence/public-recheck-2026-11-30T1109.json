@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-11-30T11:09:20Z",
+  "method": "Anonymous HTTPS requests and a headless Chrome page load; no provider account, form submission, consent acceptance or game upload.",
+  "playgama": {
+    "publicUrl": "https://playgama.ai/play/3iujclsuwbft6x",
+    "httpStatus": 200,
+    "embeddedArchiveId": "cmx35cd9w58dxn70he953nn3x",
+    "embeddedPatchId": "cmx35gdg1521vn50h6roy7b3k",
+    "iframeUrl": "https://sb-3iujclsuwbft6x.games.playgama.net/cmx35cd9w58dxn70he953nn3x/__patch__/cmx35gdg1521vn50h6roy7b3k/index.html?platform_id=playgama",
+    "publicPageObservation": "Headless Chrome showed the Playgama host page with its personal-data consent dialog covering the game. Consent was not accepted on the owner's behalf, so in-host gameplay was not observed.",
+    "directIframeObservation": "Loading the iframe URL directly, outside the Playgama host page, displayed 'That action could not be completed.' with Retry. This is not representative of in-host Bridge startup and is recorded only as an observation.",
+    "publisherOfChange": "Not recorded in local evidence; the 10:50 UTC record listed this archive as unpublished and awaiting owner approval.",
+    "playableVerified": false
+  },
+  "slowden": {
+    "checks": ["https://slowden.com/games/riddle-quest/ -> 404", "https://slowden.com/game/riddle-quest/ -> 404", "sitemap.xml: 3419 URLs, no Riddle Quest entry"],
+    "listingVerified": false
+  },
+  "noadsgames": {
+    "checks": ["https://noadsgames.org/en/game/riddle-quest -> 404", "sitemap-en.xml: no Riddle Quest entry"],
+    "listingVerified": false
+  },
+  "rando": {
+    "checks": ["https://rando.gg/sitemap.xml: no Riddle Quest entry", "https://rando.gg/submit -> HTTP 200; no form retry was made"],
+    "listingVerified": false
+  }
+}
