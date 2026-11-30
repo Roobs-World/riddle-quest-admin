@@ -67,7 +67,9 @@ const youtubeLocales = [
 ] as const;
 
 /** Supported compile-time Web Targets, each with its own artifact boundary. */
-export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate";
+const gameJoltHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamejolt/index.html", import.meta.url));
+
+export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "gamejolt";
 
 /** Provides canonical build output directories behavior. */
 const canonicalBuildOutputDirectories = Object.freeze(Object.fromEntries(
@@ -395,6 +397,13 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
       youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "gamesnacks"),
     ],
   }),
+  gamejolt: Object.freeze({
+    id: "gamejolt", shopEntry: fileURLToPath(new URL("../../../platforms/web/gamejolt/src/NoShop.tsx", import.meta.url)),
+    publicDirectory: false, input: gameJoltHtmlEntry,
+    htmlOutputs: Object.freeze([{source: gameJoltHtmlEntry, fileName: "index.html"}] as const),
+    disableModulePreloadPolyfill: true,
+    createArtifactPlugins: ({allowYouTubeFixture, youtubeContent}: WebTargetPluginContext) => [youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "gamejolt")],
+  }),
   kongregate: Object.freeze({
     id: "kongregate",
     shopEntry: youtubeForbiddenShopEntry,
@@ -500,7 +509,7 @@ export function createWebTargetViteConfig({
   const youtubeContent = allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
   /** Provides upload sentry source maps behavior. */
   const uploadSentrySourceMaps = environment.SENTRY_UPLOAD_SOURCEMAPS === "1";
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) && uploadSentrySourceMaps) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamejolt"].includes(profile.id) && uploadSentrySourceMaps) {
     throw new Error("Sentry source-map upload is forbidden for self-contained artifacts");
   }
 
@@ -515,6 +524,7 @@ export function createWebTargetViteConfig({
     netflix: environment.NETFLIX_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.netflix,
     yahoo: environment.YAHOO_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.yahoo,
     gamesnacks: environment.GAMESNACKS_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamesnacks,
+    gamejolt: environment.GAMEJOLT_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamejolt,
     kongregate: environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.kongregate,
   };
   /** Provides selected build out dir behavior. */
@@ -545,7 +555,7 @@ export function createWebTargetViteConfig({
     react(),
     babel({presets: [reactCompilerPreset()]}),
     ...profile.createArtifactPlugins({allowYouTubeFixture, youtubeContent}),
-    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
+    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamejolt"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
   ];
   if (uploadSentrySourceMaps) {
     plugins.push(sentryVitePlugin({
@@ -582,7 +592,7 @@ export function createWebTargetViteConfig({
     define: {
       "import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify(profile.id),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
-      ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
+      ...(["jest", "facebook", "gamejolt"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },
     envDir: targetRoot,
     envPrefix: "VITE_",
@@ -601,7 +611,7 @@ export function createWebTargetViteConfig({
       alias: {
         ...(profile.id === "jest" ? {"./localeModules": fileURLToPath(new URL("../../../platforms/web/jest/src/localeModules.ts", import.meta.url))} : {}),
         "#shop-modal-page": profile.shopEntry,
-        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? playableContentModule : youtubeContent,
+        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamejolt"].includes(profile.id) ? playableContentModule : youtubeContent,
       },
     },
     build: {

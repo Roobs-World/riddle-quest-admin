@@ -59,6 +59,7 @@ export function PlayHostApp({
   onAuthoritativeGuessWin,
   onAuthoritativeComplete,
   onResultScreen,
+  onGameplayActivityChange,
   onAuthoritativeRaceResult,
   onAccountDeleted,
   onAccountDeletionRequested,
@@ -87,6 +88,7 @@ export function PlayHostApp({
   ) => void | Promise<void>;
   /** Runs only after an authoritative single-player or multiplayer result is available. */
   onResultScreen?: () => void | Promise<void>;
+  onGameplayActivityChange?: (playing: boolean) => void;
   /** Runs after the server returns one authoritative multiplayer outcome. */
   onAuthoritativeRaceResult?: (result: RaceOutcome) => void | Promise<void>;
   /** Stores on account deleted. */
@@ -423,6 +425,7 @@ export function PlayHostApp({
       <div className="play-game-shell">
         {notice && <div className="play-alert game-shell-alert">{getHostNoticeMessage(notice)}</div>}
         <GameFrameApp
+          onGameplayActivityChange={onGameplayActivityChange}
           raceSurface={raceSurface}
           raceOwnerId={authSnapshot.user?.uid}
           onLiveRaceBalance={applyCoinBalance}

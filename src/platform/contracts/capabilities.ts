@@ -10,7 +10,7 @@ import type {
 } from "../../races/contracts/index";
 
 /** Identifies the release target that owns the active browser session. */
-export type PlatformId = "jest" | "facebook" | "reddit" | "youtube";
+export type PlatformId = "jest" | "facebook" | "reddit" | "youtube" | "gamejolt";
 
 /**
  * Declares which browser behaviors are owned by the game and which are delegated

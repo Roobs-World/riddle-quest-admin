@@ -51,7 +51,7 @@ async function readInvitation(db: Firestore, transaction: FirebaseFirestore.Tran
   const ticket = snapshot.data() as LiveTicket | undefined;
   if (!isLiveRaceRetained(snapshot, nowMs) || !ticket?.privateChallenge || raceProviderScope(userId) !== raceProviderScope(ticket.userId) ||
     ticket.inviteRecipientId && ![ticket.userId, ticket.inviteRecipientId].includes(userId) ||
-    !(["jest", "facebook", "android"].includes(raceProviderScope(userId) ?? "") ||
+    !(["jest", "facebook", "android", "gamejolt"].includes(raceProviderScope(userId) ?? "") ||
       raceProviderScope(userId) === "reddit" && ticket.rematchOfTicketId && ticket.inviteRecipientId))
     throw new HttpsError("not-found", "Invitation unavailable.");
   /** Account deletion and blocks are checked in the same transaction as acceptance. */

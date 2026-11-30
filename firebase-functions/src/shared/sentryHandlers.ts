@@ -17,6 +17,7 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 import {BROWSER_CALLABLE_TIMEOUT_SECONDS} from "./callableSecurity";
 import {isJestAccountDeletedError, runWithJestAccountOperationLease} from "./accountDeletion";
 import {captureException, flushSentry} from "./sentry";
+import {isGameJoltUid, assertGameJoltClaims} from "../../../platforms/web/gamejolt/server/auth/identity";
 
 /**
  * Browsers cache a CORS preflight for only five seconds without this header,
@@ -84,6 +85,9 @@ export function onCallWithSentry<T = unknown, Result = unknown, Stream = unknown
   boundaryOptions: CallableBoundaryOptions = {},
 ): CallableFunction<T, Promise<Result>, Stream> {
   return withCachedPreflight(onCall<T, Promise<Result>, Stream>(options, async (request, response) => {
+    if (request.auth && (isGameJoltUid(request.auth.uid) || request.auth.token.provider === "gamejolt")) {
+      assertGameJoltClaims(request.auth.uid, request.auth.token);
+    }
     let requestId: string | undefined;
     if (isProtectedPayload(request.data)) {
       try {requestId = parsePayloadEnvelope(request.data).requestId;}

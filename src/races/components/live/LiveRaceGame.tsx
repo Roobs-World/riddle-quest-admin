@@ -32,7 +32,7 @@ function publicResumeUnavailable(failure: unknown): boolean {
 }
 
 /** Lobby and live race presentation use one target-owned authenticated transport. */
-export function LiveRaceGame({transport, locale, categoryId, createChallenge, challengeId, resumeChallenge, resumeTicketId, rematchOfTicketId, coins, ownerId, localPlayer, onCompleted, onRematch, onClose}: {
+export function LiveRaceGame({transport, locale, categoryId, createChallenge, challengeId, resumeChallenge, resumeTicketId, rematchOfTicketId, coins, ownerId, localPlayer, onCompleted, onRematch, onClose, onGameplayActivityChange}: {
   /** Approved target transport. */ transport: LiveRaceCapability;
   /** Exact content language. */ locale: RaceLocale;
   /** Selected shared riddle category. */ categoryId: RaceCategoryId;
@@ -46,6 +46,7 @@ export function LiveRaceGame({transport, locale, categoryId, createChallenge, ch
   /** Cached display identity; never used as evidence of a joined seat or score. */ localPlayer?: LiveRacePlayerIdentity;
   /** Optional target-owned terminal effect; transport and scoring stay server authoritative. */
   onCompleted?: (view: LiveRaceView) => void;
+  onGameplayActivityChange?: (playing: boolean) => void;
   /** Retires the completed view before opening a new private rematch journey. */ onRematch?: (ticketId: string) => void;
   /** Return to the multiplayer intro. */ onClose: () => void;
 }) {
@@ -508,6 +509,9 @@ export function LiveRaceGame({transport, locale, categoryId, createChallenge, ch
   useRaceDialogFocus({dialogRef, quitDialogRef, quitConfirmationOpen: false, dismissQuitConfirmation: () => {}, requestClose: close});
   /** Local composition can continue while server mutations and their exact receipts remain locked. */
   const canDraft = phase === "racing" && Boolean(view?.run?.currentRiddle) && !closing && !closed.current && !closeRequested.current && pending.current?.action !== "leave";
+  useEffect(() => { onGameplayActivityChange?.(canDraft && !invitationUnavailable); },
+    [canDraft, invitationUnavailable, onGameplayActivityChange]);
+  useEffect(() => () => { onGameplayActivityChange?.(false); }, [onGameplayActivityChange]);
   /** Edits the current prompt while preserving confirmed hint letters. */
   const input = (kind: "letter" | "text" | "backspace" | "slot", value: string | number = "") => {
     /** Current server-owned prompt and revealed letters. */

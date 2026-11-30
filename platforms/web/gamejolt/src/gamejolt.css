@@ -1,0 +1,9 @@
+.gj-header,.gj-native,.gj-login,.gj-notice{max-width:72rem;margin:auto;padding:1rem;color:#f5ead6}
+.gj-header,.gj-native nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.gj-login{max-width:32rem;display:grid;gap:.85rem;background:#24211a;border-radius:1rem}
+.gj-login label{display:grid;gap:.4rem}.gj-login input{padding:.75rem;min-height:44px;max-width:100%;border:1px solid #a49a84;border-radius:.5rem}
+.gj-login label:has(input[type=checkbox]){display:flex;align-items:center;gap:.6rem}
+.gj-header button,.gj-login button,.gj-native button{min-height:44px;padding:.6rem 1rem;background:#e8c86d;color:#241e0c;border:0;border-radius:.5rem;cursor:pointer}
+.gj-native{max-width:48rem}.gj-native li{margin:.6rem 0}.gj-native button[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
+.gj-header button:focus-visible,.gj-login :focus-visible,.gj-native button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gj-notice{text-align:center;font-size:.9rem;line-height:1.5}

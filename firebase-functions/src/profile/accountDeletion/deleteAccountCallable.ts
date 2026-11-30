@@ -11,6 +11,7 @@ import {deleteJestAccountGeneration} from "../../../../platforms/web/jest/server
 import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/facebookSecurity";
 import {deleteFacebookAccountGeneration} from "../../../../platforms/web/facebook/server/facebookAccountDeletion";
 import {defineSecret} from "firebase-functions/params";
+import {isGameJoltUid, assertGameJoltClaims} from "../../../../platforms/web/gamejolt/server/auth/identity";
 
 /** Provides facebook uid secret behavior. */
 const facebookUidSecret = defineSecret("FACEBOOK_UID_SECRET");
@@ -48,7 +49,10 @@ export const deleteAccount = onCallWithSentry(
       throw new HttpsError("failed-precondition", "The authenticated Facebook identity is inconsistent.");
     }
     try {
-      if (facebookGeneration !== undefined) {
+      if (isGameJoltUid(request.auth.uid) || request.auth.token.provider === "gamejolt") {
+        assertGameJoltClaims(request.auth.uid, request.auth.token);
+        throw new HttpsError("failed-precondition", "Use the Game Jolt account deletion flow to remove native cloud data.");
+      } else if (facebookGeneration !== undefined) {
         await deleteFacebookAccountGeneration(
           {uid: request.auth.uid, accountGeneration: facebookGeneration},
           {uidSecret: facebookUidSecret.value()},

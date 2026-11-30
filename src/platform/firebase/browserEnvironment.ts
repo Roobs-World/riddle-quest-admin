@@ -15,5 +15,7 @@ export const firebaseEnvironment = {
   gameplayRegion: import.meta.env.VITE_FIREBASE_GAMEPLAY_REGION,
   jestRuntime: import.meta.env.VITE_JEST_RUNTIME,
   platformTarget: import.meta.env.VITE_PLATFORM_TARGET,
+  gameJoltBackendUrl: import.meta.env.VITE_GAMEJOLT_BACKEND_URL,
+  gameJoltGameId: import.meta.env.VITE_GAMEJOLT_GAME_ID,
   production: import.meta.env.PROD,
 } as const;

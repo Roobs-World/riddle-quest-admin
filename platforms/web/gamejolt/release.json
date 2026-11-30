@@ -1,21 +1,26 @@
 {
   "target": "gamejolt",
   "title": "Game Jolt",
-  "boundary": "local-manual-handoff",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:gamejolt",
-  "summary": "Create a provider-neutral browser-game archive for a Game Jolt release package.",
+  "summary": "Build the native Game Jolt API target from a clean deploy/gamejolt commit.",
   "externalEffect": "None; game creation, package upload and publication remain authenticated dashboard steps.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "gamejolt"
+      "platforms/web/gamejolt/scripts/prepare-gamejolt-release.mjs"
     ]
   },
   "handoff": "Create the Game Jolt game and browser package, then upload platforms/web/gamejolt/build/build-gamejolt.zip and publish its release.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "runbook": "platforms/web/gamejolt/README.md",
   "displayName": "Game Jolt",
-  "delivery": "neutral-html5",
+  "delivery": "web-target",
   "artifact": "build-gamejolt.zip",
-  "releaseGate": "Game Jolt game-page, browser package, release and publication setup remain manual."
+  "releaseGate": "Real game ID, signing key, Firebase deployment, score/trophy IDs, exact hosting origins and hosted verification are required. No ads or paid purchases.",
+  "platformApi": {
+    "status": "implemented-activation-required",
+    "contract": "platforms/web/gamejolt/README.md",
+    "runtime": "Game Jolt Game API 1.2 through server-only signing",
+    "auditCommand": "pnpm audit:gamejolt-artifact"
+  }
 }

@@ -1,3 +1,7 @@
+## Owner-authorized Game Jolt integration
+
+The current owner instruction authorizes this dedicated `deploy/gamejolt` branch and relevant Game Jolt APIs. It overrides the historical main-only branch rule below. No tests or browser harnesses are authorized for this work.
+
 # Repository instructions
 
 - The client is a React HTML5 game built with Vite for separate Jest, Facebook Instant Games, Reddit Devvit Web, YouTube Playables, Netflix candidate, Yahoo candidate and GameSnacks targets, plus one bare React Native Android app for Google Play.

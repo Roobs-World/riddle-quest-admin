@@ -187,3 +187,6 @@ export {syncFacebookManagerRegistration} from "../../platforms/web/facebook/serv
 export {createNotificationEnrollment, getNotificationEnrollmentStatus} from "./notifications/notificationEnrollment";
 export {notificationBrowserBridge} from "./notifications/notificationBrowserBridge";
 export {dispatchFirebaseNotification} from "./notifications/notificationDispatch";
+
+export {exchangeGameJoltIdentity} from "../../platforms/web/gamejolt/server/auth/exchange";
+export {gameJoltNative} from "../../platforms/web/gamejolt/server/api/gateway";
