@@ -33,4 +33,3 @@ export const publicGamePixProfile = async (uid: string) => {
     hasPurchasedApp: user.hasPurchasedApp,
   };
 };
-
