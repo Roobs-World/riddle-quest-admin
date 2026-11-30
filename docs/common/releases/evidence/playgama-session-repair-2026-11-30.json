@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-30T10:50:51.895Z",
+  "sourceCommit": "79273ce7c8cd40f194bbdf16b97ea116b3439f69",
+  "publicObservation": {
+    "url": "https://playgama.ai/play/3iujclsuwbft6x",
+    "embeddedArchiveId": "cmx34cl9i56vrn70h6cfvsw7w",
+    "method": "Fresh Firefox page and iframe URL inspection",
+    "result": "New React startup error: That action could not be completed.",
+    "playableVerified": false
+  },
+  "candidate": {
+    "id": "cmx35cd9w58dxn70he953nn3x",
+    "sha256": "b909081d6c0302063d84855c29c5f5a7af1ceec1a20d2d85831f411fb589d157",
+    "bytes": 6029732,
+    "files": 33,
+    "check": "PASSED",
+    "bridgeVersion": "2.4.4",
+    "qaUrl": "https://developer.playgama.com/qa-tool/cmx35cd9w58dxn70he953nn3x",
+    "qaObservation": "Bridge initialized, game_ready signaled, and tutorial rendered in Firefox QA tool.",
+    "publicStatus": "not published"
+  },
+  "diagnosis": "The current public archive passes Bridge initialization but reaches the game session error view. The native userService.getUser extra check can stall or reject; the new candidate uses the documented bridge.player identity state, checked on each session operation. This is a hypothesis until public sandbox verification."
+}
