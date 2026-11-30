@@ -63,6 +63,8 @@ The emitted byte/dependency audit checks the source config and generated Bridge 
 
 TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed for the initial integration on 2026-11-30. Configuration/packaging then rejected the intentionally missing project ID. The original candidate contained 25 files and 2,001,825 bytes; startup-compliance build evidence is recorded separately in `startup-compliance-2026-11-30.md`. Those earlier integration tasks did not run tests or browser harnesses, or perform authenticated provider calls, uploads or publication. The later draft-application configuration supersedes their missing-project gate; it does not supersede the remaining hosted acceptance requirements.
 
+The first [configured package](configured-package-2026-11-30.md) passed the local release command from clean source `595ae6f21cae7c0112a25eb6a9f554eb502f372b`: 29 runtime files / 2,004,305 unpacked bytes and a 1,037,142-byte immutable ZIP. Its exact manifest, hashes and remaining acceptance work are recorded with that evidence. No provider upload or publication occurred in the packaging task.
+
 Before claiming hosted acceptance, inspect the **exact configured archive** inside the real project: Bridge channel and native readiness, guest and signed-in saves, reload/cloud continuity, external account changes, loss/win result ads and no-fill, hidden-tab audio/pause, native login cancellation, all locales/mobile layout and provider privacy requirements. Record actual provider processing/preview results and any moderation decision separately. Sandbox publication is a public test link; catalog publication and syndication are separate outcomes.
 
 ## Developer-cabinet MCP handoff
