@@ -23,6 +23,9 @@
 
 ## Branches
 
+- Owner instruction, 30 November 2026: maintain the GameMonetize deployment on `deploy/gamemonetize`, with its official SDK and platform ads. This target-specific branch and ad authorization supersedes the general main-only/Facebook-only rules below. Preserve other platform implementations and keep deployment acceptance evidence separate from integration status.
+
+
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
 - Monitoring repair PRs target `main` and retain signed main-base, deployed-version, exact-head and deployment-authority checks. Release authorization requirements still apply to activation, publication, review submission and deployment. Historical branch/worktree records do not change the current main-only policy.

@@ -10,6 +10,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 
 | Platform | Documentation |
 | --- | --- |
+| GameMonetize | [SDK integration and release](gamemonetize/gamemonetize-release.md) |
 | Android / Google Play | [Android documentation](android/README.md), [attestation investigation](android/evidence/android-attestation-diagnostic-2026-11-29.md), [separate Expo mobile branch](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md), historical Expo [build](android/evidence/android-expo-local-build-2026-11-29.md) and [partial device acceptance](android/evidence/android-expo-device-partial-2026-11-29.md) |
 | Jest | [Jest documentation](jest/README.md) |
 | Facebook Instant Games | [Current review and publication status](facebook/evidence/facebook-general-review-approved-2026-11-29.md), [setup guide](facebook/facebook-setup-guide.md), [Facebook documentation](facebook/README.md) |

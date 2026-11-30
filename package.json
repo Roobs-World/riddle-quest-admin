@@ -130,7 +130,9 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:gamemonetize": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && GAMEMONETIZE_BUILD=1 NODE_ENV=production vite build --mode gamemonetize && pnpm audit:gamemonetize-artifact",
+    "audit:gamemonetize-artifact": "node platforms/web/gamemonetize/scripts/audit-gamemonetize-artifact.mjs"
   },
   "engines": {
     "node": ">=24.17.0"

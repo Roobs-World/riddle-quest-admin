@@ -1,5 +1,7 @@
 # Platform source ownership
 
+The owner's 30 November 2026 deployment instruction supersedes the historical main-only policy below. This worktree maintains `deploy/gamemonetize`; shared production folders retain their existing ownership.
+
 Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
 
 ## Target roots
@@ -15,6 +17,7 @@ Use `main` for every platform, shared source folder, release, Jest upload and mo
 | Yahoo | `platforms/web/yahoo` | Local game and optional hosted push client; no partner SDK, identity or commerce |
 | GameSnacks | `platforms/web/gamesnacks` | Self-contained target entry and GameSnacks adapter |
 | Kongregate | `platforms/web/kongregate` | Native identity/login and statistics SDK, account-scoped local saves and dedicated upload package |
+| GameMonetize | `platforms/web/gamemonetize` | Native SDK options, readiness, pause/mute/resume, natural-break ad requests and source-bound release packaging |
 | 41 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
 
 Each of the 49 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
