@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T11:48:31.971Z",
+  "updatedAt": "2026-11-30T11:54:10.100Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -378,11 +378,11 @@
         "url": null,
         "note": "The recorded app state is Unpublished."
       },
-      "nextAction": "Read the App Review submissions page for the newly available results and address any outstanding questions. Then complete contact-email verification and the Instant Games Approved Partner Program application, submit policy and quality reviews, verify the exact hosted build, and separately approve public publication.",
+      "nextAction": "Complete contact-email verification and the Instant Games Approved Partner Program application using confirmed business details; obtain Meta guidance on the legacy Apple Team ID field for this HTML5 game. Then submit policy and quality reviews, verify the exact hosted build, and separately approve public publication.",
       "record": {
         "basis": "user-report",
-        "date": "2026-11-30T11:48:31.971Z",
-        "note": "Owner forwarded Meta's 'Your App Review results are ready' notice for Riddle Quest (App ID 1748953042991569, Roobs World Limited). It says further action may be required before the app can go live. The results themselves have not been read, so no review outcome is recorded; earlier authenticated observations below remain the latest verified state."
+        "date": "2026-11-30T11:54:10.100Z",
+        "note": "Owner screenshot of the App Review submissions page: the 29 November 2026 05:03 GMT submission is approved (Instant Games Zero Permission Access: Approved), and nothing is waiting in a current submission. Meta's 'results are ready' notice refers to this approval; no outstanding App Review questions are shown. Instant Games partner, policy and quality reviews remain separate and not submitted."
       },
       "evidence": [
         {
@@ -440,10 +440,10 @@
           "date": "2026-11-30T10:41:11.974Z"
         },
         {
-          "label": "Meta notice: App Review results ready (owner report)",
-          "url": "https://developers.facebook.com/apps/1748953042991569/app-review/submissions/",
+          "label": "App Review submissions: 29 Nov submission approved (owner screenshot)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/meta-app-review-submissions-2026-11-30.png",
           "kind": "user-report",
-          "date": "2026-11-30T11:48:31.971Z"
+          "date": "2026-11-30T11:54:10.100Z"
         }
       ],
       "website": {
