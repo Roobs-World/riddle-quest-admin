@@ -517,7 +517,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Registration is staged with the nominated Google account. No new account is confirmed; specific developer terms approval and sign-in completion are pending."
+        "note": "The owner approved the 14 April 2026 Developer Terms and Privacy Policy for non-exclusive registration with the nominated Google account. Google sign-in remains incomplete; account creation is not confirmed."
       },
       "build": {
         "status": "unverified",
@@ -532,7 +532,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Developer Portal upload and Basic Launch review remain manual.",
+      "nextAction": "Complete the staged Google sign-in, verify account creation, finish SDK package review and upload the exact candidate to the developer portal.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -574,7 +574,7 @@
       "portalUrl": "https://www.newgrounds.com/projects/games/new",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "A dedicated Newgrounds.io SDK implementation is underway on deploy/newgrounds. No app ID, medal or scoreboard configuration, completed build or hosted acceptance is claimed.",
         "sourceUrl": "https://newgrounds.io/"
       },
       "account": {
@@ -594,7 +594,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Newgrounds project creation and publication remain manual.",
+      "nextAction": "Finish the dedicated SDK adapter, register the account/project and configure actual app, medal and scoreboard identifiers before packaging and upload.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -1182,13 +1182,13 @@
       "branch": {
         "name": "deploy/gamedistribution",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "commit": "07e954e3bf889800145439a6778c8f66d2fb1140",
         "observedOn": "2026-11-30T00:53:35.212Z"
       },
       "portalUrl": "https://gamedistribution.com/developers/",
       "api": {
-        "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "status": "integrated",
+        "note": "Official SDK loader, readiness events, pause/mute/resume and player-triggered interstitial breaks are implemented in a dedicated target. Current local classic/daily modes remain; no full online-game parity or reward grants are claimed.",
         "sourceUrl": "https://gamedistribution.com/developers/"
       },
       "account": {
@@ -1196,23 +1196,23 @@
         "note": "Account and registration state have not been checked for this rollout."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Type/content/locale/source/dependency/artifact checks passed: 24 files, 1,990,081 bytes. Real gameId is absent; packaging correctly refuses before ZIP/receipt creation."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No account/game record ID, immutable release ZIP or upload is confirmed."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No GameDistribution upload or public release has been made."
       },
-      "nextAction": "GameDistribution contracting, game ID issuance, SDK integration, upload and activation remain manual.",
+      "nextAction": "Register the developer account and game, obtain its real game ID, commit that ID, rebuild/package, upload and complete hosted SDK activation and review.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "note": "SDK source and local build checked in the dedicated deployment branch; provider account and hosted acceptance remain outstanding."
       },
       "evidence": [
         {
@@ -1230,6 +1230,12 @@
         {
           "label": "Verified remote branch",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "GameDistribution SDK integration and release gate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamedistribution/docs/gamedistribution/gamedistribution-release.md",
           "kind": "repository",
           "date": "2026-11-30"
         }
