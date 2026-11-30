@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-30T11:36:37.803Z",
+  "authorization": "Owner approved accepting the Playgama host consent dialog for this check on 30 November 2026.",
+  "method": "Scripted headless Google Chrome (desktop, 1280x800) on the anonymous public page; host consent accepted; no account sign-in.",
+  "publicUrl": "https://playgama.ai/play/3iujclsuwbft6x",
+  "iframeUrl": "https://sb-3iujclsuwbft6x.games.playgama.net/cmx35cd9w58dxn70he953nn3x/__patch__/cmx35gdg1521vn50h6roy7b3k/index.html?platform_id=playgama_sandbox&csp=sandbox&dip=credentialless",
+  "archiveId": "cmx35cd9w58dxn70he953nn3x",
+  "patchId": "cmx35gdg1521vn50h6roy7b3k",
+  "journey": [
+    "Host page loaded; consent accepted.",
+    "Game started without the session error and showed How to play with a 300-coin balance.",
+    "Tapped sample tiles A, B and C, then Continue: menu showed Classic 1/140 and Daily 2026-11-30.",
+    "Selected Classic: first riddle displayed ('Which river flows north through Egypt into the Mediterranean Sea?') with Submit, Hint 25 and Skip 100."
+  ],
+  "consoleNotes": "No page errors from the game. Host-level messages included a Cloudflare Turnstile error 600010 and CSP refusals of data: URLs; gameplay was unaffected in this journey.",
+  "notVerified": ["Answer submission and progression", "Save persistence across reloads", "Audio", "Ads", "Mobile/touch devices", "Firefox", "Human certification", "Catalog moderation"],
+  "playableVerified": true
+}
