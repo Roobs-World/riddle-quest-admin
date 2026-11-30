@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "platform": "noadsgames",
+  "artifact": "build-noadsgames.zip",
+  "sourceCommit": "07a776ea2c025ee3933f9a6acf74c10b5074f170",
+  "sha256": "325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b",
+  "archiveBytes": 1028754,
+  "entrypoint": "index.html",
+  "files": [
+    {
+      "file": "assets/core-game-DqdaH1dU.js",
+      "sha256": "3a5e1d5888d03e074071e9fa25a78d6c66c6927ed5f46c36a1418d95388d588f"
+    },
+    {
+      "file": "assets/index-D09fqe6i.js",
+      "sha256": "9e988c116bfd7d205536ccde8b9fc6b60ef90c7e60a55a117a69143c900230ea"
+    },
+    {
+      "file": "assets/index-DGrA6zly.css",
+      "sha256": "2c14aa3597a87f2a9dbec12c322900bc93ffbcbe2a88d12681b3c3a122ec71ae"
+    },
+    {
+      "file": "assets/playable-pack-ar-CEEsS7XW.js",
+      "sha256": "8850819a84dab66fa3d81e7b05533775bc08f781937c65d94b692169d49497a3"
+    },
+    {
+      "file": "assets/playable-pack-de-D6JfmfK7.js",
+      "sha256": "f0f439e0effd2ff6eeac20223554782287136e271e06a5d48ffe58c99aa0d6da"
+    },
+    {
+      "file": "assets/playable-pack-en-C6sB5z41.js",
+      "sha256": "53eeafb21bbd2f2f4a29050a437d0939a661aa579ee3ae4a16581de0f593a26d"
+    },
+    {
+      "file": "assets/playable-pack-es-DfnaYzlu.js",
+      "sha256": "ac6d7b4ee1377ecdf4fd61ff3c751ce9b5e9e943123caeab4445d2e6bc6c67ea"
+    },
+    {
+      "file": "assets/playable-pack-fr-CPl79Q9s.js",
+      "sha256": "535c76a1b4ebb327d8e195e8371ff7f8ffeda7c9f00be90c630dd668f05384b3"
+    },
+    {
+      "file": "assets/playable-pack-hi-D7JvCpJd.js",
+      "sha256": "440b3628e1030e15113ddba8e63a9421ab184a0a29e5f97fb1f3f40c880fadff"
+    },
+    {
+      "file": "assets/playable-pack-id-Cuk1NzDs.js",
+      "sha256": "b8ebc4d754ffce3e3b5ee3fd3a652230416537bf55b1e834d732fa51cf9b6829"
+    },
+    {
+      "file": "assets/playable-pack-it-CKn47sHm.js",
+      "sha256": "887373eaa85632ab02df3b07e5121c37f8b365ed2b93a15f04168ca13a484091"
+    },
+    {
+      "file": "assets/playable-pack-ja-DmrcB7UV.js",
+      "sha256": "3604cac4abda57b49313fce15bd5f34b19d98bb90adb400f190aec6567fc8439"
+    },
+    {
+      "file": "assets/playable-pack-ko-BwQpja3k.js",
+      "sha256": "22d8a0afc9d466e47285bb368720356b8b1cc9caebdf211fefdefebff7e91bd5"
+    },
+    {
+      "file": "assets/playable-pack-nl-D8mSD4OA.js",
+      "sha256": "3b92ff93600fec10408879966c59feacfbf7c3fbdf92def4e942bb86942cf5c0"
+    },
+    {
+      "file": "assets/playable-pack-pl-DORRUtt5.js",
+      "sha256": "922caaeae3e1b5224769207e44646082415eb11ae6133aa86a44a67297554780"
+    },
+    {
+      "file": "assets/playable-pack-pt-DBTPP3mo.js",
+      "sha256": "1e1f1e6442ddfa69ecc371cb1f5da2f49a8bf511504911de19e59fa22ccd11f3"
+    },
+    {
+      "file": "assets/playable-pack-ru-Cxla_Tmr.js",
+      "sha256": "96e066884a2f903893261bcbf7b72ed045bb01cec927aead7e90d4e30fd2c740"
+    },
+    {
+      "file": "assets/playable-pack-tr-DRu0M9ym.js",
+      "sha256": "4b57e546b95edc564d40e22659f6dabbe3b8c4270ada621355aee195c9f8fde2"
+    },
+    {
+      "file": "assets/playable-pack-vi-B39DUa4t.js",
+      "sha256": "277d20cde564b77760a87021cec83874a3fcc437e1e58c736d0cfeb54ab3e8b1"
+    },
+    {
+      "file": "assets/rolldown-runtime-B8xr6ykz.js",
+      "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+    },
+    {
+      "file": "assets/vendor-react-CHjv26nY.js",
+      "sha256": "b3524ed93105637470f365485fdef9f9097fa52cbce90cdb4515ccc17b2fd4ce"
+    },
+    {
+      "file": "index.html",
+      "sha256": "4899f0d8fd085d6211bfb5c9019540bc9453022cab46d2a766cfa89bd9568183"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "sha256": "c1291e53139dfc7586425f21b47666da2c8c4efed6b25b8532ca5c79af567b7d"
+    }
+  ],
+  "runtimeBytes": 1987581,
+  "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+  "dependencyEvidenceSha256": "572324f1b81b31df083da525ad5c447db5987d0e1a9570408ce9c8306104b929",
+  "endpoint": "https://noadsgames.org/api/publish-game.php",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "fields": {
+    "title": "Riddle Quest",
+    "developer_name": "RoobsWorld",
+    "email": "craigbeswetherick@gmail.com",
+    "category": "Puzzle",
+    "description": "Solve 180 classic riddles and a daily challenge in Riddle Quest. Type your answer, use earned in-game coins for hints, and build your local progress and achievements. This ad-free edition includes 16 languages and works with keyboard, mouse or touch. No account, purchase or external service is required. Progress is stored only in this browser; browser storage must be available. No multiplayer or cloud saves. The cover shows the same classic gameplay on our released itch.io edition; the NoAdsGames edition omits the itch.io header.",
+    "instructions": "Choose Classic or Daily, read the riddle, and type or tap the letter keys. Select Submit or press Enter to answer; use Backspace to erase. Hints and skips spend coins earned within the game. Your browser language selects the game language. Progress is saved locally in this browser.",
+    "monetization": "None",
+    "rights_confirmed": "true",
+    "rules_confirmed": "true"
+  },
+  "thumbnail": {
+    "file": "cover-34b2b86e84bbcf7b8103f991630008b3278f7107245fd631af2a4c4d66341c19.jpg",
+    "sha256": "34b2b86e84bbcf7b8103f991630008b3278f7107245fd631af2a4c4d66341c19",
+    "bytes": 54752,
+    "mimeType": "image/jpeg",
+    "provenance": "Unchanged docs/itch/evidence/hosted-classic-2026-11-30.jpg from itch-release 8d3d3ec49f0c36cd63441cdef67324284a3085da; shows same classic game with itch header, not captured on NoAdsGames."
+  },
+  "platformApi": {
+    "runtime": "not-required",
+    "publisher": "documented-multipart-transport",
+    "source": "https://noadsgames.org/en/publish-game",
+    "checkedOn": "2026-11-30"
+  },
+  "validation": {
+    "types": true,
+    "content": true,
+    "artifact": true,
+    "zipEntriesAndBytes": true,
+    "hostedPreview": false
+  },
+  "releaseBoundary": "Explicit API submission, provider review and exact hosted-build verification remain outstanding. HTTP 202 is not publication."
+}
