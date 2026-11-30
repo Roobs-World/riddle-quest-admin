@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:11:00Z",
+  "updatedAt": "2026-11-30T04:22:00Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2479,7 +2479,7 @@
         "name": "deploy/gamepix",
         "status": "pushed",
         "commit": "743c927c0e0881cbe43e27896e244f02dfdfe798",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "observedOn": "2026-11-30T04:20:16Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
@@ -2490,13 +2490,13 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Roobs World Limited dashboard verified. Riddle Quest game 1DE8SQ created; Info and Editorial saves confirmed.",
+        "note": "Authenticated Roobs World Limited dashboard verified. Riddle Quest game 1DE8SQ has saved Info/Editorial and accepted icon/cover artwork; both branded thumbnails were rendered.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://my.gamepix.com/games/riddle-quest",
-          "observedAt": "2026-11-30T04:11:00Z",
+          "observedAt": "2026-11-30T04:22:00Z",
           "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
-          "note": "Actual owner dashboard and saved Riddle Quest draft observed through CUA; no build upload or publication yet."
+          "note": "Root CUA observed the active dashboard, saved draft and accepted icon/cover. The reports page loaded empty charts; no build upload or publication."
         }
       },
       "build": {
@@ -2505,18 +2505,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Created provider draft 1DE8SQ and saved Info/Editorial. Assets, build upload and Submit for Review remain outstanding."
+        "note": "Provider draft 1DE8SQ has saved Info/Editorial and accepted icon/cover. Build upload and Submit for Review remain outstanding."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "Finish signed native identity and multiplayer invites, upload the exact packaged build and required artwork, verify the hosted game, then submit for review.",
+      "nextAction": "Finish signed native identity and multiplayer invites, upload the exact packaged build, verify the hosted game, then submit for review.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T04:11:00Z",
-        "note": "CUA observed the active Roobs World Limited account and Riddle Quest draft during 04:05–04:11 UTC. Saved desktop/mobile support, all orientations, HTML5-JS engine, existing SDK integration and play instructions. Multiplayer SDK checkbox remains unchecked until implementation and acceptance. No public listing is claimed."
+        "date": "2026-11-30T04:22:00Z",
+        "note": "Root CUA observed the active account and saved Riddle Quest draft during 04:05–04:22 UTC, including both accepted artwork slots. No build upload/submission. Native identity/multiplayer implementation is in progress. Reports showed empty charts, so no zero player/revenue claim is made."
       },
       "evidence": [
         {
@@ -2559,7 +2559,7 @@
           "label": "Verified account and saved game draft",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
           "kind": "provider-observation",
-          "date": "2026-11-30T04:11:00Z"
+          "date": "2026-11-30T04:22:00Z"
         }
       ],
       "website": {
@@ -2577,16 +2577,16 @@
           "value": null,
           "unit": "users",
           "period": {
-            "label": "No reporting period observed",
+            "label": "Last 12 months display; exact reporting boundaries unavailable",
             "start": null,
             "end": null
           },
           "source": {
-            "label": "No provider observation",
-            "url": null
+            "label": "Observed GamePix reports page without numeric series",
+            "url": "https://my.gamepix.com/dreports"
           },
-          "observedAt": null,
-          "note": "Unavailable is not zero."
+          "observedAt": "2026-11-30T04:22:00Z",
+          "note": "Empty charts and zero axis labels only; no numeric players or revenue observed. Unavailable is not zero."
         },
         {
           "id": "revenue",
@@ -2595,16 +2595,16 @@
           "value": null,
           "unit": "currency unverified",
           "period": {
-            "label": "No reporting period observed",
+            "label": "Last 12 months display; exact reporting boundaries unavailable",
             "start": null,
             "end": null
           },
           "source": {
-            "label": "No revenue/currency observation",
-            "url": null
+            "label": "Observed GamePix reports page without numeric series",
+            "url": "https://my.gamepix.com/dreports"
           },
-          "observedAt": null,
-          "note": "Transaction counts are not revenue and no currency is inferred."
+          "observedAt": "2026-11-30T04:22:00Z",
+          "note": "Empty charts and zero axis labels only; no numeric players or revenue observed. Unavailable is not zero."
         },
         {
           "id": "archiveBytes",
@@ -9043,18 +9043,18 @@
         "name": "deploy/android",
         "status": "pushed",
         "commit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "observedOn": "2026-11-30T04:20:16Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/android"
       },
       "portalUrl": "https://play.google.com/console/",
       "api": {
         "status": "integrated",
-        "note": "The newer Android Expo branch contains native platform integration and recorded device acceptance. Reuse its reviewed store work; this is separate from the older main-branch Android implementation.",
+        "note": "Historical Expo source integrates Android native APIs and has dated source/build evidence. Its installed APK is distinct from the current bare React Native branch. Hosted identity, multiplayer, billing/restore and current bare React Native acceptance remain unverified by this checkpoint.",
         "sourceUrl": "https://play.google.com/console/"
       },
       "account": {
         "status": "owner-action",
-        "note": "The existing Google Play account is restricted pending verification/trader requirements. Do not create a duplicate account.",
+        "note": "29 November evidence records restrictions on the existing Google Play account pending identity/organisation/phone and trader requirements. No fresh dashboard state was observed here; do not create a duplicate account.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -9065,22 +9065,22 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Signed AAB and physical-device acceptance are recorded on the newer Android branch; Play upload has not completed."
+        "note": "Historical Expo source 96819dc052305d6b8e83766593522174dc774fcf: upload-signed AAB 55,296,608 bytes, SHA-256 c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495. Exact retained receipt and bytes match. Signing/bundle validation are prior evidence, not current bare React Native or Play acceptance."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Store account restrictions prevented a Play upload."
+        "note": "The 29 November receipt records no Play upload and an account-verification blocker; no new upload or provider check occurred."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public Google Play release is verified."
       },
-      "nextAction": "Complete the existing Play account verification/trader requirements, confirm the signed candidate, then upload and complete required store testing and release.",
+      "nextAction": "Confirm the intended current Android release branch and fresh Play account status, satisfy verification/trader and recognition gates, then validate the exact signed candidate through the required Play test channel before release.",
       "record": {
         "basis": "release-evidence",
-        "date": "2026-11-30",
-        "note": "Current branch inventory identifies android-expo at 5e6b1fcfe as the newer store candidate; device and artifact evidence are dated November 29."
+        "date": "2026-11-30T04:20:16Z",
+        "note": "deploy/android still points to the Expo evidence head 5e6b1fcfe. The historical AAB is now exported separately from older APK/AAB revisions. The current bare React Native branch is different; copied APK inspection made no app launch or fresh gameplay checks and does not establish hosted acceptance."
       },
       "evidence": [
         {
@@ -9106,6 +9106,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Historical AAB hash and sanitized static device evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/android-historical-artifact-2026-11-30.json",
+          "kind": "release-evidence",
+          "date": "2026-11-30T04:20:16Z"
         }
       ],
       "website": {
@@ -9156,10 +9162,10 @@
           "id": "archiveBytes",
           "label": "Exported package bytes",
           "status": "available",
-          "value": 31651465,
+          "value": 55296608,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 23a74406443c",
+            "label": "Exact exported artifact 96819dc05230",
             "start": null,
             "end": null
           },
@@ -9167,16 +9173,16 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:54:09.561Z",
-          "note": "historical-expo-verification-apk; this does not establish a public release."
+          "observedAt": "2026-11-30T04:20:17.382Z",
+          "note": "historical-expo-upload-signed-aab; this does not establish a public release."
         }
       ],
       "distribution": {
         "status": "review-only",
         "note": "Existing historical artifact only; no current native release claimed.",
-        "latestPath": "dist/android/23a74406443c9b4d4d83c12bf9772dededed51bb/fb267be5d7fd161413845b5c00f3dc8126be630f08e96d174be77a1a610de8b2",
-        "classification": "historical-expo-verification-apk",
-        "exportCount": 2,
+        "latestPath": "dist/android/96819dc052305d6b8e83766593522174dc774fcf/c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
+        "classification": "historical-expo-upload-signed-aab",
+        "exportCount": 3,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },
@@ -9372,15 +9378,15 @@
       "branch": {
         "name": "deploy/discord",
         "status": "pushed",
-        "commit": "13974239d92a739d784f359a3f609fc10784afbc",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "de9eb698872c83bacc185c4f6ef34e83986af7f0",
+        "observedOn": "2026-11-30T04:20:16Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/discord"
       },
       "portalUrl": "https://discord.com/developers/applications",
       "api": {
-        "status": "needs-integration",
-        "note": "Current official API research is recorded on the dedicated Discord branch; no complete native runtime/backend or hosted acceptance is claimed.",
-        "sourceUrl": "https://discord.com/developers/applications"
+        "status": "integrated",
+        "note": "Official Embedded App SDK 2.5.0 implements native OAuth/context/lifecycle/presence/invite/share and consumable checkout. The backend verifies immutable identity, deletion generations, Activity membership before shared live races, SKUs and idempotent entitlement fulfillment/reversals. Exact network mappings and signed webhook recovery are implemented; provider configuration and hosted acceptance remain pending.",
+        "sourceUrl": "https://docs.discord.com/developers/developer-tools/embedded-app-sdk"
       },
       "account": {
         "status": "unverified",
@@ -9394,23 +9400,23 @@
         }
       },
       "build": {
-        "status": "unverified",
-        "note": "Research checkpoint only; no source-bound native Discord artifact has been exported."
+        "status": "candidate",
+        "note": "Clean source d950e31af84e74915d3f4ee46c68f60742c341f2; ZIP SHA-256 74f49f43e05084352cc875e6a21f7a7c5e444de3c93d35c314eaeec1a6aa1052, 2,791,212 bytes / 406 runtime files. Frontend, backend and native artifact audits passed; no hosted or device acceptance."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No Discord provider configuration, upload, submission or discovery action was performed for this candidate."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Confirm the developer application, implement the Activity host and account/lifecycle APIs, then verify distribution eligibility and publish.",
+      "nextAction": "Configure the actual Activity/Bot/OAuth/Firebase and exact URL mappings, native SKUs/webhooks/schedulers and race rollout; verify desktop/Android and two-account play before paid activation and public discovery.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Repository and prior research establish an opportunity, not current account eligibility or release readiness."
+        "basis": "release-evidence",
+        "date": "2026-11-30T04:20:16Z",
+        "note": "The clean native source and evidence commits are pushed; the exact ZIP is hash-verified in dist/discord. Public account access, hosted deployment and native acceptance remain unverified. The paid worker processes two queued jobs per five minutes; observe queue depth and oldest pending age before activation."
       },
       "evidence": [
         {
@@ -9432,10 +9438,22 @@
           "date": "2026-11-30T03:46:50.964453+00:00"
         },
         {
-          "label": "Discord branch research",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/discord/docs/discord",
+          "label": "Native Activity API inventory and configuration gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/de9eb698872c83bacc185c4f6ef34e83986af7f0/docs/discord/release.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Exact-source native package and backend evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/de9eb698872c83bacc185c4f6ef34e83986af7f0/docs/discord/evidence/2026-11-30-native-candidate.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Distribution and remote revision checkpoint",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/discord-android-dist-checkpoint-2026-11-30.json",
           "kind": "repository",
-          "date": "2026-11-30T03:55:21.162816+00:00"
+          "date": "2026-11-30T04:20:16Z"
         }
       ],
       "website": {
@@ -9481,14 +9499,68 @@
           },
           "observedAt": null,
           "note": "Transaction counts are not revenue and no currency is inferred."
+        },
+        {
+          "id": "archiveBytes",
+          "label": "Exported package bytes",
+          "status": "available",
+          "value": 2791212,
+          "unit": "bytes",
+          "period": {
+            "label": "Exact exported artifact d950e31af84e",
+            "start": null,
+            "end": null
+          },
+          "source": {
+            "label": "Hash-verified distribution inventory",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+          },
+          "observedAt": "2026-11-30T04:20:17.118Z",
+          "note": "native-candidate; this does not establish a public release."
+        },
+        {
+          "id": "runtimeBytes",
+          "label": "Exported unpacked bytes",
+          "status": "available",
+          "value": 4487288,
+          "unit": "bytes",
+          "period": {
+            "label": "Exact exported artifact d950e31af84e",
+            "start": null,
+            "end": null
+          },
+          "source": {
+            "label": "Hash-verified distribution inventory",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+          },
+          "observedAt": "2026-11-30T04:20:17.118Z",
+          "note": "native-candidate; this does not establish a public release."
+        },
+        {
+          "id": "runtimeFileCount",
+          "label": "Exported runtime/package files",
+          "status": "available",
+          "value": 406,
+          "unit": "files",
+          "period": {
+            "label": "Exact exported artifact d950e31af84e",
+            "start": null,
+            "end": null
+          },
+          "source": {
+            "label": "Hash-verified distribution inventory",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+          },
+          "observedAt": "2026-11-30T04:20:17.118Z",
+          "note": "native-candidate; this does not establish a public release."
         }
       ],
       "distribution": {
-        "status": "unavailable",
-        "note": "No exact source-bound artifact receipt discovered; nothing synthesized.",
-        "latestPath": null,
-        "classification": null,
-        "exportCount": 0,
+        "status": "exported",
+        "note": "Hash-verified artifact copied; provider acceptance is separate.",
+        "latestPath": "dist/discord/d950e31af84e74915d3f4ee46c68f60742c341f2/74f49f43e05084352cc875e6a21f7a7c5e444de3c93d35c314eaeec1a6aa1052",
+        "classification": "native-candidate",
+        "exportCount": 1,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },

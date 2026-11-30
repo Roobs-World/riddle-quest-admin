@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-11-30",
+  "observationWindow": "2026-11-30T04:20:16Z/2026-11-30T04:22:00Z",
+  "targets": 53,
+  "exports": 62,
+  "statusCounts": {
+    "exported": 16,
+    "review-only": 33,
+    "blocked": 0,
+    "unavailable": 4
+  },
+  "distributionIndexSha256": "3a3143a70f490a757d64e5094deeaa700bf5c5fa0b453eb4129ae5627d934e72",
+  "trackerHtmlSha256": "3ffd368131cd59bdd15650a792b3f907dc103b244ef74029bc5f4799910f78b1",
+  "idempotence": {
+    "repeatedExports": 2,
+    "unchangedDistFiles": 3532
+  },
+  "validation": {
+    "sourceSchema": true,
+    "generatedHtml": true,
+    "linkShapes": true,
+    "privacy": true,
+    "everyExportHash": true,
+    "targetSetAndPointers": true,
+    "unrelatedTrackerRecordsPreserved": true,
+    "browser": false,
+    "providerWrites": false,
+    "deployment": false
+  },
+  "unavailableTargets": [
+    "jest",
+    "youtube",
+    "netflix",
+    "yahoo"
+  ],
+  "scope": "Discord native candidate and historical Expo AAB export, source-bound metrics and latest root-supplied GamePix artwork/report observations. No account activation or public deployment claimed.",
+  "remoteBranches": {
+    "method": "Read-only git ls-remote origin",
+    "observedAt": "2026-11-30T04:20:16Z",
+    "heads": {
+      "deploy/discord": "de9eb698872c83bacc185c4f6ef34e83986af7f0",
+      "deploy/android": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
+      "deploy/gamepix": "743c927c0e0881cbe43e27896e244f02dfdfe798"
+    }
+  },
+  "newExports": [
+    {
+      "path": "dist/discord/d950e31af84e74915d3f4ee46c68f60742c341f2/74f49f43e05084352cc875e6a21f7a7c5e444de3c93d35c314eaeec1a6aa1052",
+      "sourceCommit": "d950e31af84e74915d3f4ee46c68f60742c341f2",
+      "sourceCommitTime": 1796012111,
+      "artifactIdentity": "74f49f43e05084352cc875e6a21f7a7c5e444de3c93d35c314eaeec1a6aa1052",
+      "classification": "native-candidate",
+      "exportedAt": "2026-11-30T04:20:17.118Z",
+      "archiveBytes": 2791212,
+      "runtimeBytes": 4487288,
+      "runtimeFileCount": 406,
+      "manifestSha256": "3618549d409b0d4efd85e2d8857fb1bc362d7f03d3085bb9767cb81d809dacb5"
+    },
+    {
+      "path": "dist/android/96819dc052305d6b8e83766593522174dc774fcf/c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
+      "sourceCommit": "96819dc052305d6b8e83766593522174dc774fcf",
+      "sourceCommitTime": 1795957694,
+      "artifactIdentity": "c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
+      "classification": "historical-expo-upload-signed-aab",
+      "exportedAt": "2026-11-30T04:20:17.382Z",
+      "archiveBytes": 55296608,
+      "runtimeBytes": null,
+      "runtimeFileCount": null,
+      "manifestSha256": "07e0fbb99ccd8dcc2a2051678f1c1297723b1440d6bf1d49b7e3e8029a6580b8"
+    }
+  ],
+  "sourceReceipts": {
+    "discordManifestSha256": "d3b0514262e2853f9d700cf60211f20bab133cfc55296c74769d72a47c2593a1",
+    "androidReviewedReceiptSha256": "93714e23471dd59ed9c09db5252ffb536c6e2973f3c5f49076f8cd1453cd8d3e"
+  },
+  "providerEvidence": "gamepix-draft-2026-11-30.json",
+  "androidBoundary": "Historical Expo AAB only. Prior receipt verifies upload signing; no current bare React Native, fresh gameplay or Play readiness claim."
+}

@@ -1,19 +1,20 @@
 {
   "schemaVersion": 1,
   "checkedOn": "2026-11-30",
+  "observationWindow": "2026-11-30T04:20:16Z/2026-11-30T04:22:00Z",
   "targets": 53,
-  "exports": 60,
+  "exports": 62,
   "statusCounts": {
-    "exported": 15,
+    "exported": 16,
     "review-only": 33,
     "blocked": 0,
-    "unavailable": 5
+    "unavailable": 4
   },
-  "distributionIndexSha256": "f78eff6bdac0aa6c733634ced85bced391c79fc9ce74d9fe941815bab188302c",
-  "trackerHtmlSha256": "3d3578b6ce76434ecc516ad0d492d58d48e742f64506d245ded5cd752fa1802c",
+  "distributionIndexSha256": "3a3143a70f490a757d64e5094deeaa700bf5c5fa0b453eb4129ae5627d934e72",
+  "trackerHtmlSha256": "3ffd368131cd59bdd15650a792b3f907dc103b244ef74029bc5f4799910f78b1",
   "idempotence": {
     "repeatedExports": 2,
-    "unchangedDistFiles": 3122
+    "unchangedDistFiles": 3532
   },
   "validation": {
     "sourceSchema": true,
@@ -22,6 +23,7 @@
     "privacy": true,
     "everyExportHash": true,
     "targetSetAndPointers": true,
+    "unrelatedTrackerRecordsPreserved": true,
     "browser": false,
     "providerWrites": false,
     "deployment": false
@@ -30,7 +32,6 @@
     "jest",
     "youtube",
     "netflix",
-    "yahoo",
-    "discord"
+    "yahoo"
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "target": "android",
+  "observedAt": "2026-11-30T04:20:16Z",
+  "method": "Read-only local artifact, complete committed receipt and remote branch inspection; existing static APK audit summarized without device identifiers.",
+  "sourceCommit": "96819dc052305d6b8e83766593522174dc774fcf",
+  "classification": "historical-expo-upload-signed-aab",
+  "receipt": {
+    "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6/docs/android/evidence/android-reviewed-release-artifacts-2026-11-29.json",
+    "sha256": "93714e23471dd59ed9c09db5252ffb536c6e2973f3c5f49076f8cd1453cd8d3e",
+    "completeAndCommitted": true
+  },
+  "artifact": {
+    "bytes": 55296608,
+    "sha256": "c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
+    "matchesReceipt": true,
+    "signatureVerifiedByPriorReceipt": true,
+    "bundletoolValidationByPriorReceipt": "passed",
+    "signatureReverifiedThisCheckpoint": false
+  },
+  "staticAudit": {
+    "sourceReportSha256": "f878e4660f6065608b0f4c22278394112a4c6ea352a6e019da7d2a64fb21794e",
+    "observedAt": "2026-11-30T04:09:09.690337+00:00",
+    "installedApkSha256": "304e5da26710dad64c8229932a42b8f09d9d9b8170ae1dab718db446d1bbb68e",
+    "installedMatchesHistoricalSource": true,
+    "matchesCurrentBareReactNativeBuild": false,
+    "freshGameplay": false,
+    "deviceStateModified": false,
+    "scope": "Read-only inspection of a previously copied APK and game sources; no app launch or gameplay in this audit.",
+    "limitation": "Historical hosted account confirmation failed; prior backend evidence recorded app-not-recognized without a raw Play verdict. Hosted play, linking, multiplayer, billing and restore remain unverified."
+  },
+  "publication": {
+    "uploadedByThisCheckpoint": false,
+    "publishedByThisCheckpoint": false,
+    "playAcceptanceProven": false
+  },
+  "boundary": "Preserved historical Expo release evidence only; neither current bare React Native readiness nor a public Google Play release is established."
+}
