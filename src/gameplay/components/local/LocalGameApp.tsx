@@ -1,5 +1,5 @@
 import {LocalAchievementCollection} from "../../../progression/components/LocalAchievementCollection";
-import {useEffect, useRef, useState, type ReactNode} from "react";
+import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from "react";
 import {YOUTUBE_CLASSIC_SKIP_COST, YOUTUBE_CONTINUE_COST, YOUTUBE_HINT_COST} from "../../../progression/economy/localEconomy";
 import {youtubeDirection, youtubeText, type YouTubeCopyKey} from "../../../localization/copy/localGameCopy";
 import {canShowLatinShortcut, normalizeLatinShortcutKey} from "../../input/localInput";
@@ -27,6 +27,8 @@ export type LocalGameAppProps = {
   onLocaleReady?: (locale: YouTubeLocale) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  /** Optional host break on a player-selected round start or result dismissal. */
+  onNaturalBreak?: () => Promise<void>;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
@@ -34,6 +36,7 @@ export function YouTubePlayableApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  onNaturalBreak,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -144,7 +147,7 @@ export function YouTubePlayableApp({
     );
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} onNaturalBreak={onNaturalBreak} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -153,6 +156,7 @@ function ReadyYouTubeApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  onNaturalBreak,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -176,6 +180,29 @@ function ReadyYouTubeApp({
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
   const reportedResult = useRef<YouTubeResult | null>(null);
+  const [hostBreakPending, setHostBreakPending] = useState(false);
+  const hostBreak = useRef({active: true, pending: false});
+  useLayoutEffect(() => {
+    const lifetime = {active: true, pending: false};
+    hostBreak.current = lifetime;
+    return () => { lifetime.active = false; };
+  }, []);
+  const atNaturalBreak = (action: () => void): void => {
+    if (!onNaturalBreak) { action(); return; }
+    const lifetime = hostBreak.current;
+    if (!lifetime.active || lifetime.pending) return;
+    lifetime.pending = true;
+    setHostBreakPending(true);
+    // Call synchronously so the host retains the initiating player gesture.
+    let request: Promise<void>;
+    try { request = onNaturalBreak(); } catch { request = Promise.resolve(); }
+    void request.catch(() => { sdk.logWarning(); }).then(() => {
+      if (!lifetime.active) return;
+      lifetime.pending = false;
+      setHostBreakPending(false);
+      action();
+    });
+  };
   useEffect(() => {
     const result = snapshot.lastResult;
     if (!result || result === reportedResult.current || snapshot.busy || snapshot.paused ||
@@ -188,7 +215,7 @@ function ReadyYouTubeApp({
   }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
-  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;
+  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked || hostBreakPending;
   /** Ephemeral drafts remain editable while the previous result saves. */
   const inputDisabled = snapshot.paused || snapshot.saveBlocked;
   /** Each committed edit uses the latest authority draft rather than the last rendered projection. */
@@ -240,7 +267,7 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          <button className="yt-primary" disabled={materialDisabled} onClick={() => atNaturalBreak(() => authority.clearResult())}>
             {text("continueToMenu")}
           </button>
         </section>
@@ -537,7 +564,7 @@ function ReadyYouTubeApp({
             className="yt-mode-card"
             disabled={materialDisabled || classicComplete}
             onClick={() => {
-              void run(() => authority.start("classic"));
+              atNaturalBreak(() => { void run(() => authority.start("classic")); });
             }}
           >
             <span aria-hidden="true">🪐</span>
@@ -552,7 +579,7 @@ function ReadyYouTubeApp({
             className="yt-mode-card"
             disabled={materialDisabled || dailyComplete}
             onClick={() => {
-              void run(() => authority.start("daily"));
+              atNaturalBreak(() => { void run(() => authority.start("daily")); });
             }}
           >
             <span aria-hidden="true">☀️</span>

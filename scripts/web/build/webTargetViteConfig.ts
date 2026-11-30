@@ -1,6 +1,7 @@
 import {jestShaderIndentationPlugin, jestFirebaseScriptPolicyPlugin} from "../../../platforms/web/jest/tooling/jestArtifactPlugins.ts";
 import {redditArtifactPlugin} from "../../../platforms/web/reddit/tooling/redditArtifactPlugin.ts";
 import {facebookArtifactPlugin} from "../../../platforms/web/facebook/tooling/facebookArtifactPlugin.ts";
+import {gameDistributionConfigPlugin} from "../../../platforms/web/gamedistribution/tooling/gameDistributionConfigPlugin.ts";
 import {webBuildFacts} from "../../release/release-registry.mjs";
 import {playableContentModule, playableContentPlugin} from "./playableContentPlugin.ts";
 import {webTargetDependencyPlugin} from "./webTargetDependencies.ts";
@@ -50,6 +51,7 @@ const netflixHtmlEntry = fileURLToPath(new URL("../../../platforms/web/netflix/i
 const yahooHtmlEntry = fileURLToPath(new URL("../../../platforms/web/yahoo/index.html", import.meta.url));
 /** Provides GameSnacks html entry behavior. */
 const gameSnacksHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamesnacks/index.html", import.meta.url));
+const gameDistributionHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamedistribution/index.html", import.meta.url));
 const kongregateHtmlEntry = fileURLToPath(new URL("../../../platforms/web/kongregate/index.html", import.meta.url));
 /** Provides youtube release content behavior. */
 const youtubeReleaseContent = fileURLToPath(
@@ -67,7 +69,7 @@ const youtubeLocales = [
 ] as const;
 
 /** Supported compile-time Web Targets, each with its own artifact boundary. */
-export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate";
+export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "gamedistribution";
 
 /** Provides canonical build output directories behavior. */
 const canonicalBuildOutputDirectories = Object.freeze(Object.fromEntries(
@@ -395,6 +397,18 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
       youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "gamesnacks"),
     ],
   }),
+  gamedistribution: Object.freeze({
+    id: "gamedistribution",
+    shopEntry: youtubeForbiddenShopEntry,
+    publicDirectory: false,
+    input: gameDistributionHtmlEntry,
+    htmlOutputs: Object.freeze([{source: gameDistributionHtmlEntry, fileName: "index.html"}] as const),
+    disableModulePreloadPolyfill: true,
+    createArtifactPlugins: ({allowYouTubeFixture, youtubeContent}: WebTargetPluginContext) => [
+      gameDistributionConfigPlugin(),
+      youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "gamedistribution"),
+    ],
+  }),
   kongregate: Object.freeze({
     id: "kongregate",
     shopEntry: youtubeForbiddenShopEntry,
@@ -416,7 +430,7 @@ function isWebTarget(mode: string): mode is WebTarget {
 /** Resolves web target. */
 function resolveWebTarget(mode: string): WebTargetProfile {
   if (isWebTarget(mode)) return targetProfiles[mode];
-  throw new Error(`Unknown Web Target mode: ${mode}; expected jest, facebook, reddit, youtube, netflix, yahoo, gamesnacks, or kongregate`);
+  throw new Error(`Unknown Web Target mode: ${mode}; expected jest, facebook, reddit, youtube, netflix, yahoo, gamesnacks, kongregate, or gamedistribution`);
 }
 
 /** Provides contains path behavior. */
@@ -500,7 +514,7 @@ export function createWebTargetViteConfig({
   const youtubeContent = allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
   /** Provides upload sentry source maps behavior. */
   const uploadSentrySourceMaps = environment.SENTRY_UPLOAD_SOURCEMAPS === "1";
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) && uploadSentrySourceMaps) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamedistribution"].includes(profile.id) && uploadSentrySourceMaps) {
     throw new Error("Sentry source-map upload is forbidden for self-contained artifacts");
   }
 
@@ -515,6 +529,7 @@ export function createWebTargetViteConfig({
     netflix: environment.NETFLIX_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.netflix,
     yahoo: environment.YAHOO_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.yahoo,
     gamesnacks: environment.GAMESNACKS_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamesnacks,
+    gamedistribution: environment.GAMEDISTRIBUTION_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamedistribution,
     kongregate: environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.kongregate,
   };
   /** Provides selected build out dir behavior. */
@@ -545,7 +560,7 @@ export function createWebTargetViteConfig({
     react(),
     babel({presets: [reactCompilerPreset()]}),
     ...profile.createArtifactPlugins({allowYouTubeFixture, youtubeContent}),
-    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
+    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamedistribution"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
   ];
   if (uploadSentrySourceMaps) {
     plugins.push(sentryVitePlugin({
@@ -601,7 +616,7 @@ export function createWebTargetViteConfig({
       alias: {
         ...(profile.id === "jest" ? {"./localeModules": fileURLToPath(new URL("../../../platforms/web/jest/src/localeModules.ts", import.meta.url))} : {}),
         "#shop-modal-page": profile.shopEntry,
-        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? playableContentModule : youtubeContent,
+        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "gamedistribution"].includes(profile.id) ? playableContentModule : youtubeContent,
       },
     },
     build: {

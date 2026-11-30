@@ -130,7 +130,9 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:gamedistribution": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && GAMEDISTRIBUTION_BUILD=1 NODE_ENV=production vite build --mode gamedistribution && pnpm audit:gamedistribution-artifact",
+    "audit:gamedistribution-artifact": "node platforms/web/gamedistribution/scripts/audit-gamedistribution-artifact.mjs"
   },
   "engines": {
     "node": ">=24.17.0"
