@@ -228,9 +228,21 @@
           "runtimeBytes": 5952784,
           "runtimeFileCount": 393,
           "manifestSha256": "6cd39bbe0c08ec081cdeb61b94c40cd9cc8073529e00064f601a446e68ebd171"
+        },
+        {
+          "path": "dist/gamejolt/a9140c88f11b23a363636742057f5e7adf396900/d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1",
+          "sourceCommit": "a9140c88f11b23a363636742057f5e7adf396900",
+          "sourceCommitTime": 1796013959,
+          "artifactIdentity": "d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1",
+          "classification": "native-guest-preview",
+          "exportedAt": "2026-11-30T04:49:49.553Z",
+          "archiveBytes": 3652267,
+          "runtimeBytes": 5952787,
+          "runtimeFileCount": 393,
+          "manifestSha256": "bcdc42bc00bed74a4022d0a6288ed2d106a646f21c8f18e4b6f2f16a70961b07"
         }
       ],
-      "latest": "dist/gamejolt/11b831dcb0cb7949126b0879262e47d2c0d22ffc/863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee",
+      "latest": "dist/gamejolt/a9140c88f11b23a363636742057f5e7adf396900/d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1",
       "rejected": []
     },
     {
@@ -1242,9 +1254,21 @@
           "runtimeBytes": 5963720,
           "runtimeFileCount": 395,
           "manifestSha256": "9effb9c3ffa0c8989af03188f4394a479571fbc6f1d453343632f718914cd703"
+        },
+        {
+          "path": "dist/web/cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c/fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
+          "sourceCommit": "cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c",
+          "sourceCommitTime": 1796013901,
+          "artifactIdentity": "fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T04:47:22.816Z",
+          "archiveBytes": 3657759,
+          "runtimeBytes": 5964491,
+          "runtimeFileCount": 395,
+          "manifestSha256": "c974ba518316e22fd181667fdf74a8d30319bae1c15d30b79038f8f5d3d9253b"
         }
       ],
-      "latest": "dist/web/fc8e6d80692ddf1bf8d6b9cb5d31db93f5be4270/a7228cf56d398630d097ae1e5aa82c33f66ec21971db8a184814444548d2cfd1",
+      "latest": "dist/web/cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c/fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
       "rejected": []
     }
   ]

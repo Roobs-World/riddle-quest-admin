@@ -94,6 +94,16 @@
       "sha256": "c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495",
       "classification": "historical-expo-upload-signed-aab",
       "note": "Historical Expo source 96819dc052305d6b8e83766593522174dc774fcf. Exact retained receipt and 55,296,608-byte AAB match. Upload signing and bundle validation are recorded by the 29 November receipt; no fresh signing, device, current bare React Native or Play acceptance is claimed."
+    },
+    {
+      "target": "gamejolt",
+      "worktree": "../riddle-quest-gamejolt",
+      "kind": "zip",
+      "receipt": "platforms/web/gamejolt/build/receipts/d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1.json",
+      "archive": "platforms/web/gamejolt/build/receipts/d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1.zip",
+      "receiptSha256": "d4dbfeb1f92ec4e6cd81e3356cf80e8defa9a99fee1ca27f8d9432807970afd9",
+      "classification": "native-guest-preview",
+      "note": "Native Game Jolt game ID1124209 and corrected achievement mapping; hosted backend/configuration still gated."
     }
   ],
   "unavailableNotes": {
