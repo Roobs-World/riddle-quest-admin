@@ -1,0 +1,81 @@
+# Playgama Bridge release
+
+The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. No portal project, exact hosted acceptance, sandbox link or public listing is claimed by this source change. The committed `playgama.config.json` intentionally has a null project ID and empty origin list; these block release packaging and host initialization until the real project exists.
+
+## Scope
+
+The game keeps the existing local build's classic and daily rounds, progression, hints, achievement collection, settings and 180 riddles in each of 16 languages. It is not the hosted game's complete online product: Firebase cross-platform accounts/economy, online races, multiplayer, payments and notification-manager enrollment are absent. Newgrounds, Facebook, Reddit, Google ad tags and other target SDKs do not enter the emitted game.
+
+This is a Playgama destination build, not a universal syndication build. The source-bound Bridge config forces either `playgama` or the explicitly selected `playgama_sandbox`. It does not accept `mock`, `standalone`, QA or another portal as proof of Playgama acceptance. Partner distribution choices and overlap with the user's other per-platform releases need to be settled in the portal before broader distribution.
+
+## Official contract and real consumers
+
+The [official setup guide](https://wiki.playgama.com/playgama/bridge-sdk/setup) recommends loading `https://bridge.playgama.com/v2/stable/playgama-bridge.js`. This build uses that dynamic CDN entry so only the selected adapter is downloaded, rather than bundling the universal adapter collection. Our typed port models the methods consumed by the game; no provider implementation is copied into source.
+
+The current CDN reviewed on 2026-11-30 identifies itself as **2.4.4**. Source tag `v2.4.4` resolves to `f5c0072a119c84fa074d8ec3055ff8ca745410de`; its player-owned storage journal and account-change handling were inspected. The runtime requires version 2.4.4 or later within major version 2, plus the expected native methods. SDK review evidence is in `bridge-sdk-review.json`. The stable CDN and provider-owned downstream scripts remain mutable external dependencies; the local file audit does not certify their future bytes.
+
+| Bridge API | Game consumer |
+| --- | --- |
+| `initialize` | Loads the source-bound Bridge config, awaits initialization, checks the exact selected Playgama channel, rejects unapproved game-frame origins and top-level standalone launches. The forced adapter is also supplied as the SDK's initialization fallback. |
+| `setGameLoadingProgress`, `platform.sendMessage('game_ready')` | Reports the first frame and completed save/content boot. Readiness is sent once per Bridge instance, only after the local game has loaded. |
+| `platform.language` | Selects the bundled game locale through the shared 16-language resolver. |
+| `platform.isPaused`, `platform.isAudioEnabled`, `PAUSE_STATE_CHANGED`, `AUDIO_STATE_CHANGED` | Pause input/round state and mute audio, also respecting visibility, pagehide, identity checks and pending ads. |
+| `gameplay_started`, `gameplay_stopped` messages | Follow active round gameplay, pause/resume, waiting-for-continue, results and session retirement. |
+| `level_completed`, `level_failed` messages | Sent only for wins/losses reported after the shared save gate commits. Skips are not reported as failed levels. |
+| `player.isGuest`, `isAuthorized`, `id`, `name`, `isAuthorizationSupported`, `authorize` | Show the current profile and offer native login only through idle game settings, with the button disabled during a save. Retire the old game before authorization; rebuild from the new account's save afterward. |
+| `platform.sdk.userService.getUser` | Uses the documented native-SDK access surface to confirm identity before storage operations and on focus; it reads public identity only, never an authentication token. A changed/unavailable identity stops the old session. Hosts without authorization may retain their guest identity when that optional native method is absent. |
+| `storage.get`, `storage.set`, `storage.flush` | Read before play and write meaningful game transitions through Bridge. Keys include an immutable guest/user identity scope. No direct browser localStorage writes are added by this game. Completion requests an early flush without claiming a cloud-commit receipt. |
+| `advertisement.isInterstitialSupported`, `showInterstitial`, `INTERSTITIAL_STATE_CHANGED` | At most one attempt when the player dismisses a saved win/loss result; never mid-riddle, on first launch, at arbitrary storage writes or for a skipped riddle. SDK-owned frequency rules decide whether to show or skip. |
+| `platform.isExternalLinksAllowed` | Shows the existing privacy link only when the host permits external links. Provide the privacy URL in portal metadata when in-game links are prohibited. |
+
+The current [storage contract](https://wiki.playgama.com/playgama/bridge-sdk/api/storage) owns the choice of local/cloud storage. Bridge 2.4.4 acknowledges a write after updating its cache/journal and synchronizes later. `flush()` requests early synchronization but does not expose an authoritative remote persistence receipt. This game's committed-result hook means the Bridge storage operation succeeded; it is not proof that another device already received the save. Existing-account and guest progress use different keys; the game never merges them. Cloud conflict resolution and retry timing remain provider behavior, not a new cross-device authority implemented here.
+
+The [player contract](https://wiki.playgama.com/playgama/bridge-sdk/api/player) is optional capability-driven identity. The v2 public player API has no logout method, so none is invented. Users manage their portal login through Playgama. External native account changes retire the local session and require reload, preventing further writes using the old game state.
+
+The [interstitial contract](https://wiki.playgama.com/playgama/bridge-sdk/api/advertisement/interstitial) requires natural pauses and native state handling. Automatic ad triggers are explicitly empty in the generated config. Rewarded, banner and advanced-banner ads are disabled. There is no ad completion reward, no extra coins and no claim that an attempted or failed ad was watched. A silent ad timeout fails the session rather than resuming play behind a possibly visible overlay. Platform pause/audio state must permit resumption before the result is dismissed.
+
+No scoreboard ID, achievement ID, SaaS public token, payment product or notification template is fabricated. The native Playgama adapter does not provide a native achievement implementation; the universal Bridge's local achievement fallback is not a provider unlock and is not called. Additional leaderboards need real portal tags and enabled SaaS configuration before adding a legitimate scoreboard consumer. Current progress consumers are the actual saved result/lifecycle messages. No unused analytics, social, remote-config or multiplayer calls were added to inflate coverage; Bridge's optional analytics events and automatic notifications are disabled in this target config.
+
+## Configure the real project
+
+Create the account/project as `craigbeswetherick@gmail.com`, then populate `platforms/web/playgama/playgama.config.json` from the portal:
+
+- `projectId`: the real developer-console project identifier. It binds the release receipt to its intended project; it is **not** a made-up Bridge `gameId` initialization parameter. The official native Bridge bootstrap gets its context from the host.
+- `channel`: `playgama` for the native portal, or `playgama_sandbox` only for an actual provider sandbox. Sandbox is recorded as that channel and does not count as moderation approval or production publication.
+- `gameOrigins`: the exact HTTPS origins serving this project's iframe, obtained from the actual portal. The current gate accepts Playgama-owned `playgama.com` hosts. If the provider supplies another legitimate hosting domain, review that domain and adjust the allowlist before packaging; do not disable the host check or invent an origin.
+
+The Vite plugin emits both source-bound HTML metadata and `playgama-bridge-config.json`. Neither contains private developer credentials. The fixed config permits only the selected Playgama adapter and the reviewed ad policy. Preserve it on upload; overriding it can alter the SDK's provider, ads and storage behavior.
+
+## Build, audit and package
+
+```sh
+pnpm build:playgama
+pnpm audit:playgama-artifact
+pnpm check:playgama-config
+pnpm release:playgama --dry-run
+pnpm release:playgama
+```
+
+Build/audit can validate an unconfigured integration candidate. The config command and actual packaging fail before creating an upload-ready ZIP until real project metadata exists. The wrapper dry run validates the registered `platformApi` contract and describes the handoff without a build, upload or publication.
+
+Packaging requires the same clean `deploy/playgama` source commit throughout. It takes an exclusive package lock; rebuilds the dedicated target; audits source ownership, resolved dependencies and final file hashes; verifies each ZIP member's bytes; and writes immutable hash-bound archive/manifest receipts. Runtime output is `platforms/web/playgama/build/dist/`; a successful configured handoff is `build/build-playgama.zip`. The 20 MB artifact budget is internal, not a claimed provider limit.
+
+The emitted byte/dependency audit checks the source config and generated Bridge config, actual typed-port consumers, bundled release content, relative HTML resources, absence of foreign SDK/server/native modules and direct network/Google ad code. It also rejects source maps, credentials and non-runtime files. CDN code remains remote; fixed adapter selection and hosted inspection are required in addition to this local audit.
+
+TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed on 2026-11-30. Configuration/packaging reject the intentionally missing project ID/origins. The validated candidate contains 25 files and 2,001,825 bytes. No tests, browser harness, authenticated provider calls, upload or publication were performed by this integration task.
+
+Before claiming hosted acceptance, inspect the **exact configured archive** inside the real project: Bridge channel and native readiness, guest and signed-in saves, reload/cloud continuity, external account changes, loss/win result ads and no-fill, hidden-tab audio/pause, native login cancellation, all locales/mobile layout and provider privacy requirements. Record actual provider processing/preview results and any moderation decision separately. Sandbox publication is a public test link; catalog publication and syndication are separate outcomes.
+
+## Developer-cabinet MCP handoff
+
+The [official MCP setup guide](https://wiki.playgama.com/playgama/mcp) documents `https://developer.playgama.com/api/mcp`. Prerequisites are a completed Playgama developer signup, a supported MCP client and a Bridge-integrated game (sandbox requires Bridge 2.2.0+). OAuth opens the developer console for account/organization review and authorization; there is no developer token to paste into this repository.
+
+The documented Codex setup is:
+
+```sh
+codex mcp add 'playgama-developer-cabinet' --url 'https://developer.playgama.com/api/mcp'
+```
+
+The console's [MCP page](https://developer.playgama.com/mcp) also provides client setup. Root owns connection/account/upload work. Once connected, begin with `list_applications`; `get_bridge_sdk_docs` and `get_game_checklist` provide current requirements. The official MCP supports project/edit/upload and sandbox work, but moderation submission is not exposed on that surface. No MCP authentication or mutation was performed by this SDK task.
+
+Additional official references: [platform API](https://wiki.playgama.com/playgama/bridge-sdk/api/platform), [config](https://wiki.playgama.com/playgama/bridge-sdk/config), [current SDK source](https://github.com/Playgama/bridge/tree/v2.4.4), [game requirements](https://wiki.playgama.com/playgama/game-requirements).

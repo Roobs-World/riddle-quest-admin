@@ -1,21 +1,26 @@
 {
   "target": "playgama",
-  "title": "Playgama review",
-  "boundary": "local-manual-handoff",
+  "title": "Playgama Bridge",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:playgama",
-  "summary": "Create a neutral HTML5 archive for Playgama contract and Bridge integration review.",
-  "externalEffect": "None; registration, contract acceptance, Bridge integration, distribution choices and moderation remain manual.",
+  "summary": "Build and package the isolated Playgama Bridge target from a clean deploy/playgama commit after real portal configuration.",
+  "externalEffect": "None; account setup, project creation, upload, distribution choices, moderation and publication remain provider steps.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "playgama"
+      "platforms/web/playgama/scripts/prepare-playgama-release.mjs"
     ]
   },
-  "handoff": "Review partner syndication overlap before implementing the isolated Playgama Bridge adapter.",
-  "runbook": "docs/common/releases/research/additional-html5-release-targets-2026-09-21.md",
+  "handoff": "Use the source-bound build-playgama.zip with the configured Playgama project; verify the exact hosted artifact and native APIs before claiming publication.",
+  "runbook": "docs/playgama/playgama-release.md",
   "displayName": "Playgama",
-  "delivery": "neutral-html5",
-  "artifact": "build-playgama-review.zip",
-  "releaseGate": "Playgama contracting, Bridge integration, distribution choices, moderation and publication remain manual."
+  "delivery": "web-target",
+  "artifact": "build-playgama.zip",
+  "releaseGate": "Actual portal project and approved game origins are required for packaging. Sandbox and production approval are separate provider outcomes.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/playgama/playgama-release.md",
+    "runtime": "Playgama Bridge v2 (Playgama adapter only)",
+    "auditCommand": "pnpm audit:playgama-artifact"
+  }
 }

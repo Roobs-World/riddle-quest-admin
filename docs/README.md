@@ -47,3 +47,5 @@ Move callers and links with a document so it has one canonical location. Add sha
 The root `readme.md` and `SECURITY.md` are discovery links. `AGENTS.md` and `.agents/` contain agent guidance and retain their tool-discovered locations. Third-party license notices stay beside the runtime artifacts that distribute them.
 
 The [marketing kit](common/marketing/README.md) includes [daily update drafts and chat approval](common/marketing/daily-updates.md) for the Roobs World Facebook Page.
+
+Playgama has a [dedicated Bridge release guide](playgama/playgama-release.md), covering native lifecycle, player storage, safe interstitial boundaries and the real project configuration gate.
