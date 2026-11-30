@@ -594,10 +594,27 @@
           "runtimeBytes": 2004272,
           "runtimeFileCount": 29,
           "manifestSha256": "b77029991650ab430881b4e5927adaf7b5b97406e400f0d179a272acbbf9f447"
+        },
+        {
+          "path": "dist/playgama/595ae6f21cae7c0112a25eb6a9f554eb502f372b/9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+          "sourceCommit": "595ae6f21cae7c0112a25eb6a9f554eb502f372b",
+          "sourceCommitTime": 1796016635,
+          "artifactIdentity": "9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T05:33:45.972Z",
+          "archiveBytes": 1037142,
+          "runtimeBytes": 2004305,
+          "runtimeFileCount": 29,
+          "manifestSha256": "2dfd506cf971ce6fc522b43d51ddb9a8ae8f3618a4792eea678bafb06e3ff540"
         }
       ],
-      "latest": "dist/playgama/96f39f44949e2a9c1c20b5aa9ddd7292250562c0/2ef2ff92d2aa3fc26ed6ff3883e42ff963e5f85b56dcf89d8a2228ecf7d15a84",
-      "rejected": []
+      "latest": "dist/playgama/595ae6f21cae7c0112a25eb6a9f554eb502f372b/9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+      "rejected": [
+        {
+          "receipt": "riddle-quest-playgama/platforms/web/playgama/build/evidence/target-dependencies.json",
+          "reason": "Source evidence receipt changed"
+        }
+      ]
     },
     {
       "target": "amazon",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:55:10.623502+00:00",
+  "updatedAt": "2026-11-30T05:35:14+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4833,8 +4833,8 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "537a7563d6192ef9f57718ce4c4c248e62bb31c2",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "905f25aa68c74afe2ab4ab7496e710cabba4eb7c",
+        "observedOn": "2026-11-30T05:37:25+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
@@ -4844,41 +4844,41 @@
         "sourceUrl": "https://wiki.playgama.com/playgama/bridge-sdk/setup"
       },
       "account": {
-        "status": "owner-action",
-        "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible.",
+        "status": "available",
+        "note": "Authenticated Playgama MCP access is verified. Created the Riddle Quest draft and saved solo-game metadata naming Roobs World Limited; no archive has been uploaded.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": "2026-11-30T04:30:05.163Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible."
+          "observedAt": "2026-11-30T05:35:14+00:00",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/developer-draft-2026-11-30.md",
+          "note": "Authenticated API access and the saved game draft are verified. A browser dashboard was not inspected in this check."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:30:05.163Z",
-          "url": "https://developer.playgama.com/auth?redirect=/",
-          "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible.",
-          "nextAction": "Sign in to the existing developer account and verify email/enrollment status before creating any duplicate."
+          "status": "unverified",
+          "observedAt": "2026-11-30T05:35:14+00:00",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/developer-draft-2026-11-30.md",
+          "note": "MCP authorization and draft access are confirmed. Email, legal-entity, payout and other organization verification states are not exposed by this readback.",
+          "nextAction": "Inspect any remaining organization verification requirements in the existing account; no new account is needed for the configured draft."
         }
       },
       "build": {
         "status": "candidate",
-        "note": "Exact source 96f39f44949e2a9c1c20b5aa9ddd7292250562c0 built 29 files/2,004,272 bytes. Boundary, type, content, locale, build, startup-graph and artifact checks passed; focused independent review found no actionable issue. No ZIP: actual provider project ID remains missing."
+        "note": "Configured project cmx2tw0o14lwxn50hu3s20hif. Source 595ae6f21cae7c0112a25eb6a9f554eb502f372b produced a hash-verified 1,037,142-byte ZIP (29 files; 2,004,305 unpacked bytes). Structural build checks passed, but current numbered content/UI/audio requirements still have known gaps; not upload-ready."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No portal account/project creation, upload or review request was performed in this SDK task."
+        "note": "Provider readback shows a saved DRAFT with no archive, media, active release or catalog eligibility. Nothing has been submitted to moderation."
       },
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "No public Playgama game or exact hosted SDK acceptance is verified."
+        "note": "No sandbox site, publication record or active archive exists for this newly created draft; no hosted acceptance is claimed."
       },
-      "nextAction": "Access the developer cabinet and create the real project; configure its project ID, package/upload, verify the sandbox, review distribution choices and submit. No game-frame-origin prerequisite remains.",
+      "nextAction": "Resolve the documented audio, artwork, desktop controls, startup locale, onboarding and riddle-content gaps; confirm remaining platform settings and obtain explicit authorization before uploading for provider QA. Public sandbox publication and human moderation submission remain separate steps.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T02:53:05+00:00",
-        "note": "Fixed two requirements found in the current official SDK documentation. Source and exact emitted startup order are verified; account, project, upload and hosted acceptance remain outstanding."
+        "basis": "provider-observation",
+        "date": "2026-11-30T05:35:14+00:00",
+        "note": "Authenticated MCP created and read back the solo Riddle Quest draft. Local packaging is complete; current official numbered requirements were reviewed against source and the emitted candidate. Runtime/device acceptance and several source compliance fixes remain outstanding."
       },
       "evidence": [
         {
@@ -4922,6 +4922,24 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:05.163Z"
+        },
+        {
+          "label": "Authenticated developer draft and saved metadata",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/developer-draft-2026-11-30.md",
+          "kind": "provider-observation",
+          "date": "2026-11-30T05:35:14+00:00"
+        },
+        {
+          "label": "Configured source-bound package",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/configured-package-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30T05:35:14+00:00"
+        },
+        {
+          "label": "Current numbered pre-upload requirements review",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/pre-upload-checklist-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30T05:35:14+00:00"
         }
       ],
       "website": {
@@ -4929,7 +4947,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "No public Playgama game or exact hosted SDK acceptance is verified."
+        "note": "No sandbox site, publication record or active archive exists for this newly created draft; no hosted acceptance is claimed."
       },
       "metrics": [
         {
@@ -4969,13 +4987,13 @@
           "note": "Transaction counts are not revenue and no currency is inferred."
         },
         {
-          "id": "runtimeBytes",
-          "label": "Exported unpacked bytes",
+          "id": "archiveBytes",
+          "label": "Exported package bytes",
           "status": "available",
-          "value": 2004272,
+          "value": 1037142,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 96f39f44949e",
+            "label": "Exact exported artifact 595ae6f21cae",
             "start": null,
             "end": null
           },
@@ -4983,8 +5001,26 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.916Z",
-          "note": "unconfigured-runtime-candidate; this does not establish a public release."
+          "observedAt": "2026-11-30T05:33:45.972Z",
+          "note": "native-candidate; this does not establish a public release."
+        },
+        {
+          "id": "runtimeBytes",
+          "label": "Exported unpacked bytes",
+          "status": "available",
+          "value": 2004305,
+          "unit": "bytes",
+          "period": {
+            "label": "Exact exported artifact 595ae6f21cae",
+            "start": null,
+            "end": null
+          },
+          "source": {
+            "label": "Hash-verified distribution inventory",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+          },
+          "observedAt": "2026-11-30T05:33:45.972Z",
+          "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeFileCount",
@@ -4993,7 +5029,7 @@
           "value": 29,
           "unit": "files",
           "period": {
-            "label": "Exact exported artifact 96f39f44949e",
+            "label": "Exact exported artifact 595ae6f21cae",
             "start": null,
             "end": null
           },
@@ -5001,16 +5037,16 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.916Z",
-          "note": "unconfigured-runtime-candidate; this does not establish a public release."
+          "observedAt": "2026-11-30T05:33:45.972Z",
+          "note": "native-candidate; this does not establish a public release."
         }
       ],
       "distribution": {
         "status": "exported",
         "note": "Hash-verified artifact copied; provider acceptance is separate.",
-        "latestPath": "dist/playgama/96f39f44949e2a9c1c20b5aa9ddd7292250562c0/2ef2ff92d2aa3fc26ed6ff3883e42ff963e5f85b56dcf89d8a2228ecf7d15a84",
-        "classification": "unconfigured-runtime-candidate",
-        "exportCount": 2,
+        "latestPath": "dist/playgama/595ae6f21cae7c0112a25eb6a9f554eb502f372b/9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+        "classification": "native-candidate",
+        "exportCount": 3,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },
