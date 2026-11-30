@@ -11,7 +11,7 @@ const buildDirectory = path.join(repository, "platforms/web/playgama/build");
 const receipts = path.join(buildDirectory, ".playgama-release-receipts");
 const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"}).trim();
 const digest = value => createHash("sha256").update(value).digest("hex");
-if (git(["branch", "--show-current"]) !== "deploy/playgama") throw new Error("Playgama release requires deploy/playgama");
+if (git(["branch", "--show-current"]) !== "main") throw new Error("Playgama release requires main");
 const configuration = parsePlaygamaConfig(JSON.parse(await readFile(new URL("../playgama.config.json", import.meta.url), "utf8")));
 assertPlaygamaReleaseConfig(configuration);
 const sourceCommit = git(["rev-parse", "HEAD"]);

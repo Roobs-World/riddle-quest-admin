@@ -1,6 +1,6 @@
 # Playgama Bridge release
 
-The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. The authenticated developer console created the **Riddle Quest** draft application `cmx2tw0o14lwxn50hu3s20hif` on 30 November 2026. The committed `playgama.config.json` binds local release receipts to that application and keeps the native `playgama` channel. Its project ID is release-receipt metadata, not an SDK initialization requirement. Launch URLs and top-level versus embedded placement do not restrict the game. A draft application and local package do not establish exact hosted acceptance, moderation approval, a sandbox link or a public listing.
+The Playgama Bridge target is maintained on `main` after its original `deploy/playgama` work was merged. The authenticated developer console created the **Riddle Quest** draft application `cmx2tw0o14lwxn50hu3s20hif` on 30 November 2026. The committed `playgama.config.json` binds local release receipts to that application and keeps the native `playgama` channel. Its project ID is release-receipt metadata, not an SDK initialization requirement. The public sandbox reports `playgama_sandbox` through the same Bridge, so startup accepts both Playgama channel IDs. A draft application and local package do not establish hosted acceptance, moderation approval or a public playable release.
 
 ## Scope
 
@@ -60,7 +60,7 @@ pnpm release:playgama
 
 Build/audit can validate an unconfigured integration candidate. The config command and actual packaging fail before creating an upload-ready ZIP until real project metadata exists. The wrapper dry run validates the registered `platformApi` contract and describes the handoff without a build, upload or publication.
 
-Packaging requires the same clean `deploy/playgama` source commit throughout. It takes an exclusive package lock; rebuilds the dedicated target; audits source ownership, resolved dependencies and final file hashes; verifies each ZIP member's bytes; and writes immutable hash-bound archive/manifest receipts. Runtime output is `platforms/web/playgama/build/dist/`; a successful configured handoff is `build/build-playgama.zip`. The 20 MB artifact budget is internal, not a claimed provider limit.
+Packaging requires the same clean `main` source commit throughout. It takes an exclusive package lock; rebuilds the dedicated target; audits source ownership, resolved dependencies and final file hashes; verifies each ZIP member's bytes; and writes immutable hash-bound archive/manifest receipts. Runtime output is `platforms/web/playgama/build/dist/`; a successful configured handoff is `build/build-playgama.zip`. The 20 MB artifact budget is internal, not a claimed provider limit.
 
 The emitted byte/dependency audit checks the source config and generated Bridge config, actual typed-port consumers, bundled release content, the first blocking Bridge script, deferred game resources, absence of foreign SDK/server/native modules and direct network/Google ad code. It also rejects source maps, credentials, non-runtime files and URL/frame launch-lock markers. CDN code remains remote; fixed adapter selection and hosted inspection are required in addition to this local audit.
 

@@ -61,7 +61,9 @@ export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBrid
       void bridge.initialize({configFilePath: "./playgama-bridge-config.json", ...playgamaBridgeConfig()}).then(() => {
         if (finished) return;
         const version = bridge.version.split(".").map(Number);
-        if ((bridge.platform.id !== config.channel && bridge.platform.id !== "qa_tool") || !bridge.isInitialized || version[0] !== 2 ||
+        const expectedChannel = bridge.platform.id === config.channel || bridge.platform.id === "qa_tool" ||
+          (config.channel === "playgama" && bridge.platform.id === "playgama_sandbox");
+        if (!expectedChannel || !bridge.isInitialized || version[0] !== 2 ||
           !version.every(Number.isSafeInteger) || version[1] < 4 || (version[1] === 4 && version[2] < 4) ||
           typeof bridge.platform.sendMessage !== "function" || typeof bridge.platform.on !== "function" ||
           typeof bridge.platform.off !== "function" || !["mobile", "tablet", "desktop", "tv"].includes(bridge.device?.type) || typeof bridge.storage.get !== "function" ||

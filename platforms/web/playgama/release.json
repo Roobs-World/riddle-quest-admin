@@ -3,7 +3,7 @@
   "title": "Playgama Bridge",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:playgama",
-  "summary": "Build and package the isolated Playgama Bridge target from a clean deploy/playgama commit after real portal configuration.",
+  "summary": "Build and package the isolated Playgama Bridge target from a clean main commit after real portal configuration.",
   "externalEffect": "None; account setup, project creation, upload, distribution choices, moderation and publication remain provider steps.",
   "command": {
     "executable": "node",
