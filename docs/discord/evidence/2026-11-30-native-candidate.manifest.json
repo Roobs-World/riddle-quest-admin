@@ -1,0 +1,4649 @@
+{
+  "schemaVersion": 1,
+  "platform": "discord",
+  "artifact": "build-discord.zip",
+  "sourceCommit": "d950e31af84e74915d3f4ee46c68f60742c341f2",
+  "sha256": "74f49f43e05084352cc875e6a21f7a7c5e444de3c93d35c314eaeec1a6aa1052",
+  "archiveBytes": 2791212,
+  "entrypoint": "index.html",
+  "files": [
+    {
+      "file": "assets/DiscordAppCheck-iEOZnAW8.js",
+      "sha256": "e15d7c7efbd8269b3049b8f901fe769e856ba5d6489a65cd3ac340730706264e"
+    },
+    {
+      "file": "assets/DiscordHostedGame-CHSeBrac.js",
+      "sha256": "e718561ca0d0248a8c9ded2c2a4982ce754330d56c31dba4e1a3709d33310e66"
+    },
+    {
+      "file": "assets/DiscordHostedGame-Ju5oMKWY.css",
+      "sha256": "a2a8ff12d037d8d572f98edf0501a0984f89f299c18f108ece8f3f8d0079e0c5"
+    },
+    {
+      "file": "assets/GameModalView-BS-FaEHh.js",
+      "sha256": "3a4024ebdcc10e166976a3ccc7326cd728cd7a3cd36c92e1264663273e545aca"
+    },
+    {
+      "file": "assets/GameModalView-BS2-qy1m.css",
+      "sha256": "6de1ce0fb23d58ae7f4539c46fa8d4f7d877c6929bca8fd4cf10844434574034"
+    },
+    {
+      "file": "assets/PoetsenOne-Regular-C2losmxN.woff2",
+      "sha256": "d16016d8a86c1a347f351ce40bd73716ae9efda12efd90b5a1e1491b9a7a42bb"
+    },
+    {
+      "file": "assets/Poppins-Bold-ryPfWsYm.woff2",
+      "sha256": "a57531d957fdbf0e70ec303614059c4685a41c59f0e8ca847ebb1fb383519e3b"
+    },
+    {
+      "file": "assets/Poppins-Regular-B-jQUxpD.woff2",
+      "sha256": "2b98714c5c248e2f295c0fdaa0d787cf6bf27ebccd9b419b5831464b125ba61a"
+    },
+    {
+      "file": "assets/Poppins-SemiBold-9BRRzCnb.woff2",
+      "sha256": "cb35688673341b84ed9c51cff84abf796c2c6c91dc1e5747efb4ee9d6fde7140"
+    },
+    {
+      "file": "assets/RaceTo10Game-BZAvOMzH.css",
+      "sha256": "371d566faa609d59524c7d5b98916c99692aa2d9d841b3368768f34db1dc1647"
+    },
+    {
+      "file": "assets/RaceTo10Game-BhkjSjkT.js",
+      "sha256": "69d1eef08ede19958f35275d5d406195f267dd91dca6946b13e1d2166fd30861"
+    },
+    {
+      "file": "assets/RankedAvatar-B8c1TYMT.css",
+      "sha256": "d9bf97bef320d212cab2213acf49da50507ee613f1eeabebf865b313c1fb55ac"
+    },
+    {
+      "file": "assets/RankedAvatar-BP-VKPUr.js",
+      "sha256": "bb1c0749067bbbc6c789c5af8229c064104e702a433228d25733dbfceb7c6bd2"
+    },
+    {
+      "file": "assets/ReferralSharingCapability-z4Fz3j7d.js",
+      "sha256": "066b4d5a7734431fb180927c313c1bd833b6366ca61ee60a3b102de24b94a9e3"
+    },
+    {
+      "file": "assets/SolarSystem-DCA8B83h.js",
+      "sha256": "977ec90a6d79ca66da039548c5973f8eb35af578d44d87f7b294a5a403c09f4f"
+    },
+    {
+      "file": "assets/aboutLegal-BxXnsV9-.js",
+      "sha256": "dc9cfb9e5aa293c20a031e86901592ca5ca73e992a3622e5eadad5b76051bc04"
+    },
+    {
+      "file": "assets/aboutLegal-Bze2bOVW.js",
+      "sha256": "cb87eb6d6dc93d51e5913de3c10b0ef260c391cb39e85cb0aabe022bb05f7aa2"
+    },
+    {
+      "file": "assets/aboutLegal-C41k-1mL.js",
+      "sha256": "38f639b67a635e766b7199ea899e467354c2a3d7a71ea0ff701053e8f34dcdb6"
+    },
+    {
+      "file": "assets/aboutLegal-C9DLM_Ez.js",
+      "sha256": "0a370127eb12f5554e62a483dc05feea206c00cf1171b46959792931e8ff0096"
+    },
+    {
+      "file": "assets/aboutLegal-Ce4rTHJe.js",
+      "sha256": "cb5f26a57c837b19ed1ea0e7d851f14ca47aa145fbbf685e367e80851611b523"
+    },
+    {
+      "file": "assets/aboutLegal-CeIHDIQE.js",
+      "sha256": "a9aa0a7088402bfe5e9d8ad064631ba0e93db0a711745b77397012cde55a32d6"
+    },
+    {
+      "file": "assets/aboutLegal-Cs8QL61A.js",
+      "sha256": "1c15bd9c40b7a4a12314d02b07226c72be94f0cd98a7ea71ed28b56f4f817f0f"
+    },
+    {
+      "file": "assets/aboutLegal-DC68eOwP.js",
+      "sha256": "67c58bab7580a1bd2de1e75b08f2997baa205c63f6f7cd4ef039233b6a006c66"
+    },
+    {
+      "file": "assets/aboutLegal-DN-xAxPp.js",
+      "sha256": "0342a93798f41d13a41569b2bcfbc309eec781e92f299350e11c5963fcda265d"
+    },
+    {
+      "file": "assets/aboutLegal-DOP-5hCp.js",
+      "sha256": "4a062d2aa8d50fc764db1e019256741c51d1df06fc49d7b0e726893981ce202e"
+    },
+    {
+      "file": "assets/aboutLegal-DihnXVl0.js",
+      "sha256": "6ce83c5d0d3728839c701b0ad7734b81ff5ddafe6f0e1819ea67e6e1b452c1c3"
+    },
+    {
+      "file": "assets/aboutLegal-DnXHcb6e.js",
+      "sha256": "463570e5209e962542d57f3ea94c527444c0ad91890209d2f8a29c7ff07ed472"
+    },
+    {
+      "file": "assets/aboutLegal-DqAEGZ-B.js",
+      "sha256": "50d526bb6ae26a0ad182d04a53d5b066d187e139531104b37809b6fe9663b3bd"
+    },
+    {
+      "file": "assets/aboutLegal-Sx3WUVkV.js",
+      "sha256": "f2bb4032889dfb22fc64f004a98d55f6736b4fe849d33b68f6dc164d986e118a"
+    },
+    {
+      "file": "assets/aboutLegal-xb6Q8whM.js",
+      "sha256": "1f928ea8153753b740cc1bb9ff8f5022c890d2645ea9e39b070424788cbd06e7"
+    },
+    {
+      "file": "assets/accessibility-B6_S0LRR.js",
+      "sha256": "391349e664fe734ad67657121263227c2d0b7ec32d894ccf9aec5bddf1b8ffa1"
+    },
+    {
+      "file": "assets/accessibility-BkClrTUz.js",
+      "sha256": "1a54e728dd4c360e5e329c0f15afea2a997dc155ec22fddbe2c94a1283c48e86"
+    },
+    {
+      "file": "assets/accessibility-BqkY4pec.js",
+      "sha256": "923ff57f529292408b5a62d6a0bec95b1d9027c7bac05425f924db297bdf1b11"
+    },
+    {
+      "file": "assets/accessibility-BrmkJwCN.js",
+      "sha256": "961a002c5718d672f0a9802e426bd663e2b2eb66debe5070824901d5467e5ea5"
+    },
+    {
+      "file": "assets/accessibility-C4MZPxkX.js",
+      "sha256": "3c456dd21b5b37a68fa4cb9a482689e6b18a8d8e316d03dd7ddd02ee48fad49a"
+    },
+    {
+      "file": "assets/accessibility-CCLGCI4N.js",
+      "sha256": "54a9a221de1214568969a8444461309e85f2c7f2dd17028454cd31a849e01fdf"
+    },
+    {
+      "file": "assets/accessibility-CxiqMhMS.js",
+      "sha256": "91ffab8ad791d7162eeb2cc3269a95af06fb38f3fc6a91ac08195eb6314e581a"
+    },
+    {
+      "file": "assets/accessibility-CyQOf62R.js",
+      "sha256": "cf490049c9f50bc8098c7646ee1738cde3389dd960c4de2a708873975bac1523"
+    },
+    {
+      "file": "assets/accessibility-D7vYajMk.js",
+      "sha256": "492754285badafd45973fd84c7702be27dedd492cf157962547286100c2b306a"
+    },
+    {
+      "file": "assets/accessibility-D9da_9Kx.js",
+      "sha256": "e4d0aabde9dfc993a6d63d069ae27fa33802d414bc2e30c12edd842151329b0e"
+    },
+    {
+      "file": "assets/accessibility-DoFw7VVB.js",
+      "sha256": "0bdbe4aca2ba2aadbf4bb9f7b656941c2722dd7a0c689f75bd1ec80e85a884b4"
+    },
+    {
+      "file": "assets/accessibility-DouUmTuD.js",
+      "sha256": "07cbf9fb1791139812e2f459e8c9e49351e9f1c9061af072a84155254d25f05a"
+    },
+    {
+      "file": "assets/accessibility-DsQxJqDi.js",
+      "sha256": "96777bd588db61950eebbad3781e08c83a2779156265eca49c426712304b635c"
+    },
+    {
+      "file": "assets/accessibility-SoO-Vcz1.js",
+      "sha256": "84ec34c25619c144691ec4792c3fc2e78d016e997656efd43689b62a6f5ed5fc"
+    },
+    {
+      "file": "assets/accessibility-k4LUF6bY.js",
+      "sha256": "daa31b6ebfd59accdbe8522100d09f69d4db68dc2bb82f77de341bdd25b9661f"
+    },
+    {
+      "file": "assets/achievements-Ae0knXEC.js",
+      "sha256": "ea07573a9eb453506381bf2d41b82215267ed4f4a7615026217faa933f261809"
+    },
+    {
+      "file": "assets/achievements-B2UWzAaX.js",
+      "sha256": "60a0c896c37e75933d02ce9fad77685d1c3ef30e920a087791f2fed79949ebb7"
+    },
+    {
+      "file": "assets/achievements-B4G6TEzj.js",
+      "sha256": "6aae1037546c0d4215c371d5fa918b8613a66d9fd5249692a6fce0c5f3e207ab"
+    },
+    {
+      "file": "assets/achievements-BBeNdDG7.js",
+      "sha256": "6c4bf14bca70b00991971efceffa1b3c959b48003d3dc4eebca4ddbf1ea4645a"
+    },
+    {
+      "file": "assets/achievements-BHJ6uTuu.js",
+      "sha256": "d7f14639271d9d1fc030b053517aa01a6b9d6fb88c2dab319c60a12a8ce3f508"
+    },
+    {
+      "file": "assets/achievements-Bc9GNq5i.js",
+      "sha256": "1c5473f2b924c2bccb1cfb75c0acecff83e6470de14dd2c73149ac6964de0f17"
+    },
+    {
+      "file": "assets/achievements-C4ZNXymh.js",
+      "sha256": "2fffb91ae7a1554033d41ab43e02a4832c8c2a095ccb2989f816340603e137dc"
+    },
+    {
+      "file": "assets/achievements-CRk028Eb.js",
+      "sha256": "7f527ac523aea8eb62390f9acd6433357b8b132ee7c8072cdbad7bd84df6d773"
+    },
+    {
+      "file": "assets/achievements-Cdmjgrvh.js",
+      "sha256": "7224518f84c7ad9931d371fa81992904c03661221002e83467a5d51d9b2389e2"
+    },
+    {
+      "file": "assets/achievements-DNcsb_gK.js",
+      "sha256": "340a09f20f272d8294ecb53cb4349235b804a1864ceff0f03512453ea7c26a49"
+    },
+    {
+      "file": "assets/achievements-DPk-2WDB.js",
+      "sha256": "abccf947eac37af1aaa030bb5c7bcec6068428808edd3dd9fd94441f62a51725"
+    },
+    {
+      "file": "assets/achievements-Drv4ICS-.js",
+      "sha256": "723ceecbe39e54e122166c7fe22a8c307ac6394c6607f8c14c9e374eacaa1573"
+    },
+    {
+      "file": "assets/achievements-Y6hngF7K.js",
+      "sha256": "d6506fce5bff4119fcff429cd90809fdaca581a98dbb360174b0a1082357e44d"
+    },
+    {
+      "file": "assets/achievements-_tY2Lj3h.js",
+      "sha256": "18631041b5e88e62ed75cc01a7d0b1ad5c1f27faf63d2e9780ec9307566d16ac"
+    },
+    {
+      "file": "assets/achievements-v53XuV_S.js",
+      "sha256": "1707da3ebb4a1d96cea1d946946a57e4eff03294ccd6bf2b50fa52995315d569"
+    },
+    {
+      "file": "assets/alerts-BCkQY2kk.js",
+      "sha256": "2b65f1b2bb3c5a4c30058c691e32795dff793a16bd9882ed849330ff3307fc41"
+    },
+    {
+      "file": "assets/alerts-BDnCU2W_.js",
+      "sha256": "63c5159696640105c85721dcdcd06c4f9924c0dce0732dc89c2874eff970e4e6"
+    },
+    {
+      "file": "assets/alerts-BMquSOrO.js",
+      "sha256": "5f0f594c81bb7ce634212f5f2fdc735c24e1550e0dc5d928938f8edaef7155e2"
+    },
+    {
+      "file": "assets/alerts-BPZuiqX_.js",
+      "sha256": "160b13168f4baf52c03c5c36bf46e581c7921d6b8fe6a327416f5389cd0e5896"
+    },
+    {
+      "file": "assets/alerts-BrvMdpJr.js",
+      "sha256": "d833c5cf3bf7be00c9d2b325b41fd2be1ce28dc8d6e2e6e0bf93995460991c45"
+    },
+    {
+      "file": "assets/alerts-Bsw8VBqq.js",
+      "sha256": "e93b1852c18823837617b34972d2eb15f5408f85eac4fcd5c1ff7e863afb7d21"
+    },
+    {
+      "file": "assets/alerts-C4dJ-Du7.js",
+      "sha256": "5a0a3938e4cb99f87bb050372032190c584573a0e640f7760413664a331d09c3"
+    },
+    {
+      "file": "assets/alerts-C76_nwyW.js",
+      "sha256": "13a4079643d58ecc9198864a923d89f97a5956b783f174e5638486b511ca6d4c"
+    },
+    {
+      "file": "assets/alerts-CdOhBIzm.js",
+      "sha256": "37f2d5eb87eee877b30fac3af5896303ea544fcae482052057aa70bd2d55f689"
+    },
+    {
+      "file": "assets/alerts-Csse_VO7.js",
+      "sha256": "4fa80235356893c71c02a021b3104b2bc6524fb25c4425a2ca41be49d70b19e7"
+    },
+    {
+      "file": "assets/alerts-CuY39XIB.js",
+      "sha256": "eea601eb49e7c1a786027dba9dd08f22b98c1a0ca50726533377188d44110112"
+    },
+    {
+      "file": "assets/alerts-D22vvJzB.js",
+      "sha256": "d611912345e37d37124ac3690cbb4a915c65f209bf2c85834620dce03943f7ed"
+    },
+    {
+      "file": "assets/alerts-DVUR3ADn.js",
+      "sha256": "01265c91fb7a0e84a9b4794a671f081b84ee024c24af61593dfce9b23090c757"
+    },
+    {
+      "file": "assets/alerts-DaqQK7DF.js",
+      "sha256": "1000c6295f3cf3b817a127d37060047af0ca79ea9341944e6bef7cad7c7ac064"
+    },
+    {
+      "file": "assets/alerts-DpJw4JNP.js",
+      "sha256": "b4ba0bd7e9cab9c54d05d085166c60838f1d0bd218b3ff022d26f3803b90155d"
+    },
+    {
+      "file": "assets/browserClient-CXbjfyzA.js",
+      "sha256": "6cc46b172344016f058cd3f4eb53dbeb57e8c91e862975e3f9e24426a5192c7b"
+    },
+    {
+      "file": "assets/chest-closed-Cvqq0s62.webp",
+      "sha256": "e709dcb78efe977cef13157f5b3150ac0d7d4d8c11838299cb02c244b33e9d1e"
+    },
+    {
+      "file": "assets/chest-open-CQnbBCSD.webp",
+      "sha256": "f21a039c577d85002b54184cb1d839178e52a0c69bc152be08c538e008052dc0"
+    },
+    {
+      "file": "assets/coin-BoXSckWC.svg",
+      "sha256": "9932e26634e0ee48eb124f6c6bd59f687c62245aa57fc299991649c2895e5351"
+    },
+    {
+      "file": "assets/coinPurchase-8Ru9ih9w.js",
+      "sha256": "83a4566f07bff8fbfd78e11a7b0de9aa9cc57794822d0faea6264f96eab867bd"
+    },
+    {
+      "file": "assets/coinPurchase-BJNRPIty.js",
+      "sha256": "27277351040790d56f961c17c093d951850b525b151d204a34708afceb592839"
+    },
+    {
+      "file": "assets/coinPurchase-BUTvTgzX.js",
+      "sha256": "647cb57fa6931451eb0812f034b455d23aaf51554039491e5f8031b365326387"
+    },
+    {
+      "file": "assets/coinPurchase-BWVaOd-6.js",
+      "sha256": "e5e99f6bb21260fcda090489e7afb7a6ccaaf50bcee107f05f22524c101e0fc8"
+    },
+    {
+      "file": "assets/coinPurchase-Bq9gp5T0.js",
+      "sha256": "ca634c477db53c5db2718c4f22d2a0cde5fd99bc84ad82fd9c8a1542fde980a5"
+    },
+    {
+      "file": "assets/coinPurchase-C5HZdEHr.js",
+      "sha256": "8af2a6ba39426219b250cb2a69fa6ba46cdd63735d67036e666c757232743894"
+    },
+    {
+      "file": "assets/coinPurchase-CFfZyGi4.js",
+      "sha256": "afa9d19263defb9a50422030b1f67c2732b81984936bb41ccff75f73b15255c7"
+    },
+    {
+      "file": "assets/coinPurchase-D1KO39sT.js",
+      "sha256": "a2c0ad65155e976c3e6407f10ddaa17fd3d7326469b3d35224b86096519d891b"
+    },
+    {
+      "file": "assets/coinPurchase-D52k1uuq.js",
+      "sha256": "9c775711ebdeac2d67609569df5b5bdd9d8fa812ea78711bc3748ad8922c53ca"
+    },
+    {
+      "file": "assets/coinPurchase-D5WhNEEm.js",
+      "sha256": "3e1f313b4e7dbad94e96ae12100dcef096263aa7a628eb7c32e5291e8a24b74a"
+    },
+    {
+      "file": "assets/coinPurchase-DMv8LhFr.js",
+      "sha256": "a668ed716083d6a91bf464ccf30ebdc9e25301fc2b0a437c66b13d174698bba3"
+    },
+    {
+      "file": "assets/coinPurchase-DamhVMMU.js",
+      "sha256": "94437b900fee0eca73d1a377f9c160951e3a0566749d359a1bc5541ebcbf35d8"
+    },
+    {
+      "file": "assets/coinPurchase-DfTgoOsG.js",
+      "sha256": "6fc3866a54c57cac96a9011aa67cbb8d91ed3a7b89ff7857bcb9bd74f757a7f9"
+    },
+    {
+      "file": "assets/coinPurchase-DxQn-SBR.js",
+      "sha256": "5ba099f803a89441532fc52fadc767efec07d603fbe74675f1186eedb2daef83"
+    },
+    {
+      "file": "assets/coinPurchase-uXI6KtxU.js",
+      "sha256": "5a3a204e7167f0b413ad500cb9d3fee08a56111e73e9db4cf62f2aa163df533f"
+    },
+    {
+      "file": "assets/common-B4cN71DO.js",
+      "sha256": "26892ec1c0cb0d13bac97ab063e7c9fe1f9d7e1dd78e965e785efe0347325c4e"
+    },
+    {
+      "file": "assets/common-BX3HaNS8.js",
+      "sha256": "d76fb65431482ee1b6a1cefd4964b71931a63884d2bb0be2b16ea95afc3f05e9"
+    },
+    {
+      "file": "assets/common-BZMhvvuA.js",
+      "sha256": "222025884faf427e7e9b5bc3d065d86cac29808ec0a4da935533c200cde2a70d"
+    },
+    {
+      "file": "assets/common-BcnDdy2o.js",
+      "sha256": "310acf711beb876e04df5b112e10c1ed0f0f7b4b2087984f68f3d9d00995f0fa"
+    },
+    {
+      "file": "assets/common-Boj_RrY2.js",
+      "sha256": "35c3b13b8c8ece9c7bf1a8eb4d82c16f634c8ff60ea744bc423b3c05c68a3301"
+    },
+    {
+      "file": "assets/common-CDLXipSD.js",
+      "sha256": "797c9b048f508ffb8abfbe8fb555cdd604db54f31aa3a3c67cb0e51f27334037"
+    },
+    {
+      "file": "assets/common-CUD6EuRt.js",
+      "sha256": "1fef56933a8eaaaa6df2aa2f938eff72c7cdb14f98b43ea05f0e8761d1bdb9dd"
+    },
+    {
+      "file": "assets/common-CYe02cz7.js",
+      "sha256": "ce0e92d80aa12b7c7e1aa1e89369c6c5d15a0b273095e7e5ad7b503b747dc330"
+    },
+    {
+      "file": "assets/common-ClBD1VY5.js",
+      "sha256": "22c77af4dee1a27c628d81293e284ebdae44f02c4fcb7fa1ab55ced67e5f6e5b"
+    },
+    {
+      "file": "assets/common-Cu4WO3Cg.js",
+      "sha256": "8f8427035cda9b0dbfe7464688c1084d40336ca35a7947760b226a481c501355"
+    },
+    {
+      "file": "assets/common-DS82yu45.js",
+      "sha256": "fa3a0e13ef0cc050d10297e33d108bea44320465162ed9cb8fa998876c36fcd9"
+    },
+    {
+      "file": "assets/common-QJhMEpjv.js",
+      "sha256": "4eabd9752cfd1f0570aa8282211438d910652f90e61cb0f950e3a21eeeb273b6"
+    },
+    {
+      "file": "assets/common-klXWxYDO.js",
+      "sha256": "d008f185dd1256e5c6d891b97b7f6e7c9c2d6528340e1a03f5f0f5c7c15bd46d"
+    },
+    {
+      "file": "assets/common-nMouNz64.js",
+      "sha256": "569e6c9a272ef55192b5bbc62ba81b50d5ee8d9cdc1ad99c86367a7867087b16"
+    },
+    {
+      "file": "assets/common-zHCog_So.js",
+      "sha256": "6e731f1d508d03a63f8266fd5f66c017c943217f3c4d875b3979b6e52731db5d"
+    },
+    {
+      "file": "assets/contracts-Pw1mTQ82.js",
+      "sha256": "4857f75aa90e4c4155385cb889f2ad65a17afb545a0b9134eb0704f022f5dff8"
+    },
+    {
+      "file": "assets/core-bridge-constants-DsYvzg3X.js",
+      "sha256": "36e0061089d118df3f37f7af0cc17e68c0c67296b2d723ce70a78f6fe25a9796"
+    },
+    {
+      "file": "assets/core-game-DbIfByZk.js",
+      "sha256": "d9feb50ffb742432dde3fd97836c630b58061a234dec8c62af572eadd452af93"
+    },
+    {
+      "file": "assets/credits-B2ai-V89.js",
+      "sha256": "62c912e3f5846ae93c6f9d055a233b247f0a48c055ef4711ed6b11684fb5c0e9"
+    },
+    {
+      "file": "assets/credits-BJHs4J5G.js",
+      "sha256": "12220258fb597796f4907da4f6e75765d7de19d456c98603863bc7a0060260f6"
+    },
+    {
+      "file": "assets/credits-BQ91fa2F.js",
+      "sha256": "08da6fa486b045cf8c0a6665c47c2e89938a1a7b35bba14874e8a279fe2cb1c2"
+    },
+    {
+      "file": "assets/credits-BkloNGSc.js",
+      "sha256": "b0870da52991e856c00b89cc90a70246bc961b7e5fe924be752cf4829ed09a60"
+    },
+    {
+      "file": "assets/credits-CDb1xQZK.js",
+      "sha256": "476095915bf6c7acfc25583ef4b4b4100fae5e7c77ae339bcddd4d5eb9fe6727"
+    },
+    {
+      "file": "assets/credits-Clis6tmA.js",
+      "sha256": "a89f549104392c60ed859de8b540b6099cde0c992b3bcbd968aad7bc5ff26822"
+    },
+    {
+      "file": "assets/credits-CteEUEQc.js",
+      "sha256": "ea7a18dada67406b17ba86b3d33aed2927fb9498773c3b351af4f0aabb95133f"
+    },
+    {
+      "file": "assets/credits-D6FaH-1z.js",
+      "sha256": "dec449b95ebfd64597e512deb53181a03073c373b180e47fcd050aa4bfd14b05"
+    },
+    {
+      "file": "assets/credits-DAGv_u1Y.js",
+      "sha256": "ce72ef9f9740315ce5d0d3995cc20d6a0f40bf1b144c55800b235417fac7d812"
+    },
+    {
+      "file": "assets/credits-DQnVGuQZ.js",
+      "sha256": "056d71313392491239db3a397c54f7a590d9062ca3012442a0a2f0867c89904a"
+    },
+    {
+      "file": "assets/credits-DXjFXaG5.js",
+      "sha256": "6677595766536f26e182704d2320661d9b2b25fd91b4c432e9260a012218b2f2"
+    },
+    {
+      "file": "assets/credits-Dl6AdHdD.js",
+      "sha256": "fea9ce72d78657e36a40561ed7e388e82e3abed5f3eadec8800b7f0b68df986b"
+    },
+    {
+      "file": "assets/credits-DsUjxs3f.js",
+      "sha256": "1f3277700ffde0a36843e220dfddba9b67f30d49cb4a10906dccf5fc0a5f44e2"
+    },
+    {
+      "file": "assets/credits-DvonkNZI.js",
+      "sha256": "95c371d055874f4a8823662d17be4f2786ebf102ea4d27a44b2bd1f76895fd0a"
+    },
+    {
+      "file": "assets/credits-IFwL7veb.js",
+      "sha256": "d9e1439cdcf94c7283d322588cba1990f5a3d941ead3754564119070f7053131"
+    },
+    {
+      "file": "assets/discord-DlxBHioR.css",
+      "sha256": "a2d0448cef3cc94a7cdb2503eeb81d915a4b9d30cbb27f23eee4591e016b326a"
+    },
+    {
+      "file": "assets/discord-ZxsWSNk0.js",
+      "sha256": "d3bb894a469a34507ea1126d5ce2f37d432783d38ec28c0d5c9b59c76776f852"
+    },
+    {
+      "file": "assets/errors-BHPuC_y-.js",
+      "sha256": "59a272dbba72d69e9247486587c75563deffcac37248dbf306510d8595456b7c"
+    },
+    {
+      "file": "assets/errors-BXdj6xB0.js",
+      "sha256": "54454d26a630e777d04d2c394e721a37dba2e17888c6b05c6c13610aed6f9bed"
+    },
+    {
+      "file": "assets/errors-Bahl0i-R.js",
+      "sha256": "5dd65f573a6ed0c121394b32045f81a9b1d03a66d10cf8053406b71f8838a782"
+    },
+    {
+      "file": "assets/errors-C-3EjYHr.js",
+      "sha256": "d7ff042fc3d58750d83befaaee623189c35a01107f555159e85d3b27b0757bcc"
+    },
+    {
+      "file": "assets/errors-C2fFOxLm.js",
+      "sha256": "2df2e1319721fc8ddb292ffce43ab5dc1787b78ffc2f6c023c7479a63220826e"
+    },
+    {
+      "file": "assets/errors-C8YAJ0Mt.js",
+      "sha256": "6a6d6ab7386921af16a18c0d75c4663690793b6fd4ae10f92bff78521b2f9a0b"
+    },
+    {
+      "file": "assets/errors-CUU7meR0.js",
+      "sha256": "49a2af887f5ea27b1578d8ced824b04496a4dd6ace9db92ca2a54c0069767cf7"
+    },
+    {
+      "file": "assets/errors-CdTdFCy0.js",
+      "sha256": "17018e3d1783bcf15221c5fd3d57ff5fa07eb50bc65d0ba5f46b2c854fd82875"
+    },
+    {
+      "file": "assets/errors-CtOHgZbB.js",
+      "sha256": "7d2e8d0e82f0eebfeddf22ad2c3068248a2bb6e10943b9df2b1c194a05f71627"
+    },
+    {
+      "file": "assets/errors-CtY54soQ.js",
+      "sha256": "cec00ef0c4971d8622d5f5b799fcbc5f6414d286a75dcf0b5e979931ca5f728c"
+    },
+    {
+      "file": "assets/errors-CyHlx9at.js",
+      "sha256": "89ea019dd93c60f548e2f44b49dbb6c1cb84fd6a609a529e44c353e49132ffca"
+    },
+    {
+      "file": "assets/errors-DWxzwoRg.js",
+      "sha256": "28d5d3479d8ea76623fe53b8bba1a81433310e028c7ebba7577cbe239f7c093f"
+    },
+    {
+      "file": "assets/errors-DYkrVc-4.js",
+      "sha256": "723d33056b04c683a6e94a614f2321d05298c944170bf33a236a3e99f54c40c1"
+    },
+    {
+      "file": "assets/errors-Dc46e0rf.js",
+      "sha256": "dcc3e8901855d4cf56b19c90ff63e4704f93f6e62dcf4584e21e23cbdf1352c5"
+    },
+    {
+      "file": "assets/errors-iVB44skV.js",
+      "sha256": "09d1d63a27546d1149f802e6e393e0e2c3927e1bd2061fa887a46f7ad51954a4"
+    },
+    {
+      "file": "assets/firebaseLiveRaceSignals-BMvaMvRX.js",
+      "sha256": "0e41d6ea7a517046148c739c4ebc37f166b21dc780b8371a1b962de10ab442b3"
+    },
+    {
+      "file": "assets/game-0bqqds7L.js",
+      "sha256": "a47c67f1c4c0c96428ca8e35c888d4fc18dab734f48ab698a545a09e6da5c88c"
+    },
+    {
+      "file": "assets/game-3qW9rB2H.js",
+      "sha256": "02a21a31d8c5e5ba31dab87b7767a4cbfdff3377f9cafd0ee3721c1e3740193f"
+    },
+    {
+      "file": "assets/game-3v4MzXIp.js",
+      "sha256": "d0b7694614bd958a315a20adf1a34a92a36829bc4ed5a8dae0c438ea9c5850a2"
+    },
+    {
+      "file": "assets/game-BrJM24TG.js",
+      "sha256": "53dd0a78e24fbf65e54840787e302d82884b6ea5ad485464882261a471dff733"
+    },
+    {
+      "file": "assets/game-Brhq7kFT.js",
+      "sha256": "7cb26f2449d80552039f9634d42953a6f7ce23fbb0deb84b25d670392ae5ef9f"
+    },
+    {
+      "file": "assets/game-C1ZD8SF_.js",
+      "sha256": "5ac0c168e9a9e608cc48f4cf4b066f3f4a22ec4468305f1893199d75bcddb4b0"
+    },
+    {
+      "file": "assets/game-C5VFZOy3.js",
+      "sha256": "d5fab76a19552857f688db055ba3b51030ec3caaac8f78cd72133962ca37bed0"
+    },
+    {
+      "file": "assets/game-CDwuC7Dw.js",
+      "sha256": "1d96e56f4db8a003326fe16198fb89e297e74ae5e8d188a1bbd38787d9d5260b"
+    },
+    {
+      "file": "assets/game-DJJvhFHj.js",
+      "sha256": "b20984d456721f43da0193f886b9c3d6000a97aeaf6edb50dd46e3a33a6ce27f"
+    },
+    {
+      "file": "assets/game-DsqyiNKz.js",
+      "sha256": "5cd64bde2fc1885758a11a87408ec68ff59bf13809dae550a18f84ab8ea2c4d0"
+    },
+    {
+      "file": "assets/game-K2h0ixkT.js",
+      "sha256": "819d108d764a6b04dcbd22eaf751e1af3b5269fe4896aaf07b77845f72a00f40"
+    },
+    {
+      "file": "assets/game-Q0-dRSes.js",
+      "sha256": "c5786d79e57fbbbb4b2dab688ec5d6a1952a76b4f54fbb7afcc647fb8666596f"
+    },
+    {
+      "file": "assets/game-UyQOzpNo.js",
+      "sha256": "8dc1fc9637db2ace1a022d7be1d625e9c98dbc4672e865b435fb12579efa5a38"
+    },
+    {
+      "file": "assets/game-VijDRrEQ.js",
+      "sha256": "429974d048fc91814d7fe857c4be70279f6e6dea37169623328867f6616bd8ec"
+    },
+    {
+      "file": "assets/game-vGcvqzOa.js",
+      "sha256": "33d183ebca3624bbb3dde3c21f9aec732cea354a6bd8c17f197d1ebe927d7891"
+    },
+    {
+      "file": "assets/home-bg-Dr2NA6A_.svg",
+      "sha256": "0153eb24c9921d77a13d9249c96e637d940afac8c77b3da28ac75a5da3f7096e"
+    },
+    {
+      "file": "assets/i18n-DhWRewFq.js",
+      "sha256": "65becabe15e4d6c04e65a5911c001ac5e70da0e16e93b86f73410d63eb7e54ce"
+    },
+    {
+      "file": "assets/index-D472MyS3.js",
+      "sha256": "1fbb74ac37efb5c59193dbe3e39088e5eb0a40de09cf1d79c5d27e32776192d9"
+    },
+    {
+      "file": "assets/journalWriter-Dj4uRnwS.js",
+      "sha256": "26d98d3534f5c16a4ad752c74ae890c41d37c9530ef197a25f64518225ab3382"
+    },
+    {
+      "file": "assets/leaderboard-BfG5IYpS.js",
+      "sha256": "e199f59f9455ab066f6497d722a82b72722c3fe1e7811c04d87713ffb2cb948e"
+    },
+    {
+      "file": "assets/leaderboard-BiCG7tUr.js",
+      "sha256": "fdf305914d7a39e89435455fb6f4f3c3e46a7c353b03f7734752da578ea5a62c"
+    },
+    {
+      "file": "assets/leaderboard-BpDgpq_T.js",
+      "sha256": "8b3f2ab8961d4cb3911ab3d2728e0189c3c3e7584fc92f10dfc9b2f4d6312b1f"
+    },
+    {
+      "file": "assets/leaderboard-C3E04wdR.js",
+      "sha256": "622b93f7b3e191f8fe545eff67c8c68d6551e49be94768d4f6b53eb0f9638043"
+    },
+    {
+      "file": "assets/leaderboard-C9_F5ud_.js",
+      "sha256": "b931b07cbf34c9d50af2801035213a49b911a68295bc40703d0855908f5d23e2"
+    },
+    {
+      "file": "assets/leaderboard-CJVj_RR-.js",
+      "sha256": "6129d1133e6d98a1af92d17f94f111bb5634b099cda30795a5f1384607e5fb1f"
+    },
+    {
+      "file": "assets/leaderboard-CQuc7Xex.js",
+      "sha256": "ba99232ae272a78da8dc0c46745983338444a86ffaa0311489e1d4125c0bb12f"
+    },
+    {
+      "file": "assets/leaderboard-CUG4d2gr.js",
+      "sha256": "56fbd65ca061ff1cf97d2579e0dd5669edf8205836f84987acbaaaa798940c68"
+    },
+    {
+      "file": "assets/leaderboard-CecrYb5F.js",
+      "sha256": "cc1d334032604c04f8ef716bd981d2841a4607156d79aa70448d7aca548e7b2f"
+    },
+    {
+      "file": "assets/leaderboard-CsMXBiZ9.js",
+      "sha256": "219dc71eba7b9ca5c1b7b0da203f82357dcd2c9da39805ca30762c8c5abc87a0"
+    },
+    {
+      "file": "assets/leaderboard-DTc4864z.js",
+      "sha256": "696ad6a8b60685f5b93e536e9da29e4d07de4782152eb8436a50d09f03e11e6f"
+    },
+    {
+      "file": "assets/leaderboard-DZPrUHlQ.js",
+      "sha256": "fb403403ba030829fa3ba26b8064d0f58fe2d7f9cf4d4ea325253236cdd8da0d"
+    },
+    {
+      "file": "assets/leaderboard-DkNWHwlY.js",
+      "sha256": "36042e23c84d9cfe2642a2ead8157782f60e6683c97d9cc547b391691c2db2ec"
+    },
+    {
+      "file": "assets/leaderboard-l1mI1V05.js",
+      "sha256": "66b7167b453f087851b607b0e6a35a144310a32fb04d7eef7a4db4a9e1a8b7ed"
+    },
+    {
+      "file": "assets/leaderboard-lFpQnfNX.js",
+      "sha256": "803116c284ecdeeab5a3ffc50ae3d6b1e561fb0629633271cdfde6384278e3fa"
+    },
+    {
+      "file": "assets/levelUpFanfare-67zlToDP.js",
+      "sha256": "d879680381f103cef50043b924d682a03852d17da301d09f5ce0fbb107ccf9fb"
+    },
+    {
+      "file": "assets/levelUpFanfare-7AR617nA.js",
+      "sha256": "3eda9e793934a739c8039eb073b4599ed9d2a840a8421d949f6abdce68d97db4"
+    },
+    {
+      "file": "assets/levelUpFanfare-8LOLeiuO.js",
+      "sha256": "12e5e7111d548196c690146dca473c1a7aed9ac42aa0c452a6ac02374707d249"
+    },
+    {
+      "file": "assets/levelUpFanfare-B2NsKkWB.js",
+      "sha256": "58aca1d9d6a602b76a4356d8703af513e0ace906091689b251abb25bf7f1bb61"
+    },
+    {
+      "file": "assets/levelUpFanfare-BAvRc0eO.js",
+      "sha256": "5b75ffc0348de81ad37c0d71b2c322ca8d2e4841fb88898acd5d47a37668c6bb"
+    },
+    {
+      "file": "assets/levelUpFanfare-BcabnwP0.js",
+      "sha256": "684eb02879c89d903a183847d3bc4996da5c2f695776228bbf553192cbe0b34d"
+    },
+    {
+      "file": "assets/levelUpFanfare-CIT7zABc.js",
+      "sha256": "bae8448b99d27d025b7f3770d3d62ea23e1bee26fb7b6ae1e70290fd4aa4d248"
+    },
+    {
+      "file": "assets/levelUpFanfare-CL78O2wU.js",
+      "sha256": "71d146a10392c6d2d8874884b057334c171334c7d3316465c882e25731871429"
+    },
+    {
+      "file": "assets/levelUpFanfare-CWDrSDqP.js",
+      "sha256": "18ce9b3156efb04df0efed3c5142c904ed60f0e4b1a20f72476ba44a6b336db0"
+    },
+    {
+      "file": "assets/levelUpFanfare-CfqGc0SY.js",
+      "sha256": "9afaee01e3026589de6cd0440df96d94167f5446df30143679a2b915cdec16ba"
+    },
+    {
+      "file": "assets/levelUpFanfare-CnRFHzfu.js",
+      "sha256": "a800724b6bb895d965bab801f400c627534215b9f9b56ad6849588fcef145978"
+    },
+    {
+      "file": "assets/levelUpFanfare-DCbdAp3-.js",
+      "sha256": "e05be7fc54b77ff1c2d01dc382fbb6281bfcb35404aae2dfadd05a26e38c7270"
+    },
+    {
+      "file": "assets/levelUpFanfare-EmTu_ZpS.js",
+      "sha256": "3ce54f4c93e2b2a09a7ef9e801b175938e47062d9ba4366432d5ff14587c71cb"
+    },
+    {
+      "file": "assets/levelUpFanfare-_03n_wVo.js",
+      "sha256": "5a245879e2bd4de0fa7bc4895433bd21ad04d0191b54b051a99d00a7407a360d"
+    },
+    {
+      "file": "assets/levelUpFanfare-x9_UTwPw.js",
+      "sha256": "2ca7c5e6aa363ac7698fb94a3978e01221cf1ad9597ece4a293da0631016b3b2"
+    },
+    {
+      "file": "assets/loadOptionalSkipPreview-CV15ypKV.js",
+      "sha256": "aeea9a49657a501d7e50950448a655641dfae5b95cc280a8ca5dcd35846d7e63"
+    },
+    {
+      "file": "assets/localeModules-Cq-kORRZ.js",
+      "sha256": "e4236e57fa9ae90d8f93e2d29896dd0f3979196962073a2cf26dde1fc3f081ec"
+    },
+    {
+      "file": "assets/loss-6VXl4X2F.js",
+      "sha256": "67c75145735ccf3d628d773e8838005383027ecec0bf655856134a674bed0ef7"
+    },
+    {
+      "file": "assets/loss-B6MJSMe2.js",
+      "sha256": "1d87af63d2fedfdd7540196bf21f360e93fad0b5a4093481948c64da3255e1af"
+    },
+    {
+      "file": "assets/loss-B70k0KFA.js",
+      "sha256": "97907ee79d5d4e79e573ab57291a480a95aaa82f22040f73f4b95ec8d8914115"
+    },
+    {
+      "file": "assets/loss-BGzvuaTg.js",
+      "sha256": "7b2876c96ced5a1fe079c279dbb8a56c1a7c0a4b110d4913b38229a7f7d25a95"
+    },
+    {
+      "file": "assets/loss-BWt-9VWb.js",
+      "sha256": "eb212700c33edc58e0363188ba7413025f4809b143db27e2fad12ccdd54394ca"
+    },
+    {
+      "file": "assets/loss-CKSDXzcf.js",
+      "sha256": "841ff2edc7a6d53515ab9af69fa742eb1da349cb0370167a91edcb42b0037cda"
+    },
+    {
+      "file": "assets/loss-CQ08btvs.js",
+      "sha256": "17b53674abe2d1689c75a21cf306a3f24fcbd0d34d5d6e7939dea303dc93e9f0"
+    },
+    {
+      "file": "assets/loss-CbWKd8FH.js",
+      "sha256": "d6ac398dcbe9834bea231f596c693e82bd7fae19077073b65b8a3e152e64d3c9"
+    },
+    {
+      "file": "assets/loss-CfEsjtQl.js",
+      "sha256": "48b68152725f47b54d3460d503808d5ad12d8480ee480ba54f71242ed5635250"
+    },
+    {
+      "file": "assets/loss-CoXExau3.js",
+      "sha256": "f005b0b76d832a4a6e6d3b1ef65f4723296e7215671c9811e74683e4781b91b4"
+    },
+    {
+      "file": "assets/loss-Ct0AZXk1.js",
+      "sha256": "0b411bade8747fd9915c9c22bd75d88d787120757597602b6454402a9a255382"
+    },
+    {
+      "file": "assets/loss-CvgK_GNv.js",
+      "sha256": "b8ed0281734c9fc4599de776085da01620bb694f7a5ab30ea27dff0e57318621"
+    },
+    {
+      "file": "assets/loss-DfK1pOqD.js",
+      "sha256": "594f6f0d0346f080036f3763fccbba298f4b19b0d32405a4f5ed95578ce869b7"
+    },
+    {
+      "file": "assets/loss-DnDb_OIH.js",
+      "sha256": "ed929147ff52c00314ee3a0d2cc8aaffb2117a6c8b66f1d797f9633ad458cb8f"
+    },
+    {
+      "file": "assets/loss-yTrS3vc5.js",
+      "sha256": "b2cbd67ca04696ac3798a8338ca86816da2c99f2fb5e964db902a0d548b59c17"
+    },
+    {
+      "file": "assets/main-logo-DeVvp0Z6.webp",
+      "sha256": "40110ba24667dd3ab6acaa5b3f82a6a5bd675b458c6ee534c5a2dc12416ae519"
+    },
+    {
+      "file": "assets/messages-ZOCnB111.js",
+      "sha256": "988cb3902b6df3d23862293abcdac9d8308fcb88bc4ee9dab8b9108534cdb29b"
+    },
+    {
+      "file": "assets/music-DoaAtikm.webm",
+      "sha256": "f8f748665f85b926ef15a8bc7769f057720955f9e0db07c79fc11ed1dcaedab7"
+    },
+    {
+      "file": "assets/navigation-BYaEXbhX.js",
+      "sha256": "7e2266f0ecd3d7986a0a8157af2f03a8680f70025fe00f22b6cf1f65a3907aed"
+    },
+    {
+      "file": "assets/navigation-BnMdjOVJ.js",
+      "sha256": "c4ab2ce875244856595c4a64ed862025dfa30a109a41a75e8a07cdf8d660742e"
+    },
+    {
+      "file": "assets/navigation-C3vyVOSS.js",
+      "sha256": "b87230a16749a6cbb800b0e8de8e559804076842994fa0017be84c8f7f66089d"
+    },
+    {
+      "file": "assets/navigation-C8TSZZ56.js",
+      "sha256": "17ef1a8ed8f13f0928172c6e10ab256c45eb9f340e1bbfaf9e858f3c7699b9cb"
+    },
+    {
+      "file": "assets/navigation-COZqM1S-.js",
+      "sha256": "fcbe8d2ec7ee78898c6ef0a804a6fb70e0e618ea899b8623d889f06dc2f14a26"
+    },
+    {
+      "file": "assets/navigation-CPKlKTYH.js",
+      "sha256": "46050dc19a8434fac5dbe5fced2693869f072f9fe12aba1f5a17e1fb377b42f4"
+    },
+    {
+      "file": "assets/navigation-D2jnKb56.js",
+      "sha256": "92cb7445873e220bdd70b4f90138569c7aaa0fe9eee0f3768f91d2cf89ecbe3b"
+    },
+    {
+      "file": "assets/navigation-D_pxQCBg.js",
+      "sha256": "58cede4d000f8e83ce47817e9bfffcfd1f04efef2faaa99d87daa2b02f668388"
+    },
+    {
+      "file": "assets/navigation-Dh1UCvNL.js",
+      "sha256": "066b9b449e076b210fb96001de9c19e83131b7a621102ce448f108e5909f82d4"
+    },
+    {
+      "file": "assets/navigation-DnU49PbV.js",
+      "sha256": "c2c9b9183ea03fb8fb6d06b4d2af8aec71c7b90d74c918954ed9ec85ddd3582d"
+    },
+    {
+      "file": "assets/navigation-Dz3Q03eN.js",
+      "sha256": "cd827baa5109bb1e1bff43843b92db8f61509874120a3492b85a5b20f0f0bdd5"
+    },
+    {
+      "file": "assets/navigation-VpoPX5nw.js",
+      "sha256": "bcbd9e171500a2c8c75ec7730fecdacbc6333b4f4d7ae60b9ebf595e071ae36c"
+    },
+    {
+      "file": "assets/navigation-XmCyEn1G.js",
+      "sha256": "e9ee7ef0022075afda80a3aa56217beef64a667db21a9480551821a269a68885"
+    },
+    {
+      "file": "assets/navigation-ecNN6saa.js",
+      "sha256": "850369bff242768a22481b1fbcc3154608245cd9259a86df861c17707d4490e5"
+    },
+    {
+      "file": "assets/navigation-pFNpkmhE.js",
+      "sha256": "63d09f6a5b63d10d59eccec2cae7dd2c6a5b33f7d667e947181be9858b96ee25"
+    },
+    {
+      "file": "assets/onboarding-1sWE3rxZ.js",
+      "sha256": "f53336f599baaaa14996bb33e41a4d8f6f91085d0a517517cd5738ae28951cf0"
+    },
+    {
+      "file": "assets/onboarding-4AleMNzw.js",
+      "sha256": "7e8531e52ff6ddaa0e7f4c16e4b994b2c85f5a4025f569e81d2ba09284cc53d2"
+    },
+    {
+      "file": "assets/onboarding-BHl3Q9Ub.js",
+      "sha256": "17add3230025aa3e7b6185ac992a188e75b10dedcfa326d511eb231621871f35"
+    },
+    {
+      "file": "assets/onboarding-BRljPjeU.js",
+      "sha256": "83d53b85d31c105f8ab7934662a752a6faa7ebf7f71b51b4c56d077adbd8c24f"
+    },
+    {
+      "file": "assets/onboarding-BZKXUDcP.js",
+      "sha256": "185991163b24212094487e1e5840f89655bfcb4414f9ea741cf164d8248fbda6"
+    },
+    {
+      "file": "assets/onboarding-BxMGoBrv.js",
+      "sha256": "f4694971938542d5479e0a95241556422360dd6107a07eea82ace7659dc8ab07"
+    },
+    {
+      "file": "assets/onboarding-BzNaQk5X.js",
+      "sha256": "f70baef701a34b6042a3503d48e420cad1b9c263189df751eb3458cd6e22a4ce"
+    },
+    {
+      "file": "assets/onboarding-CLOaiWTv.js",
+      "sha256": "8e8bfff1dba854db5b869b0d66c41175a064d420fb418f88c0903ce3ae4eaacd"
+    },
+    {
+      "file": "assets/onboarding-Cb_pVwxZ.js",
+      "sha256": "3d1b6ef46e38198ce40caf37ba1989cb72597b6f293f1d22a3049045f46eda4a"
+    },
+    {
+      "file": "assets/onboarding-CrGrq2sg.js",
+      "sha256": "7c051f4a111d7e24b1eb4654b081559bdf4d8921b66e4b36df991d5aaa684552"
+    },
+    {
+      "file": "assets/onboarding-D-tXlUSZ.js",
+      "sha256": "ebed85236bdbb35b58439945aa7eb76c572c4e93cfac56d30c2c97569baa2d8e"
+    },
+    {
+      "file": "assets/onboarding-DTdpKBif.js",
+      "sha256": "6d65e0811198fac50639403b5c5502db2879321d6b50f3d321fd228f02b0545d"
+    },
+    {
+      "file": "assets/onboarding-DVOeS2td.js",
+      "sha256": "470ab6d221f82a55172b39fee670bcb9b4076cdca7d3cfd8a3acd4d88de1433d"
+    },
+    {
+      "file": "assets/onboarding-DqqQhHYV.js",
+      "sha256": "6d896b486871a0354c6104cdcdce9232f11290cedbe58a030ed7629b6c228db8"
+    },
+    {
+      "file": "assets/onboarding-My4zUzSV.js",
+      "sha256": "a2ff7b9d4e328a0f845a8d64487cecad537a25a2cef486338a0b8b7f5c8258bf"
+    },
+    {
+      "file": "assets/paidSettlement-CYsu6J8C.js",
+      "sha256": "cd8bbd1db1834266057e4933238741e459ab85b2f934ae15f881a582a903cfd2"
+    },
+    {
+      "file": "assets/prepareIssuedSuccessor-MHE56ysL.js",
+      "sha256": "ef52f322eb4f60a31d31c17d1306f697a89f9d413dc983d144dd9f6bf4c16246"
+    },
+    {
+      "file": "assets/profile-BHfG_Ake.js",
+      "sha256": "bbd1894029225b691fe5a884cc7f0d9449f05f6ffde0976c6e59e135c0810dc9"
+    },
+    {
+      "file": "assets/profile-BfTiOTbh.js",
+      "sha256": "520c6778a0d606d40720ad3f9edb3022d56f70503e858fe9c42322b46f5a439f"
+    },
+    {
+      "file": "assets/profile-BnHjH5yr.js",
+      "sha256": "e76faf33ec2c13fe93513c9f7a18a1d1cb53606ed0e5e245fcb1236f2d15d0c7"
+    },
+    {
+      "file": "assets/profile-Bx4cNPb_.js",
+      "sha256": "4c1fd22051c3052a1813a9357d9eb09b3efd476c3bb85a813d489247da5dff81"
+    },
+    {
+      "file": "assets/profile-C3Ey1nPZ.js",
+      "sha256": "ec08a24c87de023dbee8c44c1c37d1480f547b6f66b4acd6ac77dbc74873cb1b"
+    },
+    {
+      "file": "assets/profile-C5U_sny1.js",
+      "sha256": "8243dd0443d79f23df6c1db8340452831cceafb6dfcae6bd08c8c831a1ce9fe4"
+    },
+    {
+      "file": "assets/profile-C7Fx_5CX.js",
+      "sha256": "124954219eaa10acb03d738a8e2039c4835c4f09173d10e9bd708bab8b7d9983"
+    },
+    {
+      "file": "assets/profile-CsVQuc5v.js",
+      "sha256": "a18f459c874aa0b0b87151965b6933fb713cf4e98f5e0597e42ae3fa8749e100"
+    },
+    {
+      "file": "assets/profile-D6D_1oz-.js",
+      "sha256": "3e41551fe1555053349cfbf8b181b4495d7deca95ac087bfca93baa287ddb0ed"
+    },
+    {
+      "file": "assets/profile-DIwu1Y7A.js",
+      "sha256": "b956fd119bde8b9055aa425822f4d773b843dfcea02101303b38b0651f993808"
+    },
+    {
+      "file": "assets/profile-DTlfE3ML.js",
+      "sha256": "53ec3fa718234007f1cd3ce4f211bff668dba54b9e3466f7ede795bbb0abf06f"
+    },
+    {
+      "file": "assets/profile-DtRc79vG.js",
+      "sha256": "d2e672c5fa98460c3bdef0c03df490179a895d6b1d72ab726640ee77f792068e"
+    },
+    {
+      "file": "assets/profile-Dz4__i0-.js",
+      "sha256": "4f5db721ab7c0c6a37abb1fb1e3239d8bf006644fcacc73617ba7ce6a2191b5d"
+    },
+    {
+      "file": "assets/profile-UJBrPcMd.js",
+      "sha256": "495873468122a996ca50693eb4514f07592bf6efef35ef1853f1fc72461cd0cf"
+    },
+    {
+      "file": "assets/profile-_YKRIR6e.js",
+      "sha256": "36f52312456394d7e0c3869f41ee9a46100c22eddbedaf2ecc6fa4ab3ca3cf7d"
+    },
+    {
+      "file": "assets/race-B2jnOUfM.js",
+      "sha256": "669001809302cf208c8b4fe0f571ad8698d6bfe000b9823c9c80ed470b89edae"
+    },
+    {
+      "file": "assets/race-Bp5cD4xQ.js",
+      "sha256": "1977fa65b7feb86212d851fae67f3255375ea5f8ea4210842ff29ec0e9d86243"
+    },
+    {
+      "file": "assets/race-C7b5uJE-.js",
+      "sha256": "8e2040aa1a0ef97a3f150bbf9055caf8956b5ac8d52b9dc9acbab8926f7405a5"
+    },
+    {
+      "file": "assets/race-CGZMXOUg.js",
+      "sha256": "336bfb75f5799213963e3f0266122f7cc3add21436db1353c954c9e66300659a"
+    },
+    {
+      "file": "assets/race-D6LLUX8x.js",
+      "sha256": "00ee5cb2b0c40acd2db6d247eeb9cb7fc5973becdb0c8e728003791a07572c0c"
+    },
+    {
+      "file": "assets/race-D8Gj9GoH.js",
+      "sha256": "ae4392ed2815f59cd709bc41405c33271bd9f93fd5ddc66b4873d2e226c83509"
+    },
+    {
+      "file": "assets/race-DXJHUlVg.js",
+      "sha256": "a112490bcfba4a99633a979e06cbbf838dc58295d871e296e631fdd7593d8f18"
+    },
+    {
+      "file": "assets/race-DY8rG8Rs.js",
+      "sha256": "96b49bd28b7578572803abf29ae1e95099e6347b3940f1b9b5c2cd7422eeaf24"
+    },
+    {
+      "file": "assets/race-DZnGC7vo.js",
+      "sha256": "0e51c5b4c431d46ceeb5966e035457a8042e5ff1adb2c69861c67d39e79476dc"
+    },
+    {
+      "file": "assets/race-Dl_UR0oj.js",
+      "sha256": "18adb54eacd5fc7e6bd3f82a9c4d8c2f89fa313b2a0faf38113a07fc80ee1eae"
+    },
+    {
+      "file": "assets/race-DpdnqSQG.js",
+      "sha256": "be10c4988d72d9006d8eb9835efdb82480cd7c49648f638987bd3bbc5007c761"
+    },
+    {
+      "file": "assets/race-DuOHaZrV.js",
+      "sha256": "bb15b15a5577727ec94a585486956d5a6973e7296aff23f93437465bb9295273"
+    },
+    {
+      "file": "assets/race-Up8tsvOI.js",
+      "sha256": "70e0aaecd88191738f2e8b4c96fded78b85435126e65d65e60c19abd8750f5ef"
+    },
+    {
+      "file": "assets/race-lqLV70_v.js",
+      "sha256": "0abba7bde01677c5c10b73af4b3a5706392c0e1bd3e6364268d6c21818e22bc2"
+    },
+    {
+      "file": "assets/race-qUTp-iMp.js",
+      "sha256": "87b9bf05acf1b5b7b254717727c3fbafa1bf424e091f1d4cb536db4cfb9f50db"
+    },
+    {
+      "file": "assets/raceMatchmakingFailure-BpuL8YnJ.js",
+      "sha256": "80cc4b47162e64d08194612043a9febef196023c89c2879a15c85038dd69e620"
+    },
+    {
+      "file": "assets/readPendingGuessJournal-DzY0kwdz.js",
+      "sha256": "ff1619df0a43cd672215b46fe5a12d604e338b1133aff418e165d8b4208fb4de"
+    },
+    {
+      "file": "assets/requestIds-B_4qkpur.js",
+      "sha256": "97460a0cbbf260945453f17ad3591ca02bd117c4f6ff36611802c449068f287a"
+    },
+    {
+      "file": "assets/requestSchemas-BxolMnd3.js",
+      "sha256": "78befcf5f10b7e79ccfea5b27049573085b60a984c09f40f4618095b50d27128"
+    },
+    {
+      "file": "assets/riddlequest-r-IAZ1kyVm.webp",
+      "sha256": "fd9c70d31b1970064e5043162c2c19fa8ac55848c4fad03dad91498fdf4df52b"
+    },
+    {
+      "file": "assets/rolldown-runtime-B0fFmPBj.js",
+      "sha256": "c70c840426b58a89801f94ce8d454996eece57fc4d6b6261907faa209f0d6f07"
+    },
+    {
+      "file": "assets/settings-5SiiYw1N.js",
+      "sha256": "76ae66b2c0f8452a45ef86b2f851aba0bad99be5d718dff66fa7b953bd459acc"
+    },
+    {
+      "file": "assets/settings-BE2r1mKn.js",
+      "sha256": "e0ede5a66f203006bd6448ca40bfdbe6858efb311695387b4705538dfefa58f5"
+    },
+    {
+      "file": "assets/settings-BEpLIk3D.js",
+      "sha256": "a89554edb8ddf6f9678fd103d5f5230970c374a9a5da5eea09310337b4392558"
+    },
+    {
+      "file": "assets/settings-BlW4TEYU.js",
+      "sha256": "a93a021ba41e87530c865a51be2c042731cd351c87d92970ad4ff2677296098c"
+    },
+    {
+      "file": "assets/settings-CZl1jDWF.js",
+      "sha256": "00dc1effcf791111723cf9fc1d97622b445d54e88b75fb44f92cc9fd9a7d2895"
+    },
+    {
+      "file": "assets/settings-CbXGVXSg.js",
+      "sha256": "0608212fd14ce9e4c7770b40a125f1cf9b65c837fa20d1f58744e90b8955d604"
+    },
+    {
+      "file": "assets/settings-Cc3zLqP4.js",
+      "sha256": "9da152d93d849aafb8573a0e3dbe7ec753731a24ddfeefd570d9cb5464adf528"
+    },
+    {
+      "file": "assets/settings-D-CGbGY8.js",
+      "sha256": "5caa649c14ad8131b98e6f9732d1ae94405eb6896aa37bdbe2afb5b06032dbfd"
+    },
+    {
+      "file": "assets/settings-DBZy75Au.js",
+      "sha256": "d96899d82dced5bd941f14f0640cde240dee6ff0be9ca4c3d7a113d279f4f6ce"
+    },
+    {
+      "file": "assets/settings-DE-hhIDC.js",
+      "sha256": "87dbfc8fdd5bb5ecd9bebea52959db6ed99264a81b62001917342a0659e9d091"
+    },
+    {
+      "file": "assets/settings-DQBJODyr.js",
+      "sha256": "e1a625308ac196477ec3f8fb56830d8c73510274ebba9a27ac6f995207e62309"
+    },
+    {
+      "file": "assets/settings-De2Dr_WE.js",
+      "sha256": "95bef7812434f809d39b07e9f01a10ac20c2eaf9577cb82ffdd4cb8e64863273"
+    },
+    {
+      "file": "assets/settings-DhGR_qPa.js",
+      "sha256": "28d831e64278334dc0ab83fb2d9a4472ceab96dbba8cbcc1b22ee7ef7ada0a09"
+    },
+    {
+      "file": "assets/settings-DrRPHIu_.js",
+      "sha256": "5979397d55c87e6886b94c56902014a8d87bf604485038b953f196cc728f7a0b"
+    },
+    {
+      "file": "assets/settings-ezsB1y-L.js",
+      "sha256": "6baf99cc8c7417de3af56c67a6657018b3ac91fa09b99fb7558b4da6b8f141fe"
+    },
+    {
+      "file": "assets/shop-BTPMiajl.js",
+      "sha256": "e004c5b6d9ceb57ebea809164ec01406df224c04b1066dd5de9aa0f29b2cc9a2"
+    },
+    {
+      "file": "assets/shop-BY326ErP.js",
+      "sha256": "14f531e05dba60c339dbb19bd23ca25ecb9f948f8fa6643986f9a0065235d35e"
+    },
+    {
+      "file": "assets/shop-BfPQKEhj.js",
+      "sha256": "ea4cc050bda1e67d80d16e326be8f530c933f7017a63e53e606e1be1e418753d"
+    },
+    {
+      "file": "assets/shop-Bym0oWh6.js",
+      "sha256": "fd23aa31c588fc0e2d7492c9a081c5ee310f5ed63f0e820fe5b8c7706aae3fdd"
+    },
+    {
+      "file": "assets/shop-BzsUl3Jd.js",
+      "sha256": "ea8d74e581489a7770ddabd1656bcfe21b4054648bdcea66b90a3c01896c7dae"
+    },
+    {
+      "file": "assets/shop-C9rMuTMn.js",
+      "sha256": "2cd7c97793e2bed4e270934622e04fa1c7d02cb236f61dbd557d4c212058850f"
+    },
+    {
+      "file": "assets/shop-CQeRc2ny.js",
+      "sha256": "9dd778062fb20cc621709a4871b8f149cbb32b0ab8ec8fc3f208bc725d56f443"
+    },
+    {
+      "file": "assets/shop-CftIo_Cb.js",
+      "sha256": "683c0fcdf34f4217c29fba5c0384c87af2059684f02b6b0ffc10343561f66ef4"
+    },
+    {
+      "file": "assets/shop-DHkXuCpN.js",
+      "sha256": "84502d2a4c4a9a5d5772599005b344472575309f68c1b5338a602a0ec9e19fc2"
+    },
+    {
+      "file": "assets/shop-DdC-Py-g.js",
+      "sha256": "487f350d840d60a9ef060365ea14b9fe2efba7b6b3b1059b4672c89b3b17d899"
+    },
+    {
+      "file": "assets/shop-DmE49TuS.js",
+      "sha256": "0dd3263e26f36a255cbda201a5be88b54962a015e65bd110c7ffd534b453447b"
+    },
+    {
+      "file": "assets/shop-DnWxWxjU.js",
+      "sha256": "76b161e32a3271ef2e8612d098a3a59b8bea49bd0e6ff8fbd0e9f9e62954ca87"
+    },
+    {
+      "file": "assets/shop-DxmD_2HO.js",
+      "sha256": "826da6cf53d6661c444b1fba6969494e2ab5c765251e816e45c2c3ff59305939"
+    },
+    {
+      "file": "assets/shop-ZG4O-MTR.js",
+      "sha256": "9ed7e5cdfe0ea2f866002fd4f81ff89ec4ddc1de1af35bb11224cf99da201f18"
+    },
+    {
+      "file": "assets/shop-rSR0hqmb.js",
+      "sha256": "31d5a7c8a73a14ad9091efa92ee4eb4df9580a5454cf8d9a30b4955f3b4ab95f"
+    },
+    {
+      "file": "assets/starfield-B0YOSrYL.svg",
+      "sha256": "a69344001d92d857ddf730e4fa6aa4cc92804256a18612098fcd795c06c5364b"
+    },
+    {
+      "file": "assets/stats-B4ZSWGFO.js",
+      "sha256": "6edb8a74a7030f7cc53b71b5944cdf317ed86b9d333c3776d66b58bc874e7a39"
+    },
+    {
+      "file": "assets/stats-BA4L7xqD.js",
+      "sha256": "991d70ca1a340a3f181f790d0f9c86547bda241a565c8b530edb75c11ce2b4ac"
+    },
+    {
+      "file": "assets/stats-Bh5W85SA.js",
+      "sha256": "31f3591fb1c835baef83f327396043b32efce7bbd5f5b4183e89914ebe3c511f"
+    },
+    {
+      "file": "assets/stats-BhJwt2u5.js",
+      "sha256": "dad1530dab151a03a75595612011256197934be222fa4dc3f00fd643b427b3ae"
+    },
+    {
+      "file": "assets/stats-C0cZpd5v.js",
+      "sha256": "e98e8dc139e2d899f718f6978c241bc2ac27f0a492238f2f455cebab1a6d2bf3"
+    },
+    {
+      "file": "assets/stats-CUzJ9giE.js",
+      "sha256": "f60334546bfe6653be5583701942f410851d23ddb6fc7eb639fe18589230e40c"
+    },
+    {
+      "file": "assets/stats-Co6fs6eo.js",
+      "sha256": "3ec94d1b1e93f02b0b9719d3e4e15c2db227bbf0812de783a556de8cd139cd8f"
+    },
+    {
+      "file": "assets/stats-CwopKvPm.js",
+      "sha256": "6c7be2affe5199792196e68049ec70e77116266f645b0b3bc1511a478186eadd"
+    },
+    {
+      "file": "assets/stats-CyHzwW8u.js",
+      "sha256": "cff9e434067b4f8829375bbabc667d0db5d1a8fec6af022cc4c1c0bab22226bd"
+    },
+    {
+      "file": "assets/stats-DzsN6yvM.js",
+      "sha256": "c0af281a339c34876575bae83d859545a9336ec621a26e7559e41947aa307ffd"
+    },
+    {
+      "file": "assets/stats-mDyu6Dlg.js",
+      "sha256": "969968c55bd62d4b3d03747ad09bf23ec1d748449f96169b7765f12ff8423538"
+    },
+    {
+      "file": "assets/stats-qZcrcnVS.js",
+      "sha256": "1ba4f62d05f4abed4626025e9326708ecc18e38acc615f753f5d19d61631e5c8"
+    },
+    {
+      "file": "assets/stats-r0eHX4OM.js",
+      "sha256": "2254ea48f3f6885c7affda7c360d5461521f568033922b9c7e672e2ddb328e58"
+    },
+    {
+      "file": "assets/stats-rBqZ8Old.js",
+      "sha256": "1b00b0280db1024ae07fb0ee3602e118e1edf0559d5631b124f790b9ea89486b"
+    },
+    {
+      "file": "assets/stats-uLVcttJK.js",
+      "sha256": "d569c4c0b090570390554a7dce2c6130bb418cd7e7647fbe5b2032eec3380562"
+    },
+    {
+      "file": "assets/streakFanfare-4me2iCMG.js",
+      "sha256": "4f23bc2acdad1f513f8cdeebf78a67ca824c808afdf55368cd6780211dbd3615"
+    },
+    {
+      "file": "assets/streakFanfare-B6O-LLAH.js",
+      "sha256": "9c5c90068b5282c4a90b880c64f30a0e47f8f445917344acfa120160ab0fc021"
+    },
+    {
+      "file": "assets/streakFanfare-B_KL_Jrb.js",
+      "sha256": "785faadb8e796aa5da39aaedb18d28fd2d8110eacdd0fd840f2309f57280bc3e"
+    },
+    {
+      "file": "assets/streakFanfare-BqeCo4iU.js",
+      "sha256": "87394fd24da5de7490ec0be198a24f41351f3b364f83bb76b8671472b14178fc"
+    },
+    {
+      "file": "assets/streakFanfare-CKr_UKGa.js",
+      "sha256": "b15da35c69e8daa0f083a306821eff53cb98f9f4d36bec20342a288c04647282"
+    },
+    {
+      "file": "assets/streakFanfare-CKyG8joH.js",
+      "sha256": "33a669957e9d6144aea013f091b841df2b504662785f9b57cafc090cbd2dd4ee"
+    },
+    {
+      "file": "assets/streakFanfare-CScLrqpG.js",
+      "sha256": "61bbaa5af35d421e2450520ae2114f1d75442bea36ef5c1fa9df23e687295257"
+    },
+    {
+      "file": "assets/streakFanfare-CaK82CaY.js",
+      "sha256": "6296cf6570140fa86969be9d9cd4fd6bd59fedcfd9c1af4aa4c5ea8fda379dd5"
+    },
+    {
+      "file": "assets/streakFanfare-CaNMJtkv.js",
+      "sha256": "8ab6c47d76039eca3f3247f621037cca0968e315b08102e9ca7eaf9f44e963cc"
+    },
+    {
+      "file": "assets/streakFanfare-CbjMmKNJ.js",
+      "sha256": "41ef7dfb24060c031d32fabe6c14880395d36d086d3eb38d0b9ee2f28f06ce14"
+    },
+    {
+      "file": "assets/streakFanfare-D8HYGTzJ.js",
+      "sha256": "9435ac265ccdd478e7c1be17704602766ddf3cf178e10f0e96cfdd65adabfb30"
+    },
+    {
+      "file": "assets/streakFanfare-DP1C8Nbu.js",
+      "sha256": "b0fea4233e2ff48939a5193d88adf384ebe37b06ac7ec669786a94bc561e4c31"
+    },
+    {
+      "file": "assets/streakFanfare-Du-HcuXY.js",
+      "sha256": "78d5e3fbec6065f19b553b387ddfcd0efb4bbdd1e09eb396b87fe4bfb583b128"
+    },
+    {
+      "file": "assets/streakFanfare-Qh6UiwKh.js",
+      "sha256": "3ae2dce2edc1cb3c6b080b7396a96fb1af82acfe8dc32ca5f2c0fc25cdff362b"
+    },
+    {
+      "file": "assets/streakFanfare-SE_1EWEP.js",
+      "sha256": "a779171fe5fc76ff853d7a8162e3c6520667decb7cd3bd37a4edbc87d1f35160"
+    },
+    {
+      "file": "assets/tex_moon_c-CbidFNBi.webp",
+      "sha256": "7c2deae8829431fcb121e710f879d123ce1d9eca17426989434c96b93ef1272b"
+    },
+    {
+      "file": "assets/tex_moon_d-C8et7CUZ.webp",
+      "sha256": "0b848639cfe0de0db2ebb96a52a7c373b07957248e14059e7e9ad58699178afc"
+    },
+    {
+      "file": "assets/tex_moon_f-i48T7jJA.webp",
+      "sha256": "47532af469206d451d60baf5bd17c1a56d9b45076635b79bc5eba2e1f570a2fe"
+    },
+    {
+      "file": "assets/tex_moon_g-B0h_U8wT.webp",
+      "sha256": "e566d89ef2455be3676c61cd7eb6dab7529a4fd92138a91fa5297aa0f57fa5c1"
+    },
+    {
+      "file": "assets/tex_moon_h-DGScgJpd.webp",
+      "sha256": "b3d4f24933c28f4e283194ee7568dceed59e246928d1b25c618aa28cd61d9a14"
+    },
+    {
+      "file": "assets/tex_planet_a-CKSLcGca.webp",
+      "sha256": "e4dc15ed4c98202c6c9f082e7550f24123354e0c891559004a8f117c09ddcdb4"
+    },
+    {
+      "file": "assets/tex_planet_d-Bc6RyclI.webp",
+      "sha256": "7175d49469e294258afc0aa3421b5e6205f8ed56fd4c51723568312479884f5f"
+    },
+    {
+      "file": "assets/tex_planet_k-BTSVj7tG.webp",
+      "sha256": "1970b61f2ee40d11bfa1680ec9f105ceea5aaf76d69baf53c6d467a4cdb5b84a"
+    },
+    {
+      "file": "assets/tex_planet_r-k9FTlMLw.webp",
+      "sha256": "51ca4e65f514c7b74419c6057a047a83b7087342645030e0bd5804d54366c682"
+    },
+    {
+      "file": "assets/tex_planet_s-fmsfCdSp.webp",
+      "sha256": "cd7390e5179e09040d232541419f200293b3ebfafce16108bb02e6555fa1f365"
+    },
+    {
+      "file": "assets/tex_planet_u-BzJmFwqP.webp",
+      "sha256": "9e6f6f5e789efc3205f0ef575a0862ab7caebca558ff2d2a0b9f1a05927fa270"
+    },
+    {
+      "file": "assets/tex_planet_v-DtVH6iTD.webp",
+      "sha256": "c90d13e8951223e73e588c4d4061f820defcb777c60ee9f337d3562e3f6aab65"
+    },
+    {
+      "file": "assets/tex_ring_a-DuvJN49d.webp",
+      "sha256": "2859a9e94cac88ff22cb3f1b7f56fe14ae16173a4c57ceb8a9964fd27d72e649"
+    },
+    {
+      "file": "assets/tex_ring_b-BUHGHX-C.webp",
+      "sha256": "afb8870af381f40ef5067e471bd3988185ec1bb8a3870f9d3edfd2d7bc183fdd"
+    },
+    {
+      "file": "assets/tex_sun_corona-v2-BMfKNPFY.webp",
+      "sha256": "e60b7826c8a7beaf6fdeb9f081eef9e989b5415f898fbd0c0018f38a3e447b80"
+    },
+    {
+      "file": "assets/tex_sun_spots_02-CCRhajmp.webp",
+      "sha256": "437664838fbd8c5a1e0e5c9e8a400be8e604c68a4c9ecae104277d61540c4e66"
+    },
+    {
+      "file": "assets/tooltips-0wtl7FDa.js",
+      "sha256": "dd85ae9cde96164a8fe267e94d85abc9a0ed42d6b572308cd882164ee854040c"
+    },
+    {
+      "file": "assets/tooltips-2f8wYZjr.js",
+      "sha256": "dec621c4a3bc0fd097b35b2d00fb6ca2886d0c11a3900c1a79d261c33fe81f4f"
+    },
+    {
+      "file": "assets/tooltips-B19YR5Qo.js",
+      "sha256": "deba74721c7c049465f806023c1d395d63495ecd8f82561ae2d2eb1e62b8796d"
+    },
+    {
+      "file": "assets/tooltips-B7CRFa2w.js",
+      "sha256": "3824a67823231138b5f69f03a18ef68b49577af58bca80a6c829ad0adb666287"
+    },
+    {
+      "file": "assets/tooltips-BLmey6Zm.js",
+      "sha256": "f98195b2096f48c520decbe31fb003140efbea832416bb6522585835ef6b06c3"
+    },
+    {
+      "file": "assets/tooltips-BXhoMO6a.js",
+      "sha256": "c7a2788e0594518478e1df315de79ecba397bca33369d5cb7b0bce40b48b678e"
+    },
+    {
+      "file": "assets/tooltips-COttOE74.js",
+      "sha256": "de2f966ed6ed4710588beac19e5fc7b3fd9b4d6fe26a21a8393e7716b7c1c17d"
+    },
+    {
+      "file": "assets/tooltips-CaEvx1bh.js",
+      "sha256": "bc70928748c44a1bdd4a5536a5917be8c077e10cad2771f99ba9ca068c3b822d"
+    },
+    {
+      "file": "assets/tooltips-CwX-kL6j.js",
+      "sha256": "2951e2c65869acd6e545439dec1d4589680cfb2ee87a100041ceb9e596cf71e1"
+    },
+    {
+      "file": "assets/tooltips-DBqqDK55.js",
+      "sha256": "2b2ebcddb740fd2906e1e1a23437c2189addb666ed77dde5284133a338f2ca47"
+    },
+    {
+      "file": "assets/tooltips-DMo1iqMV.js",
+      "sha256": "3f6870e32b93cd19e9d41e07e86b891ad85e016c4d5a08f6ff17d9addd4ef3b4"
+    },
+    {
+      "file": "assets/tooltips-DsjTSI_G.js",
+      "sha256": "6a0cc683e145e78f3252367c47c726196ac400f00ce8dbc8e8125fef9d9cd289"
+    },
+    {
+      "file": "assets/tooltips-rHhR9bDm.js",
+      "sha256": "8c28866e18b78577fbce28aa07687fc5a42a0ae3ff675912e44ad1a83ea7e2ed"
+    },
+    {
+      "file": "assets/tooltips-rWV3X98Z.js",
+      "sha256": "ea400bb5386bd9e993c44796faceb56345704bf56f7e75e4e8453d718953920d"
+    },
+    {
+      "file": "assets/tooltips-xKWDnNuE.js",
+      "sha256": "a01b6186010c54cee77467264f8d4155193900f940aab5d7b7c6ee15e71f8561"
+    },
+    {
+      "file": "assets/vendor-firebase-DAMLdxrs.js",
+      "sha256": "775d7b840f1028addfaa6b36cfc47bda0f991b3cc60f9359bc7d47d3581bc8cb"
+    },
+    {
+      "file": "assets/vendor-react-BMPXGHWn.js",
+      "sha256": "8bf44147449389dc60fe7915fbb982e93fb48a368fb598d531afff454a13675f"
+    },
+    {
+      "file": "assets/vendor-three-0iERZGXQ.js",
+      "sha256": "31495e2859378642a67f0f674b66de5e2c9113afd66ceb50ad6bc49f808cc254"
+    },
+    {
+      "file": "assets/vendor-three-BauzmZ_-.js",
+      "sha256": "d168a60eec49e668098f6ca015cc00cac7a1318772d2e1ef280f49a31afc2ae7"
+    },
+    {
+      "file": "assets/vendor-three-BjTt1l3C.js",
+      "sha256": "34fb2a68beee70cf7174725a2f8ffe14f1710f7602ef354844177e154325d42e"
+    },
+    {
+      "file": "assets/vendor-three-CY3sh3aP.js",
+      "sha256": "f26574500a1f08f1a7f5ff7ae7b17bd69c26835e40dfefdf4b24b8c47091b817"
+    },
+    {
+      "file": "assets/vendor-three-CrjDrhTB.js",
+      "sha256": "27ffb29846f1a1ef1124e83de090a6458f8a65e70898da43638af2db0546b012"
+    },
+    {
+      "file": "assets/vendor-three-D3GrAjm9.js",
+      "sha256": "0ae398fd8384aec2231c677565082838616211b7a640a9a8e60770a3a283fe7c"
+    },
+    {
+      "file": "assets/vendor-three-DIyJ7Nuk.js",
+      "sha256": "1a7928736060898e7caee5d82ec36c1a7f8a4a4c10a862874f2597a2ef361848"
+    },
+    {
+      "file": "assets/vendor-three-DtkeKWMM.js",
+      "sha256": "40a03ad96c11233b696f2fa932ef984ad63dbc1756b130106d7010f539414c96"
+    },
+    {
+      "file": "assets/vendor-three-VRB8W3i0.js",
+      "sha256": "70e7e2d92ef7950cd6e5ce7ca489baf5685e8ada6f46f85e6da195d97c445722"
+    },
+    {
+      "file": "assets/vendor-three-b5KuRVI3.js",
+      "sha256": "046502a7f2f43274d6da20c87154ced00f2153332c159bb451777302c2d10f4f"
+    },
+    {
+      "file": "assets/vendor-three-mTb1wsbB.js",
+      "sha256": "1b127cb164d20663aff7c35adc866a0e3616480300d21f262d0dd825685e6aea"
+    },
+    {
+      "file": "assets/vendor-three-o9RNUaya.js",
+      "sha256": "ec13ce316502c8be0550d69a3da15b17b298239dfb013ad612ce7edcdc09f5fb"
+    },
+    {
+      "file": "assets/victory-1pIazINZ.js",
+      "sha256": "62f5b96e760b0533ef20e47d4451bc5efc853d58608b0b3fa3ce5c5b178f9a87"
+    },
+    {
+      "file": "assets/victory-3ePuuJC5.js",
+      "sha256": "ffbd0ef40318a5a49d5a9660ab411219eb3612819972407479c4afc948fde30f"
+    },
+    {
+      "file": "assets/victory-B6HCNCCf.js",
+      "sha256": "3b7126e9d819c5dc1e25a38e08e37f80d78cb3a7a04b45b65acb3d5bc4f23aac"
+    },
+    {
+      "file": "assets/victory-BKhcL0aK.js",
+      "sha256": "ef16278ad34200c4bd0457e9a22176f25005529407584bdeafacd393c3aa98af"
+    },
+    {
+      "file": "assets/victory-Bm0Uwxbu.js",
+      "sha256": "1371301c7bc6dcdc1930f66c74a578193eab10c28561910d9698e59c5d30a8e9"
+    },
+    {
+      "file": "assets/victory-BmcMN0pk.js",
+      "sha256": "eb8335486a2fc2802c955160048dc2fb85a22e9728e4dbb87e8ea70317410adc"
+    },
+    {
+      "file": "assets/victory-C9oTY5_s.js",
+      "sha256": "e1eeb52e00fffdd181d24cfed92b9d47203b53ee6d2594950b68eb919606ee52"
+    },
+    {
+      "file": "assets/victory-CPsIFKgC.js",
+      "sha256": "7bb7db6a84486f7e81ad77f0f48c680088e43739cf2dec9eba4b97fa7729a4fb"
+    },
+    {
+      "file": "assets/victory-D4tuy-mT.js",
+      "sha256": "7f579aa1063b651c85d5855f68701498ebd407408a8cfa56dc58f870e8ccf10e"
+    },
+    {
+      "file": "assets/victory-D7-hR60m.js",
+      "sha256": "09ee77c3632a8ba8496848da1d306b042c489134edf860b8256a5f014f33bfe3"
+    },
+    {
+      "file": "assets/victory-DM0yPV_1.js",
+      "sha256": "1e48a8f1b850c64479e6c6a9de0f86d569901cd96008288f7f75a9dcfc691383"
+    },
+    {
+      "file": "assets/victory-DUTrGFqQ.js",
+      "sha256": "1cd58acfd9a63885d53c940e22975e220a14d73757582c50e7963898ea1cdcd3"
+    },
+    {
+      "file": "assets/victory-D_ARETQH.js",
+      "sha256": "3fac314f432bb54ad20b0d2f7a5af0ba6a5f2e3910f632ac2217922642de8091"
+    },
+    {
+      "file": "assets/victory-DycWyZH2.js",
+      "sha256": "82d0f360280d6f3cf06432627e07966293e0c78f08e5f71ca442554dd97c93e3"
+    },
+    {
+      "file": "assets/victory-PTjfUWa0.js",
+      "sha256": "db0947599169c57ebb8c2766b00b1ae7566658a7c8296476d389d286e5dd8f74"
+    },
+    {
+      "file": "assets/wheel-bg-B7ZsdNrU.svg",
+      "sha256": "58ce8783ce527b57d402dc2b891e51abe05a0075ba177ebcb4130516e1c1bd77"
+    },
+    {
+      "file": "index.html",
+      "sha256": "df3039166d169db25e4a45db5d0eea961d90c7eb85bcde0941fdcb924ea437a0"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "sha256": "95080f3cdfde3c684e7b25fa9423290c090f637ebe5be7800cb40e355ea9deb2"
+    }
+  ],
+  "runtimeBytes": 4487288,
+  "sdk": "@discord/embedded-app-sdk@2.5.0",
+  "backend": {
+    "files": [
+      {
+        "file": "firebase-functions/src/daily/classicRiddleBuffer.js",
+        "bytes": 6201,
+        "sha256": "424acb996c2f673918b6e6914f77287dd915710530ba471b483daf63a629f2e1"
+      },
+      {
+        "file": "firebase-functions/src/daily/classicRiddleBuffer.js.map",
+        "bytes": 3584,
+        "sha256": "4c13e957a0e7956a3a465c72089d1a68b4a407d47ae057871ee956b49ddd4519"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyChallenge.js",
+        "bytes": 24657,
+        "sha256": "094187dd3359de6e96027957f1d2e222621081e8b45bf15674c0bba556fb2fc2"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyChallenge.js.map",
+        "bytes": 14307,
+        "sha256": "0baf33055f1a4b1e862f5e4e65d5d4c198929346db59f04fe2ddfa587c8e47a6"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyChallengeProgress.js",
+        "bytes": 1495,
+        "sha256": "4c9ad67189bb09d79c4bbe4075b536b177dcfad5a9ab6cf9b9d7575825c610ea"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyChallengeProgress.js.map",
+        "bytes": 1003,
+        "sha256": "38fbafb988302329ebed036899a8806214a9ff830f24b0eb868dc7f5b58a238a"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyRiddleGeneration.js",
+        "bytes": 10689,
+        "sha256": "802ab0058fbbd91eed195da4ce16dada900a7bf7f4bb598d0c4193acb4309346"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyRiddleGeneration.js.map",
+        "bytes": 6889,
+        "sha256": "10bdb60fb7553a0409916d21bda78f737d149da485274e494e5f8d20d207b77b"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyRolloverRecovery.js",
+        "bytes": 1661,
+        "sha256": "f080c9f9e3ddcc56056ad37704d9d1ed04e3530337aa4f58d222d020a3fe13da"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyRolloverRecovery.js.map",
+        "bytes": 869,
+        "sha256": "1fd6e1a7e0f4cfbe7e9e9c66735a5f4f6bb0a18608e127d224c870cfd7f82288"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyScheduler.js",
+        "bytes": 5019,
+        "sha256": "68ac92d315a2a5a0ab6ac685ab959e606e14db35fc8a42eeabbfedcb717362c3"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyScheduler.js.map",
+        "bytes": 2161,
+        "sha256": "23d483a35aca6f2af8ce47f07250c9ef7672ae6133cea11b03625f1a210843bb"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyStreak.js",
+        "bytes": 3260,
+        "sha256": "da74818a0a1b25aa019c8607cbd81508a0c0e23f98a85830379ba08ec4806b12"
+      },
+      {
+        "file": "firebase-functions/src/daily/dailyStreak.js.map",
+        "bytes": 2799,
+        "sha256": "aa29348d1f11b23ab7a9307bfc53d8031b00e6399790988c8c486df4aad44c61"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/achievements.js",
+        "bytes": 9100,
+        "sha256": "bfa0674aef5a74dd4298e76e24ddbf784214bb4c90653601f3eaa99099862f85"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/achievements.js.map",
+        "bytes": 7558,
+        "sha256": "cf287c87eddb3359ec67b303a66e847138334b95c65977efd67acce0e532bb37"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/completeGameCallable.js",
+        "bytes": 1502,
+        "sha256": "7db91d8798dd68dfe370a3e72ee38bfb9d44a04f7699b9f70389f34517af0677"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/completeGameCallable.js.map",
+        "bytes": 860,
+        "sha256": "622879ca9f9c06747c39ce3fce7cb468db28ff0f8df11794372656137dc814cc"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/gameLogic.js",
+        "bytes": 7774,
+        "sha256": "e062baa30627eddf60c63b1aa73dde094d997f28d3b42f6b04ef9a385a9c76cd"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/gameLogic.js.map",
+        "bytes": 4189,
+        "sha256": "d222b2e6d89ec3f9372d94722dd9d158c6575554d112a996094c675de5e51e59"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/submitSinglePlayerGuessCallable.js",
+        "bytes": 2398,
+        "sha256": "7ec98e5111c1334041b63378490046d6c0fe93549aaece694cb4a93b21738430"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/callables/submitSinglePlayerGuessCallable.js.map",
+        "bytes": 1289,
+        "sha256": "6fb1e319823f691237cb5bb8fd64ab59e6c1c478d970984bc362103e66742cd1"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/content/classicRiddleFallback.js",
+        "bytes": 3391,
+        "sha256": "787f34ad8395d517da751a068f84a9069f81f3fd4791c121b9b4f22da404c945"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/content/classicRiddleFallback.js.map",
+        "bytes": 1319,
+        "sha256": "7bbdaad34d54e1d5184766c47f6bae7cba726d22bd61cd5883225f843223cc61"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/content/riddleRepository.js",
+        "bytes": 6308,
+        "sha256": "b72d07b2649fecacb7eb93f562dae8f98f0b4eaef9b231fe31676b063c1fcf7a"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/content/riddleRepository.js.map",
+        "bytes": 3774,
+        "sha256": "a9ee0380ca80c22592e84371ec00b9a8195a7b59b7f375d42b41a41f7215d2f9"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/firestoreService.js",
+        "bytes": 19120,
+        "sha256": "aae25dacb54c9b7857d7b5e24dfb995d68dc5d72b115d03af6f60d5494771a37"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/firestoreService.js.map",
+        "bytes": 11681,
+        "sha256": "ce3d22f1a2f88238b5d46f03741ccf8d032471ccddfab44f91e64f8ea993083f"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/leaderboard.js",
+        "bytes": 20885,
+        "sha256": "d4b7530798946e30fb958fade164aed73c5c9bf43e921041070dd7b32f665dd2"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/leaderboard.js.map",
+        "bytes": 13146,
+        "sha256": "c1a354ce5d3b4b161f38150cbaec48373397b521348200d37dd9127f0cdbccd6"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/leaderboardPagination.js",
+        "bytes": 2421,
+        "sha256": "18396fab7b21243f2e7463d64d537dd9eb1b24e03de3fe318c699d038aac1aa5"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/leaderboardPagination.js.map",
+        "bytes": 1908,
+        "sha256": "9df017e680910b75ec07e98add234e9565c5949975c936cd60929cfd820f2d1d"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/completeGameLogic.js",
+        "bytes": 25833,
+        "sha256": "a43b0b7e288c8ab4a9ddf6547a8867f34d12b2d6ef8644d596cce5d6878f38e1"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/completeGameLogic.js.map",
+        "bytes": 16445,
+        "sha256": "77286faad6627d85a22568ecb5fb26c53eb2df7bb85315d58da5812db880c422"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerAnswerPolicy.js",
+        "bytes": 2144,
+        "sha256": "c20feb69308db936276f0c2218319a1fdebf91a1213e119060f582a21d53aef6"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerAnswerPolicy.js.map",
+        "bytes": 1381,
+        "sha256": "d68f6cf63451f2b63bfcc94fb49f8e1252231ac0cd7224217e4207ab28541123"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerCompletionBinding.js",
+        "bytes": 7184,
+        "sha256": "9195f17baaa1d36acdc78aba93bc2f0638a4c2874b0e28fefcd0434029a40d43"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerCompletionBinding.js.map",
+        "bytes": 4738,
+        "sha256": "f0eeb390a4c420f27334ecbff48da6dac741c497b5907d7fa4f98e463af1defe"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerGuessTransition.js",
+        "bytes": 5230,
+        "sha256": "f4e7c49b471b199f5145552390183391f8e6a27bd785989551bc5f6c68113786"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerGuessTransition.js.map",
+        "bytes": 3879,
+        "sha256": "f502ac399210a2af7ee2a48374e34aa2770b10277376df8fb8337056007be515"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerLoadRequest.js",
+        "bytes": 1567,
+        "sha256": "4042ed02de30cb7519d8a64ece8c564fc270438f07bad8c87abbc6e80af7a778"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerLoadRequest.js.map",
+        "bytes": 1008,
+        "sha256": "28e8f0b45c843249ce62353ce2bafefd149205cc02f86c24844634a222639e17"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerPublicSession.js",
+        "bytes": 3358,
+        "sha256": "69119ec59fe376d1fcada2d769277bcd43b2170c5dd964fa2b85a5acdde5e4c6"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerPublicSession.js.map",
+        "bytes": 2492,
+        "sha256": "fe5854b7c15f3ce6015ce0170e962491f962ade886e7567495c3a99a515d27ad"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerRiddleResponse.js",
+        "bytes": 1757,
+        "sha256": "6d84e9e57bcfd1f03a27197f471450ec4b20cf08e13f638c05d28e28507ccada"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerRiddleResponse.js.map",
+        "bytes": 1184,
+        "sha256": "b2103b9ea0deab0c47736fa1be2262371cff7f6011009393a8526be2b98545d2"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSession.js",
+        "bytes": 27499,
+        "sha256": "e42688ba33ad4b0013bea4ce493bf531884ae899ea54c479f99f19a9992d9fb9"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSession.js.map",
+        "bytes": 18473,
+        "sha256": "cd8eb73fc6b5f09b0cc497e88c1dd0cba7a905c0c4c0bbafb7f9f8150fc076dc"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSessionExpiry.js",
+        "bytes": 1679,
+        "sha256": "866993877c6b37de0aafe6dc3692023b0f77f62ea2763bdc4b6a256ecc0828ff"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSessionExpiry.js.map",
+        "bytes": 1088,
+        "sha256": "aa3139a1739da29a13396cf057c3068f3c794fe9b48e44587658260bc3c0fbef"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSessionTypes.js",
+        "bytes": 129,
+        "sha256": "b3314e168e42066337b0b0205deb79ac46348e59dd8529e3674593dc3d8e9902"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerSessionTypes.js.map",
+        "bytes": 203,
+        "sha256": "a83a83a422897dc6c0945121b0d536aaa7473277fc5710c4567c381684090d1a"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerTerminalRecovery.js",
+        "bytes": 1661,
+        "sha256": "323838035a8199cf78dd7d42876535d4835759541b2ad93bd278ae1896ada0c8"
+      },
+      {
+        "file": "firebase-functions/src/gameplay/sessions/singlePlayerTerminalRecovery.js.map",
+        "bytes": 1376,
+        "sha256": "38f47cbf96ef9acde324c72ecb5c95883f2a92a5d1f1d2ee98906df92d7ef1bc"
+      },
+      {
+        "file": "firebase-functions/src/index.js",
+        "bytes": 26081,
+        "sha256": "c5876ff3050c7256b4632ec13d04a432e9316ae53ff017ea2198025e5b9b50a8"
+      },
+      {
+        "file": "firebase-functions/src/index.js.map",
+        "bytes": 2824,
+        "sha256": "55b224f4df8d07d6177ab6165a61080ffc34a56bc5bf3600e12413e02b51e961"
+      },
+      {
+        "file": "firebase-functions/src/notifications/fcmEdgeDelivery.js",
+        "bytes": 3061,
+        "sha256": "1b4222c1b521b9171910b34da15ed20ee230a955c045835fb96719ce0b0f14f7"
+      },
+      {
+        "file": "firebase-functions/src/notifications/fcmEdgeDelivery.js.map",
+        "bytes": 2570,
+        "sha256": "5bc236d5b6be391b2808502408068b5f26972401131012aff3e8da1725a621f3"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationBridge.js",
+        "bytes": 1835,
+        "sha256": "05a26aec2cec3e2d13575cdc1abda5a8f92909612c280b1245162e8f67ab0f59"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationBridge.js.map",
+        "bytes": 1520,
+        "sha256": "736173722a7df332c68bc5c05f21364d75ba8e88c5ecf8b9420d0a4fbe6947e8"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationBrowserBridge.js",
+        "bytes": 2409,
+        "sha256": "dd47b436489b44c73523c18eb5e98979445e72a95f348ad081b9f5ed8eb8b7ba"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationBrowserBridge.js.map",
+        "bytes": 2120,
+        "sha256": "f4a80245e736f753a985edcd5650fa7ea6eec8026a3403fe5e57c1ffe50423a2"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationDevices.js",
+        "bytes": 3109,
+        "sha256": "88fc5df8df1f86122cc9131ffd7960b9cdb8763a60df82ebb8d59744ba9df1e6"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationDevices.js.map",
+        "bytes": 2857,
+        "sha256": "5b262268f39ecb91aad7b0eae54bf1d04195f04298fb65961aba11dccc12a655"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationDispatch.js",
+        "bytes": 724,
+        "sha256": "ff891ddf95b912dc585a28ca373097b1766cc30a36b8fa9f0335fcfaf1c64a15"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationDispatch.js.map",
+        "bytes": 687,
+        "sha256": "4d26b62345a6fcb0a8f37689ad80c423b2bc2e51ef4fbc5781529b6bbd2945eb"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationEnrollment.js",
+        "bytes": 1028,
+        "sha256": "05e38d31a642340ea62495b3c08cf5f3040bd2a0d125db20f211b26473c9c681"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationEnrollment.js.map",
+        "bytes": 702,
+        "sha256": "4195f7f847a7071e4026797a3f716f45e4d9227e5dff4edcd21d39c8e385eaf7"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationPreferences.js",
+        "bytes": 3394,
+        "sha256": "89b4cf90192982fa87d2793470e480072a24379d24c1eb621e545b6fee7dbfbe"
+      },
+      {
+        "file": "firebase-functions/src/notifications/notificationPreferences.js.map",
+        "bytes": 2771,
+        "sha256": "1442d4733a45b0f8ea61946fc23e6d1433fb20b9f6654ab9b25540e924f7e25b"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceAggregation.js",
+        "bytes": 3614,
+        "sha256": "8be8115a541327aad3e63a5829f719194de08dc6ce5f518cccb451e752214cdb"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceAggregation.js.map",
+        "bytes": 2580,
+        "sha256": "3b2ba513824b0fd7850b914fd887949109b3a4876391db17803709ec44a2c9ff"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceConsentCallable.js",
+        "bytes": 3282,
+        "sha256": "dfcac50dbe0943958a7c5c88f13a98846a347f759e34b1f20ffef90e4b97c019"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceConsentCallable.js.map",
+        "bytes": 1986,
+        "sha256": "5af60d9866e9a07e784bd6bbbddb08d07e41a50237955cc7565a1b2aceb26458"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceVisibility.js",
+        "bytes": 7841,
+        "sha256": "9f669d8bf22ac0a6abdb7c5b5894b2c655c5c37c18ff889c2bc88dd2fc667b5c"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceVisibility.js.map",
+        "bytes": 5163,
+        "sha256": "16fb0ec36034a9aac2083b221aa095ca1f452401c77b15fb3012d937ef7a99fd"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceVisibilityReconciliation.js",
+        "bytes": 5060,
+        "sha256": "28f0d086d3e0c6a0c1556d654dedc855b3f2ef3d6f383f2b91697b7d5be222a4"
+      },
+      {
+        "file": "firebase-functions/src/presence/presenceVisibilityReconciliation.js.map",
+        "bytes": 3763,
+        "sha256": "135d9623683b1f739d673c5785a0f38225b0d5503a2b5316a67511c854f6de5e"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/accountDeletionBatches.js",
+        "bytes": 2305,
+        "sha256": "46b100c9197a484f226563baabbf5b08880bd0921fde3ab8131bf1623438810e"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/accountDeletionBatches.js.map",
+        "bytes": 1686,
+        "sha256": "e9f15bb4bb57ca06fa4e1a1dc4e1529971c6df78fdc0d98ac41f948189b338a4"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/deleteAccountCallable.js",
+        "bytes": 4758,
+        "sha256": "fe15d7755ac90ac253e34412a20e25228d76ea3a941b89bf7529e86ac335d70a"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/deleteAccountCallable.js.map",
+        "bytes": 3036,
+        "sha256": "358039abdacfdb8c477cad865f3dfd995e667ff86a2b1b1459b945405875df62"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/deleteAccountData.js",
+        "bytes": 18033,
+        "sha256": "13c269017e618105972a1fb5c3b50403410afdec5f4134c320dd06bde1ba5201"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/deleteAccountData.js.map",
+        "bytes": 13086,
+        "sha256": "efb8863002cb229b3e0c9813eb4028a508f415e89815381aa75ab0045046f6b6"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/index.js",
+        "bytes": 706,
+        "sha256": "921f7d5bfb4903837eb290e55ffec2d2173e48996c28645b582899a4d20b31fd"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/index.js.map",
+        "bytes": 270,
+        "sha256": "0a1c1ed87887e0100ba0b194cd132fef974bab2364da6cb23dbec94d4c75e766"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/liveRaceAccountDeletion.js",
+        "bytes": 15839,
+        "sha256": "404277f8fa5ed76048812754782dc79d3f826f51d690888dc320ab939f715c59"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/liveRaceAccountDeletion.js.map",
+        "bytes": 12631,
+        "sha256": "cb911193d6d915552993de941a2b0df045246d8caeb6f82e04795b21a302866c"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/raceAccountDeletion.js",
+        "bytes": 11893,
+        "sha256": "f4dfe9bd55afa1cdfc542b51a1b2660ff7ce9417ce3d464e1ad9ebe6bb13b150"
+      },
+      {
+        "file": "firebase-functions/src/profile/accountDeletion/raceAccountDeletion.js.map",
+        "bytes": 8038,
+        "sha256": "4499ade18893d4c6b7bb9f0da57013aff69880be0e7e0c1b4205c2cb169698f6"
+      },
+      {
+        "file": "firebase-functions/src/profile/avatarUpload.js",
+        "bytes": 2283,
+        "sha256": "fd7dcb345bae00b29e82938d553838f12cdf309f89766c5cc358e63633f51069"
+      },
+      {
+        "file": "firebase-functions/src/profile/avatarUpload.js.map",
+        "bytes": 1921,
+        "sha256": "f3c285196f2eb88b12a966c9c6fae953b6b9fcf3559e8a6d1cc4b548e55bea5b"
+      },
+      {
+        "file": "firebase-functions/src/profile/getPlayerProfile.js",
+        "bytes": 1493,
+        "sha256": "0cdfb5e792b3960c3d473ab5be1aa0853806436d24ff1fb03d72cd82359c806f"
+      },
+      {
+        "file": "firebase-functions/src/profile/getPlayerProfile.js.map",
+        "bytes": 1161,
+        "sha256": "cf5ba0b74239ce94c070efad4e61645aed1e972e90822e7c7adda92906f754e1"
+      },
+      {
+        "file": "firebase-functions/src/profile/index.js",
+        "bytes": 1249,
+        "sha256": "37c708fa331fed3066dc025391fca177f0c0bfbf302ca64bb68ade9faa509662"
+      },
+      {
+        "file": "firebase-functions/src/profile/index.js.map",
+        "bytes": 343,
+        "sha256": "c6dd4e074397c4d074169db93d87d93ee93c0f372e3e00d64f3677c019167896"
+      },
+      {
+        "file": "firebase-functions/src/profile/leaderboardProfile.js",
+        "bytes": 6383,
+        "sha256": "4cbdc833d5c47b8cf30011aeaec68d97d73dab1ae3c6ee06bbdf7a20bcf657c6"
+      },
+      {
+        "file": "firebase-functions/src/profile/leaderboardProfile.js.map",
+        "bytes": 4004,
+        "sha256": "20d6f80ef355fb036a2e5a0c83baeb4020c3ed8af6da65d87d33b5a261c61c2b"
+      },
+      {
+        "file": "firebase-functions/src/profile/profileLevel.js",
+        "bytes": 646,
+        "sha256": "e0ca6f33398d763b68efa6948668052bafd386e2fedd0a35cbd9f5f544fe4cda"
+      },
+      {
+        "file": "firebase-functions/src/profile/profileLevel.js.map",
+        "bytes": 545,
+        "sha256": "57a4d0ffb454354c216968f281573e25808a1336490d85bdc908c7381b2929cf"
+      },
+      {
+        "file": "firebase-functions/src/profile/updateAvatar.js",
+        "bytes": 4643,
+        "sha256": "2da4070d58ab53a4e2c79228d89a30d3ff6db4292770d9bff5ce3df1661c3e49"
+      },
+      {
+        "file": "firebase-functions/src/profile/updateAvatar.js.map",
+        "bytes": 2826,
+        "sha256": "5f262628ffb6093aa8543f9e0f859ed47adf1751c1dd5fcfb246005ff662e31f"
+      },
+      {
+        "file": "firebase-functions/src/profile/updateUsername.js",
+        "bytes": 2397,
+        "sha256": "3916a46d1dd2191e583f2f26eca9377fa2e9ec80b10270e5f96a0ca131dd3030"
+      },
+      {
+        "file": "firebase-functions/src/profile/updateUsername.js.map",
+        "bytes": 1319,
+        "sha256": "732be93a09914272ac262ab2fe377bbd722d9bc79790bd270f2199beeeb0402c"
+      },
+      {
+        "file": "firebase-functions/src/profile/usernameReservationMigration.js",
+        "bytes": 5559,
+        "sha256": "77d9f0b8d740070ee60c90b3f15bba2cf4c4fb715900307f5055c9b25011eb8b"
+      },
+      {
+        "file": "firebase-functions/src/profile/usernameReservationMigration.js.map",
+        "bytes": 4071,
+        "sha256": "f5a6562842ea515a89b33a47f12808816ceca9302687fa10a5d0489278d0b6ad"
+      },
+      {
+        "file": "firebase-functions/src/profile/usernameReservations.js",
+        "bytes": 5261,
+        "sha256": "960c6e8a579f8dc3fc116c0b97f2c8fd3543aa0282b322dcb1321d3984ae4f0b"
+      },
+      {
+        "file": "firebase-functions/src/profile/usernameReservations.js.map",
+        "bytes": 2723,
+        "sha256": "d514fe44a54d1e6b47002638440bfcb2c0393c7bbdf57f97c4c7e62d6260b83a"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceEligibility.js",
+        "bytes": 6532,
+        "sha256": "caaa94cfd3ae3a0b86c6f529c603c4e04caed39df805fd61b30f852da8c54ff1"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceEligibility.js.map",
+        "bytes": 4442,
+        "sha256": "7f1a07bdf53f7af578ca8252be2f79ec87fa61bdd10cff278d3852fef9d93f6b"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceProviderScope.js",
+        "bytes": 725,
+        "sha256": "99d8a20b9af118c9251fef7f6827d53890d9ccf73979e8869bdfd68ac7e8244b"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceProviderScope.js.map",
+        "bytes": 599,
+        "sha256": "57aa8a02a9270e1e4f8575f77330f9753f3313047dbf58dd83ff027dcdb689c6"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceRollout.js",
+        "bytes": 7849,
+        "sha256": "c621bd519e2bc09c4580408ed07137089e44eadd218232cdd67f71db3e0a9bda"
+      },
+      {
+        "file": "firebase-functions/src/race/access/raceRollout.js.map",
+        "bytes": 5501,
+        "sha256": "ee70a032eb82f0e390ef18d1fa9c0c5d9fd5bec9c01bb3d2c8dcec8fb18d271b"
+      },
+      {
+        "file": "firebase-functions/src/race/api/raceCallables.js",
+        "bytes": 17005,
+        "sha256": "9e69778eb17d830b39ad177601bd39d6ec2fab8dd5e894fc11131f595538bc0a"
+      },
+      {
+        "file": "firebase-functions/src/race/api/raceCallables.js.map",
+        "bytes": 9697,
+        "sha256": "43789d4d7ae66e2ab006564106a6fdeeed09499d6e93e1ebd757a7f60eb1b83e"
+      },
+      {
+        "file": "firebase-functions/src/race/api/raceLiveCallables.js",
+        "bytes": 8622,
+        "sha256": "35551dcfe3931eb645cb5a47231db99437c54c569ec812c1a698dcaf43a91f50"
+      },
+      {
+        "file": "firebase-functions/src/race/api/raceLiveCallables.js.map",
+        "bytes": 4720,
+        "sha256": "4962eb4e045d786ff1e458357983e89c5c41b049ab6572e31d1b35f04236b04d"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentAuthoring.js",
+        "bytes": 4922,
+        "sha256": "03164a39fd944cdc6f0666337a41b6f7151876e9cfd8a72c3c7617991d735942"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentAuthoring.js.map",
+        "bytes": 3506,
+        "sha256": "d1cc63d48875f870f54ff2440004f31abc3ed9aef33c032087c2db76e231ed21"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentImport.js",
+        "bytes": 4519,
+        "sha256": "26da36d5c2ece7b1c989564c791ca93a4182b7c9b0527b547cfd6299519bb194"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentImport.js.map",
+        "bytes": 3817,
+        "sha256": "62e1bc797204d11e613aa4b9d4a2731e8cedc0044afe041244f159178bca64c9"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentMigration.js",
+        "bytes": 6129,
+        "sha256": "7f4e03e0a186028eafcefabf70e5bbfed552248ff1fb80c9345bb90b19ec1244"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentMigration.js.map",
+        "bytes": 5265,
+        "sha256": "2a176338502f3a313fdd00bce21526cb2d7424ad0dec441033baa85efb741d37"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentValidation.js",
+        "bytes": 9602,
+        "sha256": "139e7a9a5397fefef8e0527744bc2067b2681abba0e6a508206827d109709fe3"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceContentValidation.js.map",
+        "bytes": 7322,
+        "sha256": "46aa2faa230be83ed3bf7dcb167331096e1710918de665e85a33bc0f4c70cd06"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationGenerator.js",
+        "bytes": 10028,
+        "sha256": "f58c84f42b6228a23343b278cfb754ec45c48c68a742c6b7597b9738ddee5d47"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationGenerator.js.map",
+        "bytes": 7899,
+        "sha256": "53efe8591f52099369f3fc1681c051b05eb6366183ffa5864da31bf6bb58874b"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationImport.js",
+        "bytes": 2561,
+        "sha256": "741cf39b83561ea54b33c04c51f83f5f8b58e97ca42d1ab170f857d3b1f6a713"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationImport.js.map",
+        "bytes": 1724,
+        "sha256": "a9b34758d89c7361915a0b85f1269749f2248ebb7334a4636f1bd85e8cf42c71"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationValidation.js",
+        "bytes": 13785,
+        "sha256": "ce640a85904c08257ee886f4f1bf67d0e5695cb9aa7cb9eda93bcb2a4aedfd9a"
+      },
+      {
+        "file": "firebase-functions/src/race/content/raceTranslationValidation.js.map",
+        "bytes": 10763,
+        "sha256": "c83688cf7ba9398ac56cfc39b6cf322115207b462c92a51757f909ee7fa3d419"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryFailures.js",
+        "bytes": 4517,
+        "sha256": "fd87a30de6ee82b38dd67202ec18cfa4e71edfda4462427f3ff8d6df91e85b3f"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryFailures.js.map",
+        "bytes": 3254,
+        "sha256": "07ffc26f11d20df2fe73414cfa2a23cbdeeff579766837d42bf3b1e0fea72d9c"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryQueue.js",
+        "bytes": 7566,
+        "sha256": "730b2180bd3f8be440adb34657f84d5143027ed97d83d5635ac273895ffddec0"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryQueue.js.map",
+        "bytes": 5848,
+        "sha256": "913251e9be7cdc3bae993be78175f13e822a07737db668b54b270b4b80af6984"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryRecords.js",
+        "bytes": 4352,
+        "sha256": "1c5c8cecd0c68c971ebbf0d430a90d01eca102303b88b166acb15e2624f8f68a"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryRecords.js.map",
+        "bytes": 3421,
+        "sha256": "a9768d4493b482f4cedd929b4286fab783b2987eb8df46fdf3c8bbe3fc9dbddd"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryRecovery.js",
+        "bytes": 8524,
+        "sha256": "bb150c5aa70b83a1fb2a54abb04d1c445c795f7bfc12ce87544aad80ff77e189"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceDeliveryRecovery.js.map",
+        "bytes": 4864,
+        "sha256": "9d23686d1e0817ae030ac9b8086b60e6be3f9500b7dce31381ff0f7648f6601a"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceLiveReferralDelivery.js",
+        "bytes": 5309,
+        "sha256": "fce9947a27b99cfd411b05d8c764a2b26940d36a16c8487a2223d660e07be5e2"
+      },
+      {
+        "file": "firebase-functions/src/race/delivery/raceLiveReferralDelivery.js.map",
+        "bytes": 3859,
+        "sha256": "5471d4302bcea14758b20a14bdd5e0f1255f9803eba526e7db43c42bdb6884cd"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceInvitation.js",
+        "bytes": 24903,
+        "sha256": "87d88899deb009d56fe613c4ad3f7458333037e15fe36da458b8b196e609f06b"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceInvitation.js.map",
+        "bytes": 17685,
+        "sha256": "8137092a2c9ce5c3a5806687b4f8265fa85929fa238e8a35790b8e7b8c9b017f"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceInvitationRecord.js",
+        "bytes": 2665,
+        "sha256": "e243c9be8ef5b5e8321531b84eaf13de4354445441f810d3fae363b053bb88db"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceInvitationRecord.js.map",
+        "bytes": 2185,
+        "sha256": "a4fdb3bfa29305bc288681db09b7ff6cc5d96d5aa027e40dc9f8982f10823731"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveChallengeNotifications.js",
+        "bytes": 7547,
+        "sha256": "c7bd344c0757474fd92da8a13d7fa640d3fa4274a52aa1a9483719311f7a081d"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveChallengeNotifications.js.map",
+        "bytes": 5693,
+        "sha256": "6d7efc300c31030b3840e4cea6794d7f5b08908c17bfa6332107f5f0b32b4781"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveInvitation.js",
+        "bytes": 20121,
+        "sha256": "7d9ec8b781e769b712deee62868bd190ed90426e81bd39ecd7e929a43a3ee956"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveInvitation.js.map",
+        "bytes": 15087,
+        "sha256": "0ceb160df162304c23ef7c11196359c303986e027130635262ec92b1c32ea401"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveJoinIntent.js",
+        "bytes": 2629,
+        "sha256": "bd953793ed631a3dcf77d29e1e818a13360a9629de03f6a153a77d49b686d08b"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveJoinIntent.js.map",
+        "bytes": 1992,
+        "sha256": "52a421cc998ac2b26614b6d92913136c6ca6c10354bdf127e6574028ca6a74fc"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveRematch.js",
+        "bytes": 6106,
+        "sha256": "911681b99c97620c44c56a13600e51e3548e60e29d0373ad4c4dc7c6f5bc4372"
+      },
+      {
+        "file": "firebase-functions/src/race/invitations/raceLiveRematch.js.map",
+        "bytes": 4614,
+        "sha256": "83bd56aed5caaa486d211c54c07314deae63f49026855cf86c2ada11555b55e0"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveFailures.js",
+        "bytes": 954,
+        "sha256": "5cbf616452e7e7cacf14ada91d5d1ff042d5fe15ae061d014596c658ed12c2ed"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveFailures.js.map",
+        "bytes": 689,
+        "sha256": "57c71f0d4b9d44d8cc5d55ad4b79479889e9c7e268e10be915877ee56fc9f64e"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveGuessReceipt.js",
+        "bytes": 5659,
+        "sha256": "223b883270bcca3497ab62ee98e0ffb8842d40f925347814e7d5124f0f350d3b"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveGuessReceipt.js.map",
+        "bytes": 4397,
+        "sha256": "3f3744be6a5eed822aa47f2db8721fe643b3da65abe7cd125c3dbdc4a068fe46"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveHistory.js",
+        "bytes": 8230,
+        "sha256": "ae85f975dbbfc3dc9a12469548807b6d2a7aae8f6f56f17a5d356ecb1bf6885c"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveHistory.js.map",
+        "bytes": 6913,
+        "sha256": "f1d5eb4378517b94c74020f0e8191ec9ccf97a2c9e2cbbf79e90d0f16e598389"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveQueue.js",
+        "bytes": 9325,
+        "sha256": "3926d6920fc4e34b3ea348cec8d2d542b4d4131b763a3c01d8b6c24143783c5b"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveQueue.js.map",
+        "bytes": 7689,
+        "sha256": "607c9a39366a4d9102b91d287a4d5a19b9f60a115a1e839f99bed8e9edd35f49"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveRetirement.js",
+        "bytes": 3378,
+        "sha256": "08ab8f7c68fa359a319faeca7d949fc26fd49ea0a6beaeee9ffaa9acc0310db9"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveRetirement.js.map",
+        "bytes": 2391,
+        "sha256": "a8c1bf8031211e9c6a3af495376b19b779b69eebe1dd8ce3da44b6a71c1c298d"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveScoring.js",
+        "bytes": 1981,
+        "sha256": "3d81b92ac2fb777074becd0389f9cd12f4a3c11aaf2785830edde336b6cad935"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveScoring.js.map",
+        "bytes": 1568,
+        "sha256": "77c9cde213947392fdc07a7d1ee1dc690f4b29fda77e1c20f209a9b9d22be08a"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveService.js",
+        "bytes": 44266,
+        "sha256": "ec92496f6f746cd5966ef95df19bdc01b6be3ac3b5a95fa3528d1ffb2f9c2fd0"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveService.js.map",
+        "bytes": 33748,
+        "sha256": "4b43ec4a3a3af9db1e8cb9de63527294cea755f83cbfba7c3ef1645b9256dd86"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveSignals.js",
+        "bytes": 796,
+        "sha256": "cb4c0ef91e67645d28b136d93ca99729720bc446afc4db8a59c70a4486aa6c3f"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveSignals.js.map",
+        "bytes": 560,
+        "sha256": "c8f991e68f40f904a8f0446a254fd317758b11c71fc863d755b7f8e1099b93a3"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveState.js",
+        "bytes": 7506,
+        "sha256": "04034f4045e21db3ff953aa8e445f60eb1afddd3b9d849e68f747c604663705b"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveState.js.map",
+        "bytes": 6939,
+        "sha256": "20b435df0782c67b45d193ae206ba605e9c6fc75cbea0744f46d9ce03ff793fe"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveStream.js",
+        "bytes": 9405,
+        "sha256": "170d850b0da4b51f2fafd138d062f2463c6e84fee4d0c3ffe2d89b5f27b3f3b9"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveStream.js.map",
+        "bytes": 6904,
+        "sha256": "28c708a26c27e65c54f86ff237f412f70dec5e7b7b5278cefca3b0452a9cdc3d"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveTournament.js",
+        "bytes": 6706,
+        "sha256": "2b0bab55e761655d0b0dee5d27a9072478f0c14f9a4a49149fd42ac7053e14ed"
+      },
+      {
+        "file": "firebase-functions/src/race/live/raceLiveTournament.js.map",
+        "bytes": 4962,
+        "sha256": "140964d7c798f00d12b4e085c7382c78a7f3e616c488c0bbb0ab810a3eba8eb2"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceBot.js",
+        "bytes": 12007,
+        "sha256": "c3325d0f7a86d52e0ea691642d59de50371c8678e6eda8870d3bb0293ca2ccdc"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceBot.js.map",
+        "bytes": 9107,
+        "sha256": "0bd521364945cbd7c9b0fbbb5dcd01228dc95c598ec25c779bea1b2a15841002"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceBotName.js",
+        "bytes": 2560,
+        "sha256": "c657571b9d29bee847d3a307dd839ceaa5d9f3c5a04b245f774613e27df1334e"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceBotName.js.map",
+        "bytes": 2703,
+        "sha256": "2d332353e362ac90ecf8516a7796ee4f12a2d7b315cc8b5dc0740d1d8dab3e9f"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceCandidateSearch.js",
+        "bytes": 9036,
+        "sha256": "c0b2c6c2141879680a9d9af40a925379877743ae5839a854559547424be022d7"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceCandidateSearch.js.map",
+        "bytes": 6936,
+        "sha256": "a96ec5e0588e4d808b564780b0318a814191b11fa0efd55cdd491d61246d4018"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchCalibration.js",
+        "bytes": 16373,
+        "sha256": "24a5f1839a91d6543df69ca2047098fc5b673f11f0adca863179e4bdfcfb3f07"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchCalibration.js.map",
+        "bytes": 14668,
+        "sha256": "5ff931a13f1293c5806acf35f35bc23ff9903bca38633257243916af0ea55054"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchCandidates.js",
+        "bytes": 4993,
+        "sha256": "0ce07eea52efacf18b5a4ad1083edca9b14d58b918561c24dc8bc5e27d537625"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchCandidates.js.map",
+        "bytes": 3780,
+        "sha256": "1484586771820774aa9bf397c72d2356bfc92c459f4d5e3f8469badddc77bf13"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchFreshness.js",
+        "bytes": 1966,
+        "sha256": "38eaf9e509800c7404b839377357a83e131e3cf98a200e66d417d5ddb271745f"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchFreshness.js.map",
+        "bytes": 1289,
+        "sha256": "e97c092d5170d256b3d77aa50c275c3f484b8f04403cae5323ad86f4b00e1c46"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchmaking.js",
+        "bytes": 37526,
+        "sha256": "43513b692464eac9c7da5c802de224fe7c14c169bc2b206784e597a360a4dbe7"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchmaking.js.map",
+        "bytes": 24974,
+        "sha256": "1605b2b51dac3885f96cd9890a50f9bd4f6e4431ab2c88e7fe151eee0f9a7e04"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchOffer.js",
+        "bytes": 5087,
+        "sha256": "3b191158d357497c9b2b0e7eec82877e70bb3240acc3315d3e7d3301002f3f2a"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchOffer.js.map",
+        "bytes": 3711,
+        "sha256": "7f41b2c22cc4ce3d758e3fb144f08d3fad91a9eeecfd796bfc48d0abae82119d"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchOfferRecord.js",
+        "bytes": 7253,
+        "sha256": "4b3b515a98b83d1522bbaa269b887c46169fb464c85c1c09ba7d2aebaf22b691"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchOfferRecord.js.map",
+        "bytes": 6596,
+        "sha256": "7dde7bcaa360c4e14f60cef9d22db53be2a04cc2c7dbeea84dd131916111b291"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchPerformance.js",
+        "bytes": 18469,
+        "sha256": "ddc0bb0b63bbb387d48407a06c888ee55daa2b5a108b756265ab0e0818cfc997"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchPerformance.js.map",
+        "bytes": 14307,
+        "sha256": "b01dba0b826f247f430c7ba3bc2faf934fd2890c4fd6b2708b018af6a86a840b"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchPolicy.js",
+        "bytes": 9950,
+        "sha256": "2648e7382ac91f72ee304c1db2f130735123cc197d68f0952c8f95c4b4069ca9"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchPolicy.js.map",
+        "bytes": 8819,
+        "sha256": "4a9b1452941ccc4cb87bf386609be3bdadd7e3bf2640fb4ba5b02ee481027a97"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchReadMeter.js",
+        "bytes": 6678,
+        "sha256": "ca1d7c2db386ea6ad72b82f6dba45e2ede545b99dfa05bb6faa989cb573084c1"
+      },
+      {
+        "file": "firebase-functions/src/race/matchmaking/raceMatchReadMeter.js.map",
+        "bytes": 4514,
+        "sha256": "0e351102500e8d80a41af4deecd1e6e15f5322a6e8a694610e8c259eb230291c"
+      },
+      {
+        "file": "firebase-functions/src/race/notifications/raceLivePushDelivery.js",
+        "bytes": 731,
+        "sha256": "13041956e762dfd0b8d749bfc2dc5d4de5a5b515a4141117f2a5a2bff95052de"
+      },
+      {
+        "file": "firebase-functions/src/race/notifications/raceLivePushDelivery.js.map",
+        "bytes": 726,
+        "sha256": "37a44eec9713c7922258fef075c3614dc962014528e359a94f0176a83f79c284"
+      },
+      {
+        "file": "firebase-functions/src/race/notifications/raceLivePushJobs.js",
+        "bytes": 785,
+        "sha256": "1586798a9de23d5244c983b072900c27ab0dbdd6d416f38261be1ee3f20b0996"
+      },
+      {
+        "file": "firebase-functions/src/race/notifications/raceLivePushJobs.js.map",
+        "bytes": 509,
+        "sha256": "d876b82913b7fb485e96e905499bb448ac761625e62da194dfdfafbbec150069"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceLivePrivacy.js",
+        "bytes": 318,
+        "sha256": "cdfe9949012a55dd8c7ca3f71940f32eb4979376121b4130783764505f6ded7d"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceLivePrivacy.js.map",
+        "bytes": 229,
+        "sha256": "691b19d4348a06de9f2180a6d92c713209dda55dc1ab2d54ff29a28ccf6d5ff6"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceOpponentPrivacy.js",
+        "bytes": 2365,
+        "sha256": "8fce734c7a251dd8f0cd9f452e37e959e3b8d9305c5d37e02bacd4a4fd6fe9a9"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceOpponentPrivacy.js.map",
+        "bytes": 1635,
+        "sha256": "fe2bcf7befccd3639c71bd4f518f0013902d7f1d1b7018ba3e2c39a47df08295"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceReceiptPrivacy.js",
+        "bytes": 3300,
+        "sha256": "bf8281ccf97370b33bb652738f82d5cec732a7afa1b4d336d8b7afcd02a65e43"
+      },
+      {
+        "file": "firebase-functions/src/race/privacy/raceReceiptPrivacy.js.map",
+        "bytes": 2283,
+        "sha256": "2fc59c3fd395137aed9cb605939e22ba92686b32026fbbc15bbd56bedafad3ed"
+      },
+      {
+        "file": "firebase-functions/src/race/raceReadService.js",
+        "bytes": 8693,
+        "sha256": "8b14221590682d080786eb8c126039f13567ae36cb620a637865186e3601502f"
+      },
+      {
+        "file": "firebase-functions/src/race/raceReadService.js.map",
+        "bytes": 6978,
+        "sha256": "58b14086b4a27af7a053bdc5243f0340d6f9d70181348973dc609db295641072"
+      },
+      {
+        "file": "firebase-functions/src/race/raceService.js",
+        "bytes": 41693,
+        "sha256": "da18c1c5e57d5eeca864a5a7aeae34795bb6b220eb627f0f8458aa8a79b6b024"
+      },
+      {
+        "file": "firebase-functions/src/race/raceService.js.map",
+        "bytes": 28058,
+        "sha256": "69c34b98ab05044278498aa0eab574fbe85e1d4ed31ca149984f37b04afe22a3"
+      },
+      {
+        "file": "firebase-functions/src/race/raceSetupService.js",
+        "bytes": 17302,
+        "sha256": "458b10010938329848c9b977d58fee1ff376b67bce864c3f787beade77ded8c5"
+      },
+      {
+        "file": "firebase-functions/src/race/raceSetupService.js.map",
+        "bytes": 12509,
+        "sha256": "68f5e667fc1b36357805bbcf695caf38eab25d8f4658ffcb4d892737058f42d7"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceArchitectureMigration.js",
+        "bytes": 7814,
+        "sha256": "a4922113a893ec8553aba9ca903f37d1890fcdb7094e74ed55569ce88e4bd722"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceArchitectureMigration.js.map",
+        "bytes": 6537,
+        "sha256": "9e4787b3452d296b98236f67602f4a73a9e415c76d146283aa25054e09a22d72"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceDeadlineRecovery.js",
+        "bytes": 6452,
+        "sha256": "4ff0db60c94e80525a25e56e7c635ffe266cfce663cb13cd4fcf1195385d8e83"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceDeadlineRecovery.js.map",
+        "bytes": 5021,
+        "sha256": "d9710e41187aebbfe7f7a5a536fbf2dd5cdf82dcfe13cd55bae4e5c8fd89d1ae"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceProjectionReconciliation.js",
+        "bytes": 7886,
+        "sha256": "bcca1279b4801e9e6a66be26b1aa8887987e553b1f30151dd110e2f93ea57408"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceProjectionReconciliation.js.map",
+        "bytes": 5684,
+        "sha256": "09f7d67e83de043a7b4eb6f1c597ad279cae29326ae3dab1c848f71f540cd0b0"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceRecoveryHealth.js",
+        "bytes": 8665,
+        "sha256": "c2f45a58ffb2a6640d847227f86cf6144cbb65b6716da630748bad6ffe6c6ca6"
+      },
+      {
+        "file": "firebase-functions/src/race/recovery/raceRecoveryHealth.js.map",
+        "bytes": 6068,
+        "sha256": "0e20e3753668d97716f9c9c8c707a8f499937af35945d8e5be4dbea0f8e6f80e"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceDeckCompatibility.js",
+        "bytes": 3551,
+        "sha256": "124f233c4107a1ee4fa552175fb7560e274fd555d9ade995faaf7e035a9dd5a8"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceDeckCompatibility.js.map",
+        "bytes": 2484,
+        "sha256": "075d1d156208e7b00b3dde2436de108eaf9461a76cff68dcf32a2f029871d5d5"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceDeckSnapshot.js",
+        "bytes": 7540,
+        "sha256": "3fcb2534a009455700cab01d134af48d2515d4469ea34b517070d9bcc00c7168"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceDeckSnapshot.js.map",
+        "bytes": 5885,
+        "sha256": "3ff91162f9fa8129fc6f90ad25e867301c2756d4d2d36eccde2a75eb07af1fe2"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceEngine.js",
+        "bytes": 19475,
+        "sha256": "6ec6f201aceed2b6ee555bb06e5268fb69864b15eee7b3d3f3ba01d8f4be852d"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceEngine.js.map",
+        "bytes": 16679,
+        "sha256": "1bb9152f695b11b2ab1042a987b55ff5a8ad1cca00e711ee16140055ceb255a4"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRequestBinding.js",
+        "bytes": 15190,
+        "sha256": "db4b5674ed6081fbe34b4a75061b1919ab76dce393db80c9311df39b6439ef32"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRequestBinding.js.map",
+        "bytes": 12154,
+        "sha256": "3d0ab2da9136ba69a16a95eab0f16cdfad2b691dabb82bfe9e7718046ead021b"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunLifecycle.js",
+        "bytes": 6349,
+        "sha256": "ffd9dd2cd21c0c1258e961c0bc333c9ca009e001ee9757181dab7c836cc32306"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunLifecycle.js.map",
+        "bytes": 4068,
+        "sha256": "c14c8e6ca8c99478a76ee44d7a1c225104acb2a0b04118adaaf4bd605cb63740"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunMutation.js",
+        "bytes": 6565,
+        "sha256": "c397fa42e4a154a81192f0a9e1feb71683f53e78e520cd8d3d02d10a5ed50b57"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunMutation.js.map",
+        "bytes": 4124,
+        "sha256": "369240de6d855e0df0e714144672babff3c5880a4d35d44bcb3772521df104d9"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunResponse.js",
+        "bytes": 944,
+        "sha256": "225037495a86e3cb86841489c45af2ed4487273ea55e5ea02241ca9d44a10dbd"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceRunResponse.js.map",
+        "bytes": 575,
+        "sha256": "c77cc7ca06776ba80328ebc1a184ecc3b0e98b74cc82840593f044968313d468"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceStoredRecords.js",
+        "bytes": 19763,
+        "sha256": "e7cc18157708f2123f7b9809ffc49f87531dede95aea9c410be5ab8e2dee49a8"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceStoredRecords.js.map",
+        "bytes": 17552,
+        "sha256": "7de1cc247177e9c04e15417229ef8d17d8ce539a3d6c73a0ed9baf6877429a4a"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceStoredTimeline.js",
+        "bytes": 3647,
+        "sha256": "852e0160ac2b7257fe5fd2f451f8aee3230d2a979195753a29e2c6d2ab3e42d0"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceStoredTimeline.js.map",
+        "bytes": 2851,
+        "sha256": "e0c357b2d74f4c583cdadd8f40a0b88782466c4711da559a27698a3c7dd072ef"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceTransactionReads.js",
+        "bytes": 2372,
+        "sha256": "bab0a3fef6b0f172490b26ecfe10048ce38f13fc039d3d1e8c2b34c57b3661f4"
+      },
+      {
+        "file": "firebase-functions/src/race/runs/raceTransactionReads.js.map",
+        "bytes": 1443,
+        "sha256": "f293a952a7df1a9e39dcfdcbb9e164232d802a255d23b6c8aa4dd26e1be8aa37"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceAchievements.js",
+        "bytes": 3993,
+        "sha256": "cdf7c05d70959c1204b371c3d2f6bac295fc36499517f61d63c91be1e74224ab"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceAchievements.js.map",
+        "bytes": 3221,
+        "sha256": "2bea444c77236c3b86435342b61153b2f752e6f24260d96f862a3961d97f9e21"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceBotLeaderboard.js",
+        "bytes": 3044,
+        "sha256": "f4bad4812b2f5f16d2c0c383bff880dd6eae2f10598698ffbec906f20ef02690"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceBotLeaderboard.js.map",
+        "bytes": 2614,
+        "sha256": "8590c1ebb721a9c40eddcbbb8d9e94346800011ed9b4d1cc6e684acaf1e2611d"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/racePerformanceDelivery.js",
+        "bytes": 9768,
+        "sha256": "b0fc361d51dec5bc8984b52cb434b0ca35397b61fd50f0e3b718f8398aadae28"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/racePerformanceDelivery.js.map",
+        "bytes": 5771,
+        "sha256": "9e4b1be9a7b283b121369a11cf3ef754dc0e5586d57fa97e22cbf678f956e69a"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlement.js",
+        "bytes": 9923,
+        "sha256": "47b169e3c521930c931fa9aa4d89ec364686b71f7ce5c6ccf6ba989a3fc892aa"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlement.js.map",
+        "bytes": 7075,
+        "sha256": "f4b963c3b0de10af616ad8b64e96b3c52e37e74910f66aebac71d605f34c9b50"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlementDelivery.js",
+        "bytes": 7563,
+        "sha256": "cdbf11ea54e6f4ebad863894dad7df0caf01651a2ec4c45ff4f960c6f3808df3"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlementDelivery.js.map",
+        "bytes": 5358,
+        "sha256": "544e8eb298e8fa4254d72177e4a88d3cc52dd29da08eeb24d45e18e5b61e69a3"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlementJobs.js",
+        "bytes": 4022,
+        "sha256": "81223652298b75615d8a40dac9de2c77f00143e0581b1a4fc43122e2455e2b1e"
+      },
+      {
+        "file": "firebase-functions/src/race/settlement/raceSettlementJobs.js.map",
+        "bytes": 2624,
+        "sha256": "500605fd7c67c97f52b3c37a892a425789fe4b5b56a6eef3541bcbfcb4817e5e"
+      },
+      {
+        "file": "firebase-functions/src/riddles/classicSupplyWorker.js",
+        "bytes": 9396,
+        "sha256": "ea0ca555f38ad270a938ee7a76f8f64b2d3287a863737b36bacca48b5f7b23c2"
+      },
+      {
+        "file": "firebase-functions/src/riddles/classicSupplyWorker.js.map",
+        "bytes": 5032,
+        "sha256": "a90f226b6490441f5097490e5ce705c523cd0f878fe41623739ca4f35dd68050"
+      },
+      {
+        "file": "firebase-functions/src/riddles/openaiService.js",
+        "bytes": 24734,
+        "sha256": "a5f88a537323fef4b0a57971829589e876c3f6b1c4848246b0b8e83bc666b5ba"
+      },
+      {
+        "file": "firebase-functions/src/riddles/openaiService.js.map",
+        "bytes": 13314,
+        "sha256": "b4d68d7dac7c2c2f5dd5f3c7729847da5f8b496852c3fd8db3d601cb3a76cc05"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleGeneration.js",
+        "bytes": 18118,
+        "sha256": "1126e51e56c489609d7d7ee567365f92e239d0fea74cc2750c2c75f2ed3f4a4b"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleGeneration.js.map",
+        "bytes": 11133,
+        "sha256": "2fec6026ff9d670b1875124b30dc247c4c75bc842032cf4cde26d0c6c3d43833"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleGenerationRepository.js",
+        "bytes": 13609,
+        "sha256": "6a7fa20f1940df1e2578ae1ca3c2ec298329dcf5ed313a050aae493dc8e81432"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleGenerationRepository.js.map",
+        "bytes": 8835,
+        "sha256": "8bb645deae89ba0bd3cd4da93d7f7a0b503cb03acc8318288b1bdafc4ed6ac53"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleQuality.js",
+        "bytes": 912,
+        "sha256": "81ffa7e3defd8bc93e5c3b8b3798a11cd6d95e2cb84aca221b9f03e86746f342"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleQuality.js.map",
+        "bytes": 751,
+        "sha256": "c42bb5fe09adb9edd8ad8bfc4bd973990f2c3f8da25642f26e742f864ef309b5"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleSupply.js",
+        "bytes": 5682,
+        "sha256": "96e261729a93c4c9f4decf9773c566bf842f9e586572e17afae5073dcc8dcef4"
+      },
+      {
+        "file": "firebase-functions/src/riddles/riddleSupply.js.map",
+        "bytes": 2765,
+        "sha256": "3ba66f9288dd81dc6cee9e7b4f7c76071de5c9dea51b81cbdc51b0ed2b17a41b"
+      },
+      {
+        "file": "firebase-functions/src/shared/accountDeletion.js",
+        "bytes": 6030,
+        "sha256": "7287563a4a7035970d9672251a552b2834d0d01efe7e5c8da3cbecce5ca068a7"
+      },
+      {
+        "file": "firebase-functions/src/shared/accountDeletion.js.map",
+        "bytes": 2993,
+        "sha256": "242dad0008b76367e16600445110656bb8ec6d4681a464994861203867ad20d8"
+      },
+      {
+        "file": "firebase-functions/src/shared/callableSecurity.js",
+        "bytes": 794,
+        "sha256": "c51b918861fe1b8eb78953bd10ac474d69305142ead26ab86ba6193243d0991b"
+      },
+      {
+        "file": "firebase-functions/src/shared/callableSecurity.js.map",
+        "bytes": 415,
+        "sha256": "038cd864aa3c45021540c3eab31b0fc4c9aae4a8d7409aec568da3927f515f06"
+      },
+      {
+        "file": "firebase-functions/src/shared/constants.js",
+        "bytes": 5655,
+        "sha256": "03e7a43da8527f4687e027becefb14ffd35787a5ffb3b24d689a68e96c507002"
+      },
+      {
+        "file": "firebase-functions/src/shared/constants.js.map",
+        "bytes": 2421,
+        "sha256": "40c294cd2e490cef9d1be3b29ff01b5956ba210ab1772a35a3cfd15025eb14c4"
+      },
+      {
+        "file": "firebase-functions/src/shared/errorMetadata.js",
+        "bytes": 1151,
+        "sha256": "9b9f14a27a3b03bc821decd23a87d825bf9ec4b54909786d7bf3962baae724ed"
+      },
+      {
+        "file": "firebase-functions/src/shared/errorMetadata.js.map",
+        "bytes": 1118,
+        "sha256": "e956e66d16642f38a4313a036cdd71565c61ce479d1ff2b1791d19baf901b2a7"
+      },
+      {
+        "file": "firebase-functions/src/shared/firebaseAdmin.js",
+        "bytes": 2293,
+        "sha256": "44b42e10d468b1039efeb4ad927ab31a5a97722ae7203207d8945fb342e8cb8d"
+      },
+      {
+        "file": "firebase-functions/src/shared/firebaseAdmin.js.map",
+        "bytes": 694,
+        "sha256": "ae22b3894d9e13dbf13343e3313aeef60eaafb379b65730d50e4a7114b0a5feb"
+      },
+      {
+        "file": "firebase-functions/src/shared/gameplayCallableOptions.js",
+        "bytes": 709,
+        "sha256": "3e58b9f6b283b0527d50878bde97f4f01c937877d9230b5aa12f7f57db86b53d"
+      },
+      {
+        "file": "firebase-functions/src/shared/gameplayCallableOptions.js.map",
+        "bytes": 397,
+        "sha256": "770b3abe95d75783a0908edd057297ba00b6fcf43cdda96b5881339947c23a52"
+      },
+      {
+        "file": "firebase-functions/src/shared/productCatalog.js",
+        "bytes": 1679,
+        "sha256": "9f4fa531c6430a662bb35022c87c8aabff15ae0dbd0f6e15c931163c86f5bc46"
+      },
+      {
+        "file": "firebase-functions/src/shared/productCatalog.js.map",
+        "bytes": 834,
+        "sha256": "2b7973d0de10251e03ec1e685f3150f1214223765d33adfebfc20c1a71389480"
+      },
+      {
+        "file": "firebase-functions/src/shared/protectedJsonHttp.js",
+        "bytes": 3611,
+        "sha256": "2110ae8bffda407d916ed7700e723be0a14a856f77da5de3078545fe48a36935"
+      },
+      {
+        "file": "firebase-functions/src/shared/protectedJsonHttp.js.map",
+        "bytes": 3030,
+        "sha256": "6459bfebdb205b487ed9b560242bc3ff0ab556e4aaadcf408904ddf7caba400c"
+      },
+      {
+        "file": "firebase-functions/src/shared/sentry.js",
+        "bytes": 9459,
+        "sha256": "3494f6b5fd839763fc6389cffd73afa12cfab9fda1d866ce9529f840540126f4"
+      },
+      {
+        "file": "firebase-functions/src/shared/sentry.js.map",
+        "bytes": 5012,
+        "sha256": "ee2519786d69b53d0e400db6c3dd4cb6682d95b264ae9a79588c59fb06935ef8"
+      },
+      {
+        "file": "firebase-functions/src/shared/sentryHandlers.js",
+        "bytes": 8101,
+        "sha256": "6c95e22bf9c30b938c19030ac7046aa6e78be579992113b0673398830fda6070"
+      },
+      {
+        "file": "firebase-functions/src/shared/sentryHandlers.js.map",
+        "bytes": 4724,
+        "sha256": "cc198cbd7b6783a3791a4b15ea455572f7463c964bb0de724b7550bedb5201b5"
+      },
+      {
+        "file": "firebase-functions/src/social/liveRaceSafetyTarget.js",
+        "bytes": 4873,
+        "sha256": "9c7423e062c38be0dc1be823723ae088732c0dd8d388356907439b4f1ec0e066"
+      },
+      {
+        "file": "firebase-functions/src/social/liveRaceSafetyTarget.js.map",
+        "bytes": 4157,
+        "sha256": "d3da4b92244cb3ef455d856da918e5145345c82077972d31f1264ffea29db21b"
+      },
+      {
+        "file": "firebase-functions/src/social/socialSafety.js",
+        "bytes": 8454,
+        "sha256": "821d0af1b30992bb5d03be4eb94c94c2a776d0fb6e56186c909cad10a9337cc4"
+      },
+      {
+        "file": "firebase-functions/src/social/socialSafety.js.map",
+        "bytes": 6410,
+        "sha256": "f22599df8c617d0dcdf33e9e7fc4342d74f605aea0aa01d99c1c31ca25c9259b"
+      },
+      {
+        "file": "firebase-functions/src/social/socialSafetyCallables.js",
+        "bytes": 1892,
+        "sha256": "e965ab917ef4235277b3da786745a9b90ab1604a4b43eae7624a21c821aa2136"
+      },
+      {
+        "file": "firebase-functions/src/social/socialSafetyCallables.js.map",
+        "bytes": 1181,
+        "sha256": "f3ba7db100538f9b7c399f5000815f1d75e4468e13124ba237b4736ef3a90d65"
+      },
+      {
+        "file": "firebase-functions/src/validation/callableValidation.js",
+        "bytes": 4079,
+        "sha256": "3382b019f37db03a779e60d46617dce8ec2dc896e7e4a35e092e7c8fb7983443"
+      },
+      {
+        "file": "firebase-functions/src/validation/callableValidation.js.map",
+        "bytes": 1986,
+        "sha256": "e0349d9f3b23d28d6a009fc6556cd95629c257d4fa9930b72dc2ce106a20ac95"
+      },
+      {
+        "file": "firebase-functions/src/validation/firestoreSchemas.js",
+        "bytes": 11534,
+        "sha256": "df6e7ccfe2f9b54920a108cb90cd4016afd1327719bbb74f834f7cec89161218"
+      },
+      {
+        "file": "firebase-functions/src/validation/firestoreSchemas.js.map",
+        "bytes": 1590,
+        "sha256": "a3ed091e705597248678773b0e887a5510dcff9b504853de5da43baa6f27a992"
+      },
+      {
+        "file": "platforms/native/android/server/androidAttestation.js",
+        "bytes": 7449,
+        "sha256": "1092dfb992b5a23537524208d4b0a4a50d8a01c9ca9ef5d253568438859b7673"
+      },
+      {
+        "file": "platforms/native/android/server/androidAttestation.js.map",
+        "bytes": 5651,
+        "sha256": "50e2efcfbd83d5d9891ebc5aa66867099e7a829c4c4f24b1a08e9ca394b649aa"
+      },
+      {
+        "file": "platforms/native/android/server/androidNotifications.js",
+        "bytes": 16004,
+        "sha256": "fb31e3ac694c73a7334524dd1cdd1ef61a91bc45a3afbf9d3868b69f7c97acd9"
+      },
+      {
+        "file": "platforms/native/android/server/androidNotifications.js.map",
+        "bytes": 14730,
+        "sha256": "a3e1b8cb3b7b6fb2cbbef506946b964deebab52147b5ffa54c9f860745397929"
+      },
+      {
+        "file": "platforms/native/android/server/androidPlayCatalog.js",
+        "bytes": 1704,
+        "sha256": "922ccaaaa77f8a4b22c5dd3287aa21d68b4db61d26e160835e34d10922800a4d"
+      },
+      {
+        "file": "platforms/native/android/server/androidPlayCatalog.js.map",
+        "bytes": 630,
+        "sha256": "dd3231d1e5e3fce844933038b250bbb3f07bbeba386e56848096dea1499194b2"
+      },
+      {
+        "file": "platforms/native/android/server/androidPlayCommerce.js",
+        "bytes": 7723,
+        "sha256": "37e91dc3e814a858cb5567f3fff6f95fc561c91d08adc2bb01896dce0fb8ac7c"
+      },
+      {
+        "file": "platforms/native/android/server/androidPlayCommerce.js.map",
+        "bytes": 5389,
+        "sha256": "b160a6c59eaaf4fe7034ac30a8d28c059b288b964aa3b25e3c39736d4ea72081"
+      },
+      {
+        "file": "platforms/native/android/server/androidPurchaseDeletion.js",
+        "bytes": 1545,
+        "sha256": "6b3886e0d134cfdc37d2570f575efe96d35b3e91d92ca5077d6ed2385af2f11a"
+      },
+      {
+        "file": "platforms/native/android/server/androidPurchaseDeletion.js.map",
+        "bytes": 1317,
+        "sha256": "6398c4385d844a2571ba006cb40511512476fe9e9a7de02d615a47122e4d1124"
+      },
+      {
+        "file": "platforms/native/android/server/androidPurchaseEndpoints.js",
+        "bytes": 2573,
+        "sha256": "d0c458499adace224baeada2486f23e6d70cc003c00144e37c3d1e507c194eef"
+      },
+      {
+        "file": "platforms/native/android/server/androidPurchaseEndpoints.js.map",
+        "bytes": 1450,
+        "sha256": "af6207814c1e94fc88006ddc506ae6ada6e56f8029f47a6036ccd08ced070fc3"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralCallables.js",
+        "bytes": 4441,
+        "sha256": "61d86fe41c7effa7599a33c9fbc76e30d6251171310bf877db5eeb70ba806fd2"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralCallables.js.map",
+        "bytes": 2560,
+        "sha256": "cffa8d5bd7a6ec878947c69a9fdb811af5d64b424e87218d1f20c63d1fa36555"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralDeletion.js",
+        "bytes": 3743,
+        "sha256": "470d42ef61f4a002f053be8e525d1a0ce6df9d85cc3e7c46e4b2d84b5ae2e10f"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralDeletion.js.map",
+        "bytes": 2733,
+        "sha256": "76ea1ff2493b1f6814e97c8e919c44b1eaa6ee110894146a661f7986abc23128"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralDelivery.js",
+        "bytes": 2676,
+        "sha256": "38296649f752e0c9c84236a22a68b5e6586f078855bf4847cc2d776ab65a851e"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralDelivery.js.map",
+        "bytes": 1972,
+        "sha256": "726d58d8598150a868d2fa9f5e1886df71a73ca96674006a75f6e149df10c4bb"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralIdentity.js",
+        "bytes": 6831,
+        "sha256": "f20cc98bd978c6fd6538942027b8c714205cf9ceb8dd33143952129430566620"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferralIdentity.js.map",
+        "bytes": 4648,
+        "sha256": "e2c18a01e68b510bd29803a8341cfbecf68772b4ac2935b14303ef141a365809"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferrals.js",
+        "bytes": 17795,
+        "sha256": "7b52870f6403f2c90f286d6e7966693930264782ae9d8b08cd1fe45f4a5b555d"
+      },
+      {
+        "file": "platforms/native/android/server/androidReferrals.js.map",
+        "bytes": 13510,
+        "sha256": "7456415fe4042a0aa0f09619266107a64c6e25e48f53e62e472d34b6a1e693c2"
+      },
+      {
+        "file": "platforms/native/android/server/androidSubscriptionRegistry.js",
+        "bytes": 10315,
+        "sha256": "87a1fd71491f36ccbcd5d4a2306224c738c7fd90731fd164c685dfeeb6506879"
+      },
+      {
+        "file": "platforms/native/android/server/androidSubscriptionRegistry.js.map",
+        "bytes": 6909,
+        "sha256": "f093168735056e78e0f7792b6ab02659e79ed1cc843236bc4c928c08a76edc2f"
+      },
+      {
+        "file": "platforms/native/android/server/androidUser.js",
+        "bytes": 3046,
+        "sha256": "c9153b5627148b06f0d8251ccd640161dc0c39311ba470c7c4e647743e9ac40f"
+      },
+      {
+        "file": "platforms/native/android/server/androidUser.js.map",
+        "bytes": 1739,
+        "sha256": "60057c4b39284258527f34e7751630c60153545cc10c1c0be955c17f004476e1"
+      },
+      {
+        "file": "platforms/native/android/server/notificationManagerProtocol.js",
+        "bytes": 1135,
+        "sha256": "327929aa7248b4b5335d20f59d307c91ba5f1f82035eedb85f4a697581d79d31"
+      },
+      {
+        "file": "platforms/native/android/server/notificationManagerProtocol.js.map",
+        "bytes": 753,
+        "sha256": "e65a33ef9caa50365814b0e0c3f7c0a40fbaa3ee4d99008167a544b94e79095d"
+      },
+      {
+        "file": "platforms/native/android/server/notifications/androidNotificationBridge.js",
+        "bytes": 2207,
+        "sha256": "38dd1c84b9b58644ee1aacc15db03badebdddac8c9b8b5f3bc6348c2ffef5c56"
+      },
+      {
+        "file": "platforms/native/android/server/notifications/androidNotificationBridge.js.map",
+        "bytes": 1683,
+        "sha256": "b8ca42994841390caafcee6fe50ddad6f42af95281f43e7b1f8bb5b5e5650a6a"
+      },
+      {
+        "file": "platforms/native/android/server/notifications/androidNotificationDispatch.js",
+        "bytes": 5232,
+        "sha256": "75a54bf67ba4fabf37437b37f3e26d6a9f93b1b38ac1aefd51ce501674b608a8"
+      },
+      {
+        "file": "platforms/native/android/server/notifications/androidNotificationDispatch.js.map",
+        "bytes": 4744,
+        "sha256": "320dbf9cf594c9e12d5651fcb8f6fa5267843d82a65fee23151a2824b4a13a80"
+      },
+      {
+        "file": "platforms/native/android/server/playDeveloperApi.js",
+        "bytes": 4333,
+        "sha256": "53bb07322b9ddd8fc8dc7997e870a9f264c4e5349401e4b17b274084b90a3556"
+      },
+      {
+        "file": "platforms/native/android/server/playDeveloperApi.js.map",
+        "bytes": 2847,
+        "sha256": "c734a0e8fb6a14c4acf9b2608f2b1f74806b3bc95550b5ebf5d899f5bc3b0cd2"
+      },
+      {
+        "file": "platforms/native/android/server/playIntegrity.js",
+        "bytes": 4740,
+        "sha256": "3e2f66b2ee1161fd524abaf4d35c1cc6d137e8298a1e29f796fda7935fd7ca11"
+      },
+      {
+        "file": "platforms/native/android/server/playIntegrity.js.map",
+        "bytes": 3020,
+        "sha256": "11eae21d9fa28f02a54b843a89def9d177435105ced2a4f7bbf2ec793531d85e"
+      },
+      {
+        "file": "platforms/native/android/server/provisionAndroidAccount.js",
+        "bytes": 3438,
+        "sha256": "bad1c38458951aea0aebbb83108bf55f579c541479f79d8b3ce686b954e8dd29"
+      },
+      {
+        "file": "platforms/native/android/server/provisionAndroidAccount.js.map",
+        "bytes": 2036,
+        "sha256": "673f2dee50f00ba3c70adcab20c21d2ae3258d5149f33c96e9f735453cdc401d"
+      },
+      {
+        "file": "platforms/native/android/server/race/androidRaceAccount.js",
+        "bytes": 794,
+        "sha256": "b52abad34a41466e3be7145a3da365d8bed91a8a695328193bf02bd8cd8a9e85"
+      },
+      {
+        "file": "platforms/native/android/server/race/androidRaceAccount.js.map",
+        "bytes": 454,
+        "sha256": "36409c72b6ea200d3b03aa94a2e0536960a1e6b966fde6c3c0852707dbfb26d7"
+      },
+      {
+        "file": "platforms/web/discord/server/api/client.js",
+        "bytes": 3295,
+        "sha256": "ba9398830f79d6de916547c20596a6f2f2d38d68319124eda75babe92055dff8"
+      },
+      {
+        "file": "platforms/web/discord/server/api/client.js.map",
+        "bytes": 3305,
+        "sha256": "f7f5eee109916be8509a4a30d6f9d879f6f9c7a77be5df21e72ea5b1cc7d3b84"
+      },
+      {
+        "file": "platforms/web/discord/server/api/deadline.js",
+        "bytes": 795,
+        "sha256": "9bb87ff1aae27ebf1877be0ab33f600cc7d8c0cec3ae377672d190d3e6cc627e"
+      },
+      {
+        "file": "platforms/web/discord/server/api/deadline.js.map",
+        "bytes": 679,
+        "sha256": "d146c42975afaad74b0c3a417dca9b40f6f267a0d695f9130b4976292ed9d35f"
+      },
+      {
+        "file": "platforms/web/discord/server/api/storage.js",
+        "bytes": 2213,
+        "sha256": "8a4580ae2d6c086634c16651d18b93fe1a9fc38f68527222e5f6235df5e3a4c3"
+      },
+      {
+        "file": "platforms/web/discord/server/api/storage.js.map",
+        "bytes": 1917,
+        "sha256": "06a8dabfc7ee685d908e3d56e75be6ec8a8707803fb25a39eb69cc4743661ed1"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/config.js",
+        "bytes": 1682,
+        "sha256": "14a224f2a5a5c9e009f9de191cdd855cc6f664d3e3ef3921e89af83438ee580e"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/config.js.map",
+        "bytes": 1165,
+        "sha256": "23c715b9914af01ebfca96ee7e81a2307dac340f265bb5af13bee83beeb70ac3"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/deletion.js",
+        "bytes": 3922,
+        "sha256": "f8a99a76aa6769580c032f88eea3b806b37e4c46393512a0f53aca4ff7e0a5e9"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/deletion.js.map",
+        "bytes": 3460,
+        "sha256": "965952f1ce623ee52e5b2c16926c977d8af7ba078d5a9c64f2f5f0347987dc56"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/exchange.js",
+        "bytes": 8820,
+        "sha256": "0b72c2b79598d45cdd59571b0d7e305926bfad4c41a5a31ac36d920f068b466e"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/exchange.js.map",
+        "bytes": 7722,
+        "sha256": "c4ab71fb182249d969eaee2dc049441f7a89d818139130ea6af7b79da325c13e"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/http.js",
+        "bytes": 1965,
+        "sha256": "7847f36b4035d1f6cf1f2ea2c9a56fe9db25af428f1467194c95497e10839d1f"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/http.js.map",
+        "bytes": 1949,
+        "sha256": "9214e8360fde63deb9b8884f143fc87a1e20865c11feaea3b5433032af03f75c"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/identity.js",
+        "bytes": 3810,
+        "sha256": "3454df0680a1a484e7dba43a46f9b343133369f034222db470cddcb54403f63c"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/identity.js.map",
+        "bytes": 3021,
+        "sha256": "192bc2b3027725a9a0e505a74c30454a457bbb357af799b1e276894b9a228186"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/provision.js",
+        "bytes": 3346,
+        "sha256": "5f35ec49f543ece356313e7fea9e8fab4e50bb399d8aaec25d3f9533db571a7c"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/provision.js.map",
+        "bytes": 2714,
+        "sha256": "2d62fa93e10bd398943c594254e852d7470c9c807b784bfb5096d58fc94f40bf"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/retention.js",
+        "bytes": 1231,
+        "sha256": "b0bad5f258495bf06dab2b6a28abe62dcdde42974b38a12340a99adfad40782a"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/retention.js.map",
+        "bytes": 955,
+        "sha256": "017dca09675a4931afbe40e3ccb1ccb8aa9760f045e5c698c26767c088f98662"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/user.js",
+        "bytes": 1722,
+        "sha256": "a540f33d39c72481820fa75876a8dd96c606e23bb5f56673dae2bb12f8e8b43f"
+      },
+      {
+        "file": "platforms/web/discord/server/auth/user.js.map",
+        "bytes": 1422,
+        "sha256": "52e4574f65d01a04b8f45deecf2ed28e63ec8cf8a95b71996fd8b282e21699f6"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/catalog.js",
+        "bytes": 1493,
+        "sha256": "95c8c60b4df6ed441e62f421a6d67957001c59c23fb00aa90baf252f36878c84"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/catalog.js.map",
+        "bytes": 1512,
+        "sha256": "b1530f7d13ed0b306afc69c4a2ea47721bf3f2386411459385e2bdbb592c0f8a"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/reconcile.js",
+        "bytes": 10937,
+        "sha256": "2608d50e352b91937e2621e80cb684648773ac4f8e2ed848e5f916ee00c975dd"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/reconcile.js.map",
+        "bytes": 10154,
+        "sha256": "aa8a557928b3c66cbfebea6068f02e3f4759663d3064c6c31b5f620e8acbc2cc"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/webhook.js",
+        "bytes": 6868,
+        "sha256": "07bd032ce8348c70097fd7688d1944efc86185c746070fd30e1ea86df3460c4d"
+      },
+      {
+        "file": "platforms/web/discord/server/commerce/webhook.js.map",
+        "bytes": 6599,
+        "sha256": "89d898cb540b9b31cc9776bf98ffeca1bc858beb27ac818fa234cea653df1791"
+      },
+      {
+        "file": "platforms/web/discord/server/multiplayer/join.js",
+        "bytes": 5493,
+        "sha256": "1df4ce7f632031e7d288d5cc896b2e5bd753088adeb95b493891f5de079e713d"
+      },
+      {
+        "file": "platforms/web/discord/server/multiplayer/join.js.map",
+        "bytes": 4199,
+        "sha256": "e13125812f230d18e8da518ecb6825e70d9dcd93fc4bf25fe51643e29d1cc0a6"
+      },
+      {
+        "file": "platforms/web/discord/server/multiplayer/membership.js",
+        "bytes": 1363,
+        "sha256": "60d4d5b76ca54c3b96013062a29338d5e4ab4d3547cc5b187535f09d88e3fe05"
+      },
+      {
+        "file": "platforms/web/discord/server/multiplayer/membership.js.map",
+        "bytes": 1044,
+        "sha256": "87fe8063093987697c8719caa5f58e499a8211f952eefdb8baf09baad5543a26"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookAccountDeletion.js",
+        "bytes": 6376,
+        "sha256": "1d3a23df2755022ccdff7c473adaebf1dbf9d6c2005813c01efa0466e5010434"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookAccountDeletion.js.map",
+        "bytes": 4844,
+        "sha256": "4767c90fe909f37b12a6b3f79d6604562a7649c6ed175a05cd44b67b90dcfd91"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookClientConfigurationCallable.js",
+        "bytes": 5782,
+        "sha256": "d639be9778132b5231acb9988937b08570fd7f992701d6ee789e945c2d068f1f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookClientConfigurationCallable.js.map",
+        "bytes": 3519,
+        "sha256": "9f0b5cd59c12fa7c2cc30b1c292b362e70bc6a32f998f19724e844fec6340022"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookCommerceLedger.js",
+        "bytes": 21490,
+        "sha256": "3804be02f8f5987882e8b7dd993e80306562e54c5c4e7e5933cd8ba7aea38bdb"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookCommerceLedger.js.map",
+        "bytes": 16097,
+        "sha256": "07684deaf499409430866325b4749c9ce217cb64282b23db2912d72ea6a16774"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookDataDeletionEndpoints.js",
+        "bytes": 13456,
+        "sha256": "079b7a3f305ec896cb58b8ad56a2455a7df424b6fb99b416b0ddd2848842b9a3"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookDataDeletionEndpoints.js.map",
+        "bytes": 9786,
+        "sha256": "0bc9e9c387fa5efb85de53e946bca605c4b6f3bd71677b24ec0a699893d7a177"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookEndpoints.js",
+        "bytes": 18184,
+        "sha256": "2380cdb118575983b23c84ea47784f5e64484f1878a5660bf890ebb41a2625f9"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookEndpoints.js.map",
+        "bytes": 11627,
+        "sha256": "3395fb61b1ab8e8986d53b85d479fc272fde4cac3d5e0ac9d65ed4d20b63cb79"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookFeatureFlags.js",
+        "bytes": 1431,
+        "sha256": "93bfe1683c0c1a0a58a6aa4084f69a7ac7eadec38d02cf6d07a096f09bd34c40"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookFeatureFlags.js.map",
+        "bytes": 1095,
+        "sha256": "76de80eda5ff5819e708ccaf6f8d866f4724fe3cf78c06ef946f42783b72eaa7"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookIdentityNonce.js",
+        "bytes": 4245,
+        "sha256": "152089184def635c8728a14d3dd3e96c34b7d0d477856480333bab2149edfcf7"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookIdentityNonce.js.map",
+        "bytes": 2617,
+        "sha256": "f7ff0cd185718be9ddb0d82628114724bea6f7b712010901a98f3d4b0a9fb65f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookIdentityRequestSecurity.js",
+        "bytes": 9557,
+        "sha256": "222ebfa44b75d6a35c34793938f396f2dca306323ff6a469e4a6f46f0c78b310"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookIdentityRequestSecurity.js.map",
+        "bytes": 7682,
+        "sha256": "7566f4af7be13f4f55833c1478a7ec47d7c18dbe2a137b230d81b85a8831c74f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookLiveRaceDelivery.js",
+        "bytes": 8116,
+        "sha256": "e0a7727f613cf48964a4585017710678068138947df6272bab27989b8209a42f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookLiveRaceDelivery.js.map",
+        "bytes": 4696,
+        "sha256": "6ac411a60a6aa0a83e7acf68c456a1bda1b7a1098013cb3b04f52f8b0ed8b5ae"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookLiveRaceReferralDelivery.js",
+        "bytes": 990,
+        "sha256": "9c292fdc5a8d2a2b5da9a6574ad3bb0304516d1291cb52061f5fe76242ccaf12"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookLiveRaceReferralDelivery.js.map",
+        "bytes": 542,
+        "sha256": "5fcb834b25d16c2af5252cab61639cd5ad0200c4aa64ff65ceb8f669a9749c95"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationDispatch.js",
+        "bytes": 15431,
+        "sha256": "f121bf5f6268cb1d8974f4276a235deb91aa92385f4ba06cd78037f3ecff88a4"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationDispatch.js.map",
+        "bytes": 11283,
+        "sha256": "6585cc91bfa252f5d1f9191bb9e03bad7afa018a06c09b5e27110d2f0e58340a"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationPromptCallables.js",
+        "bytes": 3744,
+        "sha256": "6eeab2d20c83524a20ef2c1cab281eba49e43e0e331f3d6ab5aa0cadadc09caa"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationPromptCallables.js.map",
+        "bytes": 2367,
+        "sha256": "2a5c34b4ad9b8b4f84e645e7625e1f5f134b051ad35eff3167dedf7bd2b8bc7f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationPrompts.js",
+        "bytes": 7272,
+        "sha256": "6343587c0039e497cd0d8cade7717d9fca2509f026f664657d9f00e5555e68a2"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationPrompts.js.map",
+        "bytes": 5911,
+        "sha256": "96280a6fb45d711e207aaeb5c6f13f06173d97bb2a17443df7b31378201fa3dd"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationTransport.js",
+        "bytes": 8483,
+        "sha256": "286248ede7e58d08d4337f4e0c2172b08f0033986149b69f4022a5bccfdfd30b"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookNotificationTransport.js.map",
+        "bytes": 6414,
+        "sha256": "2bcfe3e6c09faff1912c18f910726ddaffed720f431f7496b26c06d4fd86486f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPaymentContracts.js",
+        "bytes": 10892,
+        "sha256": "d909dff315b11c06151d37014e4f771d842d3283aa19fdafe509182193f1b950"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPaymentContracts.js.map",
+        "bytes": 8858,
+        "sha256": "4c557e53370f72ebf9ecde07b659a724ccb38fa5a432eb03ef0973430308145f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPaymentDeletion.js",
+        "bytes": 1382,
+        "sha256": "92ec17af5a4d51b9009fd94d616e1eaef0e365e96d7f99c1dce481bee9549b4c"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPaymentDeletion.js.map",
+        "bytes": 929,
+        "sha256": "806d58de25a3d7225305a4104187fea71467c1f9953b0931438bd5a954221891"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPayments.js",
+        "bytes": 16272,
+        "sha256": "996020ae7ea9569b4912debd654ff6a5a9a0ad0a4b2fc4a1395cf03c2b92a323"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookPayments.js.map",
+        "bytes": 11607,
+        "sha256": "291cae7504ce6d9d7c62ba0baa2d62522eb9a54c6593718ec3697dafa44162c1"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookRaceReferralDelivery.js",
+        "bytes": 1641,
+        "sha256": "acc206593363cc80bebafbefbb1ab6873da17e6d5037805a7c75783dc2fcabf3"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookRaceReferralDelivery.js.map",
+        "bytes": 913,
+        "sha256": "7c1ca5c22928a3cddf4f9bb894b2befdb1d2c8a5ecf1726476d03d0d1744af66"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferralCallables.js",
+        "bytes": 2567,
+        "sha256": "bc65185a175f7cd42472144a05c068247b98eaed1fcd0b5ff5c897afa0cda446"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferralCallables.js.map",
+        "bytes": 1582,
+        "sha256": "7ca8ddb185b609bae84e96daf4221e37107898b6a4e71cab9e3a42200ff911ca"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferralRetention.js",
+        "bytes": 2755,
+        "sha256": "dbce75406c66f7f539d295aa1fe3f7f73e8a6828bcfada589670933db314b8cb"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferralRetention.js.map",
+        "bytes": 1991,
+        "sha256": "aa0ce636e6b04f8ebc9964dff1ed3af036cf40abe8629ee47826aad268f6573e"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferrals.js",
+        "bytes": 21447,
+        "sha256": "8d285768660fc9ff5190f05019c082d0f6e0c36ef84e413f471bda6c45c19bc8"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookReferrals.js.map",
+        "bytes": 15788,
+        "sha256": "4e74c4252504813320560bfeeb79685e9e4443ee00151de83f785df5f5075208"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookRewardedContinueCallable.js",
+        "bytes": 2515,
+        "sha256": "45cc5aa65a5e78cd1214d473516355f4d8ecfb5962ea7f9dfaa72307d0bac4ae"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookRewardedContinueCallable.js.map",
+        "bytes": 1217,
+        "sha256": "d01d1fd23c88adcea6b15ae175e45d890c8fe2c0ed82e878a57d9f11c454d20f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookSecurity.js",
+        "bytes": 9023,
+        "sha256": "13447bfe2c5fdee297c993e06cc1de57e76aa3d71c8f9c88f5fc5202a6e0652d"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookSecurity.js.map",
+        "bytes": 7245,
+        "sha256": "2a87c8097911f5af67874a85303f5c5218bd7ab16a93078c34833973fc458875"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookUser.js",
+        "bytes": 2024,
+        "sha256": "47d07f5e108415c3d76f23146fde9bfeea0dbfbcdbe17895f5b48c49e0e51d1f"
+      },
+      {
+        "file": "platforms/web/facebook/server/facebookUser.js.map",
+        "bytes": 1468,
+        "sha256": "25dbe49fd2fa66c49b2fd50e8ce425e2a8ee349653d2f1073997f94a652783b0"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/facebookLiveChallengePush.js",
+        "bytes": 3901,
+        "sha256": "2bd5b882af271c98bb6c46225b98ca2fc658fc726b2ca357b8b91a6532a400e2"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/facebookLiveChallengePush.js.map",
+        "bytes": 2903,
+        "sha256": "d97db9c866983fad0b087fa522a15b80138a4b4ae2d30c0e02002d6014e7432e"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerDispatch.js",
+        "bytes": 7220,
+        "sha256": "8f58d70e0d6ed9290da681b585c94cb7f0a78e7f586c836ed21ce211e3fd7e0b"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerDispatch.js.map",
+        "bytes": 6144,
+        "sha256": "58b067fb8b1f0254e6ba966d0adcd9493267ea26004e25178c6507f909462cd0"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerProtocol.js",
+        "bytes": 1185,
+        "sha256": "5b739d51144ce08990f007e4ccd2e991f2f32047fccd3858de66b176e2d20a05"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerProtocol.js.map",
+        "bytes": 748,
+        "sha256": "c921aaa8d9432dc60b716a829d72169ad7296a054ca7ade1bbdd2518b46b0c33"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerRegistration.js",
+        "bytes": 4557,
+        "sha256": "83890c95f05097c7a35355d6bf3d2004e86d46846bc20046a0718e0606445680"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerRegistration.js.map",
+        "bytes": 4115,
+        "sha256": "e45d78b47ebc99fed48c5fd2b5af414d9dfae67adc57124a1d330e8f446b3619"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerRegistrationSync.js",
+        "bytes": 2025,
+        "sha256": "d353c13e993a0523be1a9b3290934cad7d84a3ff01c888354d14d58b27071b27"
+      },
+      {
+        "file": "platforms/web/facebook/server/notifications/managerRegistrationSync.js.map",
+        "bytes": 1489,
+        "sha256": "b8d3db7a5b2e08f69c15c111805bd5c63405819cf216f40add63be3d76a13286"
+      },
+      {
+        "file": "platforms/web/facebook/server/presence/facebookPresenceFeatureGate.js",
+        "bytes": 832,
+        "sha256": "0fc3b5d0c0d8e9c57189eeb4d7443bf50bd295857c2271dcc95cb1800473bb75"
+      },
+      {
+        "file": "platforms/web/facebook/server/presence/facebookPresenceFeatureGate.js.map",
+        "bytes": 503,
+        "sha256": "60af3f72a8a86464f11263748fddd047403a53f98c36b3160fda0b60c576b8bf"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextBoard.js",
+        "bytes": 13546,
+        "sha256": "3097e16ab39587c3b3ddb6cd4d036ab54be829f21fe3850d9ebc62212b6fb0ef"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextBoard.js.map",
+        "bytes": 9635,
+        "sha256": "84265c93fca6404132109584ee4bb26a03dda0951365812b671bb773bab1a5e4"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextCallables.js",
+        "bytes": 5184,
+        "sha256": "3bfd2f45b574748a645a52c54a6c6b96bc3e8f3662ca4098b37fc86e31a6e783"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextCallables.js.map",
+        "bytes": 3029,
+        "sha256": "3ff2830683a574b36cb7842c0560c92173d7b82911bfc657309937ed93968c1e"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextCompetition.js",
+        "bytes": 5223,
+        "sha256": "5e086b48126d3aaa733a163de339c25d6dd7eee0c082d603024ecc2e62d4a899"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextCompetition.js.map",
+        "bytes": 3743,
+        "sha256": "86fdc38e1ff564309d4b2e30325ae17e87b1e90576074ad86a929d7b50b48996"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextRetention.js",
+        "bytes": 5402,
+        "sha256": "3a2513e2f5128a7aac448c4f6dc7fd28dbe29de9655cc05c2861df63f6d0e0cd"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextRetention.js.map",
+        "bytes": 3626,
+        "sha256": "25544e0db44ca6da5d4fecfa1b41bf5203c270e877fbacd3c937459e673695d6"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextService.js",
+        "bytes": 15187,
+        "sha256": "836060eedf5ad021fb9a787b6606fa45cf53b4e7eb72d19bed8d2d508fa5e63e"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookContextService.js.map",
+        "bytes": 10696,
+        "sha256": "d6508abd229d6818904a01849d8828aa70658319e0d5492f4e02ddea7ec86b18"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookLiveContextBinding.js",
+        "bytes": 3398,
+        "sha256": "9b4d0a2527263356dcfeb584c38d367a2d415ac1bc411da0619f6fed6cc0ed4e"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookLiveContextBinding.js.map",
+        "bytes": 1989,
+        "sha256": "5db6c47cfe860393aec9e8b4cf657c94c668935a804840cb7429198ba321b36a"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookLiveTournament.js",
+        "bytes": 575,
+        "sha256": "a6b2e53d3305db54c5f055257a751947ab3a3f96e28a63e3699eca9b75717b8f"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookLiveTournament.js.map",
+        "bytes": 369,
+        "sha256": "0ea729dc2cef7eb4cc6011264aa8a04ab140a08fa0956ffd9cd84c3ddc77e313"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookTournament.js",
+        "bytes": 12940,
+        "sha256": "2e7dceca3a6736af8b61966d45b53ee9a0aae38fa3c74e784629e441f2f54d86"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookTournament.js.map",
+        "bytes": 8959,
+        "sha256": "bb91b656333b9eb156692d25f90ee5d31c266381b0338b8088a2cef59453ddf2"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookTournamentCallable.js",
+        "bytes": 3519,
+        "sha256": "8751908db64b13a4698b2d0db9857116a94d17d33f133caeb78fb071dafa3bd0"
+      },
+      {
+        "file": "platforms/web/facebook/server/race/facebookTournamentCallable.js.map",
+        "bytes": 1938,
+        "sha256": "7a12887348421c9135b0ea50df5bdb6d7d0afdd4ab5bd772edda5b2c87adfb77"
+      },
+      {
+        "file": "platforms/web/facebook/src/commerce/facebookCatalog.js",
+        "bytes": 2201,
+        "sha256": "013946f53a9416b799d379ae6a00a436ec118281b329ef84bd3631794fb2ab4c"
+      },
+      {
+        "file": "platforms/web/facebook/src/commerce/facebookCatalog.js.map",
+        "bytes": 1842,
+        "sha256": "f0e4af433a014b5f1b2eccc5bef2bf9b38250af66b22b589e1b83ab160c64936"
+      },
+      {
+        "file": "platforms/web/jest/server/jestAccountDeletion.js",
+        "bytes": 942,
+        "sha256": "33f25707d1afd9a16f96d09daf111e635fd8fe4e6d9c19c9d17fa21c47c1d4fc"
+      },
+      {
+        "file": "platforms/web/jest/server/jestAccountDeletion.js.map",
+        "bytes": 564,
+        "sha256": "3cd411cc747587e0804d6d2fa344640e7e885ea4578fcb5dd513137632919993"
+      },
+      {
+        "file": "platforms/web/jest/server/jestAccountLifecycle.js",
+        "bytes": 4296,
+        "sha256": "802fa8ffaba61138ceed76e8707716bc9ee29600780687970389656ac508e10f"
+      },
+      {
+        "file": "platforms/web/jest/server/jestAccountLifecycle.js.map",
+        "bytes": 3540,
+        "sha256": "1b823e97098e55eab533690df86f83ebfde3bad033b3ab5c83ff14c5264c4b77"
+      },
+      {
+        "file": "platforms/web/jest/server/jestEndpoints.js",
+        "bytes": 30707,
+        "sha256": "8109d74c2cc2a4823441630ce2144bd0016257c8e9f01ea225b51a41230e73a1"
+      },
+      {
+        "file": "platforms/web/jest/server/jestEndpoints.js.map",
+        "bytes": 22656,
+        "sha256": "d2a5d80625972b446116fbb608d250e65d21a86dfac193a17510538e2d3e9d2c"
+      },
+      {
+        "file": "platforms/web/jest/server/jestIdentity.js",
+        "bytes": 2573,
+        "sha256": "569e59a2ed7376c12632d75cb8fcce9966a9171778ffc9c765217bb9a9ed054e"
+      },
+      {
+        "file": "platforms/web/jest/server/jestIdentity.js.map",
+        "bytes": 2148,
+        "sha256": "62e8a51deb4c87e1dcdd38958661296b802b6e0d21bb76b0e1376fd1077312fe"
+      },
+      {
+        "file": "platforms/web/jest/server/jestProductCatalog.js",
+        "bytes": 2995,
+        "sha256": "6bf51b3a1c51a07948b85bc9cb75b4acf58760e9b6bc3c2c95e4d1771a9ad803"
+      },
+      {
+        "file": "platforms/web/jest/server/jestProductCatalog.js.map",
+        "bytes": 2364,
+        "sha256": "b759f48c2a963f1de6d0b2361fcde83e975fba28e86b93e7b16edb97eae96f39"
+      },
+      {
+        "file": "platforms/web/jest/server/jestPurchaseReceipts.js",
+        "bytes": 1625,
+        "sha256": "91e145a509a38b24d8707b70b590692fcd06ce7c8cdf5c47f6021ad1bb7de3d5"
+      },
+      {
+        "file": "platforms/web/jest/server/jestPurchaseReceipts.js.map",
+        "bytes": 796,
+        "sha256": "044bab86c3a8987c24aeb19b1d8e5a0fd1612be176bd938cf2d0d10b6c558615"
+      },
+      {
+        "file": "platforms/web/jest/server/jestReferralGrant.js",
+        "bytes": 6570,
+        "sha256": "6a96dd36ae99c26bdccbaffa769f045c2d275630993e9c410fe7c33ff09dfc66"
+      },
+      {
+        "file": "platforms/web/jest/server/jestReferralGrant.js.map",
+        "bytes": 4680,
+        "sha256": "01b4f675e5c85f861004b5db0caa227820e53bbaa1d973206d5808342d0e2744"
+      },
+      {
+        "file": "platforms/web/jest/server/jestReferralReceipts.js",
+        "bytes": 4198,
+        "sha256": "eae8cf05bef479686ebe4696a471099517448ddce07a64d90426e02ab94ec7d0"
+      },
+      {
+        "file": "platforms/web/jest/server/jestReferralReceipts.js.map",
+        "bytes": 2790,
+        "sha256": "ac2b8192a302e028abe537fdd01aab9f9327c83d9506d840adf8a51b43d2e651"
+      },
+      {
+        "file": "platforms/web/jest/server/jestSecurity.js",
+        "bytes": 4425,
+        "sha256": "5a2a35ef37d5b1a69557b2d355b619dc4cf90707c7aeb3680a3b3383b5ed6356"
+      },
+      {
+        "file": "platforms/web/jest/server/jestSecurity.js.map",
+        "bytes": 4008,
+        "sha256": "12b88e3d6af35fd6fc48621a9728f92abc2bf2d0b26d3738282c3533866db1a1"
+      },
+      {
+        "file": "platforms/web/jest/server/jestUser.js",
+        "bytes": 2141,
+        "sha256": "9bb154690b029376ec7b314c2ec930590a174e5924186f3f05e0e9bb05a08d30"
+      },
+      {
+        "file": "platforms/web/jest/server/jestUser.js.map",
+        "bytes": 1531,
+        "sha256": "6f8a1c55b42706a06c5d28e630c60c9dfe1317ef4e9b420e5fff2935e3d59773"
+      },
+      {
+        "file": "platforms/web/jest/server/notifications/managerPlan.js",
+        "bytes": 4965,
+        "sha256": "dbdfe5f2086ec8fb2e1f094d22919dd791ded236dbb5aae1e07f6d98c1c6cedb"
+      },
+      {
+        "file": "platforms/web/jest/server/notifications/managerPlan.js.map",
+        "bytes": 3834,
+        "sha256": "08c9e19fba716836b16a6785a07f3a6f20f497921e91596d48e5f90cd47732e3"
+      },
+      {
+        "file": "platforms/web/jest/server/profile/syncJestAvatar.js",
+        "bytes": 3584,
+        "sha256": "6a7feaff368b4f618c940766423572f332ef876a26699343bafba113d31dfead"
+      },
+      {
+        "file": "platforms/web/jest/server/profile/syncJestAvatar.js.map",
+        "bytes": 2676,
+        "sha256": "d01c66ae7ff5ba16713d7e8c83aecbb41b8d6f65f803d41dee23745b6b457772"
+      },
+      {
+        "file": "platforms/web/jest/src/notifications/managerProtocol.js",
+        "bytes": 2129,
+        "sha256": "1e077b35423b3772f43e82eedc060d1e9d8a54fb0f8d5947d9be18f0f3b19ad0"
+      },
+      {
+        "file": "platforms/web/jest/src/notifications/managerProtocol.js.map",
+        "bytes": 2065,
+        "sha256": "55022b1ad19112cebe2302304d8953924c6ae336aa85125fa54e0a4d1457ad85"
+      },
+      {
+        "file": "platforms/web/jest/src/referrals/referralCampaigns.js",
+        "bytes": 2387,
+        "sha256": "0a181c9c7a83226571e1abfe009f5e784727c3ae97bdb9be6b8945d855ea19fb"
+      },
+      {
+        "file": "platforms/web/jest/src/referrals/referralCampaigns.js.map",
+        "bytes": 1329,
+        "sha256": "270f61406c536337d5000fbd392045ed134950d32813c0b756a32824c3fa6703"
+      },
+      {
+        "file": "platforms/web/reddit/server/race/redditLiveTournament.js",
+        "bytes": 561,
+        "sha256": "33567f8ed55498ec5f01541225d31838e18c41f4cea4e07a4d22261092a830ad"
+      },
+      {
+        "file": "platforms/web/reddit/server/race/redditLiveTournament.js.map",
+        "bytes": 363,
+        "sha256": "45621e28612f07093c87ebe55ee9fb3a91391f6d1eecc481cfad7d9bf3c7d7f6"
+      },
+      {
+        "file": "platforms/web/reddit/server/race/redditTournament.js",
+        "bytes": 11842,
+        "sha256": "75f2446c5f2b8f81c455c3c644fd108a0d925f9f038ffe57e2ffd203a6de24a4"
+      },
+      {
+        "file": "platforms/web/reddit/server/race/redditTournament.js.map",
+        "bytes": 8629,
+        "sha256": "d9f31e92c29e0fdad0f47b7166b55b1a5cda7d51fac85e2482c11cef0ca92118"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditAccountDeletion.js",
+        "bytes": 5656,
+        "sha256": "5df61a38de9d2917b75bc7d78a1afc758dbc5774d10ae4736ef6ce87ded950ec"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditAccountDeletion.js.map",
+        "bytes": 4062,
+        "sha256": "e19f5c907dea9efb1cbb96ffa1b7a845ec94346b72bdeca926f020ae3d707fc7"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditCommerceLedger.js",
+        "bytes": 12303,
+        "sha256": "a8a23663563b6a99c5e0bfe77a2bf3198699761506a2e3b4f52d7a321905e69c"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditCommerceLedger.js.map",
+        "bytes": 8049,
+        "sha256": "91cb448d69b3a93d21b41654df224ae8d23b261f4f8d51d249acc4121b30744b"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditEndpoints.js",
+        "bytes": 20885,
+        "sha256": "68ef171e20af8471ecc754f17931c65d425b77586adcd557237083efe1570a91"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditEndpoints.js.map",
+        "bytes": 16227,
+        "sha256": "3a9404b9bd48047c269e43d2dcba254c5bf02e94009edfec03d79fd4ab2509f9"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditFeatureFlags.js",
+        "bytes": 3363,
+        "sha256": "ce8ee4c31af38cf7508e778c2922d4ff1c41f301c3cca750e2ff4171334c6d24"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditFeatureFlags.js.map",
+        "bytes": 2475,
+        "sha256": "00eef837b75d5adcfe80760e2ffa84ccef958d6ac2b9dae3f0107cf4cf8902b2"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditGameplayEndpoint.js",
+        "bytes": 25170,
+        "sha256": "e73fdb2dc4418021b51399f007f6494912c9f2c97fa6a5471cf737da2932cc56"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditGameplayEndpoint.js.map",
+        "bytes": 16892,
+        "sha256": "e3730255cdf65e99dcd3eb32a03fc67c858b98c18f6ac6017a0aa1ff69ab180d"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceDelivery.js",
+        "bytes": 5061,
+        "sha256": "b73af3db39f94b06a8aaae78014c8d550fba996711ee9d546ce2da67fa8f6a99"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceDelivery.js.map",
+        "bytes": 2869,
+        "sha256": "6f772584aabb37d26382d16aefe90f3037cd64d052b6f3bb6a67f534c9f9a93b"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceProfile.js",
+        "bytes": 2590,
+        "sha256": "e3d1945c6809c42aff46ea18960624aff63e8327f0b81232cd884d1e8fe817f6"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceProfile.js.map",
+        "bytes": 2071,
+        "sha256": "ca11e89f1ea698393170825c924f48582d6ea5c4354283ca9eae0464922bfadd"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceReferralDelivery.js",
+        "bytes": 2229,
+        "sha256": "eb2167da8891e792c1c9425348a2613b2721a6aecad35919d5a3535471fe1333"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditLiveRaceReferralDelivery.js.map",
+        "bytes": 1227,
+        "sha256": "50316c0cc88c64dc535a27bcf8c7145150c7c22d5be9f64854ce06b570c68e79"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditMatchmaking.js",
+        "bytes": 2041,
+        "sha256": "4625927608a332826979d9aff89fbcb98bba77964108f8761d8c1b88b2fc249b"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditMatchmaking.js.map",
+        "bytes": 1299,
+        "sha256": "e716cdba9fe0a3910c30bc005171ca46cf6916f37baf7b9ab49c2457022c7d6e"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditPresence.js",
+        "bytes": 6878,
+        "sha256": "0d552ce36a26bfac58c48cf87b3468400ee525f9727d3b6db415248a62085b32"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditPresence.js.map",
+        "bytes": 5900,
+        "sha256": "d6d318e76fba70ccfd703efab95e6fd826044d0f9f5b71b663eeccab4cf2d334"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditProfileRetention.js",
+        "bytes": 4231,
+        "sha256": "aeb86e1310451c869b0221b2a3973cb772f50619bcbfbf6423c5559039f3b9cf"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditProfileRetention.js.map",
+        "bytes": 3027,
+        "sha256": "ee79c098339872f9c3967b04384d1efe61e32c5924d3f967b00bd9ed7524d565"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditReferrals.js",
+        "bytes": 20179,
+        "sha256": "baa7d6c40d99ad4dc08c1b8e93017abbbf8795f9c0b5801cda498fae4da19d8f"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditReferrals.js.map",
+        "bytes": 15470,
+        "sha256": "6ad5690fd69b19f077a5b2028d816a9e9e98bd7146df78ea1ddd826b39b1ea18"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditSecurity.js",
+        "bytes": 8055,
+        "sha256": "be849cd6c7c6249722d4214584cd2f7630b3098dccb05009c51dd3ef5d2ea59e"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditSecurity.js.map",
+        "bytes": 6015,
+        "sha256": "f7b879f3249b3b742e1428311bcff68c6594341c6aec42db265b401b976cecb2"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditSocialProfile.js",
+        "bytes": 8035,
+        "sha256": "fe6012ac8654d56f29bfcc6b8655c6ad38d3b24d7b95675c7128f69cd0a5ea63"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditSocialProfile.js.map",
+        "bytes": 5950,
+        "sha256": "e9f4a73181cb8e6313b47f6232fdab52be2005eceb50e29bc7157e502347b385"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditStorageEndpoint.js",
+        "bytes": 8145,
+        "sha256": "0ceec379ab0dd24c950c7a79c208a589e637bd7d5f81775fdd07ef10cded5abe"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditStorageEndpoint.js.map",
+        "bytes": 6751,
+        "sha256": "f81619b2573bbe85183eca85e95776f05eacf5945ba8714743f01c328379f1b5"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditUser.js",
+        "bytes": 1961,
+        "sha256": "f946a60105e7ae1089681f526a77fa04292ab5274dd17a32fcd63ad85a13cd82"
+      },
+      {
+        "file": "platforms/web/reddit/server/redditUser.js.map",
+        "bytes": 1462,
+        "sha256": "5e804bfafe0b0e6bbe149ef86bd54a7b246eabde50c60b9666b79f80096d0ee7"
+      },
+      {
+        "file": "platforms/web/reddit/src/shared/redditCatalog.js",
+        "bytes": 1693,
+        "sha256": "d733c35e8517fdba485aa79ff616c4bc90222d02697eb5b662736f14cd97f0fd"
+      },
+      {
+        "file": "platforms/web/reddit/src/shared/redditCatalog.js.map",
+        "bytes": 1513,
+        "sha256": "4376a5d6740ca9a2d953afae88480d500fbbf7ac60b60ae92d0bdb563f4f126a"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooOAuthEndpoints.js",
+        "bytes": 8549,
+        "sha256": "8dfcf6e54e98c538c38d65e7bad84275726b6a7edf9cd521711d3737b1b5478a"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooOAuthEndpoints.js.map",
+        "bytes": 6854,
+        "sha256": "1b7f9cfcddef0c3c1040b07382a1d8d8d17232ad52105301de4ae39e9528ac15"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeCatalog.js",
+        "bytes": 1379,
+        "sha256": "1d58f1929ee1079bf2aa3b377ecd2fbe7129280917fc8edf2c510afb90376d36"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeCatalog.js.map",
+        "bytes": 1070,
+        "sha256": "4321b6f0f19593f4c6661d9febf9bf090047bf6e7c3f71459b612c85a1ebbcd3"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeEndpoints.js",
+        "bytes": 8560,
+        "sha256": "d1ae7e5e301d5efee693421a21fdeeffb1b9abfc1ae2ba853d45968387b50e94"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeEndpoints.js.map",
+        "bytes": 6337,
+        "sha256": "ad4f0bc9b33b6939165f3f09722aff4893766bfd9544c8c2a7180f690437b9cc"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeLedger.js",
+        "bytes": 8484,
+        "sha256": "d5d277574d87327559013bab4907a90f7a3620a08ed04fbaa8b50559f599493b"
+      },
+      {
+        "file": "platforms/web/yahoo/server/yahooStripeLedger.js.map",
+        "bytes": 7095,
+        "sha256": "cdf2dc150a4a08679bcd081c87b5e2bc90e894258718d08671160f05db874834"
+      },
+      {
+        "file": "src/accounts/validation/profanity.js",
+        "bytes": 1338,
+        "sha256": "aaf1fe79e63e25afb39a8e10682732bdb180a9b3547f0e9b088ed9cf765b1d1f"
+      },
+      {
+        "file": "src/accounts/validation/profanity.js.map",
+        "bytes": 963,
+        "sha256": "245258d5c6eb6e7b64d9c3ca177500c2d1cd6c142c8db27062184aee18549c48"
+      },
+      {
+        "file": "src/accounts/validation/profanityWords.js",
+        "bytes": 2172,
+        "sha256": "cb83ded2c019422e02b1a762cc718158051e6d2fdf3799041ebf11cf25a51ccb"
+      },
+      {
+        "file": "src/accounts/validation/profanityWords.js.map",
+        "bytes": 1373,
+        "sha256": "f7581b3fbfc9cdd44b353f3de7c2bc9c66376bc8f73c4321813144183c013c2b"
+      },
+      {
+        "file": "src/commerce/pricing/catalog.js",
+        "bytes": 3528,
+        "sha256": "5e4386ae6d81ea39dcd7f47fee1194282c5c4266f3bc1d26f010aea3d5054478"
+      },
+      {
+        "file": "src/commerce/pricing/catalog.js.map",
+        "bytes": 2500,
+        "sha256": "82d767752e63b8743d72b46513832afa88f91899e757aa05142cae0f16d5615b"
+      },
+      {
+        "file": "src/commerce/pricing/types.js",
+        "bytes": 110,
+        "sha256": "b0d2bc4142d0c62d43f996aaeb64f22c4889ac853f8a3765758b505d972d0149"
+      },
+      {
+        "file": "src/commerce/pricing/types.js.map",
+        "bytes": 142,
+        "sha256": "50406caf81bf87b392d791b5171091621e26f55d32c3b31e838609e97986efc3"
+      },
+      {
+        "file": "src/content/transport/contentProtection.js",
+        "bytes": 3849,
+        "sha256": "9aa243684bba2378bdc34ccc38207af4a61be4150ebed72c2899d7ae56a06999"
+      },
+      {
+        "file": "src/content/transport/contentProtection.js.map",
+        "bytes": 3532,
+        "sha256": "441fdc716449247ce47fe2920d49630e9057db910db9890f8a2a8010cc65b420"
+      },
+      {
+        "file": "src/gameplay/contracts/acceptedGuesses.js",
+        "bytes": 801,
+        "sha256": "a644defd89407bf13bb49c294d7883687e60bdee03a56d1717ab00d8e8db2b20"
+      },
+      {
+        "file": "src/gameplay/contracts/acceptedGuesses.js.map",
+        "bytes": 949,
+        "sha256": "77458883ad9949b55a13f0fc9494876abc788bb2823bb505eb7b07dda547ec6e"
+      },
+      {
+        "file": "src/gameplay/contracts/cloudFunctionsSchemas.js",
+        "bytes": 5962,
+        "sha256": "bb2317eba93eb9e2e1dfef731714f1f7ffb8ba9da0919b0f87ab3d9e5710e78f"
+      },
+      {
+        "file": "src/gameplay/contracts/cloudFunctionsSchemas.js.map",
+        "bytes": 5440,
+        "sha256": "38c2c6470268a69756e54e0fd7f9fa822261616133313590b34466fe28053480"
+      },
+      {
+        "file": "src/gameplay/contracts/revealedHints.js",
+        "bytes": 661,
+        "sha256": "6ebce56e716a613ac353c5308431e09e713637b436b75ae66a904c8874a6b706"
+      },
+      {
+        "file": "src/gameplay/contracts/revealedHints.js.map",
+        "bytes": 752,
+        "sha256": "f8bdb7c4b778735caf439eb00e0d9c27175b4f01b5a677174f4b87badf4c9a12"
+      },
+      {
+        "file": "src/gameplay/contracts/scoring.js",
+        "bytes": 112,
+        "sha256": "f4acc8ec255463d7d9e748e4b80bd7c320976b462109ac38c358c122c2a4a793"
+      },
+      {
+        "file": "src/gameplay/contracts/scoring.js.map",
+        "bytes": 148,
+        "sha256": "513ec24870a3013b62349f6cf31458ee02253d5c46b6a17a561aa6e7f7984596"
+      },
+      {
+        "file": "src/gameplay/daily/dailyCalendar.js",
+        "bytes": 4245,
+        "sha256": "5d36d209b496c040404869c0b7b567eeb635aa18a4de13617d73f868042964c3"
+      },
+      {
+        "file": "src/gameplay/daily/dailyCalendar.js.map",
+        "bytes": 3077,
+        "sha256": "e955ef6103aba9e77bfa369e03f3f34c324af29ec17a31dfbbb5c3ba5dd287bf"
+      },
+      {
+        "file": "src/gameplay/input/graphemes.js",
+        "bytes": 4583,
+        "sha256": "38ac03ee0fde336b98a32e32876be1fec8a73180ede5b0fbba29e3cadf76b5f2"
+      },
+      {
+        "file": "src/gameplay/input/graphemes.js.map",
+        "bytes": 1887,
+        "sha256": "ea97202328a53e607d1a277677845ddc36aeb308266461fcf488078f29721033"
+      },
+      {
+        "file": "src/gameplay/input/singlePlayerInput.js",
+        "bytes": 823,
+        "sha256": "3f713c7ca66a545d888b00f633dc4f5280671ff4e6922b4ec0b879f3dd36520e"
+      },
+      {
+        "file": "src/gameplay/input/singlePlayerInput.js.map",
+        "bytes": 564,
+        "sha256": "76c8bbef71e6c458550f717d7db137e80b737269c954811dc0ac885daea8a3ee"
+      },
+      {
+        "file": "src/gameplay/input/singlePlayerKeyboard.js",
+        "bytes": 460,
+        "sha256": "c67d1b160030348ade799c661d716ff75b619651437781f23835271db5981e03"
+      },
+      {
+        "file": "src/gameplay/input/singlePlayerKeyboard.js.map",
+        "bytes": 361,
+        "sha256": "9cc5b7e547b08086b2ed07361560b5433ae3e54fa1afd84c8e595a04a2b27fcb"
+      },
+      {
+        "file": "src/gameplay/rules/computeFeedback.js",
+        "bytes": 2185,
+        "sha256": "ab1f16b17ba289b65fa7511d989807f85df5ad612d55795bd53314f85e4772e9"
+      },
+      {
+        "file": "src/gameplay/rules/computeFeedback.js.map",
+        "bytes": 1279,
+        "sha256": "1cfb836dce1b8a7b9569e5550a15dd3400775033c676f7b6ba9469d3f9f73f96"
+      },
+      {
+        "file": "src/gameplay/rules/limits.js",
+        "bytes": 312,
+        "sha256": "6e01a7e71f44203d72b25721d02d520eb31ac963872a4ce2a0b0919f62e71994"
+      },
+      {
+        "file": "src/gameplay/rules/limits.js.map",
+        "bytes": 188,
+        "sha256": "ee778513f19736de75f4b166912bc6f912daa5e8e136c17d7dea6ede7d74ec67"
+      },
+      {
+        "file": "src/localization/locales.js",
+        "bytes": 385,
+        "sha256": "0bdd0caad2333b713bbd99773f78222a55c717b6762440358bacc6cddc169978"
+      },
+      {
+        "file": "src/localization/locales.js.map",
+        "bytes": 347,
+        "sha256": "78337a6758641da42160ccac0957274259bdb39cce1c385c05cd29ff8450675a"
+      },
+      {
+        "file": "src/notifications/contracts/fcmDelivery.js",
+        "bytes": 1839,
+        "sha256": "20dc9d9ccafa78f3ff74ecfeb9ccd72977ab13fda10db2a2ca06b5896c680e79"
+      },
+      {
+        "file": "src/notifications/contracts/fcmDelivery.js.map",
+        "bytes": 2237,
+        "sha256": "c849b33f8b287cd76a8d2c0101ee5c3e427640026cdef212f2a3e50d516dc341"
+      },
+      {
+        "file": "src/notifications/contracts/firebasePush.js",
+        "bytes": 1528,
+        "sha256": "d589f5eeaf03e4fcad3b1744ef2598e10736b2dd941a1dba361fc3771039fc57"
+      },
+      {
+        "file": "src/notifications/contracts/firebasePush.js.map",
+        "bytes": 1599,
+        "sha256": "14ee08d92342f5e2290ba0b15a1e180af7ebe4ef916326297b717055956336a5"
+      },
+      {
+        "file": "src/notifications/contracts/managerBridge.js",
+        "bytes": 1974,
+        "sha256": "41586cc237a262ae23bc13e37d6226d879feff580d4b8907e582c13f23f6a526"
+      },
+      {
+        "file": "src/notifications/contracts/managerBridge.js.map",
+        "bytes": 2140,
+        "sha256": "fd8f2b41fd7fe13327b13068f55874a061f8ea379a726f0e3ce3d412b00a8fdb"
+      },
+      {
+        "file": "src/platform/contracts/firestoreSchemas.js",
+        "bytes": 9788,
+        "sha256": "9688ccc20c6559e68915e14b235b3902e871e82cf0858e26f691ffa102fc4f82"
+      },
+      {
+        "file": "src/platform/contracts/firestoreSchemas.js.map",
+        "bytes": 9281,
+        "sha256": "f7d569c9ae66d6943d6a75ab31273b0e1c5368a514f580c4e3bee7aa9bb585f7"
+      },
+      {
+        "file": "src/platform/contracts/requestSchemas.js",
+        "bytes": 13554,
+        "sha256": "b3fa4af952b6df19192e856edbe2958396a9c3ef78498d6006ace54175246fee"
+      },
+      {
+        "file": "src/platform/contracts/requestSchemas.js.map",
+        "bytes": 11128,
+        "sha256": "aa1731aa7657f97a5cef5117a5760940c2b85e9b7a925fbd3703828d05e5b7d3"
+      },
+      {
+        "file": "src/platform/transport/payloadProtection.js",
+        "bytes": 4824,
+        "sha256": "b279529627b277589399076ca44256deda6e0c3f732f75f4b2ad2c577556f6d8"
+      },
+      {
+        "file": "src/platform/transport/payloadProtection.js.map",
+        "bytes": 4945,
+        "sha256": "28946290eb9b8964a207953616f04dc3acbf5492134095cae423379b7fec3bdb"
+      },
+      {
+        "file": "src/progression/achievements/achievementMilestones.js",
+        "bytes": 1704,
+        "sha256": "02e8dff53053dfe86e1da7029737b70af2471b1ed657408965029968401c7834"
+      },
+      {
+        "file": "src/progression/achievements/achievementMilestones.js.map",
+        "bytes": 1708,
+        "sha256": "ffe51c4910a4d99c20508a8e5cefbe250fb65c6ec2d24f352e8980e946bdb258"
+      },
+      {
+        "file": "src/progression/achievements/achievementRewards.js",
+        "bytes": 573,
+        "sha256": "960db88cdb1be8319f92a96f71fb92726828ee754aadbcdf9e31c806e0876927"
+      },
+      {
+        "file": "src/progression/achievements/achievementRewards.js.map",
+        "bytes": 464,
+        "sha256": "de2e5d7c54ad0a61cd32978b1b2ee258e21faeab44de038ab95992b74c190130"
+      },
+      {
+        "file": "src/progression/economy/rewardRules.js",
+        "bytes": 2819,
+        "sha256": "25d21b01714c7833f5d0d3746742a0ba88ac5532a8a679bcf825e7458571a656"
+      },
+      {
+        "file": "src/progression/economy/rewardRules.js.map",
+        "bytes": 1840,
+        "sha256": "f92399d8372b86edfe1311a845baf056ecc835002b59ee688c3adecc49d1c95b"
+      },
+      {
+        "file": "src/races/contracts/index.js",
+        "bytes": 1176,
+        "sha256": "b8a5ce3f0610488ab685829f5eaff996a900a1e3a01245ce6e3146b5596d6dd1"
+      },
+      {
+        "file": "src/races/contracts/index.js.map",
+        "bytes": 246,
+        "sha256": "f31bc1652e7e92836eaed0debf98ab3f8b22992af403b4255fe236b540e9d59b"
+      },
+      {
+        "file": "src/races/contracts/raceAnalyticsSchemas.js",
+        "bytes": 2213,
+        "sha256": "ddd63da994b8d1108fedf14214c6bed0b9d2893659f141f1570c30326db9e8d0"
+      },
+      {
+        "file": "src/races/contracts/raceAnalyticsSchemas.js.map",
+        "bytes": 1704,
+        "sha256": "b801aa2563345ef79ccbdfb01936182c32358ed56588663c702930f16e464653"
+      },
+      {
+        "file": "src/races/contracts/raceDefinitionSchemas.js",
+        "bytes": 5456,
+        "sha256": "abafae92fe5a0bba33ab280d52e752360ad30adb0fd686b2fa4c2fc9194ddd62"
+      },
+      {
+        "file": "src/races/contracts/raceDefinitionSchemas.js.map",
+        "bytes": 3161,
+        "sha256": "ae6ae38785f9c7d5eecc063e9e34f44a986a98a84f735cee324ced4266c40f2c"
+      },
+      {
+        "file": "src/races/contracts/raceGhostSchemas.js",
+        "bytes": 2459,
+        "sha256": "8e6676c28e2fe623f7d62e8322d66aa5e26e85cc01592efe062f4eee25e296db"
+      },
+      {
+        "file": "src/races/contracts/raceGhostSchemas.js.map",
+        "bytes": 1938,
+        "sha256": "a9a3c4c352d03103d81c0e5d3760c346991f681e11ccf79010d6803948ca6734"
+      },
+      {
+        "file": "src/races/contracts/raceLiveHistorySchemas.js",
+        "bytes": 2666,
+        "sha256": "d233fdcdd5f3e3d2f4b735f1cbcfc5216b5e2ddd8de98ab81aa9b87117f3dce1"
+      },
+      {
+        "file": "src/races/contracts/raceLiveHistorySchemas.js.map",
+        "bytes": 2226,
+        "sha256": "9bf41d9ef950d6e97414d9092c5a014627a4bed2e4a2bff644dcba808532950f"
+      },
+      {
+        "file": "src/races/contracts/raceLiveReceiptSchemas.js",
+        "bytes": 1037,
+        "sha256": "df6e5e2a488d82a37a073a36d8cb90e3fda718a390711f5c95186011b3c55e4c"
+      },
+      {
+        "file": "src/races/contracts/raceLiveReceiptSchemas.js.map",
+        "bytes": 901,
+        "sha256": "e6881685f19b0ba9a17f2266fa30fbe2dc0c4509a90f961edc30b9b7c1a52361"
+      },
+      {
+        "file": "src/races/contracts/raceLiveSchemas.js",
+        "bytes": 7427,
+        "sha256": "7be4fd7509b573b068334a09c80b67bd1a16a257aab7221cc9889705712abf80"
+      },
+      {
+        "file": "src/races/contracts/raceLiveSchemas.js.map",
+        "bytes": 5499,
+        "sha256": "3671305c3f99cfad6a94c34745e099c73050815e5bee5e5b0cc9ae95cbe043a4"
+      },
+      {
+        "file": "src/races/contracts/raceMatchFailure.js",
+        "bytes": 3511,
+        "sha256": "49529e40359bb1592e9c2b68ac40b786d143b99e3eeb232479bf517ff2db0ea1"
+      },
+      {
+        "file": "src/races/contracts/raceMatchFailure.js.map",
+        "bytes": 2430,
+        "sha256": "9f71c112ddd98f2a691c288cfc213a9e26c371dd629ffe86e63122fa49f51f2e"
+      },
+      {
+        "file": "src/races/contracts/raceRecoverySchemas.js",
+        "bytes": 1900,
+        "sha256": "91da06b074cc6e0df58d931e19c63f5bfd72d6e88c10ac61c76526f9b076b8f3"
+      },
+      {
+        "file": "src/races/contracts/raceRecoverySchemas.js.map",
+        "bytes": 1487,
+        "sha256": "1e6fdf8d128ae634a00caae3b1728e3d506a852e10b8db9237ca5a59d517e107"
+      },
+      {
+        "file": "src/races/contracts/raceSchemas.js",
+        "bytes": 32078,
+        "sha256": "d658f306e55d48084b921f22466d0251b2808f34084c867d93778463607d1644"
+      },
+      {
+        "file": "src/races/contracts/raceSchemas.js.map",
+        "bytes": 22051,
+        "sha256": "4e1e657dda9788c7d41054c1a8a1c14a57948a9ee84a2618a08c1fdf18a2410a"
+      },
+      {
+        "file": "src/races/contracts/raceTextSchemas.js",
+        "bytes": 1917,
+        "sha256": "2cc8c5864d8856e5b9958785084476d92887c84851417175b9b182305ad8ed3a"
+      },
+      {
+        "file": "src/races/contracts/raceTextSchemas.js.map",
+        "bytes": 1149,
+        "sha256": "2cae52ddc60cb6a0eb224c4b9da3287d0d34dafdb8a46e31e1ea831662597a77"
+      }
+    ],
+    "manifestSha256": "febc38c2e49faeb2dde805b040717722abc4616626a375a63e33e512ab3fc663",
+    "totalBytes": 3368769
+  },
+  "dependencyEvidenceSha256": "91e774a2442d9c78183f5fb6eaa90cefc8d837f1f8cbb0d100845dda35049e77",
+  "apis": [
+    "ready",
+    "authorize",
+    "authenticate",
+    "participants",
+    "locale",
+    "layout",
+    "orientation",
+    "thermal",
+    "rich-presence",
+    "invite",
+    "shareLink",
+    "getSkus",
+    "getEntitlements",
+    "startPurchase"
+  ],
+  "validation": {
+    "types": true,
+    "backendBuild": true,
+    "artifact": true,
+    "browser": false,
+    "device": false,
+    "hostedPreview": false
+  },
+  "releaseBoundary": "Application/Bot/OAuth configuration, exact URL mappings, signed webhook enrollment, SKUs/monetization, hosted device acceptance and Discord discovery remain outstanding."
+}

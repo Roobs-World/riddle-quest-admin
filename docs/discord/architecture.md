@@ -1,6 +1,6 @@
 # Discord Activity architecture
 
-Implementation checklist: grounding and alternatives complete; identity, network, shared multiplayer, native coin commerce and signed offline reconciliation implemented; frontend/backend builds and static boundaries pass. Exact-source packaging and independent review are the final source steps. Hosted/device acceptance remains separate. The architect skill's external runners are unavailable in this environment. Both candidates below were evaluated explicitly; root performs independent review.
+Implementation checklist: grounding and alternatives complete; identity, network, shared multiplayer, native coin commerce and signed offline reconciliation implemented; frontend/backend builds and static boundaries pass. Exact-source packaging and independent review are complete; see the [candidate evidence](evidence/2026-11-30-native-candidate.md). Hosted/device acceptance remains separate. The architect skill's external runners are unavailable in this environment. Both candidates below were evaluated explicitly; root performs independent review.
 
 ## Existing game ownership
 
