@@ -2,7 +2,7 @@ import {Suspense, useCallback, useContext, useEffect, useMemo, useReducer, useRe
 import type {GameToHostMessage} from "../../platform/bridge/messages";
 import {BRIDGE_PROTOCOL_VERSION} from "../../platform/bridge/constants";
 import musicUrl from "../../../assets/audio-web/music.webm";
-import {isFacebookWebTarget} from "../../platform/browser/webTargetEnvironment";
+import {isFacebookWebTarget, isGamePixWebTarget} from "../../platform/browser/webTargetEnvironment";
 import {canDraftWhileConfirming, canEditCurrentGuess, createInitialGameSession, gameSessionReducer, isBlockingGameModal} from "../session/gameSession";
 import {tr} from "../../localization/browser/i18n";
 import {createRequestId} from "../session/requestIds";
@@ -84,6 +84,7 @@ export function GameFrameApp({
   attemptRecovery,
   raceLocalePolicy = "english-only",
   onPresenceStateChange,
+  onGameplayActivityChange,
 }: {
   /** Target-owned multiplayer presentation; provider modules stay outside shared imports. */
   raceSurface?: ComponentType<RaceTo10GameProps>;
@@ -139,6 +140,7 @@ export function GameFrameApp({
   raceLocalePolicy?: "english-only" | "all";
   /** Stores on presence state change. */
   onPresenceStateChange?: (state: ActivePresenceState) => void;
+  onGameplayActivityChange?: (playing: boolean) => void;
 } = {}) {
   /** Provides [state, dispatch] behavior. */
   const [state, dispatch] = useReducer(gameSessionReducer, undefined, createInitialGameSession);
@@ -203,6 +205,12 @@ export function GameFrameApp({
   const [failedModalOwner, setFailedModalOwner] = useState<string | null>(null);
   /** Terminal recovery belongs only to the visit whose modal code failed. */
   const terminalSurfaceRecovery = failedModalOwner === surfaceOwner && state.lastOutcome?.kind === "win";
+  const [raceGameplayActive, setRaceGameplayActive] = useState(false);
+  const gameplayActive = online && !guidanceActive && !terminalSurfaceRecovery &&
+    (raceOpen ? raceGameplayActive : Boolean(state.riddle && state.engineSnapshot &&
+      !state.engineSnapshot.gameOver && !isBlockingGameModal(state.modal)));
+  useEffect(() => { onGameplayActivityChange?.(gameplayActive); }, [gameplayActive, onGameplayActivityChange]);
+  useEffect(() => () => { onGameplayActivityChange?.(false); }, [onGameplayActivityChange]);
   useEffect(() => {
     if (state.modal === null) setAnimatedCoinBalance(null);
   }, [state.modal]);
@@ -212,7 +220,7 @@ export function GameFrameApp({
     (message: GameToHostMessage) => {
       // Facebook's host communication belongs to FBInstant. Its game shell uses
       // the local bridge, so remove the iframe fallback from that artifact.
-      if (isFacebookWebTarget || localBridge || window.parent === window) {
+      if (isFacebookWebTarget || isGamePixWebTarget || localBridge || window.parent === window) {
         dispatchLocalBridge(GAME_TO_HOST_EVENT, {...message, sentAt: Date.now()});
         return;
       }
@@ -560,6 +568,7 @@ export function GameFrameApp({
               coins={state.profile?.coins ?? 0}
               postToHost={postToHost}
               onLiveResult={acceptLiveRaceBalance}
+              onGameplayActivityChange={setRaceGameplayActive}
               onClose={() => setRaceOpen(false)}
               nativeSocial={nativeSocial}
               matchmaking={matchmaking}

@@ -36,6 +36,7 @@ export type RaceTo10GameProps = Readonly<{
   introNavigation?: ReactNode;
   /** Target-owned effect after a validated terminal live snapshot; never score authority. */
   onLiveResult?: (view: LiveRaceView) => void;
+  onGameplayActivityChange?: (playing: boolean) => void;
   /** Stores native social. */
   nativeSocial?: NativeSocialCapability;
   /** Stores matchmaking. */

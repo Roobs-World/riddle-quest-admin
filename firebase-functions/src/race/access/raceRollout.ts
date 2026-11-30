@@ -14,6 +14,7 @@ import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/f
 import {raceProviderScope} from "./raceProviderScope";
 import {assertAndroidRaceAccount} from "../../../../platforms/native/android/server/race/androidRaceAccount";
 import {isRedditFirebaseUid} from "../../../../platforms/web/reddit/server/redditSecurity";
+import {assertGamePixRaceAccount} from "../../../../platforms/web/gamepix/server/auth/identity";
 
 /** Describes firestore. */
 type Firestore = FirebaseFirestore.Firestore;
@@ -69,15 +70,17 @@ export async function getRaceAccessForUser(
   locale: RaceLocale,
   dbInput?: Firestore,
 ): Promise<RaceAccessResponse> {
-  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && raceProviderScope(userId) !== "android") {
+  const provider = raceProviderScope(userId);
+  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && provider !== "android" && provider !== "gamepix") {
     return {enabled: false, locale, reason: "rollout_disabled"};
   }
   /** Provides db behavior. */
   const db = dbInput ?? admin.firestore();
-  if (raceProviderScope(userId) === "android") {
+  if (provider === "android" || provider === "gamepix") {
     /** Retains profile for this operation. */
     const profile = await db.doc(`users/${userId}`).get();
     assertAndroidRaceAccount(userId, profile.data());
+    assertGamePixRaceAccount(userId, profile.data());
   }
   return evaluateRaceRollout(await readRolloutConfig(db), userId, locale);
 }

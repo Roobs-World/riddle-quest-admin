@@ -398,7 +398,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   gamepix: Object.freeze({
     id: "gamepix",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/gamepix/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: gamepixHtmlEntry,
     htmlOutputs: Object.freeze([{source: gamepixHtmlEntry, fileName: "index.html"}] as const),
@@ -594,6 +594,7 @@ export function createWebTargetViteConfig({
     devtools: command === "serve",
     define: {
       "import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify(profile.id),
+      ...(profile.id === "gamepix" ? {"import.meta.env.VITE_RACE_TO_10_ENABLED": JSON.stringify("true")} : {}),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
       ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },

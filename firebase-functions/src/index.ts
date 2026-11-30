@@ -187,3 +187,5 @@ export {syncFacebookManagerRegistration} from "../../platforms/web/facebook/serv
 export {createNotificationEnrollment, getNotificationEnrollmentStatus} from "./notifications/notificationEnrollment";
 export {notificationBrowserBridge} from "./notifications/notificationBrowserBridge";
 export {dispatchFirebaseNotification} from "./notifications/notificationDispatch";
+
+export {gamePixGateway} from "../../platforms/web/gamepix/server/api/gateway";

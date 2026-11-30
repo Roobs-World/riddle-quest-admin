@@ -1,26 +1,27 @@
 {
   "target": "gamepix",
-  "title": "GamePix SDK candidate",
+  "title": "GamePix native and hosted candidate",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:gamepix",
   "summary": "Build and package the isolated GamePix v3 SDK target from a clean deploy/gamepix source commit.",
-  "externalEffect": "None; account setup, terms, upload, syndication and provider validation remain separate.",
+  "externalEffect": "None; backend activation, upload, hosted verification, distribution and provider review remain separate.",
   "command": {
     "executable": "node",
     "args": [
       "platforms/web/gamepix/scripts/prepare-gamepix-release.mjs"
     ]
   },
-  "handoff": "Validate the exact build-gamepix.zip in GamePix, complete dashboard metadata and terms, and explicitly choose distribution before submission.",
+  "handoff": "Activate and verify the gateway, rebuild the exact candidate, then validate in the GamePix Player before upload/review/publication.",
   "runbook": "docs/gamepix/README.md",
   "displayName": "GamePix",
   "delivery": "web-target",
   "artifact": "build-gamepix.zip",
-  "releaseGate": "Exact-artifact hosted SDK validation, terms, distribution choice and provider review remain outstanding.",
+  "releaseGate": "Verified game 1DE8SQ and artwork exist. Native identity/origin acceptance, backend activation, commerce approval, exact hosted verification and publication remain outstanding.",
   "platformApi": {
     "status": "integrated",
     "runtime": "GamePix JavaScript SDK v3",
     "contract": "docs/gamepix/sdk-contract.md",
-    "auditCommand": "node platforms/web/gamepix/scripts/audit-gamepix-artifact.mjs"
+    "auditCommand": "node platforms/web/gamepix/scripts/audit-gamepix-artifact.mjs",
+    "hostedContract": "docs/gamepix/hosted-contract.md"
   }
 }

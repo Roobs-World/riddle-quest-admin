@@ -1,0 +1,12 @@
+.gpx-header,.gpx-menu{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding:.7rem max(.8rem,env(safe-area-inset-left));background:#121a2d;color:#f3f5ff}
+.gpx-header{justify-content:space-between;min-height:3.3rem}
+.gpx-header button,.gpx-menu button,.gpx-hosted>button{font:inherit;min-height:44px;padding:.5rem .9rem;border:1px solid #a6b9ed;border-radius:.65rem;background:#243655;color:#fff;cursor:pointer}
+.gpx-header button:disabled,.gpx-menu button:disabled{opacity:.55;cursor:default}
+.gpx-header button:focus-visible,.gpx-menu button:focus-visible{outline:3px solid #f7d46d;outline-offset:3px}
+.gpx-menu section{flex-basis:100%;max-height:40vh;overflow:auto}
+.gpx-menu ul{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.5rem}
+.gpx-menu li{display:flex;justify-content:space-between;gap:.7rem;align-items:center}
+.gpx-notice{padding:.8rem;margin:0;background:#322c16;color:#fff0b3}
+.gpx-hosted{padding-bottom:env(safe-area-inset-bottom)}
+.gpx-hosted [inert]{pointer-events:none}
+@media(max-width:480px){.gpx-header strong{font-size:.9rem}.gpx-menu{font-size:.9rem}}

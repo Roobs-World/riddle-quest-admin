@@ -52,9 +52,11 @@ try {
     runtimeBytes: report.totalBytes, sdkUrl: report.sdkUrl, contentSha256: report.contentSha256,
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
     gameplaySignals: ["level_complete", "daily_complete", "level_failed", "riddle_skipped"],
+    gameId: report.gameId, hostedBackendConfigured: report.hostedBackendConfigured, commerceEnabled: false,
+    classification: report.hostedBackendConfigured ? "native-hosted-candidate" : "native-guest-preview-with-gated-hosted-code",
     hostedAcceptance: false,
     validation: {types: true, content: true, artifact: true, hostedPreview: false},
-    releaseBoundary: "Account setup, dashboard metadata, terms, explicit syndication choice, hosted SDK verification and GamePix review/publication remain outstanding.",
+    releaseBoundary: "Account and game 1DE8SQ exist; icon and cover accepted. Backend deployment, verified token/origin acceptance, race rollout, native commerce contract, exact hosted verification, upload and provider review/publication remain outstanding.",
   };
   const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
   const receiptFile = path.join(receipts, `artifact-${sha256}.json`);

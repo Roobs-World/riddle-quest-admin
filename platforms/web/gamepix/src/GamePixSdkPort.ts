@@ -2,6 +2,7 @@ import type {LocalGameCompletion} from "../../../../src/gameplay/components/loca
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
 import type {GamePixAuth} from "./sdkTypes";
 export type GamePixSdkPort = YouTubeSdkPort & Readonly<{
+  hostedReady(): Promise<void>;
   onGameplayActivityChange(active: boolean): void;
   reportCompletion(completion: LocalGameCompletion): void;
   beforeResultDismiss(): Promise<void>;
@@ -19,9 +20,11 @@ export function createGamePixSdkPort(): GamePixSdkPort {
   if (!sdk || window.GamePixConfig?.lifecycle !== "manual") throw new Error("gamepix-sdk-missing");
   let retired = false;
   let saveLoaded = false;
+  let hostedLoaded = false;
   let hostPaused = false;
   let hidden = document.visibilityState !== "visible";
   let readinessPending = false;
+  let readinessFailed = false;
   let paused = hidden;
   let ready = false;
   let loadingStarted = false;
@@ -53,7 +56,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
     }
   };
   const syncLifecycle = (): void => {
-    const nextPaused = retired || hostPaused || hidden || readinessPending;
+    const nextPaused = retired || hostPaused || hidden || readinessPending || readinessFailed;
     if (paused === nextPaused) return;
     paused = nextPaused;
     // Shared presentation and authority listeners apply mute/input changes synchronously.
@@ -97,7 +100,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
     readyPromise = Promise.resolve().then(() => sdk.lifecycle.loaded()).then(() => {
       assertCurrent();
       ready = true;
-    }).finally(() => {
+    }).catch(error => {readinessFailed = true; throw error;}).finally(() => {
       readinessPending = false;
       syncLifecycle();
     });
@@ -105,6 +108,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
   };
 
   return {
+    hostedReady() {hostedLoaded = true; return ensureReady();},
     inPlayablesEnvironment: true,
     firstFrameReady() {
       assertCurrent();
@@ -154,7 +158,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
     },
     beforeResultDismiss() {
       if (pendingAd) return pendingAd;
-      if (retired || paused || !saveLoaded) return Promise.resolve();
+      if (retired || paused || (!saveLoaded && !hostedLoaded)) return Promise.resolve();
       pendingAd = (async () => {
         await ensureReady();
         if (retired || paused) return;

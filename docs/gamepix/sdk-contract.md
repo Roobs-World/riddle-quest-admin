@@ -1,19 +1,25 @@
-# GamePix v3 contract
+# GamePix v3 API contract
 
-Official reference: [JavaScript SDK v3](https://partners.gamepix.com/sdk/doc/javascript), checked 2026-11-30. The provider's current public script is `https://integration.gamepix.com/sdk/v3/gamepix.sdk.js`. Static retrieval on that date returned 146,132 bytes with SHA-256 `8f85a290671fe65ef1c327aefaf6d2b4973a04bcc8c4e8cccb98273ec6874160`; it was not executed or bundled. The deployed CDN URL may change its contents independently of this repository.
+Checked 2026-11-30 against the [official SDK guide](https://partners.gamepix.com/sdk/doc/javascript), [submission rules](https://partners.gamepix.com/guidelines/submission) and owner portal guide observed by the coordinator at 04:11 UTC. Game ID is `1DE8SQ`. The blocking SDK is `https://integration.gamepix.com/sdk/v3/gamepix.sdk.js`; it remains provider hosted and may change independently of this build.
 
-| API | Implemented consumer |
+| API | Actual consumer |
 | --- | --- |
-| Manual lifecycle config; `loading`, `loaded`, `gameStart` | HTML executes the blocking SDK first. Boot reports real milestones; ready acknowledgement precedes playable input and first actual round activity. |
-| `events.on` pause/resume | Idempotent authority/input/audio pause; document visibility remains an independent pause reason. |
-| Synchronized `localStorage` | One known provider-specific key, successful load before writes, shared versioned save/retry gate. |
-| `user.getUser`, `authChanged` | Account-change guard retires queued writes and reloads; token renewal for the same identity preserves the session. Tokens are neither stored nor sent. |
-| `lang` | Shared locale resolver and English fallback. |
-| `happyMoment`, `sadMoment` | Saved victories, failures and skips; no signal for an uncommitted result. |
-| `ads.interstitial` | Serialized saved-result dismissal; SDK events own pause/resume; no reward grants. |
+| Manual `loading`, awaited `loaded`, first `gameStart` | `GamePixSdkPort`, local game and `GamePixHostedGame` report readiness and actual gameplay. |
+| `events.on` pause/resume | Adapter plus shared lifecycle/audio override; document visibility is an independent pause reason. Hosted input becomes inert and active race commands are refused while paused; read-only polling and cleanup remain possible. |
+| Synchronized `localStorage` | Compact guest save at one known key, successful load before write; no enumeration/clear. Write errors reach shared recovery. Hosted recovery/preferences use the verified server gateway; ordinary session storage contains only transient shared UI/recovery hints, never native tokens. |
+| `user.getUser`, `requestLogin`, `authChanged` | Startup identity, user-tap login, fresh token per gateway request and one fresh-token retry after 401. Tokens live only in request memory. Changed account/logout retires requests and storage owners, pauses and reloads; same-user renewal preserves the owner. |
+| `lang` | All 16 existing locale packs, RTL and English fallback. Native controls have all 16 translations. |
+| `happyMoment`, `sadMoment` | Local committed results and hosted authoritative completion. Optional feedback cannot change game results or award coins. |
+| `ads.interstitial` | Serialized natural result boundary; native pause/resume controls audio and input. No ad completion reward. |
+| `user.getFriends`, `showBackpack` | Explicit menu actions; bounded snapshots and requests. Backpack is nonmodal: no invented close callback or pause. |
+| `multiplayer.updateRoom`, `leftRoom` | Server-confirmed room snapshots, current-intent ownership, joinability only for an open private room. Exit, deletion and retirement release native presence. |
+| `inviteParams`, `isInstantMultiplayer`, add/remove join listener | Incoming code takes precedence; instant mode creates a server-owned private room only when ready. Every code is untrusted and server-validated. |
+| `showInvite`, `joinFriend`, `inviteLink` | Explicit actions after joinable room publication. `joinFriend` success acknowledges delivery only; listener plus server admission enter the game. 409 refreshes friends. Invite links are provider HTTPS URLs and copied, not used for foreign navigation. |
 
-The v3 guide explicitly discourages legacy score/level/game-stop methods for new games. They remain absent. Native login/backpack, commerce, friends and multiplayer are optional and have no corresponding feature/backend in this local solo target. Reward ads remain absent without a genuine reward design. [Release scope and verification](README.md) describe the practical limits.
+The hosted app uses the canonical shared online game. Its gameplay, coins, race prizes, leaderboard, profile, deletion and retained progress are server-authoritative; native display fields and client scores cannot award anything. Guest saves remain separate. Storage read failure prevents startup rather than overwriting with defaults; write failure retains the shared retry/recovery surface. SDK absence prevents entry; guest/401 continues local play, while unavailable hosted identity refuses online operations. Backend-unconfigured and shop-unavailable states are visible.
 
-Source consumers: `platforms/web/gamepix/src/{main.tsx,GamePixSdkPort.ts}` and the canonical `src/gameplay/components/local/LocalGameApp.tsx`. Optional shared hooks leave other providers' behavior intact. Native storage is only accessed after SDK execution and the startup identity check. A changed identity synchronously retires the old adapter before reload; stale initial identity responses are ignored. The compact save is not shared with other platforms or represented as a server-authoritative economy.
+No documented v3 native leaderboard/achievement API exists; the canonical game's earned achievements and server leaderboard remain available online. Legacy score/level/stop methods stay absent. Reward ads are not called because there is no approved genuine rewarded product. Native commerce is an activation gate: no v3 billing method is invented, no external Stripe checkout is exposed, and no client-side grant exists. The submission rules allow GamePix/Xsolla SDKs only; this browser contains no Firebase or other provider SDK.
 
-The artifact audit is `node platforms/web/gamepix/scripts/audit-gamepix-artifact.mjs`; packaging additionally compares extracted ZIP bytes with those audited hashes. Runtime ownership allows only this target and shared game modules. GamePix is the sole external SDK; no external resource links, independent ad tag, Firebase, Sentry, direct network API, purchase flow or browser notification enters the artifact. React's documentation/schema strings and the license notice do not initiate external requests.
+The exact artifact audit requires native and hosted modules, shared audio/input consumers, all content, fixed native-proof fetch paths and only React/React DOM/Scheduler/Three/Zod runtime packages. Third-party licence/schema/shader-reference strings are nonoperational documentation, not requests. Only the GamePix CDN script and a configured owned gateway may be external runtime URLs. Server source and secrets remain outside the browser artifact.
+
+These are source/build assertions. Real native-token acceptance, room routing, ad serving, account changes, browser/device behavior, review and publication require the [release gates](README.md).

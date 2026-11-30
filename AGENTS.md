@@ -23,7 +23,7 @@
 
 ## Branches
 
-- User-authorized GamePix exception (2026-11-30): maintain and package this target on exactly `deploy/gamepix`. Commit completed units locally; the coordinating agent owns pushes and provider actions. GamePix-native ads are authorized for this target only. This supersedes the main-only and Facebook-only-ad rules for this deployment; all other boundaries and verification requirements remain in force.
+- User-authorized GamePix exception (2026-11-30): maintain and package this target on exactly `deploy/gamepix`. Commit and push completed units to origin/deploy/gamepix under the owner’s standing release authorization; the coordinating agent owns provider actions. GamePix-native ads are authorized for this target only. This supersedes the main-only and Facebook-only-ad rules for this deployment; all other boundaries and verification requirements remain in force.
 
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
