@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T04:33:00Z",
+  "platform": "web",
+  "projectId": "prj_ZggaCuw9CC8oVmhpUdHVm1YVsjvu",
+  "projectName": "riddle-quest-web",
+  "website": "https://riddle-quest-web.vercel.app/",
+  "deployment": {
+    "id": "dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF",
+    "state": "READY",
+    "target": "production",
+    "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+    "sourceBranch": "deploy/web",
+    "observationMethod": "Authenticated Vercel deployment and project readback"
+  },
+  "pageViews": {
+    "status": "unavailable",
+    "value": null,
+    "requestStart": "2026-11-29T00:00:00Z",
+    "requestEnd": "2026-11-29T23:59:59Z",
+    "providerStatus": 400,
+    "providerCode": "web_analytics_not_enabled",
+    "note": "Vercel Web Analytics is disabled for this project. No player or visitor count is inferred."
+  },
+  "productionRequests": {
+    "status": "available",
+    "value": 188,
+    "metric": "vercel.request.count",
+    "aggregation": "count",
+    "filter": "environment:production",
+    "requestedStart": "2026-11-30T00:00:00Z",
+    "requestedEnd": "2026-11-30T04:32:00Z",
+    "returnedStart": "2026-11-30T00:00:00.000Z",
+    "returnedEnd": "2026-11-30T05:00:00.000Z",
+    "granularity": "1h",
+    "buckets": [
+      {"start": "2026-11-30T00:00:00.000Z", "requests": 0},
+      {"start": "2026-11-30T01:00:00.000Z", "requests": 42},
+      {"start": "2026-11-30T02:00:00.000Z", "requests": 105},
+      {"start": "2026-11-30T03:00:00.000Z", "requests": 0},
+      {"start": "2026-11-30T04:00:00.000Z", "requests": 41}
+    ],
+    "observationMethod": "Authenticated Vercel CLI metrics read, explicit existing project and team, production only",
+    "note": "Snapshot observed at approximately 04:33 UTC. Vercel rounds the end to an hourly boundary; the final bucket is partial. Requests include assets, automated deployment verification and device checks. They are not page views, sessions or unique players."
+  },
+  "previousDayRequests": {
+    "status": "unavailable",
+    "value": null,
+    "start": "2026-11-29T00:00:00Z",
+    "end": "2026-11-30T00:00:00Z",
+    "providerSummary": [],
+    "providerData": [],
+    "note": "Provider returned no rows. Empty reporting data is not converted to zero."
+  },
+  "changesMade": "None. These were read-only provider queries; analytics and project configuration were not changed."
+}
