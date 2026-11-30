@@ -1,0 +1,7 @@
+.crazygames-host { min-height: 100dvh; }
+.crazygames-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left)); }
+.crazygames-header > div { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.crazygames-header strong { overflow-wrap: anywhere; }
+.crazygames-header img { border-radius: 50%; }
+.crazygames-header button { min-height: 44px; padding: .5rem 1rem; border: 1px solid currentColor; border-radius: .7rem; color: inherit; background: transparent; font: inherit; }
+.crazygames-header button:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }

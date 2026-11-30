@@ -1,5 +1,7 @@
 # Platform source ownership
 
+The owner's 30 November 2026 deployment-branch instruction authorizes CrazyGames work and release packaging on `deploy/crazygames`. The main-only policy below remains the baseline for unrelated work. This branch adds `platforms/web/crazygames` as a real SDK target (9 web builds, 40 neutral handoffs).
+
 Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
 
 ## Target roots

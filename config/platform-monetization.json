@@ -46,8 +46,8 @@
     {
       "platform": "CrazyGames",
       "iap": "Disabled for Basic Launch; partner-selected options only later",
-      "ads": "Disabled for Basic Launch; CrazyGames ads required for Full Launch",
-      "gate": "Pass Basic Launch before building the isolated Full Launch adapter"
+      "ads": "CrazyGames SDK v3 midgame opportunities only; no external ad provider or rewarded grants.",
+      "gate": "Basic Launch has no monetization. Full Launch requires CrazyGames selection, account/terms, hosted SDK acceptance and provider ad activation."
     },
     {
       "platform": "Newgrounds",
