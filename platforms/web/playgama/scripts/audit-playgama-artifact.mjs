@@ -50,10 +50,10 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
   const encoded = JSON.stringify(configuration).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
   if (!html.includes(`name="playgama-config" content="${encoded}"`)) throw new Error("Playgama artifact config is not bound to source");
   const bridgeConfig = JSON.parse(await readFile(path.join(root, "playgama-bridge-config.json"), "utf8"));
-  if (JSON.stringify(bridgeConfig) !== JSON.stringify(playgamaBridgeConfig(configuration))) throw new Error("Playgama Bridge config or safe ad policy changed");
+  if (JSON.stringify(bridgeConfig) !== JSON.stringify(playgamaBridgeConfig())) throw new Error("Playgama Bridge config or safe ad policy changed");
   let configurationReady = true;
   try { assertPlaygamaReleaseConfig(configuration); } catch { configurationReady = false; }
-  for (const marker of [sdkUrl, "initialize", "forciblySetPlatformId", "setGameLoadingProgress", "game_ready", "gameplay_started", "gameplay_stopped",
+  for (const marker of [sdkUrl, "initialize", "configFilePath", "qa_tool", "setGameLoadingProgress", "game_ready", "gameplay_started", "gameplay_stopped",
     "level_completed", "level_failed", "PAUSE_STATE_CHANGED", "AUDIO_STATE_CHANGED", "INTERSTITIAL_STATE_CHANGED", "showInterstitial",
     "isAuthorizationSupported", "authorize", "playgama-session-retired", "playgama-save-before-load", "playgama-account-changed"]) {
     if (!runtime.includes(marker)) throw new Error(`Playgama Bridge consumer is missing: ${marker}`);
@@ -70,6 +70,7 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     ["commerce or non-native ads", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|showRewarded|AdMob|adsbygoogle|gdsdk)\b/iu],
     ["Kongregate", /cdn1\.kongregate\.com|\bkongregateAPI\b/u],
     ["private credentials", /\b(?:PLAYGAMA_API_KEY|PLAYGAMA_PASSWORD|game_auth_token|getGameAuthToken)\b/u],
+    ["forced Bridge adapter", /\bforciblySetPlatformId\b/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
     ["URL or frame launch restriction", /playgama-approved-host-required|\bgameOrigins\b|\bwindow\.(?:top|parent)\b|\blocation\.(?:origin|host|hostname)\b/u],
   ]) {

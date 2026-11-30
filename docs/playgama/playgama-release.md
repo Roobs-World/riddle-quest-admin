@@ -8,7 +8,7 @@ The game keeps Classic and Daily rounds, progression, hints, achievement collect
 
 The Playgama presentation includes an interactive first-run tutorial, replayable instructions and bundled SVG interface icons. Bridge `device.type` selects desktop controls or the touch letter grid while retaining native text input and IME. Licensed compressed music and sound effects have a player mute control, saved through Bridge separately from the shared game schema. Playback respects platform audio, pause, hidden/page lifecycle and account retirement. See [audio provenance](audio-assets.md). These implementations require provider and device observation before they can be reported as runtime acceptance.
 
-This is a Playgama destination build, not a universal syndication build. The source-bound Bridge config forces either `playgama` or the explicitly selected `playgama_sandbox`. It does not accept `mock`, `standalone`, QA or another portal as proof of Playgama acceptance. Partner distribution choices and overlap with the user's other per-platform releases need to be settled in the portal before broader distribution.
+This is a Playgama destination build. The official Bridge selects its adapter from the provider context; the game accepts the configured native channel and the official `qa_tool` adapter used for archive checks. It does not force production initialization inside the QA Tool. QA initialization does not establish native Playgama acceptance. Partner distribution choices and overlap with the user's other per-platform releases need to be settled in the portal before broader distribution.
 
 ## Official contract and real consumers
 
@@ -18,7 +18,7 @@ The current CDN reviewed on 2026-11-30 identifies itself as **2.4.4**. Source ta
 
 | Bridge API | Game consumer |
 | --- | --- |
-| `initialize` | Loads the source-bound Bridge config, awaits initialization and checks the exact selected Playgama channel before game loading. The forced adapter is also supplied as the SDK's initialization fallback. No URL or embedding restriction is applied, in accordance with technical requirement 1.2.7. |
+| `initialize` | Loads the source-bound Bridge config and awaits the official adapter selection before game loading. The configured native channel and official QA adapter are supported; QA observations remain labeled as QA. No forced platform, URL or embedding restriction is added. |
 | `setGameLoadingProgress`, `platform.sendMessage('game_ready')` | Reports the first frame and completed save/content boot. Readiness is sent once per Bridge instance, only after the local game has loaded. |
 | `platform.language` | Selects the bundled game locale through the shared 16-language resolver. |
 | `device.type` | Mobile/tablet show touch letter shortcuts; desktop/TV retain native text and physical keyboard controls without the touch grid. |
@@ -26,7 +26,7 @@ The current CDN reviewed on 2026-11-30 identifies itself as **2.4.4**. Source ta
 | `gameplay_started`, `gameplay_stopped` messages | Follow active round gameplay, pause/resume, waiting-for-continue, results and session retirement. |
 | `level_completed`, `level_failed` messages | Sent only for wins/losses reported after the shared save gate commits. Skips are not reported as failed levels. |
 | `player.isGuest`, `isAuthorized`, `id`, `name`, `isAuthorizationSupported`, `authorize` | Show the current profile and offer native login only through idle game settings, with the button disabled during a save. Retire the old game before authorization; rebuild from the new account's save afterward. |
-| `platform.sdk.userService.getUser` | Uses the documented native-SDK access surface to confirm identity before storage operations and on focus; it reads public identity only, never an authentication token. A changed/unavailable identity stops the old session. Hosts without authorization may retain their guest identity when that optional native method is absent. |
+| `platform.sdk.userService.getUser` | On the native channel, confirms public identity before storage operations and on focus, never reading an authentication token. The official QA adapter has no native user service, so QA uses Bridge player identity and keeps its storage scope separate. A changed native identity stops the old session. QA identity checks do not certify production login. |
 | `storage.get`, `storage.set`, `storage.flush` | Load game save and mute preference together before play; persist meaningful game transitions and mute changes through Bridge. Keys include an immutable guest/user identity scope. No direct browser localStorage writes are added by this game. Completion requests an early flush without claiming a cloud-commit receipt. |
 | `advertisement.isInterstitialSupported`, `showInterstitial`, `INTERSTITIAL_STATE_CHANGED` | At most one attempt when the player dismisses a saved win/loss result; never mid-riddle, on first launch, at arbitrary storage writes or for a skipped riddle. SDK-owned frequency rules decide whether to show or skip. |
 | `platform.isExternalLinksAllowed` | Shows the existing privacy link only when the host permits external links. Provide the privacy URL in portal metadata when in-game links are prohibited. |
@@ -46,7 +46,7 @@ Reuse the connected organization's existing **Riddle Quest** application `cmx2tw
 - `projectId`: the real developer-console project identifier. It binds the release receipt to its intended project; it is **not** a made-up Bridge `gameId` initialization parameter. The official native Bridge bootstrap gets its context from the host.
 - `channel`: `playgama` for the native portal, or `playgama_sandbox` only for an actual provider sandbox. Sandbox is recorded as that channel and does not count as moderation approval or production publication.
 
-The Vite plugin emits both source-bound HTML metadata and `playgama-bridge-config.json`. It rejects a startup import graph containing the engine, game modules or assets before SDK initialization. [Technical requirement 1.2.7](https://wiki.playgama.com/playgama/game-requirements/technical-requirements) prohibits restricting operation by the URL; the config therefore has no origin allowlist, and native capability/identity checks remain independent of the launch address. Neither contains private developer credentials. The fixed config permits only the selected Playgama adapter and the reviewed ad policy. Preserve it on upload; overriding it can alter the SDK's provider, ads and storage behavior.
+The Vite plugin emits both source-bound HTML metadata and `playgama-bridge-config.json`. It rejects a startup import graph containing the engine, game modules or assets before SDK initialization. [Technical requirement 1.2.7](https://wiki.playgama.com/playgama/game-requirements/technical-requirements) prohibits restricting operation by the URL; the config therefore has no origin allowlist, and native capability/identity checks remain independent of the launch address. Neither contains private developer credentials. Preserve the reviewed ad policy and automatic Bridge adapter selection on upload.
 
 ## Build, audit and package
 

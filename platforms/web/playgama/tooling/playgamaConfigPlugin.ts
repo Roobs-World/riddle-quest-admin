@@ -32,13 +32,13 @@ export function playgamaConfigPlugin(): Plugin {
         chunk.facadeModuleId === fileURLToPath(new URL("../index.html", import.meta.url)));
       if (!entry) throw new Error("Playgama HTML startup entry is missing");
       inspectStartupChunk(entry.fileName);
-      this.emitFile({type: "asset", fileName: "playgama-bridge-config.json", source: JSON.stringify(playgamaBridgeConfig(read()), null, 2) + "\n"});
+      this.emitFile({type: "asset", fileName: "playgama-bridge-config.json", source: JSON.stringify(playgamaBridgeConfig(), null, 2) + "\n"});
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         if (request.url?.split("?")[0] !== "/playgama-bridge-config.json") { next(); return; }
         response.setHeader("Content-Type", "application/json");
-        response.end(JSON.stringify(playgamaBridgeConfig(read())));
+        response.end(JSON.stringify(playgamaBridgeConfig()));
       });
     },
   };

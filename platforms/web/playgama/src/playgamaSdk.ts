@@ -26,12 +26,15 @@ export function readPlaygamaIdentity(bridge: PlaygamaBridge): PlaygamaIdentity {
   if (typeof guest !== "boolean" || typeof isAuthorized !== "boolean" || (!guest && (!isAuthorized || !id)) ||
     (id !== null && (typeof id !== "string" || !id || id.length > 256)) ||
     (name !== null && (typeof name !== "string" || name.length > 256))) throw new Error("playgama-identity-invalid");
-  return {id, name, guest, key: `${guest ? "guest" : "user"}:${encodeURIComponent(id ?? "anonymous")}`};
+  const key = `${guest ? "guest" : "user"}:${encodeURIComponent(id ?? "anonymous")}`;
+  return {id, name, guest, key: bridge.platform.id === "qa_tool" ? `qa_tool:${key}` : key};
 }
 
-/** Native identity read through the documented platform.sdk escape hatch; no auth token is read. */
+/** QA owns simulated identity through Bridge; native sessions also verify the platform SDK identity. */
 export async function verifyPlaygamaIdentity(bridge: PlaygamaBridge, expected: PlaygamaIdentity): Promise<void> {
   if (readPlaygamaIdentity(bridge).key !== expected.key) throw new Error("playgama-account-changed");
+  // The official QA adapter exposes player state through Bridge and has no native userService.
+  if (bridge.platform.id === "qa_tool") return;
   const sdk = bridge.platform.sdk as {userService?: {getUser?: () => Promise<unknown>}} | null;
   if (typeof sdk?.userService?.getUser !== "function") {
     if (expected.guest && !bridge.player.isAuthorizationSupported) return;
@@ -54,11 +57,11 @@ export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBrid
     const start = () => {
       const bridge = window.bridge;
       if (!bridge || typeof bridge.initialize !== "function" || bridge.isInitialized) { fail(); return; }
-      // The same forced adapter is also supplied as the SDK's fallback when its local config cannot load.
-      void bridge.initialize({configFilePath: "./playgama-bridge-config.json", ...playgamaBridgeConfig(config)}).then(() => {
+      // Preserve the SDK's host/QA detection when loading either the shipped config or its fallback.
+      void bridge.initialize({configFilePath: "./playgama-bridge-config.json", ...playgamaBridgeConfig()}).then(() => {
         if (finished) return;
         const version = bridge.version.split(".").map(Number);
-        if (bridge.platform.id !== config.channel || !bridge.isInitialized || version[0] !== 2 ||
+        if ((bridge.platform.id !== config.channel && bridge.platform.id !== "qa_tool") || !bridge.isInitialized || version[0] !== 2 ||
           !version.every(Number.isSafeInteger) || version[1] < 4 || (version[1] === 4 && version[2] < 4) ||
           typeof bridge.platform.sendMessage !== "function" || typeof bridge.platform.on !== "function" ||
           typeof bridge.platform.off !== "function" || !["mobile", "tablet", "desktop", "tv"].includes(bridge.device?.type) || typeof bridge.storage.get !== "function" ||

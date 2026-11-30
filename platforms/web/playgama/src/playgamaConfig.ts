@@ -20,10 +20,9 @@ export function assertPlaygamaReleaseConfig(config: PlaygamaConfig): void {
   }
 }
 
-/** Only the selected Playgama adapter may load; no auto ads, fallback providers or fabricated rewards. */
-export function playgamaBridgeConfig(config: PlaygamaConfig) {
+/** Bridge selects the host adapter, including its QA harness; the game validates the resolved channel. */
+export function playgamaBridgeConfig() {
   return {
-    forciblySetPlatformId: config.channel,
     debug: false,
     sendAnalyticsEvents: false,
     loadingScreenType: "none",
