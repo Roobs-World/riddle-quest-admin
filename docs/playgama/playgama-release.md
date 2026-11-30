@@ -1,6 +1,6 @@
 # Playgama Bridge release
 
-The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. No portal project, exact hosted acceptance, sandbox link or public listing is claimed by this source change. The committed `playgama.config.json` intentionally has a null project ID; this blocks release packaging until the real project exists. The project ID is release-receipt metadata, not an SDK initialization requirement. Launch URLs and top-level versus embedded placement do not restrict the game.
+The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. The authenticated developer console created the **Riddle Quest** draft application `cmx2tw0o14lwxn50hu3s20hif` on 30 November 2026. The committed `playgama.config.json` binds local release receipts to that application and keeps the native `playgama` channel. Its project ID is release-receipt metadata, not an SDK initialization requirement. Launch URLs and top-level versus embedded placement do not restrict the game. A draft application and local package do not establish exact hosted acceptance, moderation approval, a sandbox link or a public listing.
 
 ## Scope
 
@@ -38,7 +38,7 @@ No scoreboard ID, achievement ID, SaaS public token, payment product or notifica
 
 ## Configure the real project
 
-Create the account/project as `craigbeswetherick@gmail.com`, then populate `platforms/web/playgama/playgama.config.json` from the portal:
+Reuse the connected organization's existing **Riddle Quest** application `cmx2tw0o14lwxn50hu3s20hif`, reported as engine `js` and state `DRAFT`. Do not create a duplicate application. `platforms/web/playgama/playgama.config.json` contains its verified identifier:
 
 - `projectId`: the real developer-console project identifier. It binds the release receipt to its intended project; it is **not** a made-up Bridge `gameId` initialization parameter. The official native Bridge bootstrap gets its context from the host.
 - `channel`: `playgama` for the native portal, or `playgama_sandbox` only for an actual provider sandbox. Sandbox is recorded as that channel and does not count as moderation approval or production publication.
@@ -61,7 +61,7 @@ Packaging requires the same clean `deploy/playgama` source commit throughout. It
 
 The emitted byte/dependency audit checks the source config and generated Bridge config, actual typed-port consumers, bundled release content, the first blocking Bridge script, deferred game resources, absence of foreign SDK/server/native modules and direct network/Google ad code. It also rejects source maps, credentials, non-runtime files and URL/frame launch-lock markers. CDN code remains remote; fixed adapter selection and hosted inspection are required in addition to this local audit.
 
-TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed on 2026-11-30. Configuration/packaging reject the intentionally missing project ID. The original candidate contained 25 files and 2,001,825 bytes; current startup-compliance build evidence is recorded separately in `startup-compliance-2026-11-30.md`. No tests, browser harness, authenticated provider calls, upload or publication were performed by this integration task.
+TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed for the initial integration on 2026-11-30. Configuration/packaging then rejected the intentionally missing project ID. The original candidate contained 25 files and 2,001,825 bytes; startup-compliance build evidence is recorded separately in `startup-compliance-2026-11-30.md`. Those earlier integration tasks did not run tests or browser harnesses, or perform authenticated provider calls, uploads or publication. The later draft-application configuration supersedes their missing-project gate; it does not supersede the remaining hosted acceptance requirements.
 
 Before claiming hosted acceptance, inspect the **exact configured archive** inside the real project: Bridge channel and native readiness, guest and signed-in saves, reload/cloud continuity, external account changes, loss/win result ads and no-fill, hidden-tab audio/pause, native login cancellation, all locales/mobile layout and provider privacy requirements. Record actual provider processing/preview results and any moderation decision separately. Sandbox publication is a public test link; catalog publication and syndication are separate outcomes.
 
@@ -72,9 +72,9 @@ The [official MCP setup guide](https://wiki.playgama.com/playgama/mcp) documents
 The documented Codex setup is:
 
 ```sh
-codex mcp add 'playgama-developer-cabinet' --url 'https://developer.playgama.com/api/mcp'
+codex mcp add 'playgama-developer-console' --url 'https://developer.playgama.com/api/mcp'
 ```
 
-The console's [MCP page](https://developer.playgama.com/mcp) also provides client setup. Root owns connection/account/upload work. Once connected, begin with `list_applications`; `get_bridge_sdk_docs` and `get_game_checklist` provide current requirements. The official MCP supports project/edit/upload and sandbox work, but moderation submission is not exposed on that surface. No MCP authentication or mutation was performed by this SDK task.
+The console's [MCP page](https://developer.playgama.com/mcp) also provides client setup. The `playgama-developer-console` connection was authenticated on 30 November 2026. Root owns connection/account/upload work. Enumerate applications before creating another, then follow the selected application's `get_launch_steps`; `get_bridge_sdk_docs` and `get_game_checklist` provide current requirements. The official MCP supports project/edit/upload and sandbox work, but moderation submission is a human console action. A local release command performs none of those provider mutations.
 
 Additional official references: [platform API](https://wiki.playgama.com/playgama/bridge-sdk/api/platform), [config](https://wiki.playgama.com/playgama/bridge-sdk/config), [current SDK source](https://github.com/Playgama/bridge/tree/v2.4.4), [game requirements](https://wiki.playgama.com/playgama/game-requirements).
