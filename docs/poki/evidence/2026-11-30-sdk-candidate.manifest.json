@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "platform": "poki",
+  "artifact": "build-poki.zip",
+  "sourceCommit": "5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d",
+  "sha256": "e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09",
+  "archiveBytes": 1037464,
+  "entrypoint": "index.html",
+  "files": [
+    {
+      "file": "assets/core-game-DqdaH1dU.js",
+      "sha256": "3a5e1d5888d03e074071e9fa25a78d6c66c6927ed5f46c36a1418d95388d588f"
+    },
+    {
+      "file": "assets/index-7KwS2-AN.js",
+      "sha256": "e592071b63cb5da36690802f0bb57d315ee366d2bcc1d9114cc750e62ff30d59"
+    },
+    {
+      "file": "assets/mountPoki-C32erLx5.js",
+      "sha256": "0789081591a96fc3eb26248f73162e114ad8dd4b1f2cddf295a16b4f13ec8c20"
+    },
+    {
+      "file": "assets/mountPoki-CtTYOfGF.css",
+      "sha256": "0fab159e71c324bb097b36d30d341d5d31eefed6ce5fe326a2e46680d1395f0d"
+    },
+    {
+      "file": "assets/playable-pack-ar-DuK3HIyJ.js",
+      "sha256": "9fa4cc02df45bcaeaf4186991d4f33540220dc1dc48e61ebb9907670b16a5320"
+    },
+    {
+      "file": "assets/playable-pack-de-BTO16KQG.js",
+      "sha256": "59e2703761166195e848dd1e49a4812397dd399df44fb6eef135bda2d6ef7cf5"
+    },
+    {
+      "file": "assets/playable-pack-en-7t1gc3pt.js",
+      "sha256": "8182ec2cc791170739ac90b7cb7bea041fcc6bc248a9d0cb908a1c1ab4e9bf09"
+    },
+    {
+      "file": "assets/playable-pack-es-DUMp0THw.js",
+      "sha256": "fabc9bb36384387f3aeb0aecb58e22592271374b356e2ecd3e2e8f1872e958ea"
+    },
+    {
+      "file": "assets/playable-pack-fr-dB_2z3FN.js",
+      "sha256": "a82a5ded4d2efb39ff6624bf21bd19989f74e71273c180302851e82389a9b996"
+    },
+    {
+      "file": "assets/playable-pack-hi-BdVr0iQq.js",
+      "sha256": "0f4a1d8ab9b0b2e77ae0aec992030b11fee4926bc183fb8944d8f8717d46d580"
+    },
+    {
+      "file": "assets/playable-pack-id-CESPnI2T.js",
+      "sha256": "38c477bd21f2c658ffc085537205c85e075f5d9da0dbaae19fd2979d79fde583"
+    },
+    {
+      "file": "assets/playable-pack-it-CZSF3gXR.js",
+      "sha256": "995c263a668c0da7fa3a911652de456e034a05eacbcd0af1ad4886cf1fe86835"
+    },
+    {
+      "file": "assets/playable-pack-ja-BKFAAooB.js",
+      "sha256": "0d4bb0acb6567be27c1fba4d000b99ecc822a18e1a98d02617774b78f80e7757"
+    },
+    {
+      "file": "assets/playable-pack-ko-B_F7isvY.js",
+      "sha256": "84b4308f94305bad0ea42e506851ff3e336cfaec0d2ac4c5d95d35bc53e49b26"
+    },
+    {
+      "file": "assets/playable-pack-nl-U14_TM26.js",
+      "sha256": "7fa236a813f7419c39177f23b489b75337daf4baa17311614a1145db4ca94b65"
+    },
+    {
+      "file": "assets/playable-pack-pl-B-uO-LQW.js",
+      "sha256": "86a96834b741a512f3427ed6e99151a93fc20d28135fc4f46fe6585c24f72916"
+    },
+    {
+      "file": "assets/playable-pack-pt-RPp1gtQp.js",
+      "sha256": "1e2d4a6a11687f62a76208ad27ea659b62ead126ed82d27175b0ab54c7c45fdb"
+    },
+    {
+      "file": "assets/playable-pack-ru-sXoUCup1.js",
+      "sha256": "cb8b97201cae00e8fecec2a3d067f3d94029b2628ff8785ce0a842dc21bb8ed0"
+    },
+    {
+      "file": "assets/playable-pack-tr-uV1uTs2N.js",
+      "sha256": "a8f05ea3456f3e0bd5f64d9edd2a9a4219223cbe2c2e28691913ef13b614bd47"
+    },
+    {
+      "file": "assets/playable-pack-vi-CquGvPjH.js",
+      "sha256": "4006e0151f2df504fb8d97e8f48645025a2e9582ed8c0a98c7663877ac561e9e"
+    },
+    {
+      "file": "assets/poki-ClNASWNM.js",
+      "sha256": "607e7ef6b0d3e453f19f628dda26332877494d12444d55ebac6fc95ba1cabd49"
+    },
+    {
+      "file": "assets/rolldown-runtime-B8xr6ykz.js",
+      "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+    },
+    {
+      "file": "assets/vendor-react-DAOhMpgL.js",
+      "sha256": "eca4722fdffcc01d49e2526a5e910ccf98ca721614a0aa59389e1c812954fe4b"
+    },
+    {
+      "file": "index.html",
+      "sha256": "51f3d0e7d1f6a0f0940a35f9a03b1716526e8352b464bc794afb724c402b0428"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "sha256": "be7f42308671e9d9d197d38b1a8c4b864d8b7e79eaa5ce6b8f986d2e0f879d42"
+    }
+  ],
+  "runtimeBytes": 2007722,
+  "sdkUrl": "https://game-cdn.poki.com/scripts/v2/poki-sdk.js",
+  "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+  "dependencyEvidenceSha256": "db506bb6fba49f36903a3c55c75e659d7d3e58f88af2c2a0b5cbdbf85e9586af",
+  "gameplaySignals": [
+    "gameLoadingFinished",
+    "gameplayStart",
+    "gameplayStop",
+    "measure:level:start",
+    "measure:level:complete",
+    "measure:level:fail",
+    "measure:rewarded:hint:visible",
+    "measure:rewarded:hint:interact"
+  ],
+  "nativeFeatures": [
+    "commercialBreak",
+    "rewardedBreak",
+    "getUser",
+    "login",
+    "localStorage cloud gamesaves",
+    "shareableURL",
+    "getURLParam",
+    "movePill"
+  ],
+  "pendingCapabilities": [
+    "account-manager token verification",
+    "authoritative online multiplayer",
+    "live-only AUDS"
+  ],
+  "hostedAcceptance": false,
+  "validation": {
+    "types": true,
+    "content": true,
+    "artifact": true,
+    "hostedPreview": false
+  },
+  "releaseBoundary": "Account access, compatible non-exclusive terms, three gameplay screenshots and listing metadata, hosted SDK and device verification, and Poki review/publication remain outstanding."
+}
