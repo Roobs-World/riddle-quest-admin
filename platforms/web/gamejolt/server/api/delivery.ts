@@ -1,5 +1,6 @@
 import {createHash} from "node:crypto";
 import {admin} from "../../../../../firebase-functions/src/shared/firebaseAdmin";
+import {UnlockedAchievementSchema} from "../../../../../firebase-functions/src/validation/firestoreSchemas";
 import {gameJoltRequest, assertGameJoltRequestTime, GameJoltDeadlineError} from "./client";
 import {providerCredentials, type GameJoltCredentials} from "../auth/proof";
 import type {GameJoltIdentity} from "../auth/identity";
@@ -9,6 +10,8 @@ export async function deliverGameJoltAwards(identity: GameJoltIdentity, credenti
   const db = admin.firestore();
   const profile = (await db.doc(`users/${identity.uid}`).get()).data();
   if (!profile || profile.gameJoltAccountGeneration !== identity.accountGeneration) throw new Error("gamejolt-profile-unavailable");
+  const earned = new Set(UnlockedAchievementSchema.array().parse(profile.unlockedAchievements ?? [])
+    .map(entry => entry.achievementId));
   const native = providerCredentials(credentials);
   const table = process.env.GAMEJOLT_SCORE_TABLE_ID ?? "";
   const score = profile.stats?.totalScore;
@@ -44,7 +47,6 @@ export async function deliverGameJoltAwards(identity: GameJoltIdentity, credenti
   }
   const raw: unknown = JSON.parse(process.env.GAMEJOLT_TROPHY_MAP_JSON ?? "{}");
   if (!raw || typeof raw !== "object" || Array.isArray(raw) || Object.keys(raw).length > 100) throw new Error("invalid-gamejolt-trophies");
-  const earned = new Set(Array.isArray(profile.unlockedAchievements) ? profile.unlockedAchievements.filter(value => typeof value === "string") : []);
   const ids = Object.entries(raw).filter(([achievement, id]) => earned.has(achievement) && typeof id === "string" && /^[1-9][0-9]{0,11}$/u.test(id));
   let pending = 0;
   for (const [achievement, id] of ids) {
