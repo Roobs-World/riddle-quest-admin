@@ -2,6 +2,9 @@ import {fileURLToPath} from "node:url";
 import path from "node:path";
 import {createHash} from "node:crypto";
 import {loadEnv} from "vite";
+import gameIdPolicy from "../shared/auth/gameId.policy.json" with {type: "json"};
+
+const gameIdPattern = new RegExp(gameIdPolicy.pattern, "u");
 
 const targetRoot = fileURLToPath(new URL("../", import.meta.url));
 
@@ -13,10 +16,10 @@ export function checkCrazyGamesOnline({portalBootstrap = false} = {}) {
     "VITE_FIREBASE_MESSAGING_SENDER_ID", "VITE_FIREBASE_FUNCTIONS_REGION"];
   const missing = required.filter(key => typeof values[key] !== "string" || !values[key].trim());
   if (missing.length) throw new Error(`CrazyGames online release configuration is incomplete: ${missing.join(", ")}`);
-  const gameId = values.VITE_CRAZYGAMES_GAME_ID?.trim() || null;
+  const gameId = values.VITE_CRAZYGAMES_GAME_ID === "" ? null : values.VITE_CRAZYGAMES_GAME_ID ?? null;
   const projectId = values.VITE_FIREBASE_PROJECT_ID.trim();
   const region = values.VITE_FIREBASE_FUNCTIONS_REGION.trim();
-  if ((portalBootstrap ? gameId !== null : !gameId || !/^[1-9][0-9]{0,19}$/u.test(gameId)) || !/^[a-z][a-z0-9-]{4,61}[a-z0-9]$/u.test(projectId) ||
+  if ((portalBootstrap ? gameId !== null : typeof gameId !== "string" || !gameIdPattern.test(gameId)) || !/^[a-z][a-z0-9-]{4,61}[a-z0-9]$/u.test(projectId) ||
     !/^[a-z]+(?:-[a-z]+)+[0-9]+$/u.test(region) || values.VITE_RACE_TO_10_ENABLED !== "1") {
     throw new Error("CrazyGames requires the real portal game ID, Firebase project/region and enabled race build");
   }

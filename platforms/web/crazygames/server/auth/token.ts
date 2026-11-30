@@ -1,5 +1,6 @@
 import {createRemoteJWKSet, decodeProtectedHeader, jwtVerify} from "jose";
 import {CRAZYGAMES_TOKEN_CLOCK_TOLERANCE_SECONDS} from "./config";
+import {isCrazyGamesGameId} from "../../shared/auth/gameId";
 
 const keys = createRemoteJWKSet(new URL("https://userportal.crazygames.com/.well-known/jwks.json"), {
   timeoutDuration: 5000, cooldownDuration: 30_000, cacheMaxAge: 600_000,
@@ -8,7 +9,7 @@ export const CRAZYGAMES_MAX_TOKEN_BYTES = 16_384;
 
 /** Only a verified IN_GAME_AUTH assertion can identify a native signed-in player. */
 export async function verifyCrazyGamesUserToken(token: string, gameId: string) {
-  if (!token || Buffer.byteLength(token, "utf8") > CRAZYGAMES_MAX_TOKEN_BYTES || token.split(".").length !== 3) {
+  if (!isCrazyGamesGameId(gameId) || !token || Buffer.byteLength(token, "utf8") > CRAZYGAMES_MAX_TOKEN_BYTES || token.split(".").length !== 3) {
     throw new Error("invalid-crazygames-token");
   }
   const header = decodeProtectedHeader(token);

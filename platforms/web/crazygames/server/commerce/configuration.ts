@@ -1,8 +1,9 @@
 import {z} from "zod";
+import {crazyGamesGameIdPattern} from "../../shared/auth/gameId";
 import {crazyGamesProductSchema} from "../../shared/commerce/contracts";
 
 const schema = z.object({
-  projectId: z.number().int().positive(), gameId: z.string().regex(/^[1-9][0-9]*$/u),
+  projectId: z.number().int().positive(), gameId: z.string().regex(crazyGamesGameIdPattern),
   mode: z.enum(["default", "sandbox"]), webhookVariant: z.literal("combined"),
   verifiedAt: z.string().datetime(), products: z.array(crazyGamesProductSchema).min(1).max(32),
 }).strict();

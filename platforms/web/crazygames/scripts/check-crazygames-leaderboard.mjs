@@ -2,6 +2,9 @@ import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
+import gameIdPolicy from "../shared/auth/gameId.policy.json" with {type: "json"};
+
+const gameIdPattern = new RegExp(gameIdPolicy.pattern, "u");
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const configFile = new URL("../leaderboard.config.json", import.meta.url);
@@ -20,7 +23,7 @@ export async function checkCrazyGamesLeaderboard() {
     }
     return {enabled: false, reason: "Awaiting CrazyGames leaderboard invitation and portal configuration"};
   }
-  if (typeof config.gameId !== "string" || !/^[1-9][0-9]*$/u.test(config.gameId) ||
+  if (typeof config.gameId !== "string" || !gameIdPattern.test(config.gameId) ||
     typeof config.clientEncryptionKey !== "string" || !/^[A-Za-z0-9+/]{43}=$/u.test(config.clientEncryptionKey) ||
     Buffer.from(config.clientEncryptionKey, "base64").byteLength !== 32 ||
     typeof config.activationEvidence !== "string" ||

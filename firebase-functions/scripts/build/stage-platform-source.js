@@ -19,6 +19,7 @@ const sharedSourceRoots = [
   "platforms/web/jest/src/referrals/referralCampaigns.ts",
   "platforms/web/jest/src/notifications/managerProtocol.ts",
   "platforms/web/crazygames/shared/commerce",
+  "platforms/web/crazygames/shared/auth",
 ];
 
 /** Recreates the repository-relative source graph inside the Functions archive boundary. */

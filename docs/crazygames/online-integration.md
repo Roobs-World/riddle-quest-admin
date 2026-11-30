@@ -29,6 +29,10 @@ plus the accepted 30-second clock tolerance; otherwise exchange returns
 `409 fresh-identity-required`. Provider token caching may therefore require a
 new native assertion before the player can create a new account.
 
+See the [game ID contract](game-id-contract.md) for the shared opaque-string
+validation and the distinction between an assigned authentication ID and portal
+draft/build identifiers. Exact signed-claim equality remains mandatory.
+
 ## Multiplayer
 
 The shared recorded/live race authority remains the source of questions, guesses,

@@ -151,6 +151,13 @@ daily mode; it does not call undocumented methods or claim native Daily Events
 acceptance. Cross-platform account merging, free-text chat, native push and
 strict instant-entry multiplayer are not advertised.
 
+## Authentication ID validation
+
+All configured game IDs use the [same bounded opaque-string policy](game-id-contract.md).
+The official User API defines a string; its numeric example does not establish a
+numeric-only requirement. JWT claim equality remains exact, and no draft UUID or
+iframe slug is substituted for the still-unverified assigned ID.
+
 ## Remaining acceptance
 
 Release packaging must reject missing real online configuration. The current

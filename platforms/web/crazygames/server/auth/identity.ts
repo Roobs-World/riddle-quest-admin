@@ -1,4 +1,5 @@
 import {createHash, createHmac} from "node:crypto";
+import {isCrazyGamesGameId} from "../../shared/auth/gameId";
 import {HttpsError} from "firebase-functions/v2/https";
 import type {Firestore, Transaction} from "firebase-admin/firestore";
 import {assertJestAccountActive, getJestAccountDeletionRef} from "../../../../../firebase-functions/src/shared/accountDeletion";
@@ -10,7 +11,7 @@ export const validCrazyGamesGeneration = (generation: unknown): generation is nu
   Number.isSafeInteger(generation) && (generation as number) >= 1 && (generation as number) <= CRAZYGAMES_MAX_GENERATION;
 
 export function crazyGamesIdentityId(gameId: string, userId: string): string {
-  if (!/^[1-9][0-9]{0,19}$/u.test(gameId) || !/^[A-Za-z0-9_-]{1,128}$/u.test(userId)) throw new Error("invalid-crazygames-identity");
+  if (!isCrazyGamesGameId(gameId) || !/^[A-Za-z0-9_-]{1,128}$/u.test(userId)) throw new Error("invalid-crazygames-identity");
   return `crazygames_${createHash("sha256").update(`${gameId}\0${userId}`).digest("hex")}`;
 }
 

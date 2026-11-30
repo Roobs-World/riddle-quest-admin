@@ -57,6 +57,8 @@ then make a normal full release package for hosted acceptance and submission.
 Release packaging requires the exact branch, clean committed source and the real
 online configuration checked by `check-crazygames-online.mjs`. Provide the actual
 CrazyGames game ID and consistent public Firebase project/app/region settings.
+The [shared game ID policy](game-id-contract.md) preserves its exact opaque value;
+passing syntax validation is not evidence that a draft UUID is the assigned ID.
 Never put backend secrets, webhook secrets or a private game API key into Vite
 environment values. Optional paid-commerce and leaderboard activation each have
 their own provider settings and evidence requirements.

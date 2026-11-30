@@ -1,9 +1,10 @@
+import {isCrazyGamesGameId} from "../shared/auth/gameId";
 import {firebaseEnvironment} from "../../../../src/platform/firebase/browserEnvironment";
 
 /** Public deployment configuration only. Provider credentials remain server-side. */
 export function crazyGamesBackendConfiguration(): {exchangeUrl: string; gameId: string} | null {
   const env = firebaseEnvironment;
-  if (!env.crazyGamesBackendUrl || !/^[1-9][0-9]{0,31}$/u.test(env.crazyGamesGameId ?? "") ||
+  if (!env.crazyGamesBackendUrl || !isCrazyGamesGameId(env.crazyGamesGameId) ||
     !env.apiKey || !env.appId || !env.projectId || !env.authDomain || env.platformTarget !== "crazygames") return null;
   try {
     const base = new URL(env.crazyGamesBackendUrl);

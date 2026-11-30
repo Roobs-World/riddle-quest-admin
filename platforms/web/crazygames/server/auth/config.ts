@@ -1,4 +1,5 @@
 import {defineSecret} from "firebase-functions/params";
+import {isCrazyGamesGameId} from "../../shared/auth/gameId";
 
 export const crazyGamesUidSecret = defineSecret("CRAZYGAMES_UID_SECRET");
 export const CRAZYGAMES_APP_CHECK_TTL_MS = 3_600_000;
@@ -7,7 +8,7 @@ export const CRAZYGAMES_TOKEN_CLOCK_TOLERANCE_SECONDS = 30;
 
 export function crazyGamesConfiguredGameId(): string {
   const gameId = process.env.CRAZYGAMES_GAME_ID ?? "";
-  if (!/^[1-9][0-9]{0,19}$/u.test(gameId)) throw new Error("crazygames-auth-not-configured");
+  if (!isCrazyGamesGameId(gameId)) throw new Error("crazygames-auth-not-configured");
   return gameId;
 }
 
