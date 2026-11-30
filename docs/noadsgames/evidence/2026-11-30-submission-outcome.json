@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "candidateSha256": "9699734612bfb8fbd94629abe76e3cd88a26920e322da0b388a3b9cd78c792e4",
+  "startedAt": "2026-11-30T01:17:14.168Z",
+  "finishedAt": "2026-11-30T01:17:16.078Z",
+  "httpStatus": 202,
+  "responseContentType": "application/json; charset=utf-8",
+  "responseBody": "{\"ok\":true,\"submission_id\":549,\"status\":\"pending_review\",\"message\":\"Submission received, not approved. Automated safety checks and manual review follow before any publication.\",\"review_checks\":{\"antivirus\":\"pending\",\"advertising\":\"pending\",\"iframe_compatibility\":\"pending\",\"manual_review\":\"pending\"}}",
+  "state": "accepted-for-review",
+  "public": false
+}

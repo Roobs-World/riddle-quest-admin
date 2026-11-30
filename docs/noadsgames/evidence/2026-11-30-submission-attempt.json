@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "candidateSha256": "9699734612bfb8fbd94629abe76e3cd88a26920e322da0b388a3b9cd78c792e4",
+  "archiveSha256": "325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b",
+  "sourceCommit": "07a776ea2c025ee3933f9a6acf74c10b5074f170",
+  "endpoint": "https://noadsgames.org/api/publish-game.php",
+  "startedAt": "2026-11-30T01:17:14.168Z",
+  "state": "attempt-started-outcome-unknown"
+}
