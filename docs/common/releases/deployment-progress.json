@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T01:32:39+00:00",
+  "updatedAt": "2026-11-30T01:39:53+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1528,37 +1528,37 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "f2e5528fad37f0e6fdeb3d45d0c38e5b15be1857",
+        "observedOn": "2026-11-30T01:39:53+00:00"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
       "api": {
-        "status": "needs-integration",
-        "note": "Dedicated Playgama Bridge integration and current official contract review are underway. No account, hosted SDK acceptance or publication is claimed.",
-        "sourceUrl": "https://wiki.playgama.com/playgama/quick-start"
+        "status": "integrated",
+        "note": "Dedicated official Bridge integration: native initialization/loading, locale, lifecycle/audio, player ownership, scoped storage, committed-result messages and native interstitial attempts. Forced Playgama/Playgama-sandbox channel; other adapters cannot establish acceptance.",
+        "sourceUrl": "https://wiki.playgama.com/playgama/bridge-sdk/setup"
       },
       "account": {
         "status": "unverified",
         "note": "Account and registration state have not been checked for this rollout."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Source f2e5528fad37f0e6fdeb3d45d0c38e5b15be1857 passed type/content/locale/layout/boundary/build/artifact checks: 25 files / 2,001,825 bytes. Release wrapper dry-run passes, but real project ID and frame origins remain required before packaging."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No portal account/project creation, upload or review request was performed in this SDK task."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No public Playgama game or exact hosted SDK acceptance is verified."
       },
-      "nextAction": "Playgama contracting, Bridge integration, distribution choices, moderation and publication remain manual.",
+      "nextAction": "Access the developer cabinet, create the real project and configure its exact frame origins; package, upload, verify the sandbox, review distribution choices and submit.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "release-evidence",
+        "date": "2026-11-30T01:39:53+00:00",
+        "note": "Source integration and candidate audits completed against reviewed Bridge 2.4.4. Packaging gates remain active. Independent source review is underway."
       },
       "evidence": [
         {
@@ -1577,6 +1577,12 @@
           "label": "Verified remote branch",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
           "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Playgama Bridge contract and developer MCP route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/playgama-release.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
@@ -3258,8 +3264,8 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "0f98f948f73b21a708e8e86eebbdd05ab94b8a30",
-        "observedOn": "2026-11-30T01:32:39+00:00"
+        "commit": "65c52490b4505b47ec0f59962354cef22a40568d",
+        "observedOn": "2026-11-30T01:39:53+00:00"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
       "api": {
@@ -3268,27 +3274,27 @@
         "sourceUrl": "https://developers.google.com/ad-placement/docs/signup"
       },
       "account": {
-        "status": "unverified",
-        "note": "Existing Vercel team access was verified through its connector. Google H5 product approval and publisher configuration are still unverified."
+        "status": "available",
+        "note": "Existing Vercel account verified; dedicated riddle-quest-web project created for this public game. Google H5 approval remains separate and unverified."
       },
       "build": {
-        "status": "candidate",
-        "note": "Source 0a64e94000a612fabade1222b3f23e1102dc78f9; ZIP SHA-256 2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265, 1,031,617 bytes/25 files. Types/content/boundaries/artifact and exact ZIP-byte audits passed. Ad-free local classic/daily scope."
+        "status": "verified",
+        "note": "Audited source 0a64e94000a612fabade1222b3f23e1102dc78f9, ZIP SHA-256 2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265. All 25public files matched exact candidate SHA-256 values, total 1,991,272 bytes, on 30 November at 01:37 UTC. Browser gameplay was not re-run in this deployment check."
       },
       "submission": {
-        "status": "not-submitted",
-        "note": "No H5 Games Ads application or current standalone publication was verified."
+        "status": "accepted",
+        "note": "Dedicated Vercel production deployment dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF is READY and assigned to its public alias. No Google ad application or approval is claimed."
       },
       "live": {
-        "status": "not-live",
-        "url": null,
-        "note": "No current standalone game release is verified."
+        "status": "verified-live",
+        "url": "https://riddle-quest-web.vercel.app/",
+        "note": "Anonymous HTTPS returned 200 and exact candidate bytes for all 25 runtime files. Public ad-free classic/daily release; Google code and requests are excluded."
       },
-      "nextAction": "Deploy the exact ad-free artifact to the verified Vercel account and verify public files and gameplay. Google H5 enablement remains separate.",
+      "nextAction": "Verify hosted gameplay on desktop and phone. Keep ads disabled until actual AdSense/H5 approval and reviewed consent setup are supplied.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T01:32:39+00:00",
-        "note": "Dedicated standalone package and optional approval-gated Google adapter completed; no standalone public deployment yet."
+        "basis": "provider-observation",
+        "date": "2026-11-30T01:37:18.769976+00:00",
+        "note": "Provider READY readback plus anonymous full-file hash verification establishes public availability and exact deployment identity. It does not establish live ad serving or physical-device acceptance."
       },
       "evidence": [
         {
@@ -3313,6 +3319,12 @@
           "label": "Standalone exact candidate and ad boundary",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/build-evidence-2026-11-30.md",
           "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Public deployment and every hosted file digest",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/public-release-2026-11-30.md",
+          "kind": "provider-observation",
           "date": "2026-11-30"
         }
       ]
