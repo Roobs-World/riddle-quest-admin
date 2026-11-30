@@ -187,3 +187,25 @@ export {syncFacebookManagerRegistration} from "../../platforms/web/facebook/serv
 export {createNotificationEnrollment, getNotificationEnrollmentStatus} from "./notifications/notificationEnrollment";
 export {notificationBrowserBridge} from "./notifications/notificationBrowserBridge";
 export {dispatchFirebaseNotification} from "./notifications/notificationDispatch";
+
+export {beginWebIdentity, exchangeWebIdentity, renewWebAppCheck} from "../../platforms/web/web/server/auth/exchange";
+export {getWebStripeCatalog, createWebStripeCheckout, reconcileWebStripeCheckout, listPendingWebStripeCheckouts, webStripeWebhook} from "../../platforms/web/web/server/commerce/endpoints";
+
+export {gamePixGateway} from "../../platforms/web/gamepix/server/api/gateway";
+
+export {beginDiscordAuthorization, exchangeDiscordIdentity} from "../../platforms/web/discord/server/auth/exchange";
+export {joinDiscordActivityRace} from "../../platforms/web/discord/server/multiplayer/join";
+export {discordStorage} from "../../platforms/web/discord/server/api/storage";
+
+export {getDiscordCommerceConfiguration, reconcileDiscordEntitlements} from "../../platforms/web/discord/server/commerce/reconcile";
+export {cleanDiscordEphemeralRecords} from "../../platforms/web/discord/server/auth/retention";
+export {discordCommerceWebhook, processDiscordCommerceEvents} from "../../platforms/web/discord/server/commerce/webhook";
+
+export {exchangeCrazyGamesIdentity} from "../../platforms/web/crazygames/server/auth/exchange";
+export {getCrazyGamesClientConfiguration, grantCrazyGamesRewardedContinue} from "../../platforms/web/crazygames/server/auth/onlineCapabilities";
+export {getCrazyGamesCommerceConfig, prepareCrazyGamesPurchase, reconcileCrazyGamesPurchases,
+  cancelCrazyGamesPurchase, acknowledgeCrazyGamesPurchase, claimCrazyGamesConsumption,
+  completeCrazyGamesConsumption, crazyGamesXsollaWebhook} from "../../platforms/web/crazygames/server/commerce/index";
+
+export {exchangeGameJoltIdentity} from "../../platforms/web/gamejolt/server/auth/exchange";
+export {gameJoltNative} from "../../platforms/web/gamejolt/server/api/gateway";

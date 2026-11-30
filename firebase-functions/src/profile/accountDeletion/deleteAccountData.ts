@@ -1,4 +1,5 @@
 import {deleteAndroidReferralData} from "../../../../platforms/native/android/server/androidReferralDeletion";
+import {anonymizeCrazyGamesCommerce} from "../../../../platforms/web/crazygames/server/commerce/deletion";
 import {anonymizeFacebookPaymentTokens} from "../../../../platforms/web/facebook/server/facebookPaymentDeletion";
 import {anonymizeAndroidPurchaseGrants} from "../../../../platforms/native/android/server/androidPurchaseDeletion";
 import {admin} from "../../shared/firebaseAdmin";
@@ -29,6 +30,8 @@ interface UserOwnedCollection {
 
 /** Top-level collections containing documents owned directly by a player. */
 const USER_OWNED_COLLECTIONS: readonly UserOwnedCollection[] = [
+  {collection: "discordActivityRooms", field: "creatorUid"},
+  {collection: "discordCommerceEvents", field: "uid"},
   {collection: "purchaseAnalytics", field: "userId"},
   {collection: "notificationHistory", field: "userId"},
   {collection: "userClassicProgress", field: "userId"},
@@ -302,6 +305,7 @@ export async function deleteAccountForUser(userId: string, jestPlayerId?: string
     db.collection("redditReferralBindings").doc(userId).delete(),
     anonymizePurchaseGrantDocuments(userId),
     anonymizeAndroidPurchaseGrants(userId),
+    anonymizeCrazyGamesCommerce(userId),
     deleteAndroidReferralData(userId),
     anonymizeFacebookCommerceDocuments("facebookCommerceReceipts", userId),
     anonymizeFacebookCommerceDocuments("facebookCommerceRefunds", userId),

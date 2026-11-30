@@ -11,6 +11,14 @@ import {deleteJestAccountGeneration} from "../../../../platforms/web/jest/server
 import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/facebookSecurity";
 import {deleteFacebookAccountGeneration} from "../../../../platforms/web/facebook/server/facebookAccountDeletion";
 import {defineSecret} from "firebase-functions/params";
+import {isCrazyGamesUid, assertCrazyGamesClaims} from "../../../../platforms/web/crazygames/server/auth/identity";
+import {deleteCrazyGamesAccountGeneration} from "../../../../platforms/web/crazygames/server/auth/deletion";
+import {isWebUid, assertWebClaims} from "../../../../platforms/web/web/server/auth/identity";
+import {deleteWebAccountGeneration} from "../../../../platforms/web/web/server/auth/deletion";
+import {webStripeSecretKey} from "../../../../platforms/web/web/server/commerce/config";
+import {isDiscordUid, assertDiscordClaims} from "../../../../platforms/web/discord/server/auth/identity";
+import {deleteDiscordAccountGeneration} from "../../../../platforms/web/discord/server/auth/deletion";
+import {isGameJoltUid, assertGameJoltClaims} from "../../../../platforms/web/gamejolt/server/auth/identity";
 
 /** Provides facebook uid secret behavior. */
 const facebookUidSecret = defineSecret("FACEBOOK_UID_SECRET");
@@ -21,7 +29,7 @@ export const deleteAccount = onCallWithSentry(
   {
     ...browserCallableSecurityOptions,
     timeoutSeconds: 540,
-    secrets: [facebookUidSecret],
+    secrets: [facebookUidSecret, webStripeSecretKey],
   },
   async (request: CallableRequest<unknown>) => {
     if (!request.auth) throw new HttpsError("unauthenticated", "The function must be called while authenticated.");
@@ -48,7 +56,17 @@ export const deleteAccount = onCallWithSentry(
       throw new HttpsError("failed-precondition", "The authenticated Facebook identity is inconsistent.");
     }
     try {
-      if (facebookGeneration !== undefined) {
+      if (isWebUid(request.auth.uid) || request.auth.token.provider === "web") {
+        await deleteWebAccountGeneration(request.auth.uid, assertWebClaims(request.auth.uid, request.auth.token));
+      } else if (isDiscordUid(request.auth.uid) || request.auth.token.provider === "discord") {
+        await deleteDiscordAccountGeneration({uid: request.auth.uid, accountGeneration: assertDiscordClaims(request.auth.uid, request.auth.token)});
+      } else if (isGameJoltUid(request.auth.uid) || request.auth.token.provider === "gamejolt") {
+        assertGameJoltClaims(request.auth.uid, request.auth.token);
+        throw new HttpsError("failed-precondition", "Use the Game Jolt account deletion flow to remove native cloud data.");
+      } else if (isCrazyGamesUid(request.auth.uid) || request.auth.token.provider === "crazygames") {
+        const accountGeneration = assertCrazyGamesClaims(request.auth.uid, request.auth.token);
+        await deleteCrazyGamesAccountGeneration({uid: request.auth.uid, accountGeneration});
+      } else if (facebookGeneration !== undefined) {
         await deleteFacebookAccountGeneration(
           {uid: request.auth.uid, accountGeneration: facebookGeneration},
           {uidSecret: facebookUidSecret.value()},

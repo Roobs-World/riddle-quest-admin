@@ -15,6 +15,11 @@ import {HttpsError, onCall, onRequest} from "firebase-functions/v2/https";
 import type {ScheduleFunction, ScheduleOptions, ScheduledEvent} from "firebase-functions/v2/scheduler";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {BROWSER_CALLABLE_TIMEOUT_SECONDS} from "./callableSecurity";
+import {isDiscordUid, assertDiscordClaims, readDiscordIdentityForUid} from "../../../platforms/web/discord/server/auth/identity";
+import {admin} from "./firebaseAdmin";
+import {isWebUid, assertWebClaims} from "../../../platforms/web/web/server/auth/identity";
+import {isCrazyGamesUid, assertCrazyGamesClaims} from "../../../platforms/web/crazygames/server/auth/identity";
+import {isGameJoltUid, assertGameJoltClaims} from "../../../platforms/web/gamejolt/server/auth/identity";
 import {isJestAccountDeletedError, runWithJestAccountOperationLease} from "./accountDeletion";
 import {captureException, flushSentry} from "./sentry";
 
@@ -104,7 +109,28 @@ export function onCallWithSentry<T = unknown, Result = unknown, Stream = unknown
         sendChunk: async (chunk: Stream) => response.sendChunk(await protectPayload(chunk,
           {operation: functionName, direction: "chunk", requestId}) as Stream),
       } satisfies CallableResponse<Stream> : response;
-      const invoke = () => invokeWithSentry(functionName, handler, [decodedRequest, protectedResponse]);
+      const invoke = async () => {
+        if (decodedRequest.auth && (isWebUid(decodedRequest.auth.uid) || decodedRequest.auth.token.provider === "web")) {
+          assertWebClaims(decodedRequest.auth.uid, decodedRequest.auth.token);
+        }
+        if (decodedRequest.auth && (isCrazyGamesUid(decodedRequest.auth.uid) || decodedRequest.auth.token.provider === "crazygames")) {
+          assertCrazyGamesClaims(decodedRequest.auth.uid, decodedRequest.auth.token);
+        }
+        if (decodedRequest.auth && (isGameJoltUid(decodedRequest.auth.uid) || decodedRequest.auth.token.provider === "gamejolt")) {
+          assertGameJoltClaims(decodedRequest.auth.uid, decodedRequest.auth.token);
+        }
+        if (decodedRequest.auth && (isDiscordUid(decodedRequest.auth.uid) || decodedRequest.auth.token.provider === "discord")) {
+          const generation = assertDiscordClaims(decodedRequest.auth.uid, decodedRequest.auth.token);
+          if (functionName !== "deleteAccount") {
+            const db = admin.firestore();
+            await db.runTransaction(transaction => readDiscordIdentityForUid(transaction, db, decodedRequest.auth!.uid, generation));
+          }
+          if (["joinLiveRace", "sendLiveRaceChallenge", "reserveRaceInvite", "publishRaceChallenge"].includes(functionName)) {
+            throw new HttpsError("permission-denied", "Join multiplayer from this Discord Activity.");
+          }
+        }
+        return invokeWithSentry(functionName, handler, [decodedRequest, protectedResponse]);
+      };
       const skipLease = typeof boundaryOptions.skipJestAccountOperationLease === "function"
         ? boundaryOptions.skipJestAccountOperationLease(decodedRequest) : boundaryOptions.skipJestAccountOperationLease;
       const timeoutSeconds = typeof options.timeoutSeconds === "number" ? options.timeoutSeconds : BROWSER_CALLABLE_TIMEOUT_SECONDS;

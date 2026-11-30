@@ -1,3 +1,4 @@
+import {platformServerRoots} from "./platform-layout.mjs";
 import {createRequire} from "node:module";
 import {readdir, readFile} from "node:fs/promises";
 import {resolve} from "node:path";
@@ -5,7 +6,7 @@ import {fileURLToPath, pathToFileURL} from "node:url";
 
 const require = createRequire(new URL("../firebase-functions/package.json", import.meta.url));
 const ts = require("typescript");
-const roots = ["firebase-functions/src", "platforms/native/android/server", ...["jest", "facebook", "reddit", "yahoo"].map(target => `platforms/web/${target}/server`)]
+const roots = ["firebase-functions/src", ...platformServerRoots]
   .map(directory => new URL(`../${directory}/`, import.meta.url));
 const failures = [];
 

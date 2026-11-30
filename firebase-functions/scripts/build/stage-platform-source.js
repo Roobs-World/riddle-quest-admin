@@ -10,6 +10,11 @@ const serverRoots = [
   "platforms/web/facebook/server",
   "platforms/web/reddit/server",
   "platforms/web/yahoo/server",
+  "platforms/web/crazygames/server",
+  "platforms/web/web/server",
+  "platforms/web/gamepix/server",
+  "platforms/web/discord/server",
+  "platforms/web/gamejolt/server",
 ];
 const sharedSourceRoots = [
   "src",
@@ -17,6 +22,8 @@ const sharedSourceRoots = [
   "platforms/web/reddit/src/shared/redditCatalog.ts",
   "platforms/web/jest/src/referrals/referralCampaigns.ts",
   "platforms/web/jest/src/notifications/managerProtocol.ts",
+  "platforms/web/crazygames/shared/commerce",
+  "platforms/web/crazygames/shared/auth",
 ];
 
 /** Recreates the repository-relative source graph inside the Functions archive boundary. */

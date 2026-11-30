@@ -14,6 +14,10 @@ import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/f
 import {raceProviderScope} from "./raceProviderScope";
 import {assertAndroidRaceAccount} from "../../../../platforms/native/android/server/race/androidRaceAccount";
 import {isRedditFirebaseUid} from "../../../../platforms/web/reddit/server/redditSecurity";
+import {assertCrazyGamesRaceAccount} from "../../../../platforms/web/crazygames/server/auth/identity";
+import {assertWebRaceAccount} from "../../../../platforms/web/web/server/auth/identity";
+import {assertGamePixRaceAccount} from "../../../../platforms/web/gamepix/server/auth/identity";
+import {assertGameJoltRaceAccount} from "../../../../platforms/web/gamejolt/server/auth/identity";
 
 /** Describes firestore. */
 type Firestore = FirebaseFirestore.Firestore;
@@ -69,15 +73,20 @@ export async function getRaceAccessForUser(
   locale: RaceLocale,
   dbInput?: Firestore,
 ): Promise<RaceAccessResponse> {
-  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && raceProviderScope(userId) !== "android") {
+  const provider = raceProviderScope(userId);
+  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && !["android", "crazygames", "web", "gamepix", "discord", "gamejolt"].includes(provider ?? "")) {
     return {enabled: false, locale, reason: "rollout_disabled"};
   }
   /** Provides db behavior. */
   const db = dbInput ?? admin.firestore();
-  if (raceProviderScope(userId) === "android") {
+  if (["android", "crazygames", "web", "gamepix", "gamejolt"].includes(provider ?? "")) {
     /** Retains profile for this operation. */
     const profile = await db.doc(`users/${userId}`).get();
     assertAndroidRaceAccount(userId, profile.data());
+    assertCrazyGamesRaceAccount(userId, profile.data());
+    assertWebRaceAccount(userId, profile.data());
+    assertGamePixRaceAccount(userId, profile.data());
+    assertGameJoltRaceAccount(userId, profile.data());
   }
   return evaluateRaceRollout(await readRolloutConfig(db), userId, locale);
 }

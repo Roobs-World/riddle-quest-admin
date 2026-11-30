@@ -6,6 +6,8 @@ Start with the [project setup guide](common/project/README.md), [platform source
 
 The [security policy](common/security/SECURITY.md) describes transport encryption, Android development exceptions and the limits of browser payload concealment.
 
+The [source-only platform backend union](common/backend/platform-integration-union.md) records the combined provider server boundaries, exact export inventory and deployment blockers.
+
 ## Platforms
 
 | Platform | Documentation |

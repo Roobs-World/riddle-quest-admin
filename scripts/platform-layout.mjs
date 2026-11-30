@@ -2,5 +2,5 @@
 export const webApplications = Object.freeze(["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"]);
 export const platformServerRoots = Object.freeze([
   "platforms/native/android/server",
-  ...["jest", "facebook", "reddit", "yahoo"].map(target => `platforms/web/${target}/server`),
+  ...["jest", "facebook", "reddit", "yahoo", "web", "gamepix", "discord", "crazygames", "gamejolt"].map(target => `platforms/web/${target}/server`),
 ]);

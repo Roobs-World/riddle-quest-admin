@@ -23,6 +23,8 @@
 
 ## Branches
 
+- Owner-authorized source-only integration exception (2026-11-30): use `backend/platform-integrations`, based on pinned main `b5a942a6ac137a087122bb7f7891fe4b3f0cc04a`, for the reviewed Web/GamePix/Discord/CrazyGames/GameJolt backend union. Commit and push completed source units on this branch. No deployment, activation, credentials, provider configuration or frontend build is authorized by this unit. This overrides the main-only rule below for this isolated worktree.
+
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
 - Monitoring repair PRs target `main` and retain signed main-base, deployed-version, exact-head and deployment-authority checks. Release authorization requirements still apply to activation, publication, review submission and deployment. Historical branch/worktree records do not change the current main-only policy.

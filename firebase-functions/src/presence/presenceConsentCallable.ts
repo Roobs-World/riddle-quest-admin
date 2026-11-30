@@ -6,6 +6,7 @@ import {validateCallableRequest, validateCallableResponse} from "../validation/c
 import {isFacebookFeatureEnabled} from "../../../platforms/web/facebook/server/facebookFeatureFlags";
 import {setPresenceConsentForUser} from "./presenceAggregation";
 import {syncFacebookPresenceFeatureGate} from "../../../platforms/web/facebook/server/presence/facebookPresenceFeatureGate";
+import {isCrazyGamesUid, assertCrazyGamesClaims} from "../../../platforms/web/crazygames/server/auth/identity";
 
 /** Validates the presence consent request data shape. */
 const PresenceConsentRequestSchema = z.object({enabled: z.boolean()}).strict();
@@ -21,6 +22,7 @@ export function requirePresenceConsentIdentity(request: CallableRequest<unknown>
   if (!request.auth) throw new HttpsError("unauthenticated", "Authentication is required.");
   /** Provides {uid, token} behavior. */
   const {uid, token} = request.auth;
+  if (isCrazyGamesUid(uid) || token.provider === "crazygames") {assertCrazyGamesClaims(uid, token); return uid;}
   /** Provides facebook behavior. */
   const facebook = facebookUid.test(uid) && token.provider === "facebook";
   /** Provides jest behavior. */

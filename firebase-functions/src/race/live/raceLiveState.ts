@@ -2,6 +2,8 @@ import {LIVE_RACE_WIN_COINS, LIVE_RACE_COUNTDOWN_MS, LIVE_RACE_INVITE_MS, LIVE_R
 import {raceOperationAtMs, toRaceRunView, type RaceRunRecord} from "../runs/raceEngine";
 import {liveFinishMs} from "./raceLiveScoring";
 import type {FacebookLiveContextBinding} from "../../../../platforms/web/facebook/server/race/facebookLiveContextBinding";
+import {createHash} from "node:crypto";
+import {raceProviderScope} from "../access/raceProviderScope";
 
 /** Private ticket contains the immutable deck and authenticated owner. */
 export type LiveTicket = {
@@ -158,6 +160,8 @@ export function liveView(ticketId: string, ticket: LiveTicket, match: LiveMatch 
   return LiveRaceViewSchema.parse({ticketId, phase: ticket.cancelled ? "cancelled" : !match ? "searching" :
     terminal ? "result" : match.startsAtMs === null ? "searching" : observedAtMs < match.startsAtMs ? "countdown" : "racing",
     serverNowMs: observedAtMs, searchEndsAtMs: Math.max(liveRaceSearchEndsAtMs(ticket), match?.readyExpiresAtMs ?? 0), startsAtMs: match?.startsAtMs ?? null,
+    ...(match && ticket.matchId && raceProviderScope(ticket.userId) === "crazygames"
+      ? {providerRoomId: createHash("sha256").update(`crazygames-room-v1\0${ticket.matchId}`).digest("hex")} : {}),
     ...(ticket.waitForPlayer ? {waitForPlayer: true} : {}),
     ...(ticket.requiresReady ? {ready: match ? match.readySeats?.[seat] ?? true : false} : {}),
     player: {...ticket.player, correctCount: own?.correctCount ?? 0},
