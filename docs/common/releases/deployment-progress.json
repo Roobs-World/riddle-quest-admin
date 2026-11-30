@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T12:40:39.749Z",
+  "updatedAt": "2026-11-30T13:10:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2973,18 +2973,18 @@
       },
       "submission": {
         "status": "pending",
-        "note": "Request 405933 (09:29 UTC) offered the public itch.io link. At owner request, the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3…d9a8) was attached to a follow-up Game Submissions request at 12:28 UTC; Zendesk holds it until the requester email is verified. Editorial acceptance, integration and publication remain separate."
+        "note": "Request 405933 (09:29 UTC) offered the public itch.io link. Follow-up request 405935, received 13:10 UTC after owner email verification, attaches the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3…d9a8). Editorial acceptance, integration and publication remain separate."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Click the Zendesk verification email for the 12:28 UTC build submission so it is created, then await the response on 405933 and the build request; confirm any SDK, licensing and exact hosted build requirements before release.",
+      "nextAction": "Await Addicting Games responses on requests 405933 and 405935; confirm any SDK, licensing and exact hosted build requirements before release. Do not send another submission.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T12:28:40.423Z",
-        "note": "Follow-up build submission entered with attachment uploaded; provider requires email verification before the request is created. No Addicting Games acceptance or release is claimed."
+        "date": "2026-11-30T13:10:00.000Z",
+        "note": "Zendesk confirmation for request 405935 observed in the owner mailbox. No Addicting Games acceptance or release is claimed."
       },
       "evidence": [
         {
@@ -3024,10 +3024,10 @@
           "date": "2026-11-30T09:32:10.008Z"
         },
         {
-          "label": "Build ZIP submitted, pending email verification",
+          "label": "Build ZIP request 405935 received",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/addictinggames-build-submission-2026-11-30.json",
           "kind": "provider-observation",
-          "date": "2026-11-30T12:28:40.423Z"
+          "date": "2026-11-30T13:10:00.000Z"
         }
       ],
       "website": {

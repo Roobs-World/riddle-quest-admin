@@ -1,10 +1,23 @@
 {
   "submittedAt": "2026-11-30T12:28:40.423Z",
   "authorization": "Owner instruction on 30 November 2026: submit a build through https://addictinggameshelp.zendesk.com/hc/en-us/requests/new. Submission accepts the Addicting Games User Submission Agreement.",
-  "form": {"product": "AddictingGames.com", "ticketType": "Game Submissions", "subject": "Riddle Quest - HTML5 build for game submission #405933"},
+  "form": {
+    "product": "AddictingGames.com",
+    "ticketType": "Game Submissions",
+    "subject": "Riddle Quest - HTML5 build for game submission #405933"
+  },
   "relatesTo": "Request 405933 (itch.io link pitch, 09:29 UTC)",
-  "attachment": {"name": "riddle-quest-html5.zip", "bytes": 1026428, "files": 23, "sha256": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8", "source": "Verified public itch.io release archive (itch-release b43d3d8e)"},
+  "attachment": {
+    "name": "riddle-quest-html5.zip",
+    "bytes": 1026428,
+    "files": 23,
+    "sha256": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+    "source": "Verified public itch.io release archive (itch-release b43d3d8e)"
+  },
   "description": "Standalone single-player build: 180 Classic riddles plus Daily, 16 languages, browser-local saves, no ads, analytics, purchases, accounts or third-party SDKs; offered non-exclusively with willingness to integrate an Addicting Games SDK.",
   "providerResponse": "Request not yet submitted. Check your email to verify your address. Once verified, your request will be submitted (automatically).",
-  "status": "awaiting requester email verification"
+  "status": "received",
+  "requestId": 405935,
+  "receivedAt": "2026-11-30T13:10:00Z",
+  "verification": "Zendesk verification email (12:28 UTC) was found in the owner mailbox's Trash; the owner verified it, and Zendesk sent '[Request received] Your request (405935) has been received' at 13:10 UTC."
 }
