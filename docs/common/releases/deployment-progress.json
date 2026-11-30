@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:37:50Z",
+  "updatedAt": "2026-11-30T04:37:48.453451+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -9736,7 +9736,7 @@
       "record": {
         "basis": "release-evidence",
         "date": "2026-11-30T04:20:16Z",
-        "note": "deploy/android still points to the Expo evidence head 5e6b1fcfe. The historical AAB is now exported separately from older APK/AAB revisions. The current bare React Native branch is different; copied APK inspection made no app launch or fresh gameplay checks and does not establish hosted acceptance."
+        "note": "deploy/android still points to the Expo evidence head 5e6b1fcfe. The historical AAB is now exported separately from older APK/AAB revisions. The current bare React Native branch is different; copied APK inspection made no app launch or fresh gameplay checks and does not establish hosted acceptance. Fresh 30 November phone preflight found the native production package absent; earlier copied-APK evidence is historical. Device testing used the standalone web game and does not establish native acceptance."
       },
       "evidence": [
         {
@@ -9774,6 +9774,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Fresh phone preflight and separate web test",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/android-web-observation-2026-11-30.json",
+          "kind": "release-evidence",
+          "date": "2026-11-30T04:37:48.453451+00:00"
         }
       ],
       "website": {
@@ -10291,7 +10297,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Audited source 0a64e94000a612fabade1222b3f23e1102dc78f9, ZIP SHA-256 2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265. All 25public files matched exact candidate SHA-256 values, total 1,991,272 bytes, on 30 November at 01:37 UTC. Browser gameplay was not re-run in this deployment check."
+        "note": "Live source 0a64e94000a612fabade1222b3f23e1102dc78f9, ZIP SHA-256 2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265. All 25 hosted files matched. Galaxy S22 / Android 16 Chrome observations covered Classic completion, Daily entry, keyboard, rotation and background/resume; active-game menu navigation and duplicate phone keyboard need correction. New online/Stripe source is a separate candidate."
       },
       "submission": {
         "status": "accepted",
@@ -10302,11 +10308,11 @@
         "url": "https://riddle-quest-web.vercel.app/",
         "note": "Anonymous HTTPS returned 200 and exact candidate bytes for all 25 runtime files. Public ad-free classic/daily release; Google code and requests are excluded."
       },
-      "nextAction": "Verify hosted gameplay on desktop and phone. Keep ads disabled until actual AdSense/H5 approval and reviewed consent setup are supplied.",
+      "nextAction": "Correct active-game menu navigation and duplicate phone keyboard, deploy the exact replacement and repeat phone checks. Configure and verify Google/Firebase/Stripe before enabling online accounts, multiplayer or payments. Ads remain disabled pending H5 approval and consent setup.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T01:37:18.769976+00:00",
-        "note": "Provider READY readback plus anonymous full-file hash verification establishes public availability and exact deployment identity. It does not establish live ad serving or physical-device acceptance."
+        "date": "2026-11-30T04:37:48.453451+00:00",
+        "note": "Exact deployed bytes and physical Android observations establish the current public solo experience. One correct Classic answer earned 65 coins and 100 XP; 365 coins and unfinished Daily were preserved. Native Android app was absent. No hosted-account, multiplayer, payment, console-clean or Lighthouse acceptance is claimed."
       },
       "evidence": [
         {
@@ -10350,6 +10356,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Production request metrics and analytics availability",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/web-provider-metrics-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:33:00Z"
+        },
+        {
+          "label": "Physical Android Classic and Daily observations",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/android-web-observation-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:37:48.453451+00:00"
         }
       ],
       "website": {
@@ -10372,11 +10390,29 @@
             "end": null
           },
           "source": {
-            "label": "No provider observation",
-            "url": null
+            "label": "Vercel Web Analytics availability readback",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/web-provider-metrics-2026-11-30.json"
           },
-          "observedAt": null,
-          "note": "Unavailable is not zero."
+          "observedAt": "2026-11-30T04:33:00Z",
+          "note": "Vercel reports web_analytics_not_enabled. Player/visitor metrics remain unavailable, not zero. Production requests are recorded separately and include assets and verification checks."
+        },
+        {
+          "id": "productionRequests",
+          "label": "Production HTTP requests",
+          "status": "available",
+          "value": 188,
+          "unit": "requests",
+          "period": {
+            "label": "30 Nov 2026, midnight to approximately 04:33 UTC; final hourly bucket partial",
+            "start": "2026-11-30T00:00:00Z",
+            "end": "2026-11-30T04:33:00Z"
+          },
+          "source": {
+            "label": "Vercel Observability request count",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/web-provider-metrics-2026-11-30.json"
+          },
+          "observedAt": "2026-11-30T04:33:00Z",
+          "note": "Production-only request count. Includes assets, automated deployment verification and phone checks; not page views, sessions or unique players. Provider rounded the returned hourly range end to 05:00 UTC; this snapshot was read at approximately 04:33 UTC."
         },
         {
           "id": "revenue",

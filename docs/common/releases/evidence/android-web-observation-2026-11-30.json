@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T04:37:48.453451+00:00",
+  "device": {
+    "model": "Samsung Galaxy S22 / SM-S901U",
+    "android": "16"
+  },
+  "transport": "Owner-authorized ADB shell input, UIAutomator, screenshots and read-only device diagnostics",
+  "native": {
+    "status": "blocked-before-launch",
+    "evidence": "missing-installation-preflight.json",
+    "reason": "Production package absent; dev package installed=false; only Android owner user 0 exists. Earlier copied APK evidence is historical, not current install evidence.",
+    "installedOrCleared": false
+  },
+  "web": {
+    "url": "https://riddle-quest-web.vercel.app/",
+    "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+    "archiveSha256": "2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+    "archiveBytes": 1031617,
+    "all25RuntimeFilesMatch": true,
+    "scope": "Classic/daily local game; no accounts, cloud saves, multiplayer or purchases"
+  },
+  "checks": [
+    {
+      "id": "startup",
+      "status": "observed-pass",
+      "evidence": "web-01-start.png",
+      "note": "Live local-save game loaded with 300 coins, Classic 1/180 and Daily date 2026-11-30."
+    },
+    {
+      "id": "classic-entry",
+      "status": "observed-pass",
+      "evidence": "web-02-classic.png",
+      "note": "First Classic riddle opened; no answer submitted, no hint or skip used."
+    },
+    {
+      "id": "native-keyboard",
+      "status": "observed-pass",
+      "evidence": [
+        "web-03-keyboard.png",
+        "web-04-keyboard-letter.png",
+        "web-06-keyboard-closed.png"
+      ],
+      "note": "Focused input opened SwiftKey. Entered one R, deleted it, and Android Back dismissed IME. Empty answer restored."
+    },
+    {
+      "id": "rotation",
+      "status": "observed-pass",
+      "evidence": [
+        "web-07-landscape.png",
+        "web-08-landscape-scroll.png",
+        "rotation-restored.json"
+      ],
+      "note": "Landscape responsive columns and vertical scrolling observed. Original rotation lock/settings restored."
+    },
+    {
+      "id": "background-resume",
+      "status": "observed-pass",
+      "evidence": [
+        "background.json",
+        "web-10-classic-bottom.png"
+      ],
+      "note": "Home then existing Chrome task resume preserved first riddle, empty answer and 300 coins. Immediate transition screenshot 09 is not a stable-layout acceptance image."
+    },
+    {
+      "id": "normal-reopen",
+      "status": "observed-pass",
+      "evidence": [
+        "back-result.json",
+        "web-12-reopen.png"
+      ],
+      "note": "Android Back exited game browser view; reopening exact URL resumed first Classic puzzle with 300 coins."
+    },
+    {
+      "id": "daily",
+      "status": "observed-pass",
+      "evidence": [
+        "web-23-progress-menu.png",
+        "web-24-daily.png",
+        "web-25-daily-keyboard-letter.png",
+        "web-26-daily-keyboard-closed.png",
+        "web-27-daily-landscape.png",
+        "web-28-daily-resumed.png",
+        "daily-background.json"
+      ],
+      "note": "After one authorized correct Classic answer, opened Daily 2026-11-30. Native keyboard accepted one S, deletion restored empty answer, Back dismissed IME, landscape reflow and 18.75-second Home/resume preserved the Daily puzzle and 365 coins. Daily answer was not submitted."
+    },
+    {
+      "id": "classic-completion",
+      "status": "observed-pass",
+      "evidence": [
+        "web-20-classic-answer.png",
+        "web-21-classic-result.png",
+        "web-22-result-continue.png",
+        "web-23-progress-menu.png"
+      ],
+      "note": "Normal gameplay answer ROME submitted once to unambiguous visible Augustus/capital question. Solved in 1 attempt, +65 coins and +100 XP, balance 300 to 365. Continue returned menu; Classic advanced 1/180 to 2/180. Earned progress preserved; no hints/skips used."
+    },
+    {
+      "id": "temporary-incognito",
+      "status": "closed-observation-limited",
+      "evidence": [
+        "incognito-start.json",
+        "incognito-finished.json",
+        "web-17-incognito-game.png"
+      ],
+      "note": "Created exactly one temporary incognito tab; game URL confirmed by native browser tree. Screenshot capture was protected and canvas controls absent from UIAutomator, so no blind Daily interactions or privacy-setting changes. Closed only temporary tab and restored original normal tab."
+    }
+  ],
+  "findings": [
+    {
+      "id": "active-run-navigation",
+      "severity": "usability",
+      "note": "No visible menu/back action during active Classic; browser Back exits tab and reopening resumes the run. The source owner confirmed Submit/Hint/Skip and result Continue are the only actions. Switching to Daily required completing the Classic puzzle normally; a non-destructive mode-switch control remains missing."
+    },
+    {
+      "id": "double-keyboard",
+      "severity": "usability",
+      "note": "Custom letter grid remains visible above the native IME, moving Submit below the viewport. Typing still works and Back restores controls."
+    }
+  ],
+  "performance": {
+    "observedAt": "2026-11-30T04:30:37.253411+00:00",
+    "before": {
+      "totalFrames": 34,
+      "jankyFrames": 5,
+      "jankyFramesLegacy": 12,
+      "p50Milliseconds": 6,
+      "p90Milliseconds": 46,
+      "p95Milliseconds": 73,
+      "p99Milliseconds": 900
+    },
+    "after": {
+      "totalFrames": 193,
+      "jankyFrames": 27,
+      "jankyFramesLegacy": 57,
+      "p50Milliseconds": 7,
+      "p90Milliseconds": 24,
+      "p95Milliseconds": 44,
+      "p99Milliseconds": 150
+    },
+    "method": "Read-only Android gfxinfo Chrome activity counters; no counter reset.",
+    "limitation": "Chrome-wide UI frame timings include navigation, keyboard and rotation; these are not page-only renderer FPS, Core Web Vitals or Lighthouse results.",
+    "counterDelta": {
+      "totalFrames": 159,
+      "jankyFrames": 22
+    }
+  },
+  "preservation": {
+    "initialCoins": 300,
+    "finalObservedCoins": 365,
+    "answersSubmitted": 1,
+    "hintsUsed": 0,
+    "skipsUsed": 0,
+    "realMoneySpent": 0,
+    "browserStorageCleared": false,
+    "accountActions": false,
+    "phoneSecurityChanged": false,
+    "rotationRestored": true,
+    "correctClassicAnswers": 1,
+    "dailyAnswersSubmitted": 0,
+    "classicIndexBefore": "1/180",
+    "classicIndexAfter": "2/180",
+    "earnedCoinsPreserved": 65,
+    "earnedXpObserved": 100,
+    "dailyInProgress": "2026-11-30; empty answer",
+    "temporaryIncognitoTabClosed": true,
+    "privacySettingsChanged": false
+  },
+  "limitations": [
+    "Hosted result applies only to the exact local Classic/Daily web artifact. No current bare React Native, new authoritative web, Discord or GamePix acceptance.",
+    "No native installed-game launch or gameplay was possible.",
+    "Chrome-wide frame counters are not page-only FPS, Lighthouse or Core Web Vitals.",
+    "No isolated per-tab console/error log stream was collected; no console-clean or crash-free guarantee.",
+    "Screenshots are retained locally and have not been uploaded or published.",
+    "One Classic result/reward presentation and progress transition observed; Daily completion and general reward correctness remain unverified. No paid commerce, hosted identity or multiplayer acceptance performed."
+  ],
+  "localEvidenceNote": "Named screenshots and raw diagnostics remain local in the private test report directory; they are not public downloads."
+}
