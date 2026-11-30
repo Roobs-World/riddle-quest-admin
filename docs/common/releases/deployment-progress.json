@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T03:55:21.162816+00:00",
+  "updatedAt": "2026-11-30T04:11:00Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2482,21 +2482,21 @@
         "observedOn": "2026-11-30T03:46:50.964453+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
-      "portalUrl": "https://partners.gamepix.com/developers",
+      "portalUrl": "https://my.gamepix.com/games/riddle-quest",
       "api": {
-        "status": "integrated",
-        "note": "Official v3 lifecycle, synchronized saves, account-change guards, language, saved-result signals and native interstitials are integrated. Deprecated numeric score and gameStop methods are omitted per current SDK docs. Hosted acceptance remains outstanding.",
-        "sourceUrl": "https://partners.gamepix.com/sdk/doc/javascript"
+        "status": "needs-integration",
+        "note": "Existing v3 solo candidate integrates lifecycle, synchronized saves, account-change guards, locale, gameplay signals and interstitials. Current official guide also supports signed identity and native multiplayer rooms/friends/invites; expansion to the full hosted game is in progress. Hosted acceptance remains outstanding.",
+        "sourceUrl": "https://my.gamepix.com/sdk/doc"
       },
       "account": {
-        "status": "owner-action",
-        "note": "Company account created. Owner reports password setup complete; normal sign-in page observed, but authenticated dashboard access remains unverified.",
+        "status": "available",
+        "note": "Authenticated Roobs World Limited dashboard verified. Riddle Quest game 1DE8SQ created; Info and Editorial saves confirmed.",
         "dashboard": {
-          "status": "activation-required",
-          "url": "https://my.gamepix.com/login",
-          "observedAt": "2026-11-30",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-links-2026-11-30.json",
-          "note": "Account created; password setup reported complete by owner. Normal sign-in page observed; owner sign-in and dashboard readback remain pending."
+          "status": "verified-active",
+          "url": "https://my.gamepix.com/games/riddle-quest",
+          "observedAt": "2026-11-30T04:11:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
+          "note": "Actual owner dashboard and saved Riddle Quest draft observed through CUA; no build upload or publication yet."
         }
       },
       "build": {
@@ -2505,18 +2505,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No GamePix account operation or upload has been performed in this rollout."
+        "note": "Created provider draft 1DE8SQ and saved Info/Editorial. Assets, build upload and Submit for Review remain outstanding."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "Complete owner sign-in, verify the actual dashboard, then configure the game and upload its exact native SDK package.",
+      "nextAction": "Finish signed native identity and multiplayer invites, upload the exact packaged build and required artwork, verify the hosted game, then submit for review.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T02:53:05+00:00",
-        "note": "Inspected actual dashboard and registration requirements. The standard October 2026 agreement has a nonexclusive grant; prior exclusive agreements, if any, are not verified. No account, terms acceptance or upload was completed."
+        "date": "2026-11-30T04:11:00Z",
+        "note": "CUA observed the active Roobs World Limited account and Riddle Quest draft during 04:05–04:11 UTC. Saved desktop/mobile support, all orientations, HTML5-JS engine, existing SDK integration and play instructions. Multiplayer SDK checkbox remains unchecked until implementation and acceptance. No public listing is claimed."
       },
       "evidence": [
         {
@@ -2554,6 +2554,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Verified account and saved game draft",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:11:00Z"
         }
       ],
       "website": {

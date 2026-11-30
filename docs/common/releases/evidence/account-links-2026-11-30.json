@@ -35,11 +35,11 @@
     },
     {
       "target": "gamepix",
-      "status": "activation-required",
-      "url": "https://my.gamepix.com/login",
-      "observedAt": "2026-11-30",
-      "note": "Account created; password setup reported complete by owner. Normal sign-in page observed; owner sign-in and dashboard readback remain pending.",
-      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+      "status": "verified-active",
+      "url": "https://my.gamepix.com/games/riddle-quest",
+      "observedAt": "2026-11-30T04:11:00Z",
+      "note": "Authenticated company dashboard and saved Riddle Quest draft 1DE8SQ verified. Upload and publication are pending.",
+      "basis": "CUA owner dashboard observation"
     }
   ]
 }

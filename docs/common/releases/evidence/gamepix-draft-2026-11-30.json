@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "target": "gamepix",
+  "observedAt": "2026-11-30T04:11:00Z",
+  "observationWindow": "2026-11-30T04:05:00Z/2026-11-30T04:11:00Z",
+  "method": "CUA Chrome owner dashboard and official SDK guide",
+  "account": {
+    "company": "Roobs World Limited",
+    "status": "verified-active"
+  },
+  "game": {
+    "id": "1DE8SQ",
+    "title": "Riddle Quest",
+    "url": "https://my.gamepix.com/games/riddle-quest",
+    "releaseStatus": "EDIT",
+    "infoSave": "Successfully updated!",
+    "editorialSave": "Successfully updated!",
+    "sdkIntegrated": true,
+    "multiplayerSdkIntegrated": false,
+    "engine": "HTML5-JS",
+    "orientation": "All",
+    "desktopFriendly": true,
+    "mobileFriendly": true
+  },
+  "uploads": {
+    "assets": false,
+    "build": false
+  },
+  "submission": "not-submitted",
+  "publicUrl": null,
+  "requirements": {
+    "icon": {
+      "width": 256,
+      "height": 256,
+      "maximum": "1 MB",
+      "formats": [
+        "JPG",
+        "PNG"
+      ]
+    },
+    "cover": {
+      "width": 1360,
+      "height": 850,
+      "maximum": "1.5 MB",
+      "formats": [
+        "JPG",
+        "PNG"
+      ]
+    },
+    "build": {
+      "formats": [
+        "zip",
+        "gpx"
+      ],
+      "maximum": "2 GB",
+      "entry": "index.html at archive root"
+    }
+  },
+  "sdkGuide": "https://my.gamepix.com/sdk/doc",
+  "newScope": "Native signed account exchange plus GamePix.multiplayer rooms, friends and invites; source implementation in progress."
+}
