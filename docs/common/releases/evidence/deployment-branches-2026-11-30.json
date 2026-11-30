@@ -1,0 +1,273 @@
+{
+  "observedAt": "2026-11-30T00:53:35.212Z",
+  "repository": "Roobs-World/riddle-quest-admin",
+  "targetCount": 53,
+  "meaning": "Branch existence only; does not establish SDK integration, uploaded artifacts or live publication.",
+  "targets": [
+    {
+      "target": "jest",
+      "branch": "deploy/jest",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "facebook",
+      "branch": "facebook",
+      "remoteCommit": "35cf2d6eaeaaf7fab728208375b7a1c803eabb98"
+    },
+    {
+      "target": "youtube",
+      "branch": "deploy/youtube",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "reddit",
+      "branch": "reddit",
+      "remoteCommit": "7b62867c7302cd319c822050c0cfdc9ebb5676a3"
+    },
+    {
+      "target": "netflix",
+      "branch": "deploy/netflix",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yahoo",
+      "branch": "deploy/yahoo",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamesnacks",
+      "branch": "deploy/gamesnacks",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "itch",
+      "branch": "itch-release",
+      "remoteCommit": "8d3d3ec49f0c36cd63441cdef67324284a3085da"
+    },
+    {
+      "target": "crazygames",
+      "branch": "deploy/crazygames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "newgrounds",
+      "branch": "deploy/newgrounds",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamejolt",
+      "branch": "deploy/gamejolt",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "coolmath",
+      "branch": "deploy/coolmath",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "armor",
+      "branch": "deploy/armor",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamepix",
+      "branch": "deploy/gamepix",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "addictinggames",
+      "branch": "deploy/addictinggames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "htmlgames",
+      "branch": "deploy/htmlgames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "playkovo",
+      "branch": "deploy/playkovo",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "kongregate",
+      "branch": "kongregate-release",
+      "remoteCommit": "43a52bad0472439fd2544b74c77b0de795172717"
+    },
+    {
+      "target": "lagged",
+      "branch": "deploy/lagged",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamedistribution",
+      "branch": "deploy/gamedistribution",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamemonetize",
+      "branch": "deploy/gamemonetize",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yandex",
+      "branch": "deploy/yandex",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "telegram",
+      "branch": "deploy/telegram",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "y8",
+      "branch": "deploy/y8",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "playgama",
+      "branch": "deploy/playgama",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "amazon",
+      "branch": "deploy/amazon",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "jiogames",
+      "branch": "deploy/jiogames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "famobi",
+      "branch": "deploy/famobi",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gamepush",
+      "branch": "deploy/gamepush",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "softgames",
+      "branch": "deploy/softgames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "wgplayground",
+      "branch": "deploy/wgplayground",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "miniplay",
+      "branch": "deploy/miniplay",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "kizi",
+      "branch": "deploy/kizi",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "huawei",
+      "branch": "deploy/huawei",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "gameflare",
+      "branch": "deploy/gameflare",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "shockwave",
+      "branch": "deploy/shockwave",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "airconsole",
+      "branch": "deploy/airconsole",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "world",
+      "branch": "deploy/world",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "farcaster",
+      "branch": "deploy/farcaster",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "pi",
+      "branch": "deploy/pi",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "minipay",
+      "branch": "deploy/minipay",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "zoom",
+      "branch": "deploy/zoom",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "miro",
+      "branch": "deploy/miro",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "greenhouse",
+      "branch": "deploy/greenhouse",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "ozogames",
+      "branch": "deploy/ozogames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "slowden",
+      "branch": "deploy/slowden",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "noadsgames",
+      "branch": "deploy/noadsgames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "yalgames",
+      "branch": "deploy/yalgames",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "rando",
+      "branch": "deploy/rando",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "android",
+      "branch": "deploy/android",
+      "remoteCommit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6"
+    },
+    {
+      "target": "poki",
+      "branch": "deploy/poki",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "discord",
+      "branch": "deploy/discord",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    },
+    {
+      "target": "web",
+      "branch": "deploy/web",
+      "remoteCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a"
+    }
+  ]
+}

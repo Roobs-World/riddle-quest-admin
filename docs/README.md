@@ -21,6 +21,11 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).
 
+The [deployment progress tracker](common/releases/deployment-progress.html) records
+each target's branch, API integration, account, build, submission and public-release
+status. See its [update guide](common/releases/deployment-progress.md) and
+[branch policy](common/releases/deployment-branches.md) for the current rollout.
+
 Kongregate has a [dedicated SDK release guide](kongregate/kongregate-release.md)
 and [prepared store listing](kongregate/store-listing.md).
 

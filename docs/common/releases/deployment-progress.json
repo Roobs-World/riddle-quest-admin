@@ -1,0 +1,3273 @@
+{
+  "schemaVersion": 1,
+  "title": "Riddle Quest · Deployment progress",
+  "updatedAt": "2026-11-30",
+  "timezone": "Europe/London",
+  "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
+  "verificationNote": "This is an evidence-based progress record, not a live monitor. Dates identify when a state was observed or recorded. A branch, SDK declaration or ZIP alone does not prove deployment.",
+  "registrationEmail": "craigbeswetherick@gmail.com",
+  "targets": [
+    {
+      "id": "jest",
+      "name": "Jest",
+      "kind": "web",
+      "priority": 11,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/jest",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://jest.com/developers",
+      "api": {
+        "status": "integrated",
+        "note": "Jest HTML5 SDK source integration is declared in the release definition; exact hosted acceptance is separate.",
+        "sourceUrl": "https://docs.jest.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Inspect the existing activated build and publication state, then prepare the exact current platform candidate and complete the supported public release process.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/jest/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/jest/jest-html5-operations.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "kind": "web",
+      "priority": 10,
+      "scope": "release-registry",
+      "branch": {
+        "name": "facebook",
+        "status": "pushed",
+        "commit": "35cf2d6eaeaaf7fab728208375b7a1c803eabb98",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.facebook.com/docs/games/instant-games/",
+      "api": {
+        "status": "integrated",
+        "note": "Facebook Instant Games SDK source integration is declared in the release definition; exact hosted acceptance is separate.",
+        "sourceUrl": "https://developers.facebook.com/docs/games/instant-games/"
+      },
+      "account": {
+        "status": "available",
+        "note": "Existing Meta app and account. General review is approved; remaining partner, policy and quality steps are separate."
+      },
+      "build": {
+        "status": "candidate",
+        "note": "Production 29 is recorded in the dedicated Facebook branch; this rollout has not repeated exact-host verification."
+      },
+      "submission": {
+        "status": "not-submitted",
+        "note": "Partner/Policy/Quality submissions are incomplete; Apple Team ID is missing."
+      },
+      "live": {
+        "status": "not-live",
+        "url": null,
+        "note": "The recorded app state is Unpublished."
+      },
+      "nextAction": "Complete required partner/policy/quality submissions and resolve the Apple Team ID requirement, then verify the actual published build.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Branch inventory records Production 29 as Unpublished with general review approved. This is not a fresh provider readback."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/facebook/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/facebook/facebook-instant-games-operations.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "kind": "web",
+      "priority": 9,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/youtube",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.google.com/youtube/gaming/playables",
+      "api": {
+        "status": "integrated",
+        "note": "YouTube Playables SDK source integration is declared in the release definition; exact hosted acceptance is separate.",
+        "sourceUrl": "https://developers.google.com/youtube/gaming/playables"
+      },
+      "account": {
+        "status": "required",
+        "note": "Playables developer access and an onboarded channel are required; current account access is unverified."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Confirm channel and Playables portal access, complete certification evidence, then upload and submit for review.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/youtube/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/youtube/youtube-playables-operations.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "kind": "web",
+      "priority": 8,
+      "scope": "release-registry",
+      "branch": {
+        "name": "reddit",
+        "status": "pushed",
+        "commit": "7b62867c7302cd319c822050c0cfdc9ebb5676a3",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
+      "api": {
+        "status": "integrated",
+        "note": "Reddit Devvit Web APIs source integration is declared in the release definition; exact hosted acceptance is separate.",
+        "sourceUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings"
+      },
+      "account": {
+        "status": "available",
+        "note": "Existing owner account and app riddle-quest; backend-domain review remains with Reddit."
+      },
+      "build": {
+        "status": "verified",
+        "note": "Version 0.0.3 server and all 430 hosted client files matched the candidate in both communities."
+      },
+      "submission": {
+        "status": "pending",
+        "note": "Version 0.0.3 is In Review for requested Public visibility; actual visibility remains Private."
+      },
+      "live": {
+        "status": "not-live",
+        "url": null,
+        "note": "Installed privately; expanded gameplay still displayed Could not connect. Public release and playable acceptance are outstanding."
+      },
+      "nextAction": "Await Reddit’s app and backend-domain decisions, then verify signed-in gameplay and the remaining hosted acceptance journeys.",
+      "record": {
+        "basis": "release-evidence",
+        "date": "2026-11-30",
+        "note": "Version 0.0.3 evidence records two exact installation proofs and pending domain approval; do not equate installation with public release."
+      },
+      "evidence": [
+        {
+          "label": "0.0.3 submission and installation proof",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/evidence/reddit-public-review-0.0.3-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/netflix",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://help.netflix.com/en/node/132197",
+      "api": {
+        "status": "partner-gated",
+        "note": "Approved partner access and a supported API contract are not available. The official link describes the consumer platform, not a self-service publishing portal.",
+        "sourceUrl": "https://help.netflix.com/en/node/132197"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Use platforms/web/netflix/build/dist with the Netflix partner delivery tooling.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/netflix/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/netflix-yahoo-candidate-builds.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/yahoo",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.yahoo.com/games/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Approved partner access and a supported API contract are not available. The official link describes the consumer platform, not a self-service publishing portal.",
+        "sourceUrl": "https://www.yahoo.com/games/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Use platforms/web/yahoo/build/dist with the Yahoo partner delivery tooling.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/yahoo/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/netflix-yahoo-candidate-builds.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamesnacks",
+      "name": "Google GameSnacks",
+      "kind": "web",
+      "priority": 6,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamesnacks",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.google.com/gamesnacks/developer/requirements",
+      "api": {
+        "status": "needs-integration",
+        "note": "Readiness, lifecycle, audio and storage SDK integration exists. Required score and advertising interfaces still need implementation and hosted verification.",
+        "sourceUrl": "https://developers.google.com/gamesnacks/developer/requirements"
+      },
+      "account": {
+        "status": "required",
+        "note": "Confirm developer-console access and the game’s distribution agreement before upload."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Confirm GameSnacks access and licensing, complete the current required SDK contract, build and verify the exact candidate, then upload for review.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamesnacks/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "itch",
+      "name": "itch.io",
+      "kind": "web",
+      "priority": 1,
+      "scope": "release-registry",
+      "branch": {
+        "name": "itch-release",
+        "status": "pushed",
+        "commit": "8d3d3ec49f0c36cd63441cdef67324284a3085da",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://itch.io/docs/creators/html5",
+      "api": {
+        "status": "not-required-with-source",
+        "note": "itch.io accepts an HTML5 archive without a mandatory game SDK. The dedicated itch branch implements browser lifecycle and local saves; the official Butler transport can support later updates. No ads or purchases are enabled.",
+        "sourceUrl": "https://itch.io/docs/creators/html5"
+      },
+      "account": {
+        "status": "available",
+        "note": "Existing roobsworld account and project 5479960; do not create a duplicate."
+      },
+      "build": {
+        "status": "verified",
+        "note": "Nov30 archive and all hosted runtime files verified; build source b43d3d8e1926b139240ce4c2fc4cd25ad7913a94."
+      },
+      "submission": {
+        "status": "accepted",
+        "note": "Project publication was saved and the public page was observed."
+      },
+      "live": {
+        "status": "verified-live",
+        "url": "https://roobsworld.itch.io/riddle-quest",
+        "note": "Nov30 release evidence records an unauthenticated public page and exact hosted-file verification."
+      },
+      "nextAction": "Keep the existing public project. Verify any future update against its exact upload and preserve its saves.",
+      "record": {
+        "basis": "release-evidence",
+        "date": "2026-11-30",
+        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification."
+      },
+      "evidence": [
+        {
+          "label": "Public release evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/itch-release/docs/itch/release-evidence-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Official HTML5 requirements",
+          "url": "https://itch.io/docs/creators/html5",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "crazygames",
+      "name": "CrazyGames",
+      "kind": "web",
+      "priority": 2,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/crazygames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.crazygames.com/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Basic Launch can be SDK-free and has no monetization. The requested full integration still needs lifecycle, account/save and advertising APIs where applicable.",
+        "sourceUrl": "https://docs.crazygames.com/requirements/intro/"
+      },
+      "account": {
+        "status": "owner-action",
+        "note": "Registration is staged with the nominated Google account. No new account is confirmed; specific developer terms approval and sign-in completion are pending."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Developer Portal upload and Basic Launch review remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/crazygames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "newgrounds",
+      "name": "Newgrounds",
+      "kind": "web",
+      "priority": 4,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/newgrounds",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.newgrounds.com/projects/games/new",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://newgrounds.io/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Newgrounds project creation and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/newgrounds/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamejolt",
+      "name": "Game Jolt",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamejolt",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://gamejolt.com/dashboard/games/add",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://gamejolt.com/dashboard/games/add"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Game Jolt game-page, browser package, release and publication setup remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamejolt/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "coolmath",
+      "name": "Coolmath Games",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/coolmath",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.coolmathgames.com/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://developers.coolmathgames.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Coolmath licensing review remains manual; this neutral archive is for the non-exclusive pitch only.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/coolmath/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "armor",
+      "name": "Armor Games",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/armor",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.armorgames.com/docs/introduction/overview/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://developers.armorgames.com/docs/introduction/overview/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Armor Games licensing outreach and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/armor/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamepix",
+      "name": "GamePix",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamepix",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://partners.gamepix.com/developers",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://partners.gamepix.com/developers"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "GamePix account creation, upload, distribution choice and review remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamepix/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "addictinggames",
+      "name": "Addicting Games",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/addictinggames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.addictinggames.com/about/upload",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://www.addictinggames.com/about/upload"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Addicting Games submission and licensing review remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/addictinggames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "htmlgames",
+      "name": "HTMLGames.com",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/htmlgames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://html5games.com/Static/Developers",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://html5games.com/Static/Developers"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "HTMLGames.com contact, commercial review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/htmlgames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "playkovo",
+      "name": "PlayKovo",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/playkovo",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.playkovo.com/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developer.playkovo.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "PlayKovo submission review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/playkovo/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "kongregate",
+      "name": "Kongregate",
+      "kind": "web",
+      "priority": 7,
+      "scope": "release-registry",
+      "branch": {
+        "name": "kongregate-release",
+        "status": "pushed",
+        "commit": "43a52bad0472439fd2544b74c77b0de795172717",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.kongregate.com/en/developer/apply",
+      "api": {
+        "status": "integrated",
+        "note": "Kongregate JavaScript API source integration is declared in the release definition; exact hosted acceptance is separate.",
+        "sourceUrl": "https://www.kongregate.com/en/developer/apply"
+      },
+      "account": {
+        "status": "pending",
+        "note": "Existing developer application was refreshed and still showed Application Submitted on Nov30."
+      },
+      "build": {
+        "status": "verified",
+        "note": "Dedicated SDK candidate is packaged; local checks are recorded separately from hosted acceptance."
+      },
+      "submission": {
+        "status": "not-submitted",
+        "note": "No game archive upload or public publication is recorded."
+      },
+      "live": {
+        "status": "not-live",
+        "url": null,
+        "note": "Developer approval and the actual game upload remain outstanding."
+      },
+      "nextAction": "After developer approval, upload the exact candidate, configure its four Max statistics, verify the private preview, then submit and publish.",
+      "record": {
+        "basis": "release-evidence",
+        "date": "2026-11-30",
+        "note": "Dedicated branch evidence records the clean-source SDK candidate and pending developer application."
+      },
+      "evidence": [
+        {
+          "label": "Candidate and account evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/kongregate-release/docs/kongregate/release-evidence-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "lagged",
+      "name": "Lagged",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/lagged",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://lagged.dev/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://lagged.dev/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Lagged developer approval, SDK credentials, integration review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/lagged/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamedistribution",
+      "name": "GameDistribution",
+      "kind": "web",
+      "priority": 3,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamedistribution",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://gamedistribution.com/developers/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://gamedistribution.com/developers/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "GameDistribution contracting, game ID issuance, SDK integration, upload and activation remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamedistribution/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamemonetize",
+      "name": "GameMonetize",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamemonetize",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://gamemonetize.com/developers",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://gamemonetize.com/developers"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "GameMonetize account setup, GameId issuance, SDK integration, upload and activation remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamemonetize/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "yandex",
+      "name": "Yandex Games",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/yandex",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://games.yandex.com/console/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://games.yandex.com/console/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Yandex developer registration, contract, SDK integration, Console upload and moderation remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/yandex/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/telegram",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://core.telegram.org/bots/webapps",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://core.telegram.org/bots/webapps"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "BotFather bot/game creation, signed identity, Telegram Stars fulfillment and launch-link configuration remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/telegram/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "y8",
+      "name": "Y8",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/y8",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.y8.com/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developer.y8.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Y8 account setup, studio review, SDK approval, upload and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/y8/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "playgama",
+      "name": "Playgama",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/playgama",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://wiki.playgama.com/playgama/quick-start"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Playgama contracting, Bridge integration, distribution choices, moderation and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/playgama/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon Appstore Web App",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/amazon",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.amazon.com/apps-and-games",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developer.amazon.com/apps-and-games"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Amazon developer enrollment, Fire compatibility testing, IAP setup, listing and certification remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/amazon/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "jiogames",
+      "name": "JioGames HTML5",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/jiogames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.jiogames.com/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://developer.jiogames.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "JioGames account approval, HTML5 SDK access, ads/IAP integration, QA and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/jiogames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "famobi",
+      "name": "Famobi",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/famobi",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://famobi.com/developers/?locale=en",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://famobi.com/developers/?locale=en"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Famobi contract screening, studio approval, source handling, SDK integration, QA and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/famobi/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/further-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gamepush",
+      "name": "GamePush Distribution",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gamepush",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://gamepush.com/en/distribution/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://gamepush.com/en/distribution/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "GamePush contracting, destination selection, SDK integration, moderation and syndication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamepush/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/further-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "softgames",
+      "name": "SOFTGAMES",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/softgames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.softgames.com/html5-game-publishing/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://www.softgames.com/html5-game-publishing/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "SOFTGAMES outreach, non-exclusive contract review, SDK integration and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/softgames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/further-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "wgplayground",
+      "name": "WGPlayground",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/wgplayground",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://www.wgplayground.com/developers",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://www.wgplayground.com/developers"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "WGPlayground agreement review, account setup, SDK integration, upload and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/wgplayground/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/further-html5-release-targets-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "miniplay",
+      "name": "Miniplay",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/miniplay",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://ssl.miniplay.com/dev/docs/overview",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://ssl.miniplay.com/dev/docs/overview"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Miniplay account setup, support request, API credentials, integration review and production launch remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/miniplay/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-3-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "kizi",
+      "name": "Kizi",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/kizi",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://kizi.com/developers",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://kizi.com/developers"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Kizi developer outreach, non-exclusive commercial review, SDK integration and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/kizi/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-3-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei Quick Game",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/huawei",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developer.huawei.com/consumer/en/quickGame/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developer.huawei.com/consumer/en/quickGame/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Huawei UK developer onboarding, agreement review, service approvals, RPK integration and AppGallery review remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/huawei/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-3-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "gameflare",
+      "name": "GameFlare Distribution",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/gameflare",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://distribution.gameflare.com/developers/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://distribution.gameflare.com/developers/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "GameFlare account setup, contract review, upload, payout configuration and production approval remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gameflare/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-4-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "shockwave",
+      "name": "Shockwave",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/shockwave",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.shockwave.com/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://developers.shockwave.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Shockwave registration, agreement review, official SDK access, integration, QA and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/shockwave/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-4-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "airconsole",
+      "name": "AirConsole",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/airconsole",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.airconsole.com/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developers.airconsole.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "AirConsole game creation, controller design, SDK integration, upload, review and approval remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/airconsole/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-5-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "World App Mini Apps",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/world",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://docs.world.org/mini-apps/quick-start/installing",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://docs.world.org/mini-apps/quick-start/installing"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "World Developer Portal setup, commercial review, MiniKit integration, listing review and release remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/world/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-5-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "farcaster",
+      "name": "Farcaster Mini Apps",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/farcaster",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://miniapps.farcaster.xyz/docs/getting-started",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://miniapps.farcaster.xyz/docs/getting-started"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Farcaster domain selection, manifest signing, SDK integration, launch publication and discovery remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/farcaster/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-5-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Pi Apps Platform",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/pi",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.minepi.com/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developers.minepi.com/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Pi account, KYC, terms review, app creation, SDK integration, listing review and approval remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/pi/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-6-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "minipay",
+      "name": "MiniPay Mini Apps",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/minipay",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://docs.minipay.xyz/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://docs.minipay.xyz/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "MiniPay terms review, commerce decision, hosted integration, listing submission and approval remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/minipay/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-6-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom App Marketplace",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/zoom",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.zoom.us/docs/zoom-apps/create/",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developers.zoom.us/docs/zoom-apps/create/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Zoom app creation, agreement review, SDK integration, security evidence, Marketplace review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/zoom/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-7-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "miro",
+      "name": "Miro Marketplace",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/miro",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.miro.com/docs/publish-your-app",
+      "api": {
+        "status": "needs-integration",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://developers.miro.com/docs/publish-your-app"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Miro app creation, collaborative-flow design, SDK integration, beta adoption, Marketplace review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/miro/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-8-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "name": "Greenhouse Games",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/greenhouse",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://docs.ghg.gg/getting-started",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://docs.ghg.gg/getting-started"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Greenhouse educational positioning, CSP/offline adaptation, creator onboarding, upload, review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/greenhouse/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-9-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "ozogames",
+      "name": "OzoGames",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/ozogames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://ozogames.com/for-developers/",
+      "api": {
+        "status": "partner-gated",
+        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "sourceUrl": "https://ozogames.com/for-developers/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "OzoGames email submission, publisher agreement, monetization review and publication remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/ozogames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-9-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "slowden",
+      "name": "SlowDen",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/slowden",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://slowden.com/submit/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://slowden.com/submit/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "SlowDen form submission, terms confirmation, editorial review and listing approval remain manual.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/slowden/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-9-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "noadsgames",
+      "name": "NoAdsGames",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/noadsgames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://noadsgames.org/en/publish-game",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://noadsgames.org/en/publish-game"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "NoAdsGames API submission and mandatory human review remain manual; the artifact must remain ad-free.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/noadsgames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-10-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "yalgames",
+      "name": "YalGames",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/yalgames",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://yalgames.com/developers/",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://yalgames.com/developers/"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "YalGames contact submission, editorial review and publication remain manual; ads and commerce stay disabled.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/yalgames/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-11-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "rando",
+      "name": "Rando.gg",
+      "kind": "web",
+      "priority": 100,
+      "scope": "release-registry",
+      "branch": {
+        "name": "deploy/rando",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://rando.gg/submit",
+      "api": {
+        "status": "needs-review",
+        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "sourceUrl": "https://rando.gg/submit"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Account and registration state have not been checked for this rollout."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Rando.gg hosted-URL submission and listing review remain manual; ads and commerce stay disabled.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+      },
+      "evidence": [
+        {
+          "label": "Release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/rando/release.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Release runbook",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/additional-release-targets-round-12-2026-09-21.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android / Google Play",
+      "kind": "native",
+      "priority": 5,
+      "scope": "additional-opportunity",
+      "branch": {
+        "name": "deploy/android",
+        "status": "pushed",
+        "commit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://play.google.com/console/",
+      "api": {
+        "status": "integrated",
+        "note": "The newer Android Expo branch contains native platform integration and recorded device acceptance. Reuse its reviewed store work; this is separate from the older main-branch Android implementation.",
+        "sourceUrl": "https://play.google.com/console/"
+      },
+      "account": {
+        "status": "owner-action",
+        "note": "The existing Google Play account is restricted pending verification/trader requirements. Do not create a duplicate account."
+      },
+      "build": {
+        "status": "candidate",
+        "note": "Signed AAB and physical-device acceptance are recorded on the newer Android branch; Play upload has not completed."
+      },
+      "submission": {
+        "status": "not-submitted",
+        "note": "Store account restrictions prevented a Play upload."
+      },
+      "live": {
+        "status": "not-live",
+        "url": null,
+        "note": "No public Google Play release is verified."
+      },
+      "nextAction": "Complete the existing Play account verification/trader requirements, confirm the signed candidate, then upload and complete required store testing and release.",
+      "record": {
+        "basis": "release-evidence",
+        "date": "2026-11-30",
+        "note": "Current branch inventory identifies android-expo at 5e6b1fcfe as the newer store candidate; device and artifact evidence are dated November 29."
+      },
+      "evidence": [
+        {
+          "label": "Android branch and store status",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/android/docs/android/expo-branch.md",
+          "kind": "release-evidence",
+          "date": "2026-11-29"
+        },
+        {
+          "label": "Reviewed artifacts",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/android/docs/android/evidence/android-reviewed-release-artifacts-2026-11-29.json",
+          "kind": "release-evidence",
+          "date": "2026-11-29"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "poki",
+      "name": "Poki",
+      "kind": "web",
+      "priority": 70,
+      "scope": "additional-opportunity",
+      "branch": {
+        "name": "deploy/poki",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.poki.com/guide/share",
+      "api": {
+        "status": "needs-integration",
+        "note": "No active executable target or Poki SDK adapter was found. A compatible non-exclusive agreement is needed for this distribution plan.",
+        "sourceUrl": "https://developers.poki.com/guide/share"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Check the existing account before registering a new one."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "No current release candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Submit the existing playable for consideration, review non-exclusive terms, then implement the official SDK and release requirements.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Repository and prior research establish an opportunity, not current account eligibility or release readiness."
+      },
+      "evidence": [
+        {
+          "label": "Operations and requirements",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord Activities",
+      "kind": "web",
+      "priority": 70,
+      "scope": "additional-opportunity",
+      "branch": {
+        "name": "deploy/discord",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://discord.com/developers/applications",
+      "api": {
+        "status": "needs-integration",
+        "note": "Create an Activity-specific build with the official Embedded App SDK; a neutral HTML5 archive is not an Activity integration.",
+        "sourceUrl": "https://discord.com/developers/applications"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Check the existing account before registering a new one."
+      },
+      "build": {
+        "status": "unverified",
+        "note": "No current release candidate has been verified in this rollout."
+      },
+      "submission": {
+        "status": "unverified",
+        "note": "No current provider submission was verified in this rollout."
+      },
+      "live": {
+        "status": "unverified",
+        "url": null,
+        "note": "Public availability has not been verified."
+      },
+      "nextAction": "Confirm the developer application, implement the Activity host and account/lifecycle APIs, then verify distribution eligibility and publish.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Repository and prior research establish an opportunity, not current account eligibility or release readiness."
+      },
+      "evidence": [
+        {
+          "label": "Operations and requirements",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Standalone website / Google H5 Ads",
+      "kind": "web",
+      "priority": 15,
+      "scope": "additional-opportunity",
+      "branch": {
+        "name": "deploy/web",
+        "status": "pushed",
+        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "observedOn": "2026-11-30T00:53:35.212Z"
+      },
+      "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
+      "api": {
+        "status": "needs-integration",
+        "note": "A new maintained standalone release is required; historical generic web/PWA deployments do not establish current readiness. Google H5 Games Ads requires approved AdSense and separate product access before ads can be enabled.",
+        "sourceUrl": "https://developers.google.com/ad-placement/docs/signup"
+      },
+      "account": {
+        "status": "unverified",
+        "note": "Check the existing Google publisher account before applying. Account approval is not guaranteed."
+      },
+      "build": {
+        "status": "not-started",
+        "note": "Existing release tooling excludes generic web/PWA; this opportunity needs an explicit maintained target."
+      },
+      "submission": {
+        "status": "not-submitted",
+        "note": "No H5 Games Ads application or current standalone publication was verified."
+      },
+      "live": {
+        "status": "not-live",
+        "url": null,
+        "note": "No current standalone game release is verified."
+      },
+      "nextAction": "Create the maintained standalone target and public hosted game; apply for Google H5 Games Ads with the existing publisher account and integrate only approved services.",
+      "record": {
+        "basis": "repository",
+        "date": "2026-11-30",
+        "note": "Added to the rollout scope following the direct-web recommendation and owner request for all available targets."
+      },
+      "evidence": [
+        {
+          "label": "Existing standalone scope and history",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/standalone-web-deployments.md",
+          "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Google H5 Games Ads access requirements",
+          "url": "https://developers.google.com/ad-placement/docs/signup",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Verified remote branch",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
+          "kind": "repository",
+          "date": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}
