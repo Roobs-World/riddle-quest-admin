@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-30T04:49:21.313017+00:00",
+  "url": "https://riddle-quest-web.vercel.app/",
+  "sourceCommit": "cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c",
+  "archiveSha256": "fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
+  "deploymentId": "dpl_7cxjbgxMEHAfLV1nife2R6BQ3Aqq",
+  "parentHostedFileVerificationAt": "2026-11-30T04:48:42Z",
+  "originalRotation": {
+    "accelerometer_rotation": "0",
+    "user_rotation": "0"
+  },
+  "scope": "Existing normal tab and save; no answers/hints/skips/payments or storage clearing.",
+  "observedAt": "2026-11-30T04:52:43.917360+00:00",
+  "status": "partial-device-disconnected",
+  "checks": [
+    {
+      "id": "reload-resume-menu",
+      "status": "observed-pass",
+      "evidence": "02-reloaded-menu.png",
+      "note": "Normal-tab refresh loaded new Resume Daily menu; original 365 coins and Classic 2/180 remain. Native IME stayed closed while in menu."
+    },
+    {
+      "id": "disabled-classic",
+      "status": "observed-pass",
+      "evidence": "03-disabled-classic.png",
+      "note": "Tapped disabled Classic card; menu and active Daily resume choice remained unchanged."
+    },
+    {
+      "id": "disabled-daily",
+      "status": "unverified",
+      "note": "Card visibly disabled in initial screenshot. ADB disconnected during attempted tap/capture; no post-action observation."
+    },
+    {
+      "id": "resume-keyboard-submit-fit",
+      "status": "pending"
+    },
+    {
+      "id": "draft-back-resume",
+      "status": "pending"
+    },
+    {
+      "id": "rotation-home-resume",
+      "status": "pending"
+    }
+  ],
+  "blocker": "adb get-state returned error: no devices/emulators found.",
+  "preservation": {
+    "answersSubmitted": 0,
+    "hintsUsed": 0,
+    "skipsUsed": 0,
+    "payments": 0,
+    "storageCleared": false,
+    "rotationChanged": false,
+    "lastObservedCoins": 365
+  },
+  "privacy": "One unexpected home-screen capture was discarded immediately and is not retained. No account details or device serial in this report.",
+  "releaseBoundary": "Partial physical acceptance only; outstanding checks are not claimed as passed. Root independently verified all 395 hosted runtime file hashes.",
+  "evidenceLocation": "Referenced screenshots remain local; not public downloads."
+}

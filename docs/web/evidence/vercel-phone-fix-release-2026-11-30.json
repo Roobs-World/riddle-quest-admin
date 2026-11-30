@@ -12,5 +12,5 @@
   "runtimeBytes": 5964491,
   "scope": "Guest Classic/Daily phone navigation and keyboard fixes. Online accounts, multiplayer, Stripe and Google H5 ads remain configuration-gated and disabled.",
   "verification": "CLI dry-run upload inventory exactly matched all395 runtime files. Staged and public anonymous HTTP bytes matched every SHA256. Vercel READY and production promotion observed; alias lookup resolves new deployment. No backend/configuration/security changes.",
-  "deviceVerification": "Post-deployment ADB acceptance in progress; separate from file-byte proof."
+  "deviceVerification": "Partial: refreshed Resume Daily menu and disabled Classic preserved365 coins and Classic2/180. ADB disconnected before keyboard/draft/rotation acceptance; remaining checks await reconnection."
 }
