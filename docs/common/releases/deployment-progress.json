@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T15:08:10.953Z",
+  "updatedAt": "2026-11-30T16:09:27.323Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1477,8 +1477,8 @@
       "branch": {
         "name": "itch-release",
         "status": "pushed",
-        "commit": "4937e2cd9",
-        "observedOn": "2026-11-30T08:49:05.423Z",
+        "commit": "f81e9935c9b4147202e59ddd849f60a9e81a9cf8",
+        "observedOn": "2026-11-30T16:09:27.323Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/itch-release"
       },
       "portalUrl": "https://itch.io/docs/creators/html5",
@@ -1507,7 +1507,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Nov30 archive and all hosted runtime files verified; build source b43d3d8e1926b139240ce4c2fc4cd25ad7913a94."
+        "note": "Full game build from itch-release f81e9935 (merged deploy/web): archive 3,574,837 bytes / 412 files, SHA-256 11534777…9bf8, owner-approved itch audit updates. Pushed with butler to channel html5, upload #20965094, build #2551939."
       },
       "submission": {
         "status": "accepted",
@@ -1516,13 +1516,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://roobsworld.itch.io/riddle-quest",
-        "note": "Nov30 release evidence records an unauthenticated public page and exact hosted-file verification."
+        "note": "Public itch.io page plays upload #20965094 build #2551939: full game with solar-system scene; Multiplayer opens the online web edition in a new tab."
       },
       "nextAction": "Keep the existing public project. Verify any future update against its exact upload and preserve its saves.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T12:21:39.000Z",
-        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification. Fresh 08:23:36 UTC anonymous public page and all 23 hosted file hashes matched. Fresh 12:20 UTC visible-Chrome startup check reached the puzzle menu with no page errors."
+        "basis": "provider-observation",
+        "date": "2026-11-30T16:09:27.323Z",
+        "note": "Owner switched the playable upload to the butler html5 channel; fresh public visit loaded build #2551939 with the Multiplayer button."
       },
       "evidence": [
         {
@@ -1571,9 +1571,9 @@
       "website": {
         "status": "verified-public",
         "url": "https://roobsworld.itch.io/riddle-quest",
-        "observedAt": "2026-11-30",
+        "observedAt": "2026-11-30T16:09:27.323Z",
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/itch-release/docs/itch/release-evidence-2026-11-30.md",
-        "note": "Nov30 release evidence records an unauthenticated public page and exact hosted-file verification."
+        "note": "Public itch.io page plays upload #20965094 build #2551939: full game with solar-system scene; Multiplayer opens the online web edition in a new tab."
       },
       "metrics": [
         {
@@ -10561,8 +10561,8 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "1fc2517eb7d893847a0f78a8bde0c559e4a01e6d",
-        "observedOn": "2026-11-30T15:08:10.953Z",
+        "commit": "69df657a7bd31eed2672100ffe1484530fb40eb4",
+        "observedOn": "2026-11-30T16:09:27.323Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/web"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
@@ -10591,7 +10591,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Live deployment dpl_7GqJwiMGk7zcDmS2eBJK7D9ETBQN from deploy/web 1fc2517e (ZIP f1434822…f594, 423 files, all public bytes matched). Guests now get the full Jest-style game on browser-local services (shared save); Play online adds Google sign-in on the web identity backend."
+        "note": "Live deployment dpl_2UwqTk2prwAktg3gyHX92SFSVL4m from deploy/web 69df657a (ZIP cb22dca8…fd0e, 423 files, all public bytes matched). Full game for guests and signed-in players; guests see Multiplayer and are sent to Google sign-in."
       },
       "submission": {
         "status": "accepted",
@@ -10600,13 +10600,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://riddle-quest-web.vercel.app/",
-        "note": "Public at riddle-quest-web.vercel.app. Fresh guest visit shows the full game with the solar-system scene, Classic riddle, Hint/Submit/Skip and Settings/Profile, no page errors (about 15:05 UTC, 30 November). Multiplayer and Stripe remain disabled."
+        "note": "Public at riddle-quest-web.vercel.app. Signed-in Google account opened Multiplayer (LIVE PVP Race to 10 category selection) via production race functions redeployed with web admission at about 16:00 UTC, 30 November. Stripe remains unconfigured."
       },
-      "nextAction": "Verify signed-in Daily, profile, deletion and recovery journeys on desktop and phone. Then decide on web multiplayer rollout (redeploy race functions from deploy/web) and Stripe setup (account, prices, tax policy, secrets, webhook) before enabling the shop.",
+      "nextAction": "Complete a full two-account web multiplayer race and recheck Jest/Facebook/Reddit multiplayer. Configure Stripe (account, prices, tax policy, secrets, webhook) to enable web purchases.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T15:08:10.953Z",
-        "note": "Full game UI for guests verified on the live origin; signed-in path verified earlier. Multiplayer needs the race functions redeployed with web admission; Stripe is not configured."
+        "date": "2026-11-30T16:09:27.323Z",
+        "note": "33 production race functions redeployed from deploy/web (web account admission only; getLeaderboard excluded); no production errors logged afterwards. Guest and signed-in Multiplayer verified on the live origin."
       },
       "evidence": [
         {
@@ -10703,9 +10703,9 @@
       "website": {
         "status": "verified-public",
         "url": "https://riddle-quest-web.vercel.app/",
-        "observedAt": "2026-11-30T15:08:10.953Z",
+        "observedAt": "2026-11-30T16:09:27.323Z",
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/phone-fix-release-2026-11-30.md",
-        "note": "Public at riddle-quest-web.vercel.app. Fresh guest visit shows the full game with the solar-system scene, Classic riddle, Hint/Submit/Skip and Settings/Profile, no page errors (about 15:05 UTC, 30 November). Multiplayer and Stripe remain disabled."
+        "note": "Public at riddle-quest-web.vercel.app. Signed-in Google account opened Multiplayer (LIVE PVP Race to 10 category selection) via production race functions redeployed with web admission at about 16:00 UTC, 30 November. Stripe remains unconfigured."
       },
       "metrics": [
         {
