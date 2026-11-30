@@ -85,12 +85,23 @@ retirement notification and monetization changes.
 
 Focused regression cases were added for retirement acknowledgements and native
 Privacy navigation. No tests or browser harnesses ran, in accordance with the
-repository's explicit-test-request requirement. Runtime gameplay and device
-behavior have not been verified for these changes.
+repository's explicit-test-request requirement. Successful gameplay and device
+acceptance remain unverified.
 
 Build log: `/tmp/rq-reddit-api-ads-build-2026-11-30.log`, SHA-256
 `2de4e5f6a60ff692d3717b05f771e763418ccafcec185146e64163e1dbe230fb`.
-These changes are built branch improvements, not Google ad delivery, Reddit
-approval or a deployment. The submitted `0.0.2` review and its immutable byte
-evidence remain a separate release record; that version does not contain this
-follow-up.
+These changes shipped in stable **0.0.3**, submitted for Public review on
+30 November from clean source `f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e`.
+The owner dashboard shows **In Review**, requested visibility **Public**, and
+actual visibility **Private**. Both `r/riddle_quest_dev` and `r/RiddleQuestGame`
+were upgraded. Primary exact verification passed at **00:19:53.860 UTC**, matching
+the server and all 430 hosted client files. The second community passed the
+same exact verification at **00:20:46.348 UTC**. See the [0.0.3 release evidence](evidence/reddit-public-review-0.0.3-2026-11-30.md).
+
+The ordinary expanded launch in `r/RiddleQuestGame` still showed **Could not
+connect**. Return to post and the About/Legal menu with Privacy were visible,
+and Return to post worked. Privacy navigation and successful gameplay were not
+verified. The backend-domain request remained **PENDING** at **00:20:47.587 UTC**;
+payments, notifications and Google ads remain disabled. Deployment and review
+submission do not establish public availability or ad delivery. The earlier
+`0.0.2` review evidence remains historical; it predates these changes.

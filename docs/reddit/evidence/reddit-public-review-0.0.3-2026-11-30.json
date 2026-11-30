@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "provider": "reddit",
+  "version": "0.0.3",
+  "sourceCommit": "f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e",
+  "archiveSha256": "09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34",
+  "archiveBytes": 3293168,
+  "archiveEntries": 440,
+  "buildStatus": "READY",
+  "actualVisibility": "PRIVATE",
+  "review": {
+    "method": "refreshed-authenticated-owner-review-status-page",
+    "observedDate": "2026-11-30",
+    "url": "https://developers.reddit.com/apps/riddle-quest/review-status",
+    "status": "In Review",
+    "requestedVisibility": "Public",
+    "message": "Your submission is waiting for the app review team.",
+    "displayedInstallationCount": 3
+  },
+  "sourceUpload": {
+    "officialCliSucceeded": true,
+    "remoteSourceArchiveKeyPresent": true,
+    "independentRemoteSourceBytesVerified": false
+  },
+  "runtime": [
+    {
+      "subreddit": "riddle_quest_dev",
+      "verifiedAt": "2026-11-30T00:19:53.860Z",
+      "installationId": "bcf45ba7-96e4-4e0e-97e4-89b769d1b38b",
+      "installationVerifiedAt": "2026-11-30T00:19:23.031Z",
+      "remoteVersionId": "faae11c5-10e8-4c50-ab64-645751158f29",
+      "serverSha256": "487d564bc58ecc644932a2c7180f3679e42d0eba2fff656438d56ffe94319a41",
+      "clientManifestSha256": "2f99302a684259cde247e8183bdff0c868b07f4a10307c43d4ab068ce7444783",
+      "clientFiles": 430,
+      "appContentSignaturesVerified": 430,
+      "hostObservation": {
+        "schemaVersion": 1,
+        "provider": "reddit",
+        "method": "canonical-reddit-post-iframe",
+        "appSlug": "riddle-quest",
+        "version": "0.0.3",
+        "observedAt": "2026-11-30T00:19:19.792Z",
+        "postUrl": "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/play_riddle_quest/",
+        "iframeUrl": "https://riddle-quest-jkd778-0-0-3-webview.devvit.net/splash.html",
+        "previous": {
+          "version": "0.0.2",
+          "postUrl": "https://www.reddit.com/r/riddle_quest_dev/comments/1wita80/play_riddle_quest/",
+          "iframeUrl": "https://riddle-quest-jkd778-0-0-2-webview.devvit.net/splash.html"
+        }
+      },
+      "receiptSha256": "89942e3100c6418a76392089f2ac2c42acdc0f149b4f244aa9dfd95e62bdc042"
+    },
+    {
+      "subreddit": "RiddleQuestGame",
+      "verifiedAt": "2026-11-30T00:20:46.348Z",
+      "installationId": "bf9679a0-5761-4e16-b36e-7c30e697ea81",
+      "installationVerifiedAt": "2026-11-30T00:20:18.123Z",
+      "remoteVersionId": "faae11c5-10e8-4c50-ab64-645751158f29",
+      "serverSha256": "487d564bc58ecc644932a2c7180f3679e42d0eba2fff656438d56ffe94319a41",
+      "clientManifestSha256": "2f99302a684259cde247e8183bdff0c868b07f4a10307c43d4ab068ce7444783",
+      "clientFiles": 430,
+      "appContentSignaturesVerified": 430,
+      "hostObservation": {
+        "schemaVersion": 1,
+        "provider": "reddit",
+        "method": "canonical-reddit-post-iframe",
+        "appSlug": "riddle-quest",
+        "version": "0.0.3",
+        "observedAt": "2026-11-30T00:19:19.793Z",
+        "postUrl": "https://www.reddit.com/r/RiddleQuestGame/comments/1vtvo0g/play_riddle_quest/",
+        "iframeUrl": "https://riddle-quest-jkcqr9-0-0-3-webview.devvit.net/splash.html",
+        "previous": {
+          "version": "0.0.2",
+          "postUrl": "https://www.reddit.com/r/RiddleQuestGame/comments/1vtvo0g/play_riddle_quest/",
+          "iframeUrl": "https://riddle-quest-jkcqr9-0-0-2-webview.devvit.net/splash.html"
+        }
+      },
+      "receiptSha256": "360a76deb5a9e4beae7fd533bbf92a5c98893040b2f964af982bc0df761ae45d"
+    }
+  ],
+  "fetch": {
+    "observedAt": "2026-11-30T00:20:47.587Z",
+    "configuredDomain": "www.roobsworld.com",
+    "request": {
+      "domain": "roobsworld.com",
+      "status": "PENDING",
+      "updatedAt": "2026-11-29T04:06:29.806Z"
+    }
+  },
+  "ordinaryBrowserObservation": {
+    "subreddit": "RiddleQuestGame",
+    "expandedEntrypoint": "https://riddle-quest-jkcqr9-0-0-3-webview.devvit.net/game.html",
+    "startupMessage": "Could not connect.",
+    "returnToPostVisible": true,
+    "privacyMenuVisible": true,
+    "returnToPostReachedInlineSplash": true
+  },
+  "acceptance": {
+    "publicAvailability": "not-established",
+    "signedInGameplay": "blocked",
+    "hostedRoleAndDeviceAcceptance": "incomplete",
+    "testSuiteRun": false,
+    "browserHarnessRun": false,
+    "paymentsEnabled": false,
+    "notificationsEnabled": false,
+    "googleAdsEnabled": false
+  }
+}

@@ -128,6 +128,14 @@ Configuration and review references: [Devvit Web configuration](https://develope
 
 ## Current follow-up validation and deployment
 
+On **30 November**, the follow-up source `f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e`
+was submitted as **0.0.3** for Public review and installed in both existing
+communities. Exact server and all 430 hosted client files passed verification in
+each community. Actual visibility remains Private / In Review; backend permission
+and gameplay acceptance remain outstanding. See the
+[0.0.3 release evidence](evidence/reddit-public-review-0.0.3-2026-11-30.md).
+The following 0.0.2 results are the earlier deployment baseline.
+
 The clean-source build at `bdbbff23697276c3188ea1944543c27c579ab110` passed type,
 platform-boundary, locale, license, client-artifact and package checks. It produced
 430 client files / 3.98 MB with 0.66 MB initial resources, and a 431-file / 7.68 MiB

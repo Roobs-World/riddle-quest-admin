@@ -29,8 +29,8 @@ Moderators can also select **Create Riddle Quest game** from the community menu
 to open that post. The app reuses the installation's existing game post rather
 than creating a new one each time the menu action runs.
 
-Stable version **0.0.2** is installed in the private test community and submitted
-for public-listing review. Reddit shows **In Review**, with requested visibility
+Stable version **0.0.3** is installed in `r/riddle_quest_dev` and
+`r/RiddleQuestGame` and submitted for public-listing review. Reddit shows **In Review**, with requested visibility
 **Public** and actual visibility **Private**. Public availability awaits Reddit's
 decision and verification.
 
@@ -57,7 +57,7 @@ standard Devvit Web runtime. No Google ads are active in this build.
 
 See the [stable SDK API integration inventory (29 November 2026)](reddit-api-integration-2026-11-29.md) for the current branch's implementation scope, native API contracts, unsupported ads and provider approval gates.
 
-Stable version **0.0.2** retains an explicit native Share action after a
+Stable version **0.0.3** retains an explicit native Share action after a
 confirmed, acknowledged win, the `_direct_launch` configuration for the expanded
 game, and server-reconciled native product discovery with fresh checks before
 checkout. Payments remain disabled. These source and package changes do not
@@ -120,31 +120,29 @@ sessions use isolated local classic play without an identity exchange.
 
 ### Current review status
 
-The authenticated API readback at **14:41:26.682 UTC on November 29, 2026**
-reports the normalized `roobsworld.com` fetch request as **PENDING**.
-At **14:43 UTC**, the authenticated owner dashboard showed stable **0.0.2**
-**In Review**, with requested visibility **Public** and actual visibility
-**Private**. The official CLI upgraded `r/riddle_quest_dev` to that version;
-the same canonical post displayed its version-0.0.2 frame at
-**14:45:04.406 UTC**. Exact verification passed at **14:45:38.859 UTC**:
-the server and all 430 hosted client files match the retained candidate.
-See the [public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md).
+Stable **0.0.3** was submitted on **November 30, 2026**. The authenticated
+owner dashboard shows **In Review**, requested visibility **Public**, and actual
+visibility **Private**. The official CLI upgraded both `r/riddle_quest_dev` and
+`r/RiddleQuestGame`; their canonical post frames now identify version 0.0.3.
+Exact verification for `r/riddle_quest_dev` passed at **00:19:53.860 UTC**,
+matching the server and all 430 hosted client files to the retained candidate.
+Exact verification for `r/RiddleQuestGame` passed at **00:20:46.348 UTC**,
+matching the same server and all 430 hosted client files. See the
+[0.0.3 public-review evidence](evidence/reddit-public-review-0.0.3-2026-11-30.md).
 
-The existing public `r/RiddleQuestGame` community was subsequently upgraded from
-**0.0.1.20** to **0.0.2**, preserving its sole game post. Exact hosted verification
-passed at **16:15:08.425 UTC**, so both installations now serve the submitted
-candidate. The app remains **Private / In Review**, the domain request remains
-**PENDING**, and the existing deployment environment remains **sandbox**. See the
-[community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md).
+The normalized `roobsworld.com` fetch request remained **PENDING** at
+**00:20:47.587 UTC**. An ordinary expanded launch in `r/RiddleQuestGame` still
+showed **Could not connect**. The new Return to post control and About/Legal menu
+with Privacy were visible, and Return to post worked. This does not establish
+successful gameplay or Privacy navigation. Payments, notifications and Google
+ads remain disabled; auth/realtime and role/device acceptance are outstanding.
 
-No successful gameplay acceptance is claimed. The upgraded community post's
-version **0.0.2** expanded game still displayed **Could not connect**. The earlier
-version **0.0.1.30** CLI log at **12:07:59.515 UTC** recorded an outbound
-`domain-not-allowed` rejection before an HTTP response; that remains historical
-server-cause evidence, not a fresh version-0.0.2 diagnosis. See the
-[version 30 evidence](evidence/reddit-private-version-30-2026-11-29.md).
-Auth/realtime and role/device acceptance remain missing. The dashboard
-observations below are earlier history.
+Earlier version **0.0.2** was submitted and exactly verified on November 29.
+Its [review evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md) and
+[community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md)
+remain historical. The `domain-not-allowed` server diagnosis belongs to private
+**0.0.1.30**, not a fresh diagnosis of version 0.0.3. The dashboard observations
+below are also earlier history.
 
 On November 29, 2026, the authenticated owner browser opened
 [Developer Settings](https://developers.reddit.com/apps/riddle-quest/developer-settings).

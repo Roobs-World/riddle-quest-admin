@@ -12,7 +12,7 @@ playtest, and the sandbox Firebase deployment, run the resumable guarded wizard:
 It requires confirmation before external mutations and never writes either Reddit
 Firebase secret to an environment file or repository. Historical wizard steps do not replace the current immutable candidate transport below; this checkout preserves the existing Firebase backend and configuration.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Release state
 
@@ -43,49 +43,47 @@ public release; working authenticated gameplay remains a separate requirement.
 
 ### Stable candidate submitted for public review
 
-Stable `0.0.2` was submitted through the guarded `submit-review` command. At
-14:43 UTC on 29 November, the authenticated owner dashboard showed **In Review**,
-requested visibility **Public**, and actual visibility **Private**. The official
-CLI upgraded `r/riddle_quest_dev` to `0.0.2`; the same canonical post displayed
-`https://riddle-quest-jkd778-0-0-2-webview.devvit.net/splash.html` at
-14:45:04.406 UTC. Exact verification passed at 14:45:38.859 UTC, confirming the
-active installation, remote server and all 430 hosted client files against the
-retained candidate. This is byte acceptance, not gameplay or public approval.
+Stable `0.0.3` was submitted through the guarded `submit-review` command on
+30 November. The authenticated owner dashboard shows **In Review**, requested
+visibility **Public**, and actual visibility **Private**. The official CLI
+upgraded both owned installations, `r/riddle_quest_dev` and `r/RiddleQuestGame`.
+Their canonical post frames now use the `jkd778-0-0-3` and `jkcqr9-0-0-3`
+versioned origins respectively. The dashboard lists three installations; only
+these two were upgraded by this release.
 
-The submitted candidate was built from clean source
-`bdbbff23697276c3188ea1944543c27c579ab110`, archive SHA-256
-`d5cc48425b2f588e42f1790617e0f513c91472458d49222ee26e3b2adaff8547`.
-The verifier also matched all 430 app-media signatures. Its hosted-byte proof is
-bound to the observed canonical-post frame and exact active installation.
-See the [public-review submission evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md).
+The candidate was built from clean source
+`f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e`, archive SHA-256
+`09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34`
+(3,293,168 bytes; 440 ZIP entries). Exact verification for `r/riddle_quest_dev`
+passed at **00:19:53.860 UTC**, matching its active installation, server and all
+430 hosted client files. Exact verification for `r/RiddleQuestGame` passed at
+**00:20:46.348 UTC**, matching the server, all 430 hosted client files and their
+app-media signatures.
+Byte acceptance does not establish gameplay or public approval. See the
+[0.0.3 public-review evidence](evidence/reddit-public-review-0.0.3-2026-11-30.md).
 
-The existing public `r/RiddleQuestGame` installation was later upgraded from
-`0.0.1.20` to the same `0.0.2` candidate. Its sole canonical post was preserved;
-fresh provider readback confirmed both communities on `0.0.2`. Additional-community
-verification passed at **16:15:08.425 UTC**, matching the server and all 430 client
-files at that post's actual versioned origin. The app remains Private / In Review,
-the domain request remains Pending, and the global environment remains sandbox.
-See the [community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md).
+The normalized `roobsworld.com` request remained **PENDING** at
+**00:20:47.587 UTC** for configured `www.roobsworld.com`. An ordinary expanded
+launch in `r/RiddleQuestGame` displayed **Could not connect**. Return to post and
+the About/Legal menu with Privacy were visible; Return to post worked. Successful
+signed-in gameplay, Privacy navigation, auth/realtime contracts and remaining
+role/device acceptance are not established. Payments, notifications and Google
+ads remain disabled. Physical iOS acceptance is unavailable.
 
-The authenticated provider readback at 14:41:26.682 UTC still lists normalized
-`roobsworld.com` as PENDING for configured `www.roobsworld.com`; the same state
-was confirmed at **16:12:30.114 UTC**. The upgraded community's version `0.0.2`
-expanded game still displayed **Could not connect**. The earlier `0.0.1.30` CLI log at
-12:07:59.515 UTC recorded status 502, category `gateway-unavailable`,
-`source: transport`, `stage: fetch`, `cause: domain-not-allowed`, before an HTTP
-response. No new successful signed-in gameplay or auth/realtime acceptance is
-claimed. The older Cloud Functions denial is historical. Reddit review, domain
-approval and hosted role/device acceptance remain outstanding; physical iOS
-acceptance is unavailable. Payments are ineligible and disabled in the manifest;
-notifications remain disabled.
+Version `0.0.3` adds startup-state native navigation, fixed Privacy navigation,
+live-join retirement invalidation and request-local settings reuse. It retains
+confirmed-win sharing, the expanded game's `_direct_launch` alias and protected
+native product discovery. Build and type/package checks passed: 431 regular
+package files / 7.68 MiB, with 430 client files / 3.98 MB and 0.66 MB initial
+resources. The reviewed source export contains 1,633 regular files and its
+credential-pattern scan found no matches. No test suite, browser harness or new
+physical-device check ran. No Firebase authority or backend changes were made.
 
-Version `0.0.2` retains confirmed-win sharing through the native share sheet, the
-`_direct_launch` alias for the existing expanded game, and protected native
-product discovery with server reconciliation and a fresh check before checkout.
-The build and type/package checks passed: 431 regular package files totaling
-7.68 MiB, with 430 client files totaling 3.98 MB and 0.66 MB of initial resources.
-No new test suite, browser harness or physical-device check ran. This does not establish live
-gameplay, mobile direct-launch behavior or working payments.
+Earlier version `0.0.2` was submitted and exactly verified on November 29; see
+its [review evidence](evidence/reddit-public-review-0.0.2-2026-11-29.md) and
+[community upgrade evidence](evidence/reddit-community-upgrade-0.0.2-2026-11-29.md).
+The version-30 `domain-not-allowed` server diagnosis remains historical and is
+not a fresh version-0.0.3 server diagnosis.
 
 The [earlier hosted startup diagnosis](evidence/reddit-startup-diagnosis-2026-11-29.md)
 records version 29 retries, configuration checks and bounded failure diagnostics.
