@@ -82,6 +82,7 @@ export function GameFrameApp({
   tournaments,
   contextBoard,
   attemptRecovery,
+  multiplayerSignIn,
   raceLocalePolicy = "english-only",
   onPresenceStateChange,
 }: {
@@ -135,6 +136,8 @@ export function GameFrameApp({
   contextBoard?: ContextBoardCapability;
   /** Optional target-owned continuation; never supplied to non-Facebook builds. */
   attemptRecovery?: AttemptRecoveryCapability;
+  /** Host sign-in for guests; shows the Multiplayer button when multiplayer itself is unavailable. */
+  multiplayerSignIn?: () => void;
   /** Stores race locale policy. */
   raceLocalePolicy?: "english-only" | "all";
   /** Stores on presence state change. */
@@ -436,11 +439,11 @@ export function GameFrameApp({
               >
                 <SettingsIcon />
               </button>
-              {raceEnabled && (
+              {(raceEnabled || multiplayerSignIn) && (
                 <button
                   className="multiplayer-navigation-action"
                   data-tooltip="gameMultiplayer"
-                  onClick={() => setRaceOpen(true)}
+                  onClick={() => raceEnabled ? setRaceOpen(true) : multiplayerSignIn?.()}
                   aria-label={tr("RaceTo10.MULTIPLAYER_BUTTON")}
                 >
                   <MultiplayerIcon />

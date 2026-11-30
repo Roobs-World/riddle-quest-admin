@@ -3,19 +3,24 @@
   "title": "itch.io",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:itch",
-  "summary": "Build the provider-neutral HTML5 game and create an itch.io-specific immutable handoff.",
-  "externalEffect": "None locally; the configured GitHub Actions Butler stage publishes this artifact after verification.",
+  "summary": "Build and package the standalone itch.io HTML5 game from a clean itch-release commit.",
+  "externalEffect": "None; the command prepares the archive and evidence. Upload and public visibility are separate authenticated actions.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "itch"
+      "platforms/web/itch/scripts/prepare-itch-release.mjs"
     ]
   },
-  "handoff": "Create the initial itch.io project once, then configure Butler for automatic updates.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "handoff": "Upload the hash-bound build-itch.zip as an HTML game, verify the hosted draft and publish the project when ready.",
+  "runbook": "docs/itch/itch-release.md",
   "displayName": "itch.io",
-  "delivery": "neutral-html5",
+  "delivery": "web-target",
   "artifact": "build-itch.zip",
-  "releaseGate": "Initial project creation remains a manual itch.io step; later uploads use Butler."
+  "releaseGate": "Authenticated project upload, hosted acceptance and public project visibility remain separate steps.",
+  "platformApi": {
+    "status": "not-required",
+    "contract": "docs/itch/itch-release.md",
+    "runtime": "Standalone HTML5 iframe running the full game on a browser-local save; no provider SDK, account or purchases",
+    "auditCommand": "pnpm audit:itch-artifact"
+  }
 }

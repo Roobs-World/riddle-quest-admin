@@ -448,6 +448,7 @@ export function PlayHostApp({
           tournaments={platformCapabilities?.tournaments}
           contextBoard={platformCapabilities?.contextBoard}
           attemptRecovery={platformCapabilities?.attemptRecovery}
+          multiplayerSignIn={platformCapabilities?.multiplayerSignIn}
           raceLocalePolicy={raceLocalePolicy}
           onPresenceStateChange={onPresenceStateChange}
         />

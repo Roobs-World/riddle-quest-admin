@@ -54,6 +54,7 @@ const yahooHtmlEntry = fileURLToPath(new URL("../../../platforms/web/yahoo/index
 const gameSnacksHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamesnacks/index.html", import.meta.url));
 const webHtmlEntry = fileURLToPath(new URL("../../../platforms/web/web/index.html", import.meta.url));
 const kongregateHtmlEntry = fileURLToPath(new URL("../../../platforms/web/kongregate/index.html", import.meta.url));
+const itchHtmlEntry = fileURLToPath(new URL("../../../platforms/web/itch/index.html", import.meta.url));
 /** Provides youtube release content behavior. */
 const youtubeReleaseContent = fileURLToPath(
   new URL("../../../src/content/generated/youtube-content-v1.json", import.meta.url),
@@ -70,7 +71,7 @@ const youtubeLocales = [
 ] as const;
 
 /** Supported compile-time Web Targets, each with its own artifact boundary. */
-export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "web";
+export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "web" | "itch";
 
 /** Provides canonical build output directories behavior. */
 const canonicalBuildOutputDirectories = Object.freeze(Object.fromEntries(
@@ -420,6 +421,17 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
       youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "kongregate"),
     ],
   }),
+  itch: Object.freeze({
+    id: "itch",
+    shopEntry: sharedShopModalPage,
+    publicDirectory: false,
+    input: itchHtmlEntry,
+    htmlOutputs: Object.freeze([{source: itchHtmlEntry, fileName: "index.html"}] as const),
+    disableModulePreloadPolyfill: true,
+    createArtifactPlugins: ({allowYouTubeFixture, youtubeContent}: WebTargetPluginContext) => [
+      youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "itch"),
+    ],
+  }),
 });
 
 /** Indicates whether is web target. */
@@ -430,7 +442,7 @@ function isWebTarget(mode: string): mode is WebTarget {
 /** Resolves web target. */
 function resolveWebTarget(mode: string): WebTargetProfile {
   if (isWebTarget(mode)) return targetProfiles[mode];
-  throw new Error(`Unknown Web Target mode: ${mode}; expected jest, facebook, reddit, youtube, netflix, yahoo, gamesnacks, kongregate, or web`);
+  throw new Error(`Unknown Web Target mode: ${mode}; expected jest, facebook, reddit, youtube, netflix, yahoo, gamesnacks, kongregate, web, or itch`);
 }
 
 /** Provides contains path behavior. */
@@ -515,7 +527,7 @@ export function createWebTargetViteConfig({
   const youtubeContent = allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
   /** Provides upload sentry source maps behavior. */
   const uploadSentrySourceMaps = environment.SENTRY_UPLOAD_SOURCEMAPS === "1";
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web"].includes(profile.id) && uploadSentrySourceMaps) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web", "itch"].includes(profile.id) && uploadSentrySourceMaps) {
     throw new Error("Sentry source-map upload is forbidden for self-contained artifacts");
   }
 
@@ -532,6 +544,7 @@ export function createWebTargetViteConfig({
     gamesnacks: environment.GAMESNACKS_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamesnacks,
     web: environment.WEB_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.web,
     kongregate: environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.kongregate,
+    itch: environment.ITCH_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.itch,
   };
   /** Provides selected build out dir behavior. */
   const selectedBuildOutDir = path.resolve(portalPackageDirectory, buildOutputDirectories[profile.id]);
@@ -562,7 +575,7 @@ export function createWebTargetViteConfig({
     react(),
     babel({presets: [reactCompilerPreset()]}),
     ...profile.createArtifactPlugins({allowYouTubeFixture, youtubeContent}),
-    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
+    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web", "itch"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
   ];
   if (uploadSentrySourceMaps) {
     plugins.push(sentryVitePlugin({
@@ -620,7 +633,7 @@ export function createWebTargetViteConfig({
       alias: {
         ...(profile.id === "jest" ? {"./localeModules": fileURLToPath(new URL("../../../platforms/web/jest/src/localeModules.ts", import.meta.url))} : {}),
         "#shop-modal-page": profile.shopEntry,
-        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web"].includes(profile.id) ? playableContentModule : youtubeContent,
+        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web", "itch"].includes(profile.id) ? playableContentModule : youtubeContent,
       },
     },
     build: {

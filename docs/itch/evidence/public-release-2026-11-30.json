@@ -1,0 +1,184 @@
+{
+  "observedAt": "2026-11-30T00:44:08.380740+00:00",
+  "projectId": 5479960,
+  "state": "published",
+  "publicPage": {
+    "url": "https://roobsworld.itch.io/riddle-quest",
+    "httpStatus": 200,
+    "withoutCookies": true,
+    "titlePresent": true,
+    "runGamePresent": true,
+    "privatePage": false
+  },
+  "sourceCommit": "b43d3d8e1926b139240ce4c2fc4cd25ad7913a94",
+  "archiveSha256": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+  "archiveBytes": 1026428,
+  "cdnBase": "https://html-classic.itch.zone/html/20947080/",
+  "fileCount": 23,
+  "exactMatchCount": 22,
+  "hostModifiedEntrypointVerified": true,
+  "files": [
+    {
+      "file": "assets/index-Dpdp2yiL.js",
+      "archiveSha256": "487d2e47e3a680280dd63910daa41e8f4856c3e6067b86d69b67d8d0303c33cf",
+      "hostedSha256": "487d2e47e3a680280dd63910daa41e8f4856c3e6067b86d69b67d8d0303c33cf",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/index-G_5wOC5c.css",
+      "archiveSha256": "1802437f892433f6c93d4283c086250397014b99ed963b78caf7d453e3c90853",
+      "hostedSha256": "1802437f892433f6c93d4283c086250397014b99ed963b78caf7d453e3c90853",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-ar-CKItDeCw.js",
+      "archiveSha256": "bf8fbbf818ca18221c6c2bbb3497dee3c7624e405610b54722352e0a639ef1fa",
+      "hostedSha256": "bf8fbbf818ca18221c6c2bbb3497dee3c7624e405610b54722352e0a639ef1fa",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-de-BHdKAggL.js",
+      "archiveSha256": "d57363be3ea38914030872f9aad43073b040f6f071798646003c12d29c78d5f7",
+      "hostedSha256": "d57363be3ea38914030872f9aad43073b040f6f071798646003c12d29c78d5f7",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-en-DLZb8_ME.js",
+      "archiveSha256": "6a67819e9f825c66ebecab7e6bcc9398fbdeaa2dd24bc82b1705ce731a3014b7",
+      "hostedSha256": "6a67819e9f825c66ebecab7e6bcc9398fbdeaa2dd24bc82b1705ce731a3014b7",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-es-m6DrRpob.js",
+      "archiveSha256": "bc597a83b3737e5f64ee5361db9831dee1257d4ac3c70a7b08bc8266422b1561",
+      "hostedSha256": "bc597a83b3737e5f64ee5361db9831dee1257d4ac3c70a7b08bc8266422b1561",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-fr-DHo02eaq.js",
+      "archiveSha256": "264dcd8edea2eb08a8528942d37ceb5adfa1fea397460e9b915760530cbe58c5",
+      "hostedSha256": "264dcd8edea2eb08a8528942d37ceb5adfa1fea397460e9b915760530cbe58c5",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-hi-C5eYN76_.js",
+      "archiveSha256": "b63e7011f144e118b47535403fe04e6d8c4702090e860f5a4552a91075fbd345",
+      "hostedSha256": "b63e7011f144e118b47535403fe04e6d8c4702090e860f5a4552a91075fbd345",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-id-LonCPNu-.js",
+      "archiveSha256": "852747829a132a63eb3eb0db3c13e3fe28fc6831cfac674b726f2bba3ef5fc99",
+      "hostedSha256": "852747829a132a63eb3eb0db3c13e3fe28fc6831cfac674b726f2bba3ef5fc99",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-it-BAV8meCv.js",
+      "archiveSha256": "0979dd0a1b2270122fdc193722b41a1c5d13a5142cdfc950e131aac9323735a7",
+      "hostedSha256": "0979dd0a1b2270122fdc193722b41a1c5d13a5142cdfc950e131aac9323735a7",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-ja-DNxDgGIf.js",
+      "archiveSha256": "df07a7d68a2af1c16d77ba5415a5aaae06b30f3bfc983e7bf10710b778031614",
+      "hostedSha256": "df07a7d68a2af1c16d77ba5415a5aaae06b30f3bfc983e7bf10710b778031614",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-ko-DN-sseWE.js",
+      "archiveSha256": "56716b2a10e5f3a306e04877ed8842c32bdd668e1f00d2521398a2f1a30af5d9",
+      "hostedSha256": "56716b2a10e5f3a306e04877ed8842c32bdd668e1f00d2521398a2f1a30af5d9",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-nl-DyZc00gN.js",
+      "archiveSha256": "d7030b3265a27aae4dddb3e9774a84edb78842869dce970c108e1cb0ee367471",
+      "hostedSha256": "d7030b3265a27aae4dddb3e9774a84edb78842869dce970c108e1cb0ee367471",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-pl-7MEE1a6n.js",
+      "archiveSha256": "fb8ef4ce686abbab0410fe797e7a03c60864a92cbd61e59e06dd102b2b8e6295",
+      "hostedSha256": "fb8ef4ce686abbab0410fe797e7a03c60864a92cbd61e59e06dd102b2b8e6295",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-pt-8Uc0RAOh.js",
+      "archiveSha256": "7419f1093ac6163bdec78482bcc87f00b01641ea3e35a8f47c1578b16b2a27c3",
+      "hostedSha256": "7419f1093ac6163bdec78482bcc87f00b01641ea3e35a8f47c1578b16b2a27c3",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-ru-tSpww1Po.js",
+      "archiveSha256": "c4c28336e99a9db96de1a8e2559732582a5ca88b4384d8c9858c80beb047a36a",
+      "hostedSha256": "c4c28336e99a9db96de1a8e2559732582a5ca88b4384d8c9858c80beb047a36a",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-tr-BtyhH_0Q.js",
+      "archiveSha256": "3e65cb643515fb9568bff42d1764e4bf67a3930762337f266c8e56751f17d293",
+      "hostedSha256": "3e65cb643515fb9568bff42d1764e4bf67a3930762337f266c8e56751f17d293",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/playable-pack-vi-pKWREBSw.js",
+      "archiveSha256": "2a8d56bc7ca224b3fdd68cb6f73a3cd491c1e56cc60d13b189dbce06a3fd8166",
+      "hostedSha256": "2a8d56bc7ca224b3fdd68cb6f73a3cd491c1e56cc60d13b189dbce06a3fd8166",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/rolldown-runtime-B8xr6ykz.js",
+      "archiveSha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e",
+      "hostedSha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "assets/vendor-react-CHjv26nY.js",
+      "archiveSha256": "b3524ed93105637470f365485fdef9f9097fa52cbce90cdb4515ccc17b2fd4ce",
+      "hostedSha256": "b3524ed93105637470f365485fdef9f9097fa52cbce90cdb4515ccc17b2fd4ce",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "index.html",
+      "archiveSha256": "39d6036d3896e71c0be9bc27e95b1536126c94120011a3d10bfbff3b59b1c484",
+      "hostedSha256": "3abc4fbdb2a54e002b12226eb97504fe85e1896115ccf65b756c54e2fe38f88a",
+      "httpStatus": 200,
+      "exactMatch": false,
+      "hostTransformation": "itch.io appended its standard https://static.itch.io/htmlgame.js script; original entry bytes are unchanged"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "archiveSha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91",
+      "hostedSha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91",
+      "httpStatus": 200,
+      "exactMatch": true
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "archiveSha256": "660f6d6ecdb7bfc02073c962fee8769680bb1d1cc6288543edb9e82d5016ab45",
+      "hostedSha256": "660f6d6ecdb7bfc02073c962fee8769680bb1d1cc6288543edb9e82d5016ab45",
+      "httpStatus": 200,
+      "exactMatch": true
+    }
+  ]
+}
