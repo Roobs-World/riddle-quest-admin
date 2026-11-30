@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T08:52:50.907Z",
+  "updatedAt": "2026-11-30T09:02:05.714Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -349,7 +349,7 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate.",
+        "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact grindheadgames@gmail.com has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
@@ -358,11 +358,11 @@
           "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate."
         },
         "verification": {
-          "status": "unverified",
-          "observedAt": "2026-11-30T04:30:00Z",
+          "status": "owner-action",
+          "observedAt": "2026-11-30T09:02:05.714Z",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
-          "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate.",
-          "nextAction": "Confirm the app-contact email status with Meta before closing that check. Keep the already-verified business record and complete the separate partner/review requirements."
+          "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact grindheadgames@gmail.com has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
+          "nextAction": "Verify the configured contact mailbox in Meta, then resolve Instant Games publication requirements in the existing app."
         }
       },
       "build": {
@@ -378,11 +378,11 @@
         "url": null,
         "note": "The recorded app state is Unpublished."
       },
-      "nextAction": "Complete required partner/policy/quality submissions and resolve the Apple Team ID requirement, then verify the actual published build.",
+      "nextAction": "Verify existing app contact email, complete remaining Instant Games publish and platform requirements, then confirm the exact published build. App Review approval alone does not make the game live.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Branch inventory records Production 29 as Unpublished with general review approved. This is not a fresh provider readback."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:02:05.714Z",
+        "note": "Authenticated Meta API confirms approved Instant Games Zero Permission Access review (submission 1748953122991561, ACTIONED), app still dev_mode/is_live=false, and configured contact email unverified. Business verification and privacy policy pass separately."
       },
       "evidence": [
         {
@@ -420,6 +420,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Current Meta app and review dashboard",
+          "url": "https://developers.facebook.com/apps/1748953042991569/dashboard/",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:02:05.714Z"
         }
       ],
       "website": {
