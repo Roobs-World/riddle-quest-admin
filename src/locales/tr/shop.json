@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "POPÜLER",
     "BADGE_BEST_VALUE": "EN İYİ FİYAT",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Bu abonelik için iptal işlemi kullanılamıyor.",
-    "PACK_BUYING_POWER": "En fazla {hints} ipucu veya {continues} ek deneme."
+    "PACK_BUYING_POWER": "En fazla {hints} ipucu veya {continues} ek deneme.",
+    "TAX_AT_CHECKOUT": "Vergi ödeme sırasında hesaplanır.",
+    "REVERSAL_ADJUSTMENT": "{gross} paranın {debt} kadarı önceki iade edilen alımları kapatır; {net} kullanılabilir."
   }
 }

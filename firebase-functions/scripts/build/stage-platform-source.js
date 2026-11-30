@@ -10,6 +10,7 @@ const serverRoots = [
   "platforms/web/facebook/server",
   "platforms/web/reddit/server",
   "platforms/web/yahoo/server",
+  "platforms/web/web/server",
 ];
 const sharedSourceRoots = [
   "src",

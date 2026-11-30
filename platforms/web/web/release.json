@@ -4,7 +4,7 @@
   "displayName": "Standalone web",
   "boundary": "local-deployment-candidate",
   "publicCommand": "pnpm release:web",
-  "summary": "Build and package the maintained public classic/daily web game; optional Google H5 ads remain disabled pending real approval and reviewed CMP deployment.",
+  "summary": "Build and package guest Classic/Daily plus configuration-gated Google accounts, full canonical multiplayer and server-verified Stripe Checkout; Google H5 ads retain their independent approval gate.",
   "externalEffect": "None. Root performs the authorized public static-host deployment after reviewing the exact candidate.",
   "command": {
     "executable": "node",
@@ -18,9 +18,9 @@
   "artifact": "build-web.zip",
   "platformApi": {
     "status": "integrated",
-    "contract": "docs/web/google-h5-api.md",
-    "runtime": "Browser-local storage and lifecycle. Google H5 adConfig/adBreak source integration is approval-gated and absent from disabled artifacts.",
+    "contract": "docs/web/web-online-operations.md",
+    "runtime": "Google Identity Services nonce-bound identity; Firebase canonical game/multiplayer; Stripe server Checkout/webhooks/refunds/disputes and browser recovery. Real configuration gates online services; browser-local guest saves remain separate.",
     "auditCommand": "node platforms/web/web/scripts/audit-web-artifact.mjs"
   },
-  "releaseGate": "Public hosting and exact-artifact verification remain outstanding; advertising additionally requires approved publisher/site/H5 access and reviewed certified consent deployment."
+  "releaseGate": "Exact-source candidate only. Google/Firebase backend configuration, canonical multiplayer rollout, real Stripe account/catalog/secrets/tax policy/webhook and hosted verification remain outstanding; ads separately require approved H5/CMP configuration."
 }

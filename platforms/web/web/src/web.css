@@ -35,3 +35,7 @@
   min-height: 0;
   min-width: 0;
 }
+.web-sign-in {display: flex; flex-direction: column; gap: 1rem; max-width: 36rem; margin: auto; padding: 2rem 1rem;}
+.web-sign-in p {line-height: 1.5;}
+.web-sign-in button, .web-header button, .web-payment-recovery button {font: inherit; min-height: 44px; padding: .6rem 1rem; cursor: pointer;}
+.web-payment-recovery {padding: 1rem; max-width: 52rem; margin: auto;}

@@ -187,3 +187,6 @@ export {syncFacebookManagerRegistration} from "../../platforms/web/facebook/serv
 export {createNotificationEnrollment, getNotificationEnrollmentStatus} from "./notifications/notificationEnrollment";
 export {notificationBrowserBridge} from "./notifications/notificationBrowserBridge";
 export {dispatchFirebaseNotification} from "./notifications/notificationDispatch";
+
+export {beginWebIdentity, exchangeWebIdentity, renewWebAppCheck} from "../../platforms/web/web/server/auth/exchange";
+export {getWebStripeCatalog, createWebStripeCheckout, reconcileWebStripeCheckout, listPendingWebStripeCheckouts, webStripeWebhook} from "../../platforms/web/web/server/commerce/endpoints";

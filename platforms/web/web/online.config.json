@@ -1,0 +1,4 @@
+{
+  "status": "disabled",
+  "reason": "Google OAuth client, exact web origin, Firebase web application and deployed generation-safe backend are not configured. Stripe requires separate server credentials, approved catalog and explicit tax policy."
+}

@@ -50,10 +50,10 @@ try {
     sha256, archiveBytes: archive.byteLength, entrypoint: "index.html", files: report.files,
     runtimeBytes: report.totalBytes, contentSha256: report.contentSha256,
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
-    platform: "web", adConfiguration: report.platform,
-    scope: "Classic/daily local game; no accounts, cloud saves, multiplayer or purchases",
+    platform: "web", adConfiguration: report.platform, onlineConfiguration: report.online,
+    scope: report.online.identity === "configured" ? "Configured Google identity and canonical hosted gameplay/multiplayer; Stripe requires actual server catalog/credentials" : "Guest Classic/Daily playable; hosted Google/Firebase/Stripe modules are configuration-gated and inactive",
     validation: {types: true, content: true, artifact: true, zipEntriesAndBytes: true, hostedPreview: false},
-    releaseBoundary: "Public static-host deployment and exact hosted-build verification remain outstanding. Google H5 advertising is separately approval and consent gated.",
+    releaseBoundary: "Google/Firebase identity, multiplayer rollout and Stripe server configuration/hosted verification are independent activation gates. Public static-host deployment and exact hosted-build verification remain outstanding. Google H5 advertising is separately approval and consent gated.",
   };
   const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
   const candidateSha256 = digest(manifestBytes);

@@ -1,3 +1,4 @@
+import {readWebOnlineConfiguration} from "../../../platforms/web/web/tooling/webOnlineBuild.ts";
 import {readWebAdsConfiguration, webAdsBuildPlugin} from "../../../platforms/web/web/tooling/webAdsBuild.ts";
 import {jestShaderIndentationPlugin, jestFirebaseScriptPolicyPlugin} from "../../../platforms/web/jest/tooling/jestArtifactPlugins.ts";
 import {redditArtifactPlugin} from "../../../platforms/web/reddit/tooling/redditArtifactPlugin.ts";
@@ -399,7 +400,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   web: Object.freeze({
     id: "web",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/web/src/WebShopModalPage.tsx", import.meta.url)),
     publicDirectory: false,
     input: webHtmlEntry,
     htmlOutputs: Object.freeze([{source: webHtmlEntry, fileName: "index.html"}] as const),
@@ -597,9 +598,10 @@ export function createWebTargetViteConfig({
     devtools: command === "serve",
     define: {
       "import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify(profile.id),
+      ...(profile.id === "web" ? {__WEB_ONLINE_CONFIG__: JSON.stringify(readWebOnlineConfiguration().runtime)} : {}),
       ...(webAds ? {__WEB_H5_APPROVED__: JSON.stringify(webAds.runtime.status === "approved"), __WEB_H5_CONFIG__: JSON.stringify(webAds.runtime)} : {}),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
-      ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
+      ...(["jest", "facebook", "web"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },
     envDir: targetRoot,
     envPrefix: "VITE_",

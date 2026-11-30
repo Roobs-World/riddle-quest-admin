@@ -5,7 +5,7 @@ const definitions = targets.map(target => JSON.parse(readFileSync(new URL(`../..
 const sharedRuntimePackages = ["react", "react-dom", "scheduler", "three", "zod", "@babel/runtime"];
 /** Packages permitted only in Firebase-backed provider adapters. */
 const firebaseRuntimePackages = ["firebase", "@firebase/*", "@sentry/browser", "@sentry/core", "@sentry/browser-utils", "@sentry/conventions", "@sentry/feedback", "@sentry/replay", "@sentry/replay-canvas", "web-vitals", "idb", "tslib"];
-const providerRuntimePackages = {jest: [...firebaseRuntimePackages, "html2canvas-pro"], facebook: firebaseRuntimePackages, reddit: ["@devvit/*", "valibot", "jwt-decode"]};
+const providerRuntimePackages = {web: firebaseRuntimePackages, jest: [...firebaseRuntimePackages, "html2canvas-pro"], facebook: firebaseRuntimePackages, reddit: ["@devvit/*", "valibot", "jwt-decode"]};
 /** Keeps generated game files inside the provider that owns them. */
 export function getWebBuildPaths(target) {
   if (typeof target !== "string" || !/^[a-z][a-z0-9-]*$/.test(target)) throw new Error("Invalid web build target");

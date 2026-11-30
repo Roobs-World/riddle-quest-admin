@@ -10,6 +10,9 @@ import {isJestFirebaseUid, jestFirebaseUid, jestGenerationFromClaims} from "../.
 import {deleteJestAccountGeneration} from "../../../../platforms/web/jest/server/jestAccountLifecycle";
 import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/facebookSecurity";
 import {deleteFacebookAccountGeneration} from "../../../../platforms/web/facebook/server/facebookAccountDeletion";
+import {webStripeSecretKey} from "../../../../platforms/web/web/server/commerce/config";
+import {isWebUid, assertWebClaims} from "../../../../platforms/web/web/server/auth/identity";
+import {deleteWebAccountGeneration} from "../../../../platforms/web/web/server/auth/deletion";
 import {defineSecret} from "firebase-functions/params";
 
 /** Provides facebook uid secret behavior. */
@@ -21,7 +24,7 @@ export const deleteAccount = onCallWithSentry(
   {
     ...browserCallableSecurityOptions,
     timeoutSeconds: 540,
-    secrets: [facebookUidSecret],
+    secrets: [facebookUidSecret, webStripeSecretKey],
   },
   async (request: CallableRequest<unknown>) => {
     if (!request.auth) throw new HttpsError("unauthenticated", "The function must be called while authenticated.");
@@ -48,7 +51,9 @@ export const deleteAccount = onCallWithSentry(
       throw new HttpsError("failed-precondition", "The authenticated Facebook identity is inconsistent.");
     }
     try {
-      if (facebookGeneration !== undefined) {
+      if (isWebUid(request.auth.uid)) {
+        await deleteWebAccountGeneration(request.auth.uid, assertWebClaims(request.auth.uid, request.auth.token));
+      } else if (facebookGeneration !== undefined) {
         await deleteFacebookAccountGeneration(
           {uid: request.auth.uid, accountGeneration: facebookGeneration},
           {uidSecret: facebookUidSecret.value()},

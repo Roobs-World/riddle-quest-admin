@@ -17,6 +17,7 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 import {BROWSER_CALLABLE_TIMEOUT_SECONDS} from "./callableSecurity";
 import {isJestAccountDeletedError, runWithJestAccountOperationLease} from "./accountDeletion";
 import {captureException, flushSentry} from "./sentry";
+import {assertWebClaims, isWebUid} from "../../../platforms/web/web/server/auth/identity";
 
 /**
  * Browsers cache a CORS preflight for only five seconds without this header,
@@ -99,6 +100,9 @@ export function onCallWithSentry<T = unknown, Result = unknown, Stream = unknown
       // Older published clients retain their response-only content negotiation.
       const negotiation = contentProtectionRequest(input);
       const decodedRequest = {...request, data: negotiation.data};
+      if (decodedRequest.auth && (isWebUid(decodedRequest.auth.uid) || decodedRequest.auth.token.provider === "web")) {
+        assertWebClaims(decodedRequest.auth.uid, decodedRequest.auth.token);
+      }
       const protectedResponse = response && requestId ? {
         signal: response.signal,
         sendChunk: async (chunk: Stream) => response.sendChunk(await protectPayload(chunk,

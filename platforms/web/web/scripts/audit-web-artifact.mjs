@@ -1,3 +1,4 @@
+import {readWebOnlineConfiguration} from "../tooling/webOnlineBuild.ts";
 import {readWebAdsConfiguration} from "../tooling/webAdsBuild.ts";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
@@ -9,7 +10,6 @@ import {assertTargetDependency, targetDependencyEvidencePath} from "../../../../
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const canonicalOutput = path.join(repository, "platforms/web/web/build/dist");
 
-const privacyUrl = "https://roobsworld.com/privacy";
 const hash = value => createHash("sha256").update(value).digest("hex");
 
 /** Checks the actual emitted ad-free target and its bundler-owned file inventory. */
@@ -20,6 +20,9 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
   const platform = JSON.parse(await readFile(path.join(root, "web-platform-manifest.json"), "utf8"));
   if (JSON.stringify(platform) !== JSON.stringify(readWebAdsConfiguration().manifest)) throw new Error("Web artifact ad configuration differs from reviewed source");
   const adsApproved = platform.ads === "approved";
+  const online = JSON.parse(await readFile(path.join(root, "web-online-manifest.json"), "utf8"));
+  if (JSON.stringify(online) !== JSON.stringify(readWebOnlineConfiguration().manifest)) throw new Error("Web online configuration differs from reviewed source");
+  const onlineEnabled = online.identity === "configured";
   if (platform.schemaVersion !== 1 || platform.target !== "web" || !["disabled", "approved"].includes(platform.ads)) throw new Error("Invalid web platform manifest");
   const relativeFiles = files.map(file => path.relative(root, file).replaceAll("\\", "/")).sort();
   for (const name of relativeFiles) {
@@ -33,7 +36,7 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
   if (!/^<!doctype html>/iu.test(html) || !/<meta\s[^>]*charset=/iu.test(html)) {
     throw new Error("Web entry is missing HTML5 metadata");
   }
-  if (!adsApproved && (!html.includes("connect-src 'none'") || !html.includes("form-action 'none'") || !html.includes("frame-src 'none'"))) {
+  if (!adsApproved && !onlineEnabled && (!html.includes("connect-src 'none'") || !html.includes("form-action 'none'") || !html.includes("frame-src 'none'"))) {
     throw new Error("Web entry must deny external connections, forms and frames");
   }
   for (const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/giu)) {
@@ -51,20 +54,12 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
     ["Reddit", /\bdevvit(?:-internal)?\b/iu],
     ["YouTube", /youtube\.com\/game_api|\bytgame\b/iu],
     ["GameSnacks", /\bGameSnacks\b/u],
-    ["Firebase", /firebaseio\.com|googleapis\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
-    ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
-    ["direct network API", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["commerce or ads", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|AdMob)\b/iu],
-    ["embedded privileged API", /\b(?:window\.open|navigator\.clipboard|navigator\.geolocation|getUserMedia|requestFullscreen)\b/u],
+    ["server credentials", /WEB_UID_SECRET|WEB_STRIPE_SECRET_KEY|WEB_STRIPE_WEBHOOK_SECRET|sk_(?:live|test)_[A-Za-z0-9]{16}|whsec_[A-Za-z0-9]{16}|BEGIN (?:RSA )?PRIVATE KEY|api\.stripe\.com/u],
+    ["foreign commerce or ads", /\b(?:purchaseAsync|showInterstitialAd|showRewardedAd|AdMob)\b/u],
+    ["external analytics", /google-analytics|\bgtag\s*\(/iu],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
   ]) {
     if (pattern.test(runtime)) throw new Error(`${label} found in Web artifact`);
-  }
-  for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
-    const url = new URL(match[0]);
-    if (match[0] !== privacyUrl && !["www.w3.org", "react.dev", ...(adsApproved ? ["pagead2.googlesyndication.com", "fundingchoicesmessages.google.com"] : [])].includes(url.hostname)) {
-      throw new Error(`Unreviewed URL in Web runtime: ${url.origin}`);
-    }
   }
   if (!adsApproved && /adsbygoogle|adBreakDone|pagead2\.googlesyndication|fundingchoicesmessages|ca-pub-\d{16}|__tcfapi/u.test(runtime)) throw new Error("Disabled web artifact contains Google ads or consent runtime");
   if (adsApproved) {
@@ -84,11 +79,13 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
       path.resolve(dependencies.outputDirectory) !== root || !Array.isArray(dependencies.modules) ||
       !Array.isArray(dependencies.files)) throw new Error("Web dependency evidence is missing or mismatched");
   for (const module of dependencies.modules) assertTargetDependency("web", path.resolve(repository, module));
-  for (const required of ["main.tsx", "WebLocalPort.ts", "WebPlatformEntry.tsx"]) {
+  for (const required of ["main.tsx", "WebLocalPort.ts", "WebPlatformEntry.tsx", "WebOnlineApp.tsx", "identity.ts", "authenticateWeb.ts", "WebFirebaseAppCheck.ts", "WebShopModalPage.tsx", "hosted/WebHostedGame.tsx", "hosted/WebHostedStorage.ts", "hosted/webMatchmaking.ts", "hosted/webCommerce.ts"]) {
     if (!dependencies.modules.includes(`platforms/web/web/src/${required}`)) {
       throw new Error(`Web emitted graph is missing its local adapter: ${required}`);
     }
   }
+  if (dependencies.modules.some(module => /(?:@firebase\/(?:analytics|messaging)|src\/observability\/analytics\/(?:googleAnalytics|GoogleAnalyticsConsentRuntime)|platforms\/web\/web\/server\/|node_modules\/stripe\/)/u.test(module))) throw new Error("External analytics, push, Stripe server SDK or server code reached the Web runtime");
+  for (const marker of ["beginWebIdentity", "exchangeWebIdentity", "renewWebAppCheck", "getWebStripeCatalog", "createWebStripeCheckout", "reconcileWebStripeCheckout", "listPendingWebStripeCheckouts", "riddle-quest:web:save:v1"]) if (!runtime.includes(marker)) throw new Error(`Missing web consumer: ${marker}`);
   const expected = dependencies.files.map(({file}) => file).sort();
   if (new Set(expected).size !== expected.length || JSON.stringify(expected) !== JSON.stringify(relativeFiles)) {
     throw new Error("Web artifact file inventory changed after dependency inspection");
@@ -99,7 +96,7 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
     if (row.sha256 !== sha256) throw new Error(`Web audited bytes changed: ${row.file}`);
     fileHashes.push({file: row.file, sha256});
   }
-  return {root, platform, files: fileHashes.sort((a, b) => a.file.localeCompare(b.file)), totalBytes,
+  return {root, platform, online, files: fileHashes.sort((a, b) => a.file.localeCompare(b.file)), totalBytes,
     contentSha256: content.contentSha256, dependencyEvidenceSha256: hash(await readFile(dependencyFile))};
 }
 

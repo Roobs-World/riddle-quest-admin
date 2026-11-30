@@ -27,6 +27,7 @@ import {assertLiveRaceDeckCompatible} from "../runs/raceDeckCompatibility";
 import {isLiveRaceRetained, prepareLiveRaceQueue} from "./raceLiveQueue";
 import {readLiveJoinIntent, claimLiveJoinIntent} from "../invitations/raceLiveJoinIntent";
 import {generateRaceBotName} from "../matchmaking/raceBotName";
+import {assertWebRaceAccount} from "../../../../platforms/web/web/server/auth/identity";
 import {recordRaceBotWin} from "../settlement/raceBotLeaderboard";
 
 /** Server persistence and time seams support transaction concurrency tests. */
@@ -81,11 +82,12 @@ export async function joinLiveRaceForUser(userId: string, input: JoinLiveRace, o
   return db.runTransaction(async transaction => {
     /** Reads fresh recovery authority and only public identity fields before shared-pool locks or content queries. */
     const [intent, current, receipt, owner, deletion] = await Promise.all([readLiveJoinIntent(db, transaction, userId, input), transaction.get(pointer), transaction.get(ticketRef),
-      transaction.getAll(db.doc(`users/${userId}`), {fieldMask: ["username", "stats.level", "avatarUrl", "androidProvider"]}).then(([profile]) => profile),
+      transaction.getAll(db.doc(`users/${userId}`), {fieldMask: ["username", "stats.level", "avatarUrl", "androidProvider", "userId", "webIdentityId", "webAccountGeneration"]}).then(([profile]) => profile),
       transaction.get(getJestAccountDeletionRef(db, userId))]);
     assertJestAccountActive(deletion);
     if (!owner.exists) throw new HttpsError("not-found", "Player profile unavailable.");
     assertAndroidRaceAccount(userId, owner.data());
+    assertWebRaceAccount(userId, owner.data());
     /** Provides previous id behavior. */
     const previousId = current.data()?.ticketId as string | undefined;
     if (input.resumeTicketId && (previousId !== input.resumeTicketId ||
@@ -192,7 +194,7 @@ export async function joinLiveRaceForUser(userId: string, input: JoinLiveRace, o
       ...(rematch ? {rematchOfTicketId: input.rematchOfTicketId, inviteRecipientId: rematch.recipientId} : {}), createdAtMs: nowMs, seenAtMs: nowMs,
       run: liveRun({...deck, locale: input.locale, categoryId: input.categoryId}, userId, ticketId)};
     if (privateEntry) {
-      if (!rematch && !["jest", "facebook", "android"].includes(raceProviderScope(userId) ?? ""))
+      if (!rematch && !["jest", "facebook", "android", "web"].includes(raceProviderScope(userId) ?? ""))
         throw new HttpsError("permission-denied", "Platform invitations unavailable.");
       /** Private seats are recoverable but cannot be selected by public searches. */
       const expiresAt = admin.firestore.Timestamp.fromMillis(nowMs + 7 * 86_400_000);

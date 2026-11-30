@@ -1,3 +1,4 @@
+import {readWebOnlineConfiguration} from "./webOnlineBuild.ts";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
@@ -51,11 +52,14 @@ export function webAdsBuildPlugin(config: WebAdsBuildConfiguration): Plugin {
       order: "pre",
       handler(html) {
         if (config.runtime.status === "approved") return html.replace("</head>", `${config.consentBootstrap}\n</head>`);
-        const policy = "default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
+        const online = readWebOnlineConfiguration().runtime;
+        const offlinePolicy = "default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
+        const policy = online.status === "configured" ? `default-src 'self'; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://us-central1-${online.firebase.projectId}.cloudfunctions.net https://europe-west1-${online.firebase.projectId}.cloudfunctions.net ${new URL(online.firebase.databaseUrl).origin} ${new URL(online.firebase.databaseUrl).origin.replace("https:", "wss:")}; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://lh3.googleusercontent.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'` : offlinePolicy;
         return html.replace("</head>", `<meta http-equiv="Content-Security-Policy" content="${policy}">\n</head>`);
       },
     },
     generateBundle() {
+      this.emitFile({type: "asset", fileName: "web-online-manifest.json", source: JSON.stringify(readWebOnlineConfiguration().manifest, null, 2) + "\n"});
       this.emitFile({type: "asset", fileName: "web-platform-manifest.json", source: JSON.stringify(config.manifest, null, 2) + "\n"});
     },
   };

@@ -235,7 +235,7 @@ export async function auditWebTargetBoundaries({sourceDirectory = defaultSourceD
         });
       }
 
-      if ((["reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web"].includes(owner)) &&
+      if ((["reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(owner)) &&
           (isFirebasePackage(specifier) || isSentryPackage(specifier))) {
         addViolation({
           code: "FORBIDDEN_PROVIDER_IMPORT",

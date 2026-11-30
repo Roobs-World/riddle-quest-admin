@@ -25,7 +25,7 @@
 
 - The user authorized separate platform branches. This checkout uses `deploy/web` for standalone web implementation and release evidence, superseding the main-only instructions below for this target.
 - The standalone web runtime uses the shared classic/daily local game. Google H5 Games Ads is an optional provider-specific integration; this scoped exception permits it only in the web target with actual approved AdSense/H5/site configuration and reviewed CMP deployment. Without those prerequisites, ship fully playable with ads disabled and no Google requests. Do not invent publisher IDs, approval, consent or ad rewards.
-- Preserve local saves and translations. Do not claim cloud accounts, multiplayer or purchase parity. Build/package locally; root owns external deployment.
+- The owner subsequently authorized recoverable web accounts, full shared hosted gameplay/multiplayer and Stripe on this branch. This supersedes the earlier local-only scope. Keep guest saves separate from canonical server balances; gate identity and Stripe on actual approved/configured credentials, prices, origins and tax settings. Preserve the Google H5 approval gate independently. Build/package locally; root owns external deployment.
 
 ## Branches
 

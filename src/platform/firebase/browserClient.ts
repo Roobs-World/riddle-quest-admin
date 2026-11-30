@@ -41,7 +41,7 @@ export const firebaseApp = initializeApp(firebaseConfig);
 /** Provides auth behavior. */
 // Jest signs each SDK player into Firebase on every launch. Keep that identity
 // inside its frame so another tab cannot replace its authority or saved profile.
-export const auth = firebaseEnvironment.platformTarget === "jest"
+export const auth = ["jest", "web"].includes(firebaseEnvironment.platformTarget)
   ? initializeAuth(firebaseApp, {persistence: inMemoryPersistence})
   : getAuth(firebaseApp);
 /** Provides functions behavior. */

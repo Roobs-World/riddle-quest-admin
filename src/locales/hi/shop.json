@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "लोकप्रिय",
     "BADGE_BEST_VALUE": "सबसे किफ़ायती",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "इस सदस्यता को रद्द करना उपलब्ध नहीं है।",
-    "PACK_BUYING_POWER": "अधिकतम {hints} संकेत या {continues} अतिरिक्त प्रयास।"
+    "PACK_BUYING_POWER": "अधिकतम {hints} संकेत या {continues} अतिरिक्त प्रयास।",
+    "TAX_AT_CHECKOUT": "कर की गणना भुगतान के समय होती है।",
+    "REVERSAL_ADJUSTMENT": "{gross} सिक्कों में से {debt} पिछली वापस की गई खरीद का समायोजन करते हैं; {net} उपयोग के लिए उपलब्ध हैं।"
   }
 }

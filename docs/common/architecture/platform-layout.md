@@ -17,7 +17,7 @@ Use `main` for every platform, shared source folder, release, Jest upload and mo
 | Yahoo | `platforms/web/yahoo` | Local game and optional hosted push client; no partner SDK, identity or commerce |
 | GameSnacks | `platforms/web/gamesnacks` | Self-contained target entry and GameSnacks adapter |
 | Kongregate | `platforms/web/kongregate` | Native identity/login and statistics SDK, account-scoped local saves and dedicated upload package |
-| Standalone web | `platforms/web/web` | Public classic/daily local game; optional Google H5 ads stay off until approved publisher and consent deployment are verified |
+| Standalone web | `platforms/web/web` | Guest Classic/Daily plus configuration-gated Google identity, canonical hosted multiplayer and server-verified Stripe; Google H5 retains its independent approval/consent gate |
 | 41 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
 
 Each of the 50 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
