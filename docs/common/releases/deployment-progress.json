@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T10:07:37.906Z",
+  "updatedAt": "2026-11-30T10:10:00.760Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -6942,21 +6942,21 @@
         "sourceUrl": "https://distribution.gameflare.com/developers/"
       },
       "account": {
-        "status": "owner-action",
-        "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established.",
+        "status": "pending",
+        "note": "Existing registration email activation completed and the portal signed in. The partner dashboard explicitly says the partner account is not active until GameFlare reviews developer/publisher intent and game details. Requested information has been sent; no upload access or partner approval is claimed.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": "2026-11-30T04:31:36.961Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established."
+          "status": "activation-required",
+          "url": "https://distribution.gameflare.com/",
+          "observedAt": "2026-11-30T10:10:00.760Z",
+          "sourceUrl": "https://distribution.gameflare.com/",
+          "note": "Authenticated partner navigation is visible, but the portal displays Partner Account Not Active and asks for developer/publisher intent plus game or website information."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:31:36.961Z",
-          "url": "https://distribution.gameflare.com/login/",
-          "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established.",
-          "nextAction": "Sign in to the existing account; use resend activation only if that account reports email activation pending."
+          "status": "provider-pending",
+          "observedAt": "2026-11-30T10:10:00.760Z",
+          "url": "https://distribution.gameflare.com/",
+          "note": "Registration completed and signed in; partner activation awaits provider review after requested information was sent.",
+          "nextAction": "Wait for GameFlare partner activation response, then verify the authenticated Upload game and account settings before preparing a submission."
         }
       },
       "build": {
@@ -6965,18 +6965,18 @@
       },
       "submission": {
         "status": "pending",
-        "note": "One game-suitability enquiry was sent to the contact listed on GameFlare Distribution’s developer page with the verified playable itch.io Riddle Quest link. Sender mailbox confirms SENT message 1a22be5d62f1296f. This is not account approval, terms acceptance, a game upload or editorial acceptance."
+        "note": "A game-suitability enquiry was sent to the official developer-page contact with the playable itch.io link. After completing the existing registration, a separate developer-account activation response with original game, playable and portfolio links was sent to the contact shown inside the signed-in portal (sender message 1a22bee633f84c52). Neither is a game upload or editorial acceptance."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Await GameFlare suitability response and exact SDK/upload/commercial terms; inspect existing account access before registration or upload. No revenue-share agreement was accepted.",
+      "nextAction": "Await GameFlare partner activation and suitability response. Once active, inspect exact upload, SDK and commercial terms; prepare and verify the provider build before submitting. No revenue-share agreement or game publication is confirmed.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T10:00:23.774Z",
-        "note": "Official developer FAQ invites a playable URL for suitability review. One accurate non-exclusive enquiry was sent; provider receipt and release remain unverified."
+        "date": "2026-11-30T10:10:00.760Z",
+        "note": "Existing account registration completed through provider email link, authenticated partner portal observed inactive, and the requested developer/game information sent to its in-portal contact."
       },
       "evidence": [
         {
@@ -7014,6 +7014,12 @@
           "url": "https://distribution.gameflare.com/developers/",
           "kind": "provider-observation",
           "date": "2026-11-30T10:00:23.774Z"
+        },
+        {
+          "label": "GameFlare developer partner portal",
+          "url": "https://distribution.gameflare.com/",
+          "kind": "provider-observation",
+          "date": "2026-11-30T10:10:00.760Z"
         }
       ],
       "website": {
