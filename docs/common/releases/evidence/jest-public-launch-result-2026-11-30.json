@@ -1,0 +1,110 @@
+{
+  "verifiedAt": "2026-11-30T01:12:41.865Z",
+  "operationResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"success\": true\n}"
+      }
+    ]
+  },
+  "after": {
+    "game": {
+      "id": "019faa68-f3ec-755d-9ab5-c887fb426801",
+      "slug": "riddle-q",
+      "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+      "gameType": {
+        "__type": "game",
+        "flagshipGameId": null,
+        "visibility": "public",
+        "public": true
+      },
+      "notificationBoost": 0,
+      "createdAt": "2026-07-28T20:27:12.749Z",
+      "archivedAt": null,
+      "suppressGameChangeEvents": false,
+      "loadingScreenMode": "manual",
+      "supportedOrientation": "portrait",
+      "sandboxCapabilities": [],
+      "isPublished": true,
+      "launchedAt": "2026-11-30T01:12:24.097Z"
+    },
+    "draftRevision": {
+      "id": "01a21b89-8801-7423-b52f-fca9f74d7654",
+      "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+      "revisionStatus": "draft",
+      "revisionName": null,
+      "rejectionReason": null,
+      "submittedForReviewAt": null,
+      "submittedForReviewByEmail": null,
+      "approvedAt": null,
+      "createdAt": "2026-11-27T05:45:27.809Z",
+      "name": "Riddle-Q",
+      "description": "Solve  riddles with color clues in Riddle Quest, test yourself and others with this addictive word game. ",
+      "publisher": "RoobsWorld",
+      "supportEmail": "craigbeswetherick@gmail.com",
+      "imageAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/fb9712f0-e0fe-4105-9672-0720f05ebe51.png",
+      "imageUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/fb9712f0-e0fe-4105-9672-0720f05ebe51.png",
+      "heroVideoAssetKey": null,
+      "heroVideoUrl": null,
+      "logoAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/7c60af54-af28-4e99-8438-79deac3874a8.png",
+      "logoUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/7c60af54-af28-4e99-8438-79deac3874a8.png",
+      "shareImageAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/02775e06-2bd3-4e7f-9c76-f01f27bd702e.card.png",
+      "shareImageUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/02775e06-2bd3-4e7f-9c76-f01f27bd702e.card.png",
+      "color": null,
+      "category": "word",
+      "keywords": [
+        "riddles",
+        "word",
+        "multiplayer"
+      ],
+      "visibility": "public",
+      "public": true,
+      "activeVersionId": "01a21b74-dc62-77e0-8f8b-52c37bda0f85"
+    },
+    "publishedRevision": {
+      "id": "01a22a02-9d1c-7428-be27-356ef05f77d8",
+      "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+      "revisionStatus": "approved",
+      "revisionName": null,
+      "rejectionReason": null,
+      "submittedForReviewAt": "2026-11-30T01:12:24.092Z",
+      "submittedForReviewByEmail": "system@textclub.com",
+      "approvedAt": "2026-11-30T01:12:24.092Z",
+      "createdAt": "2026-11-30T01:12:24.092Z",
+      "name": "Riddle-Q",
+      "description": "Solve  riddles with color clues in Riddle Quest, test yourself and others with this addictive word game. ",
+      "publisher": "RoobsWorld",
+      "supportEmail": "craigbeswetherick@gmail.com",
+      "imageAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/fb9712f0-e0fe-4105-9672-0720f05ebe51.png",
+      "imageUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/fb9712f0-e0fe-4105-9672-0720f05ebe51.png",
+      "heroVideoAssetKey": null,
+      "heroVideoUrl": null,
+      "logoAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/7c60af54-af28-4e99-8438-79deac3874a8.png",
+      "logoUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/7c60af54-af28-4e99-8438-79deac3874a8.png",
+      "shareImageAssetKey": "assets/019faa68-f3ec-755d-9ab5-c887fb426801/02775e06-2bd3-4e7f-9c76-f01f27bd702e.card.png",
+      "shareImageUrl": "https://d1xty6ge1shmrt.cloudfront.net/assets/019faa68-f3ec-755d-9ab5-c887fb426801/02775e06-2bd3-4e7f-9c76-f01f27bd702e.card.png",
+      "color": null,
+      "category": "word",
+      "keywords": [
+        "riddles",
+        "word",
+        "multiplayer"
+      ],
+      "visibility": "public",
+      "public": true,
+      "activeVersionId": "01a21b74-dc62-77e0-8f8b-52c37bda0f85"
+    },
+    "inReviewRevision": null,
+    "latestRejection": null,
+    "versionsCount": 397,
+    "activeVersion": {
+      "id": "01a21b74-dc62-77e0-8f8b-52c37bda0f85",
+      "version": "1.0.0-dev.20261127052208.c3b74fa3773e.7a3069ec",
+      "description": null,
+      "isActive": true
+    }
+  },
+  "publicUrl": "https://jest.com/g/riddle-q",
+  "verification": "Authenticated provider API confirms approved, public, launched and same active build. No new build uploaded and no browser gameplay run in this operation."
+}
