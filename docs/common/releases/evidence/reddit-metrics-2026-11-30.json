@@ -1,0 +1,22 @@
+{
+  "provider": "reddit",
+  "observedAt": "2026-11-30T03:30:26.696223+00:00",
+  "source": "authenticated Devvit CLI 0.15.4: devvit view riddle-quest@0.0.3 --json",
+  "slug": "riddle-quest",
+  "stats": {
+    "installCount": 2,
+    "versionsCount": 34
+  },
+  "version": "0.0.3",
+  "visibility": "PRIVATE",
+  "buildStatus": "READY",
+  "uploadedAt": "2026-11-30T00:16:55.398Z",
+  "builtAt": "2026-11-30T00:16:57.569Z",
+  "accountUrl": "https://developers.reddit.com/apps/riddle-quest/review-status",
+  "enumEvidence": "Installed @devvit/protos 0.15.4 types/devvit/dev_portal/app_version/info/app_version_info.d.ts",
+  "notes": [
+    "installCount is the CLI app statistic; the owner dashboard showed 3 earlier. These sources disagree.",
+    "Version count is uploaded versions, not users or successful public releases.",
+    "No review approval or working signed-in gameplay is established by these counts."
+  ]
+}

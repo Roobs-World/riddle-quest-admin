@@ -1,0 +1,325 @@
+{
+  "observedAt": "2026-11-30T03:46:50.964453+00:00",
+  "targetCount": 53,
+  "foundCount": 53,
+  "targets": [
+    {
+      "target": "jest",
+      "branch": "deploy/jest",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "facebook",
+      "branch": "facebook",
+      "commit": "35cf2d6eaeaaf7fab728208375b7a1c803eabb98",
+      "exists": true
+    },
+    {
+      "target": "youtube",
+      "branch": "deploy/youtube",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "reddit",
+      "branch": "reddit",
+      "commit": "7b62867c7302cd319c822050c0cfdc9ebb5676a3",
+      "exists": true
+    },
+    {
+      "target": "netflix",
+      "branch": "deploy/netflix",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "yahoo",
+      "branch": "deploy/yahoo",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "gamesnacks",
+      "branch": "deploy/gamesnacks",
+      "commit": "ee52a936e5b48ae99bf41a97b490313f894034b2",
+      "exists": true
+    },
+    {
+      "target": "itch",
+      "branch": "itch-release",
+      "commit": "8d3d3ec49f0c36cd63441cdef67324284a3085da",
+      "exists": true
+    },
+    {
+      "target": "crazygames",
+      "branch": "deploy/crazygames",
+      "commit": "4903fde3e6ce9c212cb16466a5a78d618a040bfa",
+      "exists": true
+    },
+    {
+      "target": "newgrounds",
+      "branch": "deploy/newgrounds",
+      "commit": "c79061f9336e80870feab52195d37b4a42c3fd76",
+      "exists": true
+    },
+    {
+      "target": "gamejolt",
+      "branch": "deploy/gamejolt",
+      "commit": "11b831dcb0cb7949126b0879262e47d2c0d22ffc",
+      "exists": true
+    },
+    {
+      "target": "coolmath",
+      "branch": "deploy/coolmath",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "armor",
+      "branch": "deploy/armor",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "gamepix",
+      "branch": "deploy/gamepix",
+      "commit": "743c927c0e0881cbe43e27896e244f02dfdfe798",
+      "exists": true
+    },
+    {
+      "target": "addictinggames",
+      "branch": "deploy/addictinggames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "htmlgames",
+      "branch": "deploy/htmlgames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "playkovo",
+      "branch": "deploy/playkovo",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "kongregate",
+      "branch": "kongregate-release",
+      "commit": "43a52bad0472439fd2544b74c77b0de795172717",
+      "exists": true
+    },
+    {
+      "target": "lagged",
+      "branch": "deploy/lagged",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "gamedistribution",
+      "branch": "deploy/gamedistribution",
+      "commit": "07e954e3bf889800145439a6778c8f66d2fb1140",
+      "exists": true
+    },
+    {
+      "target": "gamemonetize",
+      "branch": "deploy/gamemonetize",
+      "commit": "b6d0015d76cdbde9e9cc994674c3060ff1b9dfcd",
+      "exists": true
+    },
+    {
+      "target": "yandex",
+      "branch": "deploy/yandex",
+      "commit": "58fc921d8fc3b7a871d564950be090388a485bd5",
+      "exists": true
+    },
+    {
+      "target": "telegram",
+      "branch": "deploy/telegram",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "y8",
+      "branch": "deploy/y8",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "playgama",
+      "branch": "deploy/playgama",
+      "commit": "537a7563d6192ef9f57718ce4c4c248e62bb31c2",
+      "exists": true
+    },
+    {
+      "target": "amazon",
+      "branch": "deploy/amazon",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "jiogames",
+      "branch": "deploy/jiogames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "famobi",
+      "branch": "deploy/famobi",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "gamepush",
+      "branch": "deploy/gamepush",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "softgames",
+      "branch": "deploy/softgames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "wgplayground",
+      "branch": "deploy/wgplayground",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "miniplay",
+      "branch": "deploy/miniplay",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "kizi",
+      "branch": "deploy/kizi",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "huawei",
+      "branch": "deploy/huawei",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "gameflare",
+      "branch": "deploy/gameflare",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "shockwave",
+      "branch": "deploy/shockwave",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "airconsole",
+      "branch": "deploy/airconsole",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "world",
+      "branch": "deploy/world",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "farcaster",
+      "branch": "deploy/farcaster",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "pi",
+      "branch": "deploy/pi",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "minipay",
+      "branch": "deploy/minipay",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "zoom",
+      "branch": "deploy/zoom",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "miro",
+      "branch": "deploy/miro",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "greenhouse",
+      "branch": "deploy/greenhouse",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "ozogames",
+      "branch": "deploy/ozogames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "slowden",
+      "branch": "deploy/slowden",
+      "commit": "a65dd33271e66c77ca973285fc3de0b0b8f30d25",
+      "exists": true
+    },
+    {
+      "target": "noadsgames",
+      "branch": "deploy/noadsgames",
+      "commit": "49de2f188fa30b10c3587cddc6de214723554e5d",
+      "exists": true
+    },
+    {
+      "target": "yalgames",
+      "branch": "deploy/yalgames",
+      "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+      "exists": true
+    },
+    {
+      "target": "rando",
+      "branch": "deploy/rando",
+      "commit": "ff27fb2f7fd639cd33dd3879be3e423a56a94892",
+      "exists": true
+    },
+    {
+      "target": "android",
+      "branch": "deploy/android",
+      "commit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
+      "exists": true
+    },
+    {
+      "target": "poki",
+      "branch": "deploy/poki",
+      "commit": "f0185c35232639d709badc52ab45f9889e73de64",
+      "exists": true
+    },
+    {
+      "target": "discord",
+      "branch": "deploy/discord",
+      "commit": "13974239d92a739d784f359a3f609fc10784afbc",
+      "exists": true
+    },
+    {
+      "target": "web",
+      "branch": "deploy/web",
+      "commit": "65c52490b4505b47ec0f59962354cef22a40568d",
+      "exists": true
+    }
+  ]
+}

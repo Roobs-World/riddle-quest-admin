@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "target": "gamejolt",
+      "worktree": "../riddle-quest-gamejolt",
+      "kind": "zip",
+      "receipt": "platforms/web/gamejolt/build/receipts/863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee.json",
+      "archive": "platforms/web/gamejolt/build/receipts/863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee.zip"
+    },
+    {
+      "target": "reddit",
+      "worktree": "../riddle-quest",
+      "kind": "zip",
+      "receipt": "platforms/web/reddit/build/.reddit-release-receipts/gated-artifact.json",
+      "archive": "platforms/web/reddit/build/.reddit-release-receipts/artifact-09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34.zip",
+      "layout": "package",
+      "classification": "private-provider-package"
+    },
+    {
+      "target": "facebook",
+      "worktree": "../riddle-quest",
+      "kind": "zip",
+      "receipt": "platforms/web/facebook/build/.facebook-upload-receipts/provider-production-5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2.json",
+      "archive": "platforms/web/facebook/build/.facebook-upload-receipts/artifact-5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2.zip",
+      "sha256": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+      "classification": "provider-production-unpublished"
+    },
+    {
+      "target": "gamemonetize",
+      "worktree": "../riddle-quest-gamemonetize",
+      "kind": "runtime",
+      "receipt": "docs/gamemonetize/evidence/build-2026-11-30.json",
+      "runtime": "platforms/web/gamemonetize/build/dist",
+      "classification": "unconfigured-runtime-candidate"
+    },
+    {
+      "target": "playgama",
+      "worktree": "../riddle-quest-playgama",
+      "kind": "runtime",
+      "receipt": "platforms/web/playgama/build/evidence/target-dependencies.json",
+      "receiptSha256": "8305cbf27f87a3b153b6747b2cc270b098e27783914f14596728326b1878baa9",
+      "runtime": "platforms/web/playgama/build/dist",
+      "sourceCommit": "96f39f44949e2a9c1c20b5aa9ddd7292250562c0",
+      "classification": "unconfigured-runtime-candidate",
+      "note": "Exact clean source and dependency hash recorded in docs/playgama/startup-compliance-2026-11-30.md. Real project configuration/package remains gated."
+    },
+    {
+      "target": "slowden",
+      "worktree": "../riddle-quest-slowden",
+      "kind": "runtime",
+      "receipt": "docs/slowden/evidence/hosted-submission-2026-11-30.json",
+      "runtimeWorktree": "../riddle-quest-web",
+      "runtime": "platforms/web/web/build/dist",
+      "classification": "hosted-submission-runtime"
+    },
+    {
+      "target": "rando",
+      "worktree": "../riddle-quest-rando",
+      "kind": "runtime",
+      "receipt": "docs/rando/evidence/hosted-submission-2026-11-30.json",
+      "runtimeWorktree": "../riddle-quest-web",
+      "runtime": "platforms/web/web/build/dist",
+      "classification": "hosted-submission-runtime"
+    },
+    {
+      "target": "android",
+      "worktree": "/tmp/riddle-quest-rewarded-main",
+      "kind": "binary",
+      "receipt": "docs/android/evidence/android-expo-local-build-2026-11-29.json",
+      "sourceCommit": "23a74406443c9b4d4d83c12bf9772dededed51bb",
+      "archive": "platforms/native/android/android/app/build/outputs/apk/verification/app-verification.apk",
+      "classification": "historical-expo-verification-apk",
+      "note": "Historical Expo verification APK only. This does not verify the current bare React Native/Google Play candidate."
+    },
+    {
+      "target": "android",
+      "worktree": "../riddle-quest-android",
+      "kind": "binary",
+      "receipt": "artifacts/android-production-bundle/verification.json",
+      "sourceCommit": "68497ff0aa72001e8e96bb10537de3b9391c60cb",
+      "sha256": "86a26932dbb5b16160727c72080d023a14d1b718fb6b3200889d83742116a2ad",
+      "archive": "packages/android/android/app/build/outputs/bundle/release/app-release.aab",
+      "classification": "historical-native-verification-aab",
+      "note": "Historical native verification AAB; local debug fallback signing is not suitable for upload and Google OAuth is unconfigured."
+    }
+  ],
+  "unavailableNotes": {
+    "jest": "The active version is verified by the provider, but its exact 2,594,215-byte archive (SHA-256 ca9c8f71ca1439bf0545152ec05507cf44e47f0d4c57bb7161056095cd916cea) was not found. Current build.zip differs and is not substituted.",
+    "android": "Native APK/AAB files exist; a source-bound matching receipt must be located before export."
+  }
+}

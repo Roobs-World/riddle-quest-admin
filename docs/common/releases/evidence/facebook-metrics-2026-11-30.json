@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-11-30 03:47:35 UTC",
+  "provider": "facebook",
+  "source": "Meta Social Technologies MCP authenticated read",
+  "generalReviewApproved": true,
+  "api": {
+    "lookback_minutes": 1440,
+    "total_calls": 0,
+    "call_quota": 240,
+    "usage_rate": 0
+  },
+  "notes": [
+    "General app-review approval is not Instant Games publication approval.",
+    "Graph API call volume is operational traffic, not gameplay, active players or revenue."
+  ]
+}

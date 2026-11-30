@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-11-30 03:57:15 UTC",
+  "source": "Jest list_game_versions authenticated API",
+  "active": {
+    "id": "01a21b74-dc62-77e0-8f8b-52c37bda0f85",
+    "version": "1.0.0-dev.20261127052208.c3b74fa3773e.7a3069ec",
+    "isActive": true,
+    "description": null,
+    "shareNotesWithPlayers": false,
+    "fileSizeBytes": 4240595,
+    "activatedAt": "2026-11-30T01:12:24.097Z",
+    "deactivatedAt": null,
+    "createdAt": "2026-11-27T05:22:53.154Z",
+    "previewUrl": "/g/riddle-q?versionId=01a21b74-dc62-77e0-8f8b-52c37bda0f85",
+    "hostingMode": "bundled",
+    "selfHostedUrl": null,
+    "buildStatus": "ready",
+    "buildProcessingError": null,
+    "sdkCompatibility": {
+      "engine": null,
+      "detectedVersion": null,
+      "latestVersion": null,
+      "breakingChangeVersion": null,
+      "status": "not_applicable",
+      "message": "No engine SDK version was detected for this build.",
+      "changelogUrl": null
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "observations": [
+    {
+      "target": "facebook",
+      "status": "verified-active",
+      "url": "https://developers.facebook.com/apps/1748953042991569/go_live/",
+      "observedAt": "2026-11-30T03:47:35Z",
+      "note": "Owner portal verified on 29 November; authenticated Meta API access reconfirmed 2026-11-30T03:47:35Z. Publication remains incomplete.",
+      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+    },
+    {
+      "target": "reddit",
+      "status": "verified-active",
+      "url": "https://developers.reddit.com/apps/riddle-quest/review-status",
+      "observedAt": "2026-11-30T03:30:26.696223+00:00",
+      "note": "Authenticated Devvit account access verified by CLI; this is the recorded app review dashboard. Private build, no public approval.",
+      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+    },
+    {
+      "target": "itch",
+      "status": "verified-active",
+      "url": "https://itch.io/game/edit/5479960",
+      "observedAt": "2026-11-30T00:45:00Z",
+      "note": "Owner edit/upload access previously verified; this specific edit tab was observed 2026-11-30T00:45Z.",
+      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+    },
+    {
+      "target": "crazygames",
+      "status": "verified-active",
+      "url": "https://developer.crazygames.com/games/ca04d0bb-1715-402c-b830-be2222501929",
+      "observedAt": "2026-11-30T03:10:23+00:00",
+      "note": "Earlier authenticated owner draft/preview observation; no fresh browser acceptance claimed.",
+      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+    },
+    {
+      "target": "gamepix",
+      "status": "activation-required",
+      "url": "https://my.gamepix.com/login",
+      "observedAt": "2026-11-30",
+      "note": "Account created; password setup reported complete by owner. Normal sign-in page observed; owner sign-in and dashboard readback remain pending.",
+      "basis": "Coordinator supplied provider observation; owner-reported password completion distinguished from verified dashboard access"
+    }
+  ]
+}

@@ -1,0 +1,1202 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "target": "jest",
+      "status": "unavailable",
+      "note": "The active version is verified by the provider, but its exact 2,594,215-byte archive (SHA-256 ca9c8f71ca1439bf0545152ec05507cf44e47f0d4c57bb7161056095cd916cea) was not found. Current build.zip differs and is not substituted.",
+      "exports": [],
+      "latest": null,
+      "rejected": []
+    },
+    {
+      "target": "facebook",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/facebook/afa778b3e706e868b0685b4614f5b5f9e573d23e/5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+          "sourceCommit": "afa778b3e706e868b0685b4614f5b5f9e573d23e",
+          "sourceCommitTime": 1795915299,
+          "artifactIdentity": "5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+          "classification": "provider-production-unpublished",
+          "exportedAt": "2026-11-30T03:50:34.646Z",
+          "archiveBytes": 2856402,
+          "runtimeBytes": 4692463,
+          "runtimeFileCount": 421,
+          "manifestSha256": "30497fd2bd45bb75fd6789e7f38b0ffd1fb89a9aa6dabc7215e309d82b79e3d8"
+        }
+      ],
+      "latest": "dist/facebook/afa778b3e706e868b0685b4614f5b5f9e573d23e/5a2bdf89766e847096208600c684138e5751a41fc86d57cb7e0121c3c6e0c4e2",
+      "rejected": []
+    },
+    {
+      "target": "youtube",
+      "status": "unavailable",
+      "note": "No exact source-bound artifact receipt discovered; nothing synthesized.",
+      "exports": [],
+      "latest": null,
+      "rejected": []
+    },
+    {
+      "target": "reddit",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/reddit/f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e/09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34",
+          "sourceCommit": "f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e",
+          "sourceCommitTime": 1795997027,
+          "artifactIdentity": "09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34",
+          "classification": "private-provider-package",
+          "exportedAt": "2026-11-30T03:50:34.759Z",
+          "archiveBytes": 3293168,
+          "runtimeBytes": 8834315,
+          "runtimeFileCount": 435,
+          "manifestSha256": "8a9b3b31ae7a1add5adfe096566b604a5d44f33a47f4c0c29a5586868327632e"
+        }
+      ],
+      "latest": "dist/reddit/f83d52a8acb0e36f3f4d6ec2c31106a585e3cf7e/09471f8fc334c154a44ece17f39f8fb34514f049b59b2e82223150144ee92c34",
+      "rejected": []
+    },
+    {
+      "target": "netflix",
+      "status": "unavailable",
+      "note": "No exact source-bound artifact receipt discovered; nothing synthesized.",
+      "exports": [],
+      "latest": null,
+      "rejected": []
+    },
+    {
+      "target": "yahoo",
+      "status": "unavailable",
+      "note": "No exact source-bound artifact receipt discovered; nothing synthesized.",
+      "exports": [],
+      "latest": null,
+      "rejected": []
+    },
+    {
+      "target": "gamesnacks",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/gamesnacks/3b7ea91ccf62402a109b08f3ae08cdd378e3e86c/734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9",
+          "sourceCommit": "3b7ea91ccf62402a109b08f3ae08cdd378e3e86c",
+          "sourceCommitTime": 1796008920,
+          "artifactIdentity": "734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:34.822Z",
+          "archiveBytes": 1817787,
+          "runtimeBytes": 2807310,
+          "runtimeFileCount": 28,
+          "manifestSha256": "c9ebd43a960409d61f783d89fd711b93d289efd8203f07f970f650da12af9d38"
+        }
+      ],
+      "latest": "dist/gamesnacks/3b7ea91ccf62402a109b08f3ae08cdd378e3e86c/734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9",
+      "rejected": [
+        {
+          "receipt": "riddle-quest/platforms/web/gamesnacks/build/build-gamesnacks.zip.manifest.json",
+          "reason": "Receipt has no exact source commit"
+        }
+      ]
+    },
+    {
+      "target": "itch",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/itch/b43d3d8e1926b139240ce4c2fc4cd25ad7913a94/cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+          "sourceCommit": "b43d3d8e1926b139240ce4c2fc4cd25ad7913a94",
+          "sourceCommitTime": 1795998886,
+          "artifactIdentity": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:34.868Z",
+          "archiveBytes": 1026428,
+          "runtimeBytes": 1977327,
+          "runtimeFileCount": 23,
+          "manifestSha256": "4e93cae6c97dfb48fd311aa3e44e5a7a589696b268d871814f1322c215c681fc"
+        },
+        {
+          "path": "dist/itch/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:34.903Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "f151ab9878191381c457040bd11e3941528e80eba3c7f35e8bfe51d55cd91d36"
+        }
+      ],
+      "latest": "dist/itch/b43d3d8e1926b139240ce4c2fc4cd25ad7913a94/cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+      "rejected": []
+    },
+    {
+      "target": "crazygames",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/crazygames/ff5605b55a3c2421f1df2e3da0a34d4c560d5813/80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547",
+          "sourceCommit": "ff5605b55a3c2421f1df2e3da0a34d4c560d5813",
+          "sourceCommitTime": 1796005842,
+          "artifactIdentity": "80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547",
+          "classification": "portal-setup-only",
+          "exportedAt": "2026-11-30T03:50:34.972Z",
+          "archiveBytes": 3708516,
+          "runtimeBytes": 6132680,
+          "runtimeFileCount": 395,
+          "manifestSha256": "92c3dadcb49fec535dbc14e602a41c8b7f8441c39a2fd6d6f47a5f99cea54299"
+        },
+        {
+          "path": "dist/crazygames/242e5025ed82a2084603f6a4c51dc4c91ae44c52/2b008e40b8a312e1e61d420e80419cc4cf31b321b7f17189113ab54cc9bb9fde",
+          "sourceCommit": "242e5025ed82a2084603f6a4c51dc4c91ae44c52",
+          "sourceCommitTime": 1796001152,
+          "artifactIdentity": "2b008e40b8a312e1e61d420e80419cc4cf31b321b7f17189113ab54cc9bb9fde",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:35.022Z",
+          "archiveBytes": 1031182,
+          "runtimeBytes": 1993257,
+          "runtimeFileCount": 24,
+          "manifestSha256": "ce4d0a5872d87731ee2cc452714e2f24f525be9eb9076aeac6dd3e9ad325a977"
+        },
+        {
+          "path": "dist/crazygames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.056Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "a75b818cb575fc37f7f411f57f6ab9628099ca1f972b7a5197511f89a14d1680"
+        }
+      ],
+      "latest": "dist/crazygames/ff5605b55a3c2421f1df2e3da0a34d4c560d5813/80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547",
+      "rejected": []
+    },
+    {
+      "target": "newgrounds",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/newgrounds/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.090Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "0905850de912e8be7afb8293742ebb4bfb954274e84a57fa537632f846929c2b"
+        }
+      ],
+      "latest": "dist/newgrounds/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gamejolt",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/gamejolt/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.123Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "dd18b9ecf67851eff425ab5f83cefcdd6567c2a141724a54a3002df0618b1782"
+        },
+        {
+          "path": "dist/gamejolt/11b831dcb0cb7949126b0879262e47d2c0d22ffc/863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee",
+          "sourceCommit": "11b831dcb0cb7949126b0879262e47d2c0d22ffc",
+          "sourceCommitTime": 1796010196,
+          "artifactIdentity": "863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee",
+          "classification": "guest-preview-only",
+          "exportedAt": "2026-11-30T03:50:35.182Z",
+          "archiveBytes": 3652161,
+          "runtimeBytes": 5952784,
+          "runtimeFileCount": 393,
+          "manifestSha256": "6cd39bbe0c08ec081cdeb61b94c40cd9cc8073529e00064f601a446e68ebd171"
+        }
+      ],
+      "latest": "dist/gamejolt/11b831dcb0cb7949126b0879262e47d2c0d22ffc/863ae60beb7874636156d5b3016da8c6f2da0c50a62bd2ada5172723fbb6a9ee",
+      "rejected": []
+    },
+    {
+      "target": "coolmath",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/coolmath/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.229Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "04ce0753272ce70b26a5e8bb04408038a0fd29af1355b5f37471283a69a9df5a"
+        }
+      ],
+      "latest": "dist/coolmath/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "armor",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/armor/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.263Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "63d264230ca63bdedae23e9d760640f0bbe2eb8580fadd0083ecb27dd9d7664f"
+        }
+      ],
+      "latest": "dist/armor/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gamepix",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/gamepix/1efabc18316a09fc9da9077c82d1ded59924a15e/e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b",
+          "sourceCommit": "1efabc18316a09fc9da9077c82d1ded59924a15e",
+          "sourceCommitTime": 1796002171,
+          "artifactIdentity": "e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:35.301Z",
+          "archiveBytes": 1029656,
+          "runtimeBytes": 1989529,
+          "runtimeFileCount": 24,
+          "manifestSha256": "2fe14f3e57a236ff8cef23e1387ab9b75db35adc44227ac081dbecbc3254dccb"
+        },
+        {
+          "path": "dist/gamepix/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.335Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "3f5c3abd610415a316d8943596055a7bb4098da7747280ccb8d0053d0758ed4b"
+        }
+      ],
+      "latest": "dist/gamepix/1efabc18316a09fc9da9077c82d1ded59924a15e/e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b",
+      "rejected": []
+    },
+    {
+      "target": "addictinggames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/addictinggames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.370Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "fd4d0e6cbb525114a3a3a1a154a5e2317a4fa7d299b6c4f1ed637ecb707612f0"
+        }
+      ],
+      "latest": "dist/addictinggames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "htmlgames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/htmlgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.404Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "77294c8ae1c3b825c3afdf74ade689cb293953e607f7aa670eb50237fd393991"
+        }
+      ],
+      "latest": "dist/htmlgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "playkovo",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/playkovo/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.438Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "9927bd01f18b1ebda4d08317d3139dea5ae81ab10900bad7cf096160370926bc"
+        }
+      ],
+      "latest": "dist/playkovo/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "kongregate",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/kongregate/e6b7aedb2224ac98c0f2b9e186e4fcfd82054d7b/26e1bcac7fe0b39956c79358fdac4049cf2dc04d234ce8e7f6b7053d68aeebd7",
+          "sourceCommit": "e6b7aedb2224ac98c0f2b9e186e4fcfd82054d7b",
+          "sourceCommitTime": 1795997482,
+          "artifactIdentity": "26e1bcac7fe0b39956c79358fdac4049cf2dc04d234ce8e7f6b7053d68aeebd7",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:35.612Z",
+          "archiveBytes": 1027961,
+          "runtimeBytes": 1981797,
+          "runtimeFileCount": 23,
+          "manifestSha256": "71eb835f799fe169d131ffad8969c109c0cc171233658b2de21ca543be145ddc"
+        },
+        {
+          "path": "dist/kongregate/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.647Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "6c43b9a403760b98a345103586ce44797482067104bf69ec59a03ef365189f3c"
+        }
+      ],
+      "latest": "dist/kongregate/e6b7aedb2224ac98c0f2b9e186e4fcfd82054d7b/26e1bcac7fe0b39956c79358fdac4049cf2dc04d234ce8e7f6b7053d68aeebd7",
+      "rejected": []
+    },
+    {
+      "target": "lagged",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/lagged/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.680Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "715ab739799e073cfe3776d7bef0c8e93162771ce34f733b2b68ce2003820d70"
+        }
+      ],
+      "latest": "dist/lagged/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gamedistribution",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/gamedistribution/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.714Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "850bd713379d5037156bceb237845866b79ac0e854a472e13190bd95953587a2"
+        }
+      ],
+      "latest": "dist/gamedistribution/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gamemonetize",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/gamemonetize/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.748Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "a2860d19baf6755f7f0cd2bada9da8efc578de2fe59146659683402ceca6af80"
+        },
+        {
+          "path": "dist/gamemonetize/d4245717dc19776aec92bc8d4392739d74fc246f/f0e662be2f8c07def0369e91474154b681cbc2104b6e46f573ed414f0202d502",
+          "sourceCommit": "d4245717dc19776aec92bc8d4392739d74fc246f",
+          "sourceCommitTime": 1796007893,
+          "artifactIdentity": "f0e662be2f8c07def0369e91474154b681cbc2104b6e46f573ed414f0202d502",
+          "classification": "unconfigured-runtime-candidate",
+          "exportedAt": "2026-11-30T03:50:35.764Z",
+          "archiveBytes": null,
+          "runtimeBytes": 1990029,
+          "runtimeFileCount": 24,
+          "manifestSha256": "43c13f2b63d5f3c0d910fa7c2e38e55c4875aa5d04a8903f5f87c1aafa83ba8a"
+        }
+      ],
+      "latest": "dist/gamemonetize/d4245717dc19776aec92bc8d4392739d74fc246f/f0e662be2f8c07def0369e91474154b681cbc2104b6e46f573ed414f0202d502",
+      "rejected": []
+    },
+    {
+      "target": "yandex",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/yandex/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.797Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "a5f7531b7c2a40ff625c42d6a90b4662b77823b0fd6e59c3c50a81e5441e9e96"
+        }
+      ],
+      "latest": "dist/yandex/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "telegram",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/telegram/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.831Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "d31f369cbeaf37daf7bb493c6f539f6204eba3299778b2ba756f167d512ba5ef"
+        }
+      ],
+      "latest": "dist/telegram/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "y8",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/y8/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.865Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "6292f24f8ef0613f4d78e2ec5ab62dd16df5bd4095633eb978cf5ac71f98f7c1"
+        }
+      ],
+      "latest": "dist/y8/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "playgama",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/playgama/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.899Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "49c2e384f042405f215c35dbefb862891b4f22c70b29da3829ade5a0c483aeff"
+        },
+        {
+          "path": "dist/playgama/96f39f44949e2a9c1c20b5aa9ddd7292250562c0/2ef2ff92d2aa3fc26ed6ff3883e42ff963e5f85b56dcf89d8a2228ecf7d15a84",
+          "sourceCommit": "96f39f44949e2a9c1c20b5aa9ddd7292250562c0",
+          "sourceCommitTime": 1796007088,
+          "artifactIdentity": "2ef2ff92d2aa3fc26ed6ff3883e42ff963e5f85b56dcf89d8a2228ecf7d15a84",
+          "classification": "unconfigured-runtime-candidate",
+          "exportedAt": "2026-11-30T03:50:35.916Z",
+          "archiveBytes": null,
+          "runtimeBytes": 2004272,
+          "runtimeFileCount": 29,
+          "manifestSha256": "b77029991650ab430881b4e5927adaf7b5b97406e400f0d179a272acbbf9f447"
+        }
+      ],
+      "latest": "dist/playgama/96f39f44949e2a9c1c20b5aa9ddd7292250562c0/2ef2ff92d2aa3fc26ed6ff3883e42ff963e5f85b56dcf89d8a2228ecf7d15a84",
+      "rejected": []
+    },
+    {
+      "target": "amazon",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/amazon/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.949Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "ca4f00c297d086d39f5e077b7cfdf64985ce7cf37d605070ef3ed49b741cd97a"
+        }
+      ],
+      "latest": "dist/amazon/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "jiogames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/jiogames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:35.984Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "7343b56569bb0c78c4f0c2021525e9041b9683ee3fa357af00a27c1bdb2495f6"
+        }
+      ],
+      "latest": "dist/jiogames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "famobi",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/famobi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.019Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "7fc0f603906c873d696c251b73a7287f380a1f589dc1717d741159ee9a955fd6"
+        }
+      ],
+      "latest": "dist/famobi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gamepush",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/gamepush/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.053Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "11fbd540012cf38869b9fbfd1ecc88510ee2f8ab2bfcd7508c3299ea7ed8841e"
+        }
+      ],
+      "latest": "dist/gamepush/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "softgames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/softgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.087Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "e88cd2a65eaa804ee06f48c02438b8c866fbe3647d3070af69c33b2876f44273"
+        }
+      ],
+      "latest": "dist/softgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "wgplayground",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/wgplayground/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.121Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "2b6d62039190c26d0f779859486873700307793760d20d5ec28913660bdcc771"
+        }
+      ],
+      "latest": "dist/wgplayground/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "miniplay",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/miniplay/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.155Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "947af6eb5d14c92e26cdaf81f3a2a932b3e965bb06d1edbe75855a63b9101062"
+        }
+      ],
+      "latest": "dist/miniplay/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "kizi",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/kizi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.189Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "d47203049851c33489004a887f2e3221a4af36504cb1e93af81b71ad026edf25"
+        }
+      ],
+      "latest": "dist/kizi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "huawei",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/huawei/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.223Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "667e49f09ca8f8973ef236335f05e97ea2213e38a9cb38961b280072cd30a036"
+        }
+      ],
+      "latest": "dist/huawei/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "gameflare",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/gameflare/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.257Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "ef3b31018e1223b0d5eb9463143b2fe958034e27fc31beb2796ba42790c751ae"
+        }
+      ],
+      "latest": "dist/gameflare/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "shockwave",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/shockwave/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.292Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "9b549fb5ce5aff2a0fbca835d271a2a1bc2913e70ec0da9d36869f436a5e77f2"
+        }
+      ],
+      "latest": "dist/shockwave/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "airconsole",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/airconsole/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.326Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "4c7c874fb3842ef786182efce3d01d84079aa2b68cab2afa0f4734f6d074eb97"
+        }
+      ],
+      "latest": "dist/airconsole/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "world",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/world/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.359Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "d0f44e6c5f7ada538ef9c5e90d61fb8a50ac793425fe7ac909d1bd8f1118ae63"
+        }
+      ],
+      "latest": "dist/world/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "farcaster",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/farcaster/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.395Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "927d11371558dc3d11bb1a03b9c559db51dd32fda4a031f777ed169d65252f4e"
+        }
+      ],
+      "latest": "dist/farcaster/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "pi",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/pi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.429Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "d4a0964f8b7c4d24413661bdfe9c977a6c3feb0b67fd87ab30439cb13d48abf6"
+        }
+      ],
+      "latest": "dist/pi/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "minipay",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/minipay/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.463Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "206083a38d5a8e3da72d30173a61db96689ddb4259026685ec498d1034787e98"
+        }
+      ],
+      "latest": "dist/minipay/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "zoom",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/zoom/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.497Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "beab06f52a3c43dc38121c369b816c3254cd039b63e06e2f85c31fd7482c0a9f"
+        }
+      ],
+      "latest": "dist/zoom/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "miro",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/miro/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.531Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "30156c0abdca0bf76dd1d688a52887fea7451875a8ed5b3a4096e7d134cf20e8"
+        }
+      ],
+      "latest": "dist/miro/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "greenhouse",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/greenhouse/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.564Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "69a4124b22aee3535567d17f1b05501c7b8e3598a8ef04e3000e6408d40dee98"
+        }
+      ],
+      "latest": "dist/greenhouse/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "ozogames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/ozogames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.598Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "1c93ad2db4d67d14c5d5818d84ecd204e80769889888275e8e14da943990b003"
+        }
+      ],
+      "latest": "dist/ozogames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "slowden",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/slowden/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.632Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "dc75514e29f6ac337bd5e1aa0b88ce2abd0b24907765d25dfebc4436771084da"
+        },
+        {
+          "path": "dist/slowden/0a64e94000a612fabade1222b3f23e1102dc78f9/42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+          "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+          "sourceCommitTime": 1796001981,
+          "artifactIdentity": "42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+          "classification": "hosted-submission-runtime",
+          "exportedAt": "2026-11-30T03:50:36.647Z",
+          "archiveBytes": null,
+          "runtimeBytes": 1991272,
+          "runtimeFileCount": 25,
+          "manifestSha256": "079894a3e41968867ac89ad4e7a8808e0886f65a0e163db130115cc87e21ee5f"
+        }
+      ],
+      "latest": "dist/slowden/0a64e94000a612fabade1222b3f23e1102dc78f9/42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+      "rejected": []
+    },
+    {
+      "target": "noadsgames",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/noadsgames/07a776ea2c025ee3933f9a6acf74c10b5074f170/325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b",
+          "sourceCommit": "07a776ea2c025ee3933f9a6acf74c10b5074f170",
+          "sourceCommitTime": 1796001366,
+          "artifactIdentity": "325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:36.682Z",
+          "archiveBytes": 1028754,
+          "runtimeBytes": 1987581,
+          "runtimeFileCount": 24,
+          "manifestSha256": "546d66b18d8910a202983bf92fadf25ee937dd45eca26f53cef962e4c73bfe34"
+        },
+        {
+          "path": "dist/noadsgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.717Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "38a937673f3397b651cb16763a54653b0c3c18fb04391979d7d11c1717fe698e"
+        }
+      ],
+      "latest": "dist/noadsgames/07a776ea2c025ee3933f9a6acf74c10b5074f170/325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b",
+      "rejected": []
+    },
+    {
+      "target": "yalgames",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/yalgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.753Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "6930534b70b4221601b8d18e08ee77b49eee9e26c0fb551e39f9fab8ea335955"
+        }
+      ],
+      "latest": "dist/yalgames/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "rejected": []
+    },
+    {
+      "target": "rando",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/rando/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "sourceCommit": "8ce3848abb797eaab6512972295503fa4bb2140f",
+          "sourceCommitTime": 1795561873,
+          "artifactIdentity": "aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+          "classification": "historical-neutral-review",
+          "exportedAt": "2026-11-30T03:50:36.788Z",
+          "archiveBytes": 1034801,
+          "runtimeBytes": 1997717,
+          "runtimeFileCount": 24,
+          "manifestSha256": "7a9b29db0976e0543d222cc0274a10288b724ec1a3be94dd8475e6db433abfa7"
+        },
+        {
+          "path": "dist/rando/0a64e94000a612fabade1222b3f23e1102dc78f9/42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+          "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+          "sourceCommitTime": 1796001981,
+          "artifactIdentity": "42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+          "classification": "hosted-submission-runtime",
+          "exportedAt": "2026-11-30T03:50:36.799Z",
+          "archiveBytes": null,
+          "runtimeBytes": 1991272,
+          "runtimeFileCount": 25,
+          "manifestSha256": "7a5ccfae3464eaf8f6a8f4416ad87340fe784e27b39da67a627056af11ae5929"
+        }
+      ],
+      "latest": "dist/rando/0a64e94000a612fabade1222b3f23e1102dc78f9/42600cbfba8ba9d9b16217db34f274e6ae9cf46f5c4b42ca4bb5618bfd15ffd6",
+      "rejected": []
+    },
+    {
+      "target": "android",
+      "status": "review-only",
+      "note": "Existing historical artifact only; no current native release claimed.",
+      "exports": [
+        {
+          "path": "dist/android/23a74406443c9b4d4d83c12bf9772dededed51bb/fb267be5d7fd161413845b5c00f3dc8126be630f08e96d174be77a1a610de8b2",
+          "sourceCommit": "23a74406443c9b4d4d83c12bf9772dededed51bb",
+          "sourceCommitTime": 1795929243,
+          "artifactIdentity": "fb267be5d7fd161413845b5c00f3dc8126be630f08e96d174be77a1a610de8b2",
+          "classification": "historical-expo-verification-apk",
+          "exportedAt": "2026-11-30T03:54:09.561Z",
+          "archiveBytes": 31651465,
+          "runtimeBytes": null,
+          "runtimeFileCount": null,
+          "manifestSha256": "322a2825c856d3022bdf3202d476e8b35c63754c1a1b979322a8fac8f6ba380e"
+        },
+        {
+          "path": "dist/android/68497ff0aa72001e8e96bb10537de3b9391c60cb/86a26932dbb5b16160727c72080d023a14d1b718fb6b3200889d83742116a2ad",
+          "sourceCommit": "68497ff0aa72001e8e96bb10537de3b9391c60cb",
+          "sourceCommitTime": 1795149794,
+          "artifactIdentity": "86a26932dbb5b16160727c72080d023a14d1b718fb6b3200889d83742116a2ad",
+          "classification": "historical-native-verification-aab",
+          "exportedAt": "2026-11-30T03:54:09.652Z",
+          "archiveBytes": 47195250,
+          "runtimeBytes": null,
+          "runtimeFileCount": null,
+          "manifestSha256": "7958d113569204b549d0c264bd139c8a4f36243bf15922321df3403a35c5d84d"
+        }
+      ],
+      "latest": "dist/android/23a74406443c9b4d4d83c12bf9772dededed51bb/fb267be5d7fd161413845b5c00f3dc8126be630f08e96d174be77a1a610de8b2",
+      "rejected": []
+    },
+    {
+      "target": "poki",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/poki/5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d/e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09",
+          "sourceCommit": "5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d",
+          "sourceCommitTime": 1796008551,
+          "artifactIdentity": "e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:36.834Z",
+          "archiveBytes": 1037464,
+          "runtimeBytes": 2007722,
+          "runtimeFileCount": 26,
+          "manifestSha256": "51fe310b97d4467cc00868de54f3cfed83783568bec05e78be5ecb7ef94c8476"
+        }
+      ],
+      "latest": "dist/poki/5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d/e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09",
+      "rejected": []
+    },
+    {
+      "target": "discord",
+      "status": "unavailable",
+      "note": "No exact source-bound artifact receipt discovered; nothing synthesized.",
+      "exports": [],
+      "latest": null,
+      "rejected": []
+    },
+    {
+      "target": "web",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
+      "exports": [
+        {
+          "path": "dist/web/0a64e94000a612fabade1222b3f23e1102dc78f9/2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+          "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+          "sourceCommitTime": 1796001981,
+          "artifactIdentity": "2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T03:50:36.868Z",
+          "archiveBytes": 1031617,
+          "runtimeBytes": 1991272,
+          "runtimeFileCount": 25,
+          "manifestSha256": "69dd7012e068ed579e8bda726708284c975d4cb92cdd38cd4b8e4745bdbd1dff"
+        }
+      ],
+      "latest": "dist/web/0a64e94000a612fabade1222b3f23e1102dc78f9/2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+      "rejected": []
+    }
+  ]
+}

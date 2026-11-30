@@ -39,14 +39,19 @@ Then sync the generated page into the portfolio's public directory and deploy
 the portfolio update through its verified existing Vercel project. Do not report
 the canonical page as updated until its public bytes match the generated HTML.
 
-The JSON includes the owner's requested registration email as an operational
-field. The renderer deliberately omits that address from the HTML. Never put
+The tracker JSON and rendered HTML omit the registration email. Never put
 passwords, API tokens, verification codes, identity documents or signed private
 URLs in either file. Reuse existing accounts and projects before registering
 duplicates. A new registration preference does not prove that an existing
 account's address has changed.
 
 ## Record structure
+
+Schema 2 adds `branch.url`, separate `account.dashboard` and `website` observations, `metrics`, and `distribution`. General platform or registration URLs do not prove active accounts. Dashboard status is `unverified`, `activation-required`, or `verified-active`; website status is independently `unverified`, `reported`, or `verified-public`. Verified records require a specific URL, observation date/time, source URL and scope note.
+
+Metrics carry an ID, readable label, numeric value or null, unit, reporting period, source, observation time and limitations. Unavailable is null, never zero. Original provider fields remain in IDs/notes: Jest daily activity series differ, and daily values cannot be summed into unique users. Transaction counts do not establish revenue or currency. Reddit installation observations retain the CLI/dashboard discrepancy. Provider-reported and compressed archive sizes remain separate metrics.
+
+Publication progress is the fraction of verified public destinations only. Other milestones are separate counts. See [central exports](distribution-exports.md) for artifact classifications, missing files and the future export command. After exports, run `node scripts/release/tracker/sync-distribution.mjs` before regenerating HTML.
 
 Each target has an immutable `id`, display `name`, `kind`, `priority`, scope,
 official `portalUrl`, a branch record and five separate release-stage records.
