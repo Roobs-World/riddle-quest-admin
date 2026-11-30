@@ -23,7 +23,8 @@ Other web destinations use the [shared release guides](common/releases/README.md
 
 The [deployment progress tracker](common/releases/deployment-progress.html) records
 each target's branch, API integration, account, build, submission and public-release
-status. See its [update guide](common/releases/deployment-progress.md) and
+status. See its [update guide](common/releases/deployment-progress.md),
+[website progress maintenance](common/releases/website-progress.md) and
 [branch policy](common/releases/deployment-branches.md) for the current rollout.
 
 Kongregate has a [dedicated SDK release guide](kongregate/kongregate-release.md)

@@ -6,6 +6,7 @@
 - [Netflix and Yahoo candidate builds](netflix-yahoo-candidate-builds.md)
 - [Platform release quickstart](platform-release-quickstart.md)
 - [Platform release commands](release-operations.md)
+- [Website progress maintenance](website-progress.md)
 - [Research](research/)
 - [Historical standalone web and PWA deployments](standalone-web-deployments.md)
 

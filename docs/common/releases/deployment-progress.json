@@ -751,7 +751,7 @@
       },
       "submission": {
         "status": "pending",
-        "note": "Version 0.0.3 is In Review for requested Public visibility; actual visibility remains Private."
+        "note": "Version 0.0.3 was last observed In Review for requested Public visibility on 30 November. The later CLI recheck confirmed Private visibility but could not re-read the review request."
       },
       "live": {
         "status": "not-live",
@@ -762,7 +762,7 @@
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T08:49:05.423Z",
-        "note": "Fresh read-only provider API check confirms version 0.0.3 still Private and READY, with the configured backend hostname pending approval. The previously observed gameplay connection failure is not resolved by this check. A fresh 08:22:49 UTC API check again found backend domain approval pending, version 0.0.3 PRIVATE/BUILT, and no approved HTTP domains."
+        "note": "The 08:26 UTC read-only Devvit check confirmed version 0.0.3 remains Private and the roobsworld.com fetch-domain request remains pending. The review-request endpoint was unavailable to this account, so In Review remains the earlier console observation. The previously observed gameplay connection failure is unresolved; signed-in gameplay and public availability remain unverified."
       },
       "evidence": [
         {
@@ -805,7 +805,7 @@
           "label": "Fresh Reddit provider state recheck",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/deployment-recheck-2026-11-30.md",
           "kind": "provider-observation",
-          "date": "2026-11-30T08:49:05.423Z"
+          "date": "2026-11-30T08:26:00.627Z"
         }
       ],
       "website": {
