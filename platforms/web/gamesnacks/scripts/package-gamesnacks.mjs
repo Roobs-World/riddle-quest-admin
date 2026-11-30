@@ -52,10 +52,11 @@ try {
     sha256, archiveBytes: archive.byteLength, entrypoint: "index.html", files: report.files,
     runtimeBytes: report.runtimeBytes, totalBytes: report.totalBytes, contentSha256: report.contentSha256,
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
+    renderer: report.renderer,
     scoreMetric: "Cumulative committed classic and daily wins",
     submissionReady: report.submissionReady, readinessBlockers: report.readinessBlockers,
     validation: {types: true, content: true, artifact: true, hostedPreview: false},
-    releaseBoundary: "Engineering candidate only. Canvas/WebGL rendering, compliant marketing assets, licensing, hosted SDK validation and GameSnacks approval remain outstanding.",
+    releaseBoundary: "Canvas engineering candidate only. Hosted rendering/input/accessibility/performance validation, compliant marketing assets, licensing, hosted SDK validation and GameSnacks approval remain outstanding.",
   };
   const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
   const receiptFile = path.join(receipts, `artifact-${sha256}.json`);

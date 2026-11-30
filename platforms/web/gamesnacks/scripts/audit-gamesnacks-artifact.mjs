@@ -36,9 +36,11 @@ export async function auditGameSnacksArtifact(rootDirectory = canonicalOutput) {
     .map(({source}) => source).join("\n");
   for (const marker of ["GameSnacks", "firstFrameReady", "onPause", "onResume", "isEnabled", "subscribe",
     "getItem", "setItem", ".game.ready()", "levelComplete", "gameOver", "score.update", "ad.break", "beforeAd", "adBreakDone",
-    "riddle-results-to-menu", "gamesnacks-save-before-load", "gamesnacks-save-too-large"]) {
+    "riddle-results-to-menu", "gamesnacks-save-before-load", "gamesnacks-save-too-large",
+    "fillText", "roundRect", "gs-canvas", "gs-semantics", "gs-editor", "ResizeObserver"]) {
     if (!runtime.includes(marker)) throw new Error(`GameSnacks SDK consumer is missing: ${marker}`);
   }
+  if (!/\.getContext\(["'`]2d["'`]\)/u.test(runtime)) throw new Error("GameSnacks must create its visible Canvas 2D renderer");
   for (const [label, pattern] of [
     ["Jest", /cdn\.jest\.com|\bJestSDK\b/iu],
     ["Facebook", /connect\.facebook\.net|\bFBInstant\b/iu],
@@ -73,13 +75,19 @@ export async function auditGameSnacksArtifact(rootDirectory = canonicalOutput) {
       path.resolve(dependencies.outputDirectory) !== root || !Array.isArray(dependencies.modules) ||
       !Array.isArray(dependencies.files)) throw new Error("GameSnacks dependency evidence is missing or mismatched");
   for (const module of dependencies.modules) assertTargetDependency("gamesnacks", path.resolve(repository, module));
-  for (const required of ["main.tsx", "GameSnacksSdkPort.ts"]) {
+  for (const required of ["main.tsx", "GameSnacksSdkPort.ts", "GameSnacksCanvasApp.tsx",
+    "canvas/CanvasSurface.tsx", "canvas/canvasScene.ts", "canvas/canvasCopy.ts", "canvas/canvas.css"]) {
     if (!dependencies.modules.includes(`platforms/web/gamesnacks/src/${required}`)) {
       throw new Error(`GameSnacks emitted graph is missing its native consumer: ${required}`);
     }
   }
-  if (!dependencies.modules.includes("src/gameplay/components/local/LocalGameApp.tsx")) {
-    throw new Error("GameSnacks emitted graph lacks the committed-result and user-action consumers");
+  for (const required of ["src/gameplay/local/LocalSoloAuthority.ts", "src/gameplay/local/hooks/useYouTubePlayableBoot.ts",
+    "src/gameplay/local/hooks/useYouTubeReadySession.ts", "src/gameplay/components/local/LocalAnswerInput.tsx",
+    "src/gameplay/persistence/YouTubeSaveGate.ts", "src/progression/achievements/localAchievements.ts"]) {
+    if (!dependencies.modules.includes(required)) throw new Error(`GameSnacks Canvas graph lacks canonical game behavior: ${required}`);
+  }
+  for (const forbidden of ["src/gameplay/components/local/LocalGameApp.tsx", "src/gameplay/styles/local-game.css"]) {
+    if (dependencies.modules.includes(forbidden)) throw new Error(`GameSnacks must not ship the DOM-rendered game: ${forbidden}`);
   }
   const expected = dependencies.files.map(({file}) => file).sort();
   if (new Set(expected).size !== expected.length || JSON.stringify(expected) !== JSON.stringify(relativeFiles)) {
@@ -111,7 +119,7 @@ export async function auditGameSnacksArtifact(rootDirectory = canonicalOutput) {
       throw new Error(`GameSnacks marketing dimensions are inaccurate: ${image.src}`);
     }
   }
-  const readinessBlockers = ["Rendering uses React DOM; GameSnacks requires Canvas or WebGL.",
+  const readinessBlockers = ["Canvas touch, keyboard, IME, accessibility, responsive layout and performance require provider-hosted device validation.",
     "Developer licensing, provider-hosted SDK validation and publication are not verified."];
   const marketing = metadata.marketingAssets;
   if (!marketing.horizontalBanners.some(({size}) => size.width === 1920 && size.height === 1080)) {
@@ -129,7 +137,7 @@ export async function auditGameSnacksArtifact(rootDirectory = canonicalOutput) {
     readinessBlockers.push("512x512 game and developer icons are required, with no transparency or shadows.");
   }
   return {root, files: fileHashes.sort((a, b) => a.file.localeCompare(b.file)), totalBytes, runtimeBytes,
-    submissionReady: false, readinessBlockers,
+    renderer: "Canvas 2D with transparent native input and accessible semantic controls", submissionReady: false, readinessBlockers,
     contentSha256: content.contentSha256, dependencyEvidenceSha256: hash(await readFile(dependencyFile))};
 }
 

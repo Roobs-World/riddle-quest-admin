@@ -1,4 +1,4 @@
-import type {LocalGameCompletion} from "../../../../src/gameplay/components/local/LocalGameApp";
+import type {YouTubeResult} from "../../../../src/gameplay/local/types";
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
 
 /** The provider injects this SDK; the game must never load its own ad tag. */
@@ -36,7 +36,8 @@ declare global {
   interface Window { GameSnacks?: GameSnacksRuntime; }
 }
 export type GameSnacksSdkPort = YouTubeSdkPort & Readonly<{
-  reportCompletion(completion: LocalGameCompletion): void;
+  reportCompletion(completion: Readonly<{kind: YouTubeResult["kind"]; mode: YouTubeResult["mode"];
+    totalWins: number; highestClassicLevel: number; bestDailyStreak: number}>): void;
   beforeResultDismiss(): Promise<void>;
 }>;
 const saveKey = "riddle-quest-save-v1";

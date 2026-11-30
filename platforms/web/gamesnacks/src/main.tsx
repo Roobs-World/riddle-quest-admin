@@ -1,17 +1,16 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
-import "../../../../src/gameplay/styles/local-game.css";
+import {GameSnacksCanvasApp, GameSnacksUnavailable} from "./GameSnacksCanvasApp";
+import "./canvas/canvas.css";
 import {createGameSnacksSdkPort} from "./GameSnacksSdkPort";
 /** Provides root behavior. */
 const root = document.getElementById("root");
 if (!root) throw new Error("gamesnacks-root-missing");
 
-const sdk = createGameSnacksSdkPort();
+const sdk = window.GameSnacks ? createGameSnacksSdkPort() : null;
 
 createRoot(root).render(
   <StrictMode>
-    <YouTubePlayableApp sdk={sdk} onCompletionCommitted={sdk.reportCompletion}
-      beforeResultDismiss={sdk.beforeResultDismiss} />
+    {sdk ? <GameSnacksCanvasApp sdk={sdk} /> : <GameSnacksUnavailable />}
   </StrictMode>,
 );

@@ -3,7 +3,7 @@
   "title": "Google GameSnacks",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:gamesnacks",
-  "summary": "Build an SDK-integrated, immutable GameSnacks engineering candidate; rendering and marketing blockers remain.",
+  "summary": "Build an SDK-integrated Canvas GameSnacks candidate; hosted validation and marketing gates remain.",
   "externalEffect": "None; this command never uploads or claims provider acceptance.",
   "command": {
     "executable": "node",
@@ -11,7 +11,7 @@
       "platforms/web/gamesnacks/scripts/package-gamesnacks.mjs"
     ]
   },
-  "handoff": "Resolve Canvas/WebGL rendering and marketing asset requirements, complete licensing, then verify the exact package in the Developer Console before publication.",
+  "handoff": "Replace provisional marketing assets, complete licensing, then verify the exact Canvas package, native SDK, input/accessibility and minimum-device performance in the Developer Console before publication.",
   "runbook": "docs/gamesnacks/README.md",
   "displayName": "Google GameSnacks",
   "delivery": "web-target",
