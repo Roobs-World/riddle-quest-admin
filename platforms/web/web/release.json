@@ -1,0 +1,26 @@
+{
+  "target": "web",
+  "title": "Standalone web game",
+  "displayName": "Standalone web",
+  "boundary": "local-deployment-candidate",
+  "publicCommand": "pnpm release:web",
+  "summary": "Build and package the maintained public classic/daily web game; optional Google H5 ads remain disabled pending real approval and reviewed CMP deployment.",
+  "externalEffect": "None. Root performs the authorized public static-host deployment after reviewing the exact candidate.",
+  "command": {
+    "executable": "node",
+    "args": [
+      "platforms/web/web/scripts/prepare-web-release.mjs"
+    ]
+  },
+  "handoff": "Deploy the exact audited dist directory to the public web host and retain the provider URL and file-hash observation.",
+  "runbook": "docs/web/release.md",
+  "delivery": "web-target",
+  "artifact": "build-web.zip",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/web/google-h5-api.md",
+    "runtime": "Browser-local storage and lifecycle. Google H5 adConfig/adBreak source integration is approval-gated and absent from disabled artifacts.",
+    "auditCommand": "node platforms/web/web/scripts/audit-web-artifact.mjs"
+  },
+  "releaseGate": "Public hosting and exact-artifact verification remain outstanding; advertising additionally requires approved publisher/site/H5 access and reviewed certified consent deployment."
+}

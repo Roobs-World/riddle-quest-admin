@@ -1,0 +1,37 @@
+.web-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.web-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--yt-border);
+  background: var(--yt-panel);
+}
+.web-header small {
+  display: block;
+  max-width: 44rem;
+  margin-top: 0.2rem;
+  color: #d4d1eb;
+}
+.web-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--yt-accent);
+}
+.web-header a:focus-visible {
+  outline: 3px solid var(--yt-accent);
+  outline-offset: 3px;
+}
+.web-game {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}

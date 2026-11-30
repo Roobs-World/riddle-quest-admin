@@ -21,6 +21,12 @@
 - GitHub Actions stays manual-only with the explicit runner-usage confirmation gate. A push or merge does not authorize enabling workflows or spending hosted runner allowance. See `docs/common/development/github-actions-cost-controls.md`.
 - After completing a Jest game build, upload and activate it through `pnpm release:jest` under the user's standing authorization. Treat the command's internal gate and rebuilds as one release, without recursive or duplicate uploads. Honor an explicit build-only, dry-run or inactive-build request. Confirm the exact uploaded version has finished processing and has the requested activation state before reporting completion. Other game uploads, game publication and review submission require an explicit user request. See `docs/jest/jest-html5-operations.md`.
 
+## Standalone web release exception
+
+- The user authorized separate platform branches. This checkout uses `deploy/web` for standalone web implementation and release evidence, superseding the main-only instructions below for this target.
+- The standalone web runtime uses the shared classic/daily local game. Google H5 Games Ads is an optional provider-specific integration; this scoped exception permits it only in the web target with actual approved AdSense/H5/site configuration and reviewed CMP deployment. Without those prerequisites, ship fully playable with ads disabled and no Google requests. Do not invent publisher IDs, approval, consent or ad rewards.
+- Preserve local saves and translations. Do not claim cloud accounts, multiplayer or purchase parity. Build/package locally; root owns external deployment.
+
 ## Branches
 
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.

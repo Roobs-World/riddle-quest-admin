@@ -27,6 +27,8 @@ export type LocalGameAppProps = {
   onLocaleReady?: (locale: YouTubeLocale) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  /** Optional host break at the player's saved-result navigation boundary. */
+  beforeResultContinue?: () => Promise<void>;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
@@ -34,6 +36,7 @@ export function YouTubePlayableApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  beforeResultContinue,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -144,7 +147,7 @@ export function YouTubePlayableApp({
     );
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} beforeResultContinue={beforeResultContinue} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -153,6 +156,7 @@ function ReadyYouTubeApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  beforeResultContinue,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -176,6 +180,21 @@ function ReadyYouTubeApp({
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
   const reportedResult = useRef<YouTubeResult | null>(null);
+  const continuingRef = useRef(false);
+  const [continuing, setContinuing] = useState(false);
+  const continueResult = async () => {
+    if (continuingRef.current) return;
+    if (!beforeResultContinue) { authority.clearResult(); return; }
+    continuingRef.current = true;
+    setContinuing(true);
+    try { await beforeResultContinue(); }
+    catch { /* Optional host services cannot prevent returning to the game menu. */ }
+    finally {
+      authority.clearResult();
+      continuingRef.current = false;
+      setContinuing(false);
+    }
+  };
   useEffect(() => {
     const result = snapshot.lastResult;
     if (!result || result === reportedResult.current || snapshot.busy || snapshot.paused ||
@@ -188,7 +207,7 @@ function ReadyYouTubeApp({
   }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
-  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;
+  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked || continuing;
   /** Ephemeral drafts remain editable while the previous result saves. */
   const inputDisabled = snapshot.paused || snapshot.saveBlocked;
   /** Each committed edit uses the latest authority draft rather than the last rendered projection. */
@@ -240,7 +259,7 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          <button className="yt-primary" disabled={materialDisabled} aria-busy={continuing} onClick={() => { void continueResult(); }}>
             {text("continueToMenu")}
           </button>
         </section>

@@ -130,7 +130,10 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:standalone-web": "node platforms/web/web/scripts/build-web.mjs",
+    "audit:web-artifact": "node platforms/web/web/scripts/audit-web-artifact.mjs",
+    "release:web": "node scripts/release/run-platform-release.mjs web"
   },
   "engines": {
     "node": ">=24.17.0"
