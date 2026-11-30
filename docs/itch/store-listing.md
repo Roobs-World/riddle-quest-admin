@@ -14,7 +14,7 @@
 
 Read the clue, find the answer, and build your riddle-solving streak in Riddle Quest. Work through Classic puzzles at your own pace or return for the Daily challenge. Earn coins through play, use hints when you need help, and follow your progress as you solve more riddles.
 
-Play with a keyboard or touch controls. Open Progress to enable reduced motion. Choose from 16 languages.
+Play with a keyboard or touch controls. Open Progress to enable reduced motion. Available in 16 languages, selected automatically from your browser language.
 
 Progress is saved in this browser. It does not sync across devices or link to your itch.io account; clearing browser data can remove saved progress.
 
@@ -28,6 +28,8 @@ Privacy Policy: https://roobsworld.com/privacy
 4. Spend coins earned through play on hints, skips or another guess.
 5. Solve a puzzle to earn progress, then continue. Open Progress for results and reduced-motion settings.
 
-## Assets and declarations
+## Published assets and disclosures
 
-Existing icon: `assets/images/icon.png` (1254 by 1254 PNG). Inspect before use. Capture screenshots from the actual itch build. Code was developed with AI assistance. Do not infer art/audio provenance, age certificates or other legal declarations from code assistance alone. Complete any required disclosure accurately based on the owner's confirmed information.
+The cover and three screenshots show the actual hosted itch.io build. They are retained under `docs/itch/evidence/`. The inherited icon was not uploaded. AI Code and Text & Dialog categories were disclosed, with this statement: “AI tools assisted with programming, interface text and development of this edition.” No separate generated illustration or audio was added to this release.
+
+See [release evidence](release-evidence-2026-11-30.md) for the saved listing and hosted checks.

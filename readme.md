@@ -2,6 +2,8 @@
 
 Standalone HTML5 edition of Riddle Quest, maintained on `itch-release`.
 
+**Play:** https://roobsworld.itch.io/riddle-quest
+
 Play Classic riddles or the Daily challenge with keyboard or touch controls. All content ships with the game. Progress stays in the current browser; there are no accounts, ads, purchases or external game SDKs in this edition.
 
 ```sh
