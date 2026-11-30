@@ -36,3 +36,7 @@ HTML game, Released, free access with **No payments**, Puzzle genre, word-game t
 The cover and three screenshots were captured from this exact hosted build. No separate generated illustration was added. Screenshots: [Classic](evidence/hosted-classic-2026-11-30.jpg), [Daily](evidence/hosted-daily-2026-11-30.jpg), [win](evidence/hosted-win-2026-11-30.jpg).
 
 This document and listing wording corrections were committed after the build; they do not change the uploaded runtime. No GitHub Actions runner was enabled. No other platform deployment was changed.
+
+## Public recheck during the all-destination rollout
+
+At 08:23:36 UTC on 30 November 2026, an anonymous request again returned HTTP 200 for the existing public project with the title and Run game control. All 23 hosted files match the previously verified hosted digests, including the unchanged itch-modified entry point. [Fresh readback](evidence/public-recheck-2026-11-30.json) binds this observation to the same source and archive; no replacement upload or duplicate project was needed. This was a public byte/listing check, not a new gameplay or browser-harness run.
