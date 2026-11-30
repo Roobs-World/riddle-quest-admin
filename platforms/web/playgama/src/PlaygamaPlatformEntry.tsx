@@ -3,8 +3,7 @@ import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledConte
 import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
-import {initializePlaygama, type PlaygamaBridge} from "./playgamaSdk";
-import {readPlaygamaConfig} from "./playgamaConfig";
+import type {PlaygamaBridge} from "./playgamaSdk";
 import {createPlaygamaSession, type PlaygamaSession} from "./PlaygamaSdkPort";
 import {playgamaCopy} from "./PlaygamaCopy";
 
@@ -12,9 +11,9 @@ type Startup = {kind: "loading"} | {kind: "error"} |
   {kind: "ready"; session: PlaygamaSession; bridge: PlaygamaBridge; revision: number};
 
 /** Authorization is offered only in the idle settings screen after save completion. */
-export function PlaygamaPlatformEntry() {
+export function PlaygamaPlatformEntry({bridge: initializedBridge}: {bridge: PlaygamaBridge}) {
   const [startup, setStartup] = useState<Startup>({kind: "loading"});
-  const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
+  const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(initializedBridge.platform.language));
   const [loginFailed, setLoginFailed] = useState(false);
   const lifetime = useRef({active: true, revision: 0, session: null as PlaygamaSession | null});
   const copy = playgamaCopy(locale);
@@ -30,10 +29,7 @@ export function PlaygamaPlatformEntry() {
   useEffect(() => {
     lifetime.current.active = true;
     try {
-      void initializePlaygama(readPlaygamaConfig()).then(bridge => {
-        if (!lifetime.current.active) return;
-        setLocale(resolveYouTubeLocale(bridge.platform.language)); start(bridge);
-      }).catch(() => { if (lifetime.current.active) setStartup({kind: "error"}); });
+      start(initializedBridge);
     } catch { setStartup({kind: "error"}); }
     return () => { lifetime.current.active = false; lifetime.current.revision++; lifetime.current.session?.retire(); };
   }, []);

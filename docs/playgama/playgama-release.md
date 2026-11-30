@@ -1,6 +1,6 @@
 # Playgama Bridge release
 
-The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. No portal project, exact hosted acceptance, sandbox link or public listing is claimed by this source change. The committed `playgama.config.json` intentionally has a null project ID and empty origin list; these block release packaging and host initialization until the real project exists.
+The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. No portal project, exact hosted acceptance, sandbox link or public listing is claimed by this source change. The committed `playgama.config.json` intentionally has a null project ID; this blocks release packaging until the real project exists. The project ID is release-receipt metadata, not an SDK initialization requirement. Launch URLs and top-level versus embedded placement do not restrict the game.
 
 ## Scope
 
@@ -10,13 +10,13 @@ This is a Playgama destination build, not a universal syndication build. The sou
 
 ## Official contract and real consumers
 
-The [official setup guide](https://wiki.playgama.com/playgama/bridge-sdk/setup) recommends loading `https://bridge.playgama.com/v2/stable/playgama-bridge.js`. This build uses that dynamic CDN entry so only the selected adapter is downloaded, rather than bundling the universal adapter collection. Our typed port models the methods consumed by the game; no provider implementation is copied into source.
+The [official setup guide](https://wiki.playgama.com/playgama/bridge-sdk/setup) recommends loading `https://bridge.playgama.com/v2/stable/playgama-bridge.js`. This build puts that CDN entry first among the HTML head scripts, without `async`, `defer` or dynamic injection, as required by [SDK startup step 2](https://wiki.playgama.com/playgama/bridge-sdk/api#required-steps). A small bootstrap awaits Bridge initialization before dynamically importing React, the game, styles and content. A localized failure/retry view does not start the game. The selected adapter is downloaded by the provider entry rather than bundling the universal adapter collection. Our typed port models the methods consumed by the game; no provider implementation is copied into source.
 
 The current CDN reviewed on 2026-11-30 identifies itself as **2.4.4**. Source tag `v2.4.4` resolves to `f5c0072a119c84fa074d8ec3055ff8ca745410de`; its player-owned storage journal and account-change handling were inspected. The runtime requires version 2.4.4 or later within major version 2, plus the expected native methods. SDK review evidence is in `bridge-sdk-review.json`. The stable CDN and provider-owned downstream scripts remain mutable external dependencies; the local file audit does not certify their future bytes.
 
 | Bridge API | Game consumer |
 | --- | --- |
-| `initialize` | Loads the source-bound Bridge config, awaits initialization, checks the exact selected Playgama channel, rejects unapproved game-frame origins and top-level standalone launches. The forced adapter is also supplied as the SDK's initialization fallback. |
+| `initialize` | Loads the source-bound Bridge config, awaits initialization and checks the exact selected Playgama channel before game loading. The forced adapter is also supplied as the SDK's initialization fallback. No URL or embedding restriction is applied, in accordance with technical requirement 1.2.7. |
 | `setGameLoadingProgress`, `platform.sendMessage('game_ready')` | Reports the first frame and completed save/content boot. Readiness is sent once per Bridge instance, only after the local game has loaded. |
 | `platform.language` | Selects the bundled game locale through the shared 16-language resolver. |
 | `platform.isPaused`, `platform.isAudioEnabled`, `PAUSE_STATE_CHANGED`, `AUDIO_STATE_CHANGED` | Pause input/round state and mute audio, also respecting visibility, pagehide, identity checks and pending ads. |
@@ -42,9 +42,8 @@ Create the account/project as `craigbeswetherick@gmail.com`, then populate `plat
 
 - `projectId`: the real developer-console project identifier. It binds the release receipt to its intended project; it is **not** a made-up Bridge `gameId` initialization parameter. The official native Bridge bootstrap gets its context from the host.
 - `channel`: `playgama` for the native portal, or `playgama_sandbox` only for an actual provider sandbox. Sandbox is recorded as that channel and does not count as moderation approval or production publication.
-- `gameOrigins`: the exact HTTPS origins serving this project's iframe, obtained from the actual portal. The current gate accepts Playgama-owned `playgama.com` hosts. If the provider supplies another legitimate hosting domain, review that domain and adjust the allowlist before packaging; do not disable the host check or invent an origin.
 
-The Vite plugin emits both source-bound HTML metadata and `playgama-bridge-config.json`. Neither contains private developer credentials. The fixed config permits only the selected Playgama adapter and the reviewed ad policy. Preserve it on upload; overriding it can alter the SDK's provider, ads and storage behavior.
+The Vite plugin emits both source-bound HTML metadata and `playgama-bridge-config.json`. It rejects a startup import graph containing the engine, game modules or assets before SDK initialization. [Technical requirement 1.2.7](https://wiki.playgama.com/playgama/game-requirements/technical-requirements) prohibits restricting operation by the URL; the config therefore has no origin allowlist, and native capability/identity checks remain independent of the launch address. Neither contains private developer credentials. The fixed config permits only the selected Playgama adapter and the reviewed ad policy. Preserve it on upload; overriding it can alter the SDK's provider, ads and storage behavior.
 
 ## Build, audit and package
 
@@ -60,9 +59,9 @@ Build/audit can validate an unconfigured integration candidate. The config comma
 
 Packaging requires the same clean `deploy/playgama` source commit throughout. It takes an exclusive package lock; rebuilds the dedicated target; audits source ownership, resolved dependencies and final file hashes; verifies each ZIP member's bytes; and writes immutable hash-bound archive/manifest receipts. Runtime output is `platforms/web/playgama/build/dist/`; a successful configured handoff is `build/build-playgama.zip`. The 20 MB artifact budget is internal, not a claimed provider limit.
 
-The emitted byte/dependency audit checks the source config and generated Bridge config, actual typed-port consumers, bundled release content, relative HTML resources, absence of foreign SDK/server/native modules and direct network/Google ad code. It also rejects source maps, credentials and non-runtime files. CDN code remains remote; fixed adapter selection and hosted inspection are required in addition to this local audit.
+The emitted byte/dependency audit checks the source config and generated Bridge config, actual typed-port consumers, bundled release content, the first blocking Bridge script, deferred game resources, absence of foreign SDK/server/native modules and direct network/Google ad code. It also rejects source maps, credentials, non-runtime files and URL/frame launch-lock markers. CDN code remains remote; fixed adapter selection and hosted inspection are required in addition to this local audit.
 
-TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed on 2026-11-30. Configuration/packaging reject the intentionally missing project ID/origins. The validated candidate contains 25 files and 2,001,825 bytes. No tests, browser harness, authenticated provider calls, upload or publication were performed by this integration task.
+TypeScript, source/layout boundaries, locale/content validation, production Vite build, artifact audit and release-wrapper dry run passed on 2026-11-30. Configuration/packaging reject the intentionally missing project ID. The original candidate contained 25 files and 2,001,825 bytes; current startup-compliance build evidence is recorded separately in `startup-compliance-2026-11-30.md`. No tests, browser harness, authenticated provider calls, upload or publication were performed by this integration task.
 
 Before claiming hosted acceptance, inspect the **exact configured archive** inside the real project: Bridge channel and native readiness, guest and signed-in saves, reload/cloud continuity, external account changes, loss/win result ads and no-fill, hidden-tab audio/pause, native login cancellation, all locales/mobile layout and provider privacy requirements. Record actual provider processing/preview results and any moderation decision separately. Sandbox publication is a public test link; catalog publication and syndication are separate outcomes.
 

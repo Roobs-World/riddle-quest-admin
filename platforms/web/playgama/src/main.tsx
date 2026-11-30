@@ -1,8 +1,12 @@
-import {createRoot} from "react-dom/client";
-import {PlaygamaPlatformEntry} from "./PlaygamaPlatformEntry";
-import "../../../../src/gameplay/styles/local-game.css";
-import "./playgama.css";
+import {readPlaygamaConfig} from "./playgamaConfig";
+import {initializePlaygama} from "./playgamaSdk";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("playgama-root-missing");
-createRoot(root).render(<PlaygamaPlatformEntry />);
+void Promise.resolve().then(() => initializePlaygama(readPlaygamaConfig())).then(async bridge => {
+  const {mountPlaygamaGame} = await import("./mountPlaygamaGame");
+  mountPlaygamaGame(root, bridge);
+}).catch(async () => {
+  const {showPlaygamaStartupError} = await import("./playgamaStartupError");
+  showPlaygamaStartupError(root);
+});

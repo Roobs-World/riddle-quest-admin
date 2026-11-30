@@ -29,7 +29,16 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
   if (!/^<!doctype html>/iu.test(html) || !/<meta\s[^>]*charset=/iu.test(html)) {
     throw new Error("Playgama entry is missing HTML5 metadata");
   }
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/iu)?.[1];
+  const firstScript = head?.match(/<script\b[^>]*>[\s\S]*?<\/script>/iu)?.[0];
+  if (firstScript !== `<script src="${sdkUrl}"></script>` || html.split(sdkUrl).length !== 2) {
+    throw new Error("Playgama Bridge must be the first head script, loaded once without async, defer or module attributes");
+  }
+  if (/<link\b[^>]*rel=["']stylesheet["']/iu.test(html)) {
+    throw new Error("Playgama game styles must wait for Bridge initialization");
+  }
   for (const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/giu)) {
+    if (match[1] === sdkUrl) continue;
     if (/^(?:https?:)?\/\//iu.test(match[1]) || match[1].startsWith("/")) {
       throw new Error(`Playgama entry has a non-portable resource: ${match[1]}`);
     }
@@ -45,7 +54,7 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
   try { assertPlaygamaReleaseConfig(configuration); } catch { configurationReady = false; }
   for (const marker of [sdkUrl, "initialize", "forciblySetPlatformId", "setGameLoadingProgress", "game_ready", "gameplay_started", "gameplay_stopped",
     "level_completed", "level_failed", "PAUSE_STATE_CHANGED", "AUDIO_STATE_CHANGED", "INTERSTITIAL_STATE_CHANGED", "showInterstitial",
-    "isAuthorizationSupported", "authorize", "playgama-session-retired", "playgama-save-before-load", "playgama-account-changed", "playgama-approved-host-required"]) {
+    "isAuthorizationSupported", "authorize", "playgama-session-retired", "playgama-save-before-load", "playgama-account-changed"]) {
     if (!runtime.includes(marker)) throw new Error(`Playgama Bridge consumer is missing: ${marker}`);
   }
   for (const [label, pattern] of [
@@ -61,12 +70,13 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     ["Kongregate", /cdn1\.kongregate\.com|\bkongregateAPI\b/u],
     ["private credentials", /\b(?:PLAYGAMA_API_KEY|PLAYGAMA_PASSWORD|game_auth_token|getGameAuthToken)\b/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
+    ["URL or frame launch restriction", /playgama-approved-host-required|\bgameOrigins\b|\bwindow\.(?:top|parent)\b|\blocation\.(?:origin|host|hostname)\b/u],
   ]) {
     if (pattern.test(runtime)) throw new Error(`${label} found in Playgama artifact`);
   }
   for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
     const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !configuration.gameOrigins.includes(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
+    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
       throw new Error(`Unreviewed URL in Playgama runtime: ${url.origin}`);
     }
   }
@@ -80,8 +90,30 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
   if (dependencies.schemaVersion !== 1 || dependencies.target !== "playgama" ||
       path.resolve(dependencies.outputDirectory) !== root || !Array.isArray(dependencies.modules) ||
       !Array.isArray(dependencies.files)) throw new Error("Playgama dependency evidence is missing or mismatched");
+  const moduleScripts = [...html.matchAll(/<script\b([^>]*)>/giu)]
+    .filter(([, attributes]) => /\btype=["']module["']/iu.test(attributes));
+  const startupFile = moduleScripts[0]?.[1].match(/\bsrc=["']\.\/([^"']+)["']/iu)?.[1];
+  if (moduleScripts.length !== 1 || !startupFile || !Array.isArray(dependencies.chunks)) {
+    throw new Error("Playgama must have one audited startup module");
+  }
+  const startupChunks = new Set();
+  const visitStartup = file => {
+    if (startupChunks.has(file)) return;
+    startupChunks.add(file);
+    const chunk = dependencies.chunks.find(row => row.file === file);
+    if (!chunk || !Array.isArray(chunk.imports)) throw new Error("Playgama startup graph is incomplete");
+    for (const imported of chunk.imports) visitStartup(imported);
+  };
+  visitStartup(startupFile);
+  for (const [, attributes] of html.matchAll(/<link\b([^>]*)>/giu)) {
+    if (!/\brel=["']modulepreload["']/iu.test(attributes)) continue;
+    const preloaded = attributes.match(/\bhref=["']\.\/([^"']+)["']/iu)?.[1];
+    if (!preloaded || !startupChunks.has(preloaded)) {
+      throw new Error("Playgama game modules must wait for Bridge initialization");
+    }
+  }
   for (const module of dependencies.modules) assertTargetDependency("playgama", path.resolve(repository, module));
-  for (const required of ["main.tsx", "playgamaSdk.ts", "playgamaConfig.ts", "PlaygamaSdkPort.ts", "PlaygamaPlatformEntry.tsx"]) {
+  for (const required of ["main.tsx", "mountPlaygamaGame.tsx", "playgamaStartupError.ts", "playgamaSdk.ts", "playgamaConfig.ts", "PlaygamaSdkPort.ts", "PlaygamaPlatformEntry.tsx"]) {
     if (!dependencies.modules.includes(`platforms/web/playgama/src/${required}`)) {
       throw new Error(`Playgama emitted graph is missing its native consumer: ${required}`);
     }

@@ -16,7 +16,7 @@
   "displayName": "Playgama",
   "delivery": "web-target",
   "artifact": "build-playgama.zip",
-  "releaseGate": "Actual portal project and approved game origins are required for packaging. Sandbox and production approval are separate provider outcomes.",
+  "releaseGate": "Actual portal project ID is required to bind the package receipt. The native channel is explicit; launch URLs are unrestricted. Sandbox and production approval are separate provider outcomes.",
   "platformApi": {
     "status": "integrated",
     "contract": "docs/playgama/playgama-release.md",

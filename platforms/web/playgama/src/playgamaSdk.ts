@@ -1,6 +1,5 @@
-import {assertPlaygamaReleaseConfig, playgamaBridgeConfig, type PlaygamaConfig} from "./playgamaConfig";
+import {playgamaBridgeConfig, type PlaygamaConfig} from "./playgamaConfig";
 
-export const PLAYGAMA_BRIDGE_URL = "https://bridge.playgama.com/v2/stable/playgama-bridge.js";
 type Listener = (value: unknown) => void;
 type Emitter = {on(name: string, callback: Listener): void; off(name: string, callback: Listener): void};
 export type PlaygamaBridge = Readonly<{
@@ -48,10 +47,6 @@ let initialized: Promise<PlaygamaBridge> | undefined;
 export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBridge> {
   if (initialized) return initialized;
   initialized = new Promise((resolve, reject) => {
-    assertPlaygamaReleaseConfig(config);
-    if (window.top === window.self || !config.gameOrigins.includes(window.location.origin)) {
-      throw new Error("playgama-approved-host-required");
-    }
     let finished = false;
     const fail = () => { if (!finished) { finished = true; clearTimeout(timeout); reject(new Error("playgama-sdk-unavailable")); } };
     const timeout = window.setTimeout(fail, 20_000);
@@ -73,13 +68,7 @@ export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBrid
         finished = true; clearTimeout(timeout); resolve(bridge);
       }).catch(fail);
     };
-    if (window.bridge) start();
-    else {
-      const script = document.createElement("script");
-      script.src = PLAYGAMA_BRIDGE_URL; script.async = true;
-      script.addEventListener("load", start, {once: true}); script.addEventListener("error", fail, {once: true});
-      document.head.append(script);
-    }
+    start();
   });
   return initialized;
 }
