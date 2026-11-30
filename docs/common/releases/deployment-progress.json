@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T12:00:40.000Z",
+  "updatedAt": "2026-11-30T12:21:39.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -45,7 +45,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "New upload from deploy/jest d2ca0608: build 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7, version 01a22c54-e8d4-7747-9be0-25c00d2b237f, accepted by Jest (HTTP 202) with activation requested; processing and activation are not yet confirmed. Until confirmed, the last verified active build is 1.0.0-dev.20261127052208.c3b74fa3773e.7a3069ec (01a21b74-dc62-77e0-8f8b-52c37bda0f85)."
+        "note": "Active build is now 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7 (version 01a22c54-e8d4-7747-9be0-25c00d2b237f) from deploy/jest d2ca0608: the public game page embeds it and it started in visible Chrome at 12:18 UTC. Exact-byte comparison was not possible (signed CDN). Previous active build 01a21b74-dc62-77e0-8f8b-52c37bda0f85 is superseded."
       },
       "submission": {
         "status": "accepted",
@@ -54,13 +54,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://jest.com/g/riddle-q",
-        "note": "Authenticated provider API readback confirms approved publication, Public visibility and launchedAt 2026-11-30T01:12:24.097Z. Gameplay was not re-run during this launch operation."
+        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f; anonymous visible-Chrome startup reached the Daily riddle with no page errors. Sandbox purchases, multiplayer and the Simulator checklist were not re-run for this version."
       },
-      "nextAction": "Confirm in the Jest Developer Console or build-completion email that version 01a22c54-e8d4-7747-9be0-25c00d2b237f is ready and active, then run the Simulator checklist and sandbox gameplay/purchase acceptance on that exact version.",
+      "nextAction": "Run the Jest Simulator checklist and sandbox gameplay, purchase and multiplayer acceptance on version 01a22c54-e8d4-7747-9be0-25c00d2b237f. Keep the public listing unchanged.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T12:00:40.000Z",
-        "note": "Production gate passed and the exact 2.47 MB archive (SHA-256 e9f4fc89…e433b) was uploaded with activation requested. Provider confirmation of ready/active status, Simulator checks and sandbox acceptance remain outstanding. Public listing and visibility were not changed."
+        "basis": "provider-observation",
+        "date": "2026-11-30T12:21:39.000Z",
+        "note": "New deploy/jest build is active and starts publicly. Headless Chrome failed App Check (reCAPTCHA 403) while visible Chrome passed; treat automated headless checks of Jest as unreliable."
       },
       "evidence": [
         {
@@ -116,14 +116,20 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-upload-2026-11-30T1200.json",
           "kind": "release-evidence",
           "date": "2026-11-30T12:00:40.000Z"
+        },
+        {
+          "label": "Live startup verification (Jest, web, itch)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T12:21:39.000Z"
         }
       ],
       "website": {
         "status": "verified-public",
         "url": "https://jest.com/g/riddle-q",
-        "observedAt": "2026-11-30T03:33:50Z",
-        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json",
-        "note": "Public launch reconfirmed by the connected provider; exact active package is currently missing locally."
+        "observedAt": "2026-11-30T12:21:39.000Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
+        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f; anonymous visible-Chrome startup reached the Daily riddle with no page errors. Sandbox purchases, multiplayer and the Simulator checklist were not re-run for this version."
       },
       "metrics": [
         {
@@ -1509,8 +1515,8 @@
       "nextAction": "Keep the existing public project. Verify any future update against its exact upload and preserve its saves.",
       "record": {
         "basis": "release-evidence",
-        "date": "2026-11-30T08:49:05.423Z",
-        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification. Fresh 08:23:36 UTC anonymous public page and all 23 hosted file hashes matched."
+        "date": "2026-11-30T12:21:39.000Z",
+        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification. Fresh 08:23:36 UTC anonymous public page and all 23 hosted file hashes matched. Fresh 12:20 UTC visible-Chrome startup check reached the puzzle menu with no page errors."
       },
       "evidence": [
         {
@@ -1548,6 +1554,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/itch-release/docs/itch/evidence/public-recheck-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T08:49:05.423Z"
+        },
+        {
+          "label": "Live startup verification (Jest, web, itch)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T12:21:39.000Z"
         }
       ],
       "website": {
@@ -10569,8 +10581,8 @@
       "nextAction": "Resume phone keyboard, draft and lifecycle acceptance after ADB reconnects. Consolidate/configure the backend and real Google/Stripe credentials, catalog and tax policy before online activation. H5 ads retain their approval/consent gate.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T08:49:05.423Z",
-        "note": "New source is public and all 395 runtime files matched. Post-deployment phone refresh shows Resume Daily with 365 coins and Classic 2/180; disabled Classic cannot start over. ADB disconnected before remaining keyboard/draft/rotation checks. Earlier complete Classic/Daily observations remain separately source-bound. No active online services or Lighthouse guarantee is claimed. Fresh 08:22:52 UTC exact-file check verified all 395 live runtime files, 5,964,491 bytes and the current production deployment, with no mismatches."
+        "date": "2026-11-30T12:21:39.000Z",
+        "note": "New source is public and all 395 runtime files matched. Post-deployment phone refresh shows Resume Daily with 365 coins and Classic 2/180; disabled Classic cannot start over. ADB disconnected before remaining keyboard/draft/rotation checks. Earlier complete Classic/Daily observations remain separately source-bound. No active online services or Lighthouse guarantee is claimed. Fresh 08:22:52 UTC exact-file check verified all 395 live runtime files, 5,964,491 bytes and the current production deployment, with no mismatches. Fresh 12:20 UTC visible-Chrome startup check reached the puzzle menu with no page errors."
       },
       "evidence": [
         {
@@ -10644,6 +10656,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/deployment-recheck-2026-11-30.md",
           "kind": "provider-observation",
           "date": "2026-11-30T08:49:05.423Z"
+        },
+        {
+          "label": "Live startup verification (Jest, web, itch)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T12:21:39.000Z"
         }
       ],
       "website": {

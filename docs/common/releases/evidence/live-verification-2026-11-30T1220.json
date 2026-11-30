@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-30T12:21:39Z",
+  "method": "Anonymous public pages in visible (headed) Google Chrome via Playwright on the owner's desktop; no sign-in, purchase or form submission.",
+  "jest": {
+    "url": "https://jest.com/g/riddle-q",
+    "observedAt": "2026-11-30T12:18:32.747Z",
+    "embeddedBuild": "1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7",
+    "embeddedVersionId": "01a22c54-e8d4-7747-9be0-25c00d2b237f",
+    "result": "Public page embeds the new version. Game started and showed the Daily riddle, keyboard, Hint/Submit/Skip, Multiplayer and first-run intro. No page errors.",
+    "headlessNote": "Headless Chrome received HTTP 403 from Firebase App Check reCAPTCHA Enterprise exchange and the game showed 'Startup failed'. The same page in visible Chrome passed; this is treated as automation scoring, not a build fault.",
+    "byteComparison": "Not performed: the Jest build CDN returns 403 without a signed session, and the release workspace archive was cleaned after upload."
+  },
+  "web": {
+    "url": "https://riddle-quest-web.vercel.app/",
+    "httpStatus": 200,
+    "result": "Puzzle menu reached (Classic 1/180, Daily 2026-11-30, 300 coins). No page errors."
+  },
+  "itch": {
+    "url": "https://roobsworld.itch.io/riddle-quest",
+    "gameFrame": "https://html-classic.itch.zone/html/20947080/index.html",
+    "result": "After Run game, puzzle menu reached (Classic 1/180, Daily 2026-11-30). No page errors. One earlier attempt was rate-limited (HTTP 429) and retried."
+  },
+  "playgama": {
+    "reference": "playgama-public-play-2026-11-30.json (11:36 UTC first-riddle verification); not repeated."
+  }
+}
