@@ -13,6 +13,7 @@ const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
 /** A saved round's non-sensitive progress, suitable for optional host statistics. */
 export type LocalGameCompletion = Readonly<{
   kind: YouTubeResult["kind"];
+  unlockedAchievementIds?: readonly string[];
   totalWins: YouTubeProgress["totalWins"];
   highestClassicLevel: YouTubeProgress["highestClassicLevel"];
   bestDailyStreak: YouTubeProgress["bestDailyStreak"];
@@ -182,7 +183,7 @@ function ReadyYouTubeApp({
       snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
     reportedResult.current = result;
     try {
-      onCompletionCommitted?.({kind: result.kind, totalWins: progression.totalWins,
+      onCompletionCommitted?.({kind: result.kind, unlockedAchievementIds: [...progression.unlockedAchievementIds], totalWins: progression.totalWins,
         highestClassicLevel: progression.highestClassicLevel, bestDailyStreak: progression.bestDailyStreak});
     } catch { /* Optional host statistics cannot roll back an already saved round. */ }
   }, [snapshot, progression, onCompletionCommitted]);

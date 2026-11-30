@@ -1,0 +1,50 @@
+.newgrounds-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.newgrounds-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--yt-border);
+  background: var(--yt-panel);
+}
+.newgrounds-header small {
+  display: block;
+  max-width: 44rem;
+  margin-top: 0.2rem;
+  color: #d4d1eb;
+}
+.newgrounds-host-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.newgrounds-host-actions button {
+  padding: 0.4rem 1rem;
+}
+.newgrounds-host-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--yt-accent);
+}
+.newgrounds-host-actions a:focus-visible {
+  outline: 3px solid var(--yt-accent);
+  outline-offset: 3px;
+}
+.newgrounds-notice {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+}
+.newgrounds-game {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}

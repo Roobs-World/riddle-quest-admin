@@ -11,7 +11,7 @@
     "audit:yahoo-artifact": "node scripts/web/audit-standalone-artifact.mjs yahoo",
     "audit:youtube-artifact": "node platforms/web/youtube/scripts/audit-youtube-artifact.mjs",
     "build": "pnpm prepare:functions && pnpm build:web && pnpm --dir firebase-functions build",
-    "build:all-targets": "pnpm build:web && pnpm build:youtube && pnpm build:netflix && pnpm build:yahoo && pnpm build:gamesnacks && pnpm build:kongregate",
+    "build:all-targets": "pnpm build:web && pnpm build:youtube && pnpm build:netflix && pnpm build:yahoo && pnpm build:gamesnacks && pnpm build:kongregate && pnpm build:newgrounds",
     "build:facebook": "pnpm check:target-boundaries && pnpm check:facebook-commerce-activation && pnpm check:locales && pnpm check:licenses && NODE_ENV=production tsc -b && FACEBOOK_BUILD=1 NODE_ENV=production vite build --mode facebook && pnpm audit:facebook-artifact",
     "build:gamesnacks": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && GAMESNACKS_BUILD=1 NODE_ENV=production vite build --mode gamesnacks && node platforms/web/gamesnacks/scripts/package-gamesnacks.mjs",
     "build:kongregate": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && KONGREGATE_BUILD=1 NODE_ENV=production vite build --mode kongregate && pnpm audit:kongregate-artifact",
@@ -130,7 +130,10 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:newgrounds": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && NEWGROUNDS_BUILD=1 NODE_ENV=production vite build --mode newgrounds && pnpm audit:newgrounds-artifact",
+    "audit:newgrounds-artifact": "node platforms/web/newgrounds/scripts/audit-newgrounds-artifact.mjs",
+    "check:newgrounds-config": "node platforms/web/newgrounds/scripts/check-newgrounds-config.mjs"
   },
   "engines": {
     "node": ">=24.17.0"

@@ -40,7 +40,7 @@ for (const target of webApplications) {
     if (!existsSync(resolve(root, base, file))) failures.push(`Missing platform owner: ${base}/${file}`);
   }
   const manifest = read(`${base}/package.json`);
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(target)) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "newgrounds"].includes(target)) {
     for (const name of Object.keys(manifest.dependencies ?? {})) {
       if (/^(?:firebase|@firebase\/|@sentry\/|@devvit\/)/u.test(name)) failures.push(`${base} declares forbidden provider dependency ${name}.`);
     }

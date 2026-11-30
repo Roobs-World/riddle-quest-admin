@@ -1,0 +1,22 @@
+{
+  "appId": null,
+  "apiEncryption": "unconfigured",
+  "cloudSave": {
+    "slotId": null,
+    "origins": []
+  },
+  "scoreboards": {
+    "mode": "unconfigured",
+    "totalWins": null,
+    "highestClassicLevel": null,
+    "bestDailyStreak": null
+  },
+  "medals": {
+    "first_win": null,
+    "classic_5": null,
+    "daily_completed": null,
+    "perfect_guess": null,
+    "lesson_learned": null,
+    "streak_3": null
+  }
+}

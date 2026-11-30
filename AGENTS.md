@@ -23,6 +23,8 @@
 
 ## Branches
 
+- Scoped user-authorized exception: maintain the Newgrounds integration and its release packaging on `deploy/newgrounds`. Confirm that branch before editing or packaging this target. Its dedicated source lives in `platforms/web/newgrounds`, with minimal shared build/contract changes. This exception supersedes the main-only rules below for this target; it does not change other branches, backend deployment, or monitoring policy.
+
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
 - Monitoring repair PRs target `main` and retain signed main-base, deployed-version, exact-head and deployment-authority checks. Release authorization requirements still apply to activation, publication, review submission and deployment. Historical branch/worktree records do not change the current main-only policy.
