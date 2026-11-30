@@ -19,7 +19,7 @@ The native SDK integration provides initialization, player display identity, exp
 
 `pnpm release:kongregate` completed once from this clean source. Its internal production build passed TypeScript, content validation (16 locales, 180 Classic riddles per locale), locale completeness, source boundaries and emitted-artifact verification. The ZIP inventory matches the audited files. Required third-party notices are included. The audit found no foreign gaming SDK, Firebase, analytics, advertising, purchase or push integration, server credentials or unreviewed network endpoint.
 
-The build emitted existing Node/Vite module-format warnings; compilation and packaging succeeded. Six new focused unit cases cover restored statistics, guest/account isolation, stale sessions, replacement session keys, invalid values and provider failures. They have **not been run**. Kongregate-specific unit and browser checks were requested from the owner and permission is still pending. No hosted acceptance is claimed from static checks or code review.
+The build emitted existing Node/Vite module-format warnings; compilation and packaging succeeded. The owner subsequently authorized Kongregate tests: **12 suites and 110 tests passed**, including the six new session/statistic cases. Local browser checks passed for the recorded gameplay, account, save-recovery and layout cases; see the [full results and limits](browser-checks-2026-11-30.md). No hosted acceptance is claimed from the local SDK fixture. The original archive and all runtime-file hashes remain unchanged.
 
 ## Provider state and remaining work
 
