@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T09:37:36.387Z",
+  "updatedAt": "2026-11-30T09:49:17.815Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2514,19 +2514,19 @@
         "note": "Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "One original HTML5 game pitch was sent to the submission address named in Armor Games official developer documentation. The sender mailbox confirms SENT message 1a22bdaaa08140fa. Provider receipt, licensing approval and publication are unverified."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Armor Games licensing outreach and publication remain manual.",
+      "nextAction": "Await Armor Games publishing response; confirm current non-exclusive terms, SDK and exact delivery requirements before packaging or upload. Do not send a duplicate pitch.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:49:17.815Z",
+        "note": "Official developer guide requests playable link and AI-use disclosure. The sender mailbox confirms one Riddle Quest pitch with both; no provider acknowledgement or deployment is claimed."
       },
       "evidence": [
         {
@@ -2558,6 +2558,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Official Armor Games developer submission instructions",
+          "url": "https://developers.armorgames.com/docs/introduction/overview/",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:49:17.815Z"
         }
       ],
       "website": {
