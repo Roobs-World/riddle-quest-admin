@@ -13,6 +13,8 @@ export function WebPlatformEntry({sdk}: {sdk: YouTubeSdkPort; beforeResultContin
   const [online, setOnline] = useState(false);
   const exitOnline = useCallback(() => {window.google?.accounts.id.disableAutoSelect(); setOnline(false);}, []);
   const copy = webCopy(locale);
+  const onlineAvailable = __WEB_ONLINE_CONFIG__.status === "configured" && location.origin === __WEB_ONLINE_CONFIG__.origin;
+  const openOnline = useCallback(() => setOnline(true), []);
   if (online) return <Suspense fallback={<div aria-busy="true">Riddle Quest</div>}><OnlineApp locale={locale} onLocaleReady={setLocale} onExit={exitOnline} /></Suspense>;
   return <div className="web-host web-hosted" lang={locale} dir={youtubeDirection(locale)}>
     <header className="web-header">
@@ -21,6 +23,6 @@ export function WebPlatformEntry({sdk}: {sdk: YouTubeSdkPort; beforeResultContin
       {__WEB_ONLINE_CONFIG__.status === "configured" && location.origin === __WEB_ONLINE_CONFIG__.origin &&
         <button type="button" onClick={() => setOnline(true)}>{webAccountCopy(locale).online}</button>}
     </header>
-    <WebLocalFullGame sdk={sdk} />
+    <WebLocalFullGame sdk={sdk} multiplayerSignIn={onlineAvailable ? openOnline : undefined} />
   </div>;
 }

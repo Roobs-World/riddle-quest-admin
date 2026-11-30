@@ -406,6 +406,8 @@ export type ContextBoardCapability = {
  * another target's SDK to fill a missing capability.
  */
 export type PlatformCapabilities = {
+  /** Opens the host's account sign-in when multiplayer needs an account the player does not have yet. */
+  multiplayerSignIn?: () => void;
   /** Account operations supported without a provider registration/upgrade flow. */
   accountManagement?: {
     /** Whether the game account permits username changes. */

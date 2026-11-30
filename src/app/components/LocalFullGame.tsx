@@ -6,7 +6,7 @@ import {loadYouTubeContent, resolveYouTubeLocale, youtubeContentVersion} from ".
 import "../styles/game.css";
 
 /** The full game UI on browser-local services: no account, backend, multiplayer or purchases. */
-export function LocalFullGame({store}: {store: LocalSaveStore}) {
+export function LocalFullGame({store, multiplayerSignIn}: {store: LocalSaveStore; multiplayerSignIn?: () => void}) {
   const session = useMemo(() => createHostedPlaySession({
     hostServices: createLocalHostServices({
       loadContent: loadYouTubeContent,
@@ -14,7 +14,7 @@ export function LocalFullGame({store}: {store: LocalSaveStore}) {
       resolveLocale: resolveYouTubeLocale,
       store,
     }),
-    platformCapabilities: {accountManagement: {username: true, avatar: false, deletion: true}},
+    platformCapabilities: {accountManagement: {username: true, avatar: false, deletion: true}, ...(multiplayerSignIn ? {multiplayerSignIn} : {})},
     platformPlayerId: LOCAL_PLAYER_ID,
     initialPlayerData: null,
     hostConfigurationWarning: null,
@@ -24,6 +24,6 @@ export function LocalFullGame({store}: {store: LocalSaveStore}) {
     raceAvailable: false,
     economyAvailable: true,
     raceLocalePolicy: "all",
-  }), [store]);
+  }), [store, multiplayerSignIn]);
   return <div className="player-save-layout"><div className="player-save-game"><PlayHostApp session={session} /></div></div>;
 }

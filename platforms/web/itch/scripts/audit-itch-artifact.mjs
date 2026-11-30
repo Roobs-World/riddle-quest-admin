@@ -7,7 +7,8 @@ import {assertTargetDependency, targetDependencyEvidencePath} from "../../../../
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 const canonicalOutput = path.join(repository, "platforms/web/itch/build/dist");
-const fixedRuntimeUrls = new Set(["https://roobsworld.com/privacy"]);
+// The Multiplayer button sends guests to the online web edition to sign in (owner-approved, 30 November 2026).
+const fixedRuntimeUrls = new Set(["https://roobsworld.com/privacy", "https://riddle-quest-web.vercel.app/"]);
 const hash = value => createHash("sha256").update(value).digest("hex");
 
 /** Verifies itch.io HTML5 upload limits and the exact provider-free runtime inventory. */

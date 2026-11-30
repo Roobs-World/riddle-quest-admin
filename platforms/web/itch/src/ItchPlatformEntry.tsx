@@ -6,6 +6,9 @@ import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePo
 import {createItchSdkPort} from "./ItchSdkPort";
 import {itchCopy} from "./ItchCopy";
 
+/** Multiplayer needs an account, which lives on the online web edition. */
+const openOnlineGame = () => {window.open("https://riddle-quest-web.vercel.app/", "_blank", "noopener");};
+
 export function ItchPlatformEntry() {
   const [sdk] = useState(createItchSdkPort);
   const [locale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
@@ -20,6 +23,6 @@ export function ItchPlatformEntry() {
       </div>
       <a href="https://roobsworld.com/privacy" target="_blank" rel="noopener noreferrer">{copy.privacy}</a>
     </header>
-    <LocalFullGame store={store} />
+    <LocalFullGame store={store} multiplayerSignIn={openOnlineGame} />
   </div>;
 }
