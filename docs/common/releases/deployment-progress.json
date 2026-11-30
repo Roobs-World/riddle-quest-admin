@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T09:49:17.815Z",
+  "updatedAt": "2026-11-30T09:55:26.762Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -3117,7 +3117,7 @@
       },
       "account": {
         "status": "unverified",
-        "note": "Destination mismatch found: the tracker names HTMLGames.com but links to HTML5Games.com, which routes developers to Famobi. The actual HTMLGames.com is operated by Zygomatic and exposes a general contact form. No HTMLGames.com developer account or game-submission invitation was verified.",
+        "note": "The actual HTMLGames.com is operated by Zygomatic; its general contact form could not complete in this browser because the email field did not retain input and a verification challenge remained unsatisfied. An eligibility enquiry was sent through the official Zygomatic contact address instead.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -3138,19 +3138,19 @@
         "note": "Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "One eligibility enquiry was sent to the official Zygomatic contact address for HTMLGames.com with playable Riddle Quest and portfolio links. Sender mailbox confirms SENT message 1a22be0d0f5d10e1. No developer intake, acceptance or publication is verified."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Confirm HTMLGames.com submission eligibility with Zygomatic and obtain the actual partner/API contract; do not substitute the separate HTML5Games.com/Famobi route.",
+      "nextAction": "Await Zygomatic reply confirming whether external game submissions are accepted and what API, delivery and licensing terms apply. Do not substitute HTML5Games.com/Famobi or send a duplicate enquiry.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:55:26.762Z",
+        "note": "Official Zygomatic about page names the contact address. Sender mailbox confirms one Riddle Quest eligibility enquiry; provider reply and game publication remain unverified."
       },
       "evidence": [
         {
@@ -3182,6 +3182,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Official Zygomatic contact details for HTMLGames.com",
+          "url": "https://www.zygomatic.nl/about/",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:55:26.762Z"
         }
       ],
       "website": {
@@ -5530,7 +5536,7 @@
       "portalUrl": "https://famobi.com/developers/?locale=en",
       "api": {
         "status": "partner-gated",
-        "note": "Confirm current partner eligibility and obtain the supported API contract.",
+        "note": "Official Famobi developer submission form is available, but its current eligibility note requires full responsive landscape/portrait mobile/desktop play and no in-game text except the title. Riddle Quest relies on riddle and answer text and does not meet this stated criterion. No form was submitted.",
         "sourceUrl": "https://famobi.com/developers/?locale=en"
       },
       "account": {
@@ -5564,11 +5570,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Famobi contract screening, studio approval, source handling, SDK integration, QA and publication remain manual.",
+      "nextAction": "Do not submit the text-based Riddle Quest to the current Famobi developer form. Revisit only if Famobi changes its published criteria or explicitly invites a text-based word game; no acceptance or distribution is claimed.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T09:55:26.762Z",
+        "note": "Official Famobi developers page links to its Monday submission form. The form explicitly requires no in-game text except the title, which excludes this word game; no submission was made."
       },
       "evidence": [
         {
@@ -5600,6 +5606,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:36:53Z"
+        },
+        {
+          "label": "Official Famobi game submission form and eligibility",
+          "url": "https://forms.monday.com/forms/f388b2266952f6a4de05eff0bcd82c1d",
+          "kind": "provider-observation",
+          "date": "2026-11-30T09:55:26.762Z"
         }
       ],
       "website": {
