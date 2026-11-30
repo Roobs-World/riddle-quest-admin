@@ -10,7 +10,7 @@ Each release owns its provider SDK and exposes only capabilities approved for th
 | YouTube | YouTube Playables Game API | Playable Save | Provider lifecycle, locale, audio, readiness, and health reporting | Forbidden by the self-contained Playables contract |
 | Netflix | Partner contract required | Engineering-only local save adapter | Blocked until the private Netflix Games SDK and credentials are supplied | No ads unless Netflix's partner contract explicitly approves them |
 | Yahoo | Partner contract required | Engineering-only local save adapter | Provider identity, commerce and social features stay absent until an approved contract is available | No approved Yahoo in-game ad integration |
-| GameSnacks | GameSnacks SDK | Target-owned save and lifecycle adapter | Only capabilities permitted by the self-contained target | No Facebook ad integration |
+| GameSnacks | Provider-injected GameSnacks SDK | Host storage, readiness, lifecycle/audio, committed score and completion events, native browse ad breaks | Classic/daily local progression; Canvas/WebGL and marketing requirements remain blocked | Provider-managed ads only; no live monetization claim |
 | Kongregate | Kongregate JavaScript API | Native player/guest presentation, native login and identity-scoped local saves | Statistics from committed progress; Kreds remains disabled pending approval and authoritative integration | No ads |
 
 For every release, provider API readiness is recorded separately from packaging

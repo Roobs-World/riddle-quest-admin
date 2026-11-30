@@ -3,23 +3,23 @@
   "title": "Google GameSnacks",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:gamesnacks",
-  "summary": "Build and package the isolated GameSnacks SDK target with its required game.json metadata.",
-  "externalEffect": "None; licensing and authenticated Developer Console upload remain manual.",
+  "summary": "Build an SDK-integrated, immutable GameSnacks engineering candidate; rendering and marketing blockers remain.",
+  "externalEffect": "None; this command never uploads or claims provider acceptance.",
   "command": {
-    "executable": "pnpm",
+    "executable": "node",
     "args": [
-      "build:gamesnacks"
+      "platforms/web/gamesnacks/scripts/package-gamesnacks.mjs"
     ]
   },
-  "handoff": "Complete the GameSnacks licensing agreement, then upload platforms/web/gamesnacks/build/build-gamesnacks.zip in the Developer Console.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "handoff": "Resolve Canvas/WebGL rendering and marketing asset requirements, complete licensing, then verify the exact package in the Developer Console before publication.",
+  "runbook": "docs/gamesnacks/README.md",
   "displayName": "Google GameSnacks",
   "delivery": "web-target",
   "artifact": "build-gamesnacks.zip",
   "platformApi": {
     "status": "integrated",
     "runtime": "GameSnacks SDK",
-    "contract": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
-    "auditCommand": "node platforms/web/gamesnacks/scripts/package-gamesnacks.mjs"
+    "contract": "docs/gamesnacks/sdk-contract.md",
+    "auditCommand": "node platforms/web/gamesnacks/scripts/audit-gamesnacks-artifact.mjs"
   }
 }

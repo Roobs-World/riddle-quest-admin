@@ -7,8 +7,11 @@ import {createGameSnacksSdkPort} from "./GameSnacksSdkPort";
 const root = document.getElementById("root");
 if (!root) throw new Error("gamesnacks-root-missing");
 
+const sdk = createGameSnacksSdkPort();
+
 createRoot(root).render(
   <StrictMode>
-    <YouTubePlayableApp sdk={createGameSnacksSdkPort()} />
+    <YouTubePlayableApp sdk={sdk} onCompletionCommitted={sdk.reportCompletion}
+      beforeResultDismiss={sdk.beforeResultDismiss} />
   </StrictMode>,
 );

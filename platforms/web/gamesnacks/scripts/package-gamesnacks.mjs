@@ -1,105 +1,77 @@
-#!/usr/bin/env node
+import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {execFile} from "node:child_process";
-import {copyFile, mkdir, readFile, readdir, stat, unlink, writeFile} from "node:fs/promises";
-import {promisify} from "node:util";
+import {copyFile, mkdir, mkdtemp, open, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
-import {getWebBuildPaths} from "../../../../scripts/release/release-registry.mjs";
-import {targetDependencyEvidencePath} from "../../../../scripts/web/build/webTargetDependencies.ts";
+import {auditGameSnacksArtifact} from "./audit-gamesnacks-artifact.mjs";
 
-const execute = promisify(execFile);
-const repository = fileURLToPath(new URL("../../../..", import.meta.url));
-const gamesnacksPaths = getWebBuildPaths("gamesnacks");
-const output = path.join(repository, gamesnacksPaths.outputDirectory);
-
-async function filesBelow(root, directory = root) {
-  const entries = await readdir(directory, {withFileTypes: true});
-  const files = [];
-  for (const entry of entries) {
-    const candidate = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await filesBelow(root, candidate));
-    else files.push(path.relative(root, candidate).split(path.sep).join("/"));
+const repository = fileURLToPath(new URL("../../../../", import.meta.url));
+const buildDirectory = path.join(repository, "platforms/web/gamesnacks/build");
+const receipts = path.join(buildDirectory, ".gamesnacks-release-receipts");
+const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"}).trim();
+const digest = value => createHash("sha256").update(value).digest("hex");
+if (git(["branch", "--show-current"]) !== "deploy/gamesnacks") throw new Error("GameSnacks release requires the deploy/gamesnacks branch");
+const sourceCommit = git(["rev-parse", "HEAD"]);
+const assertCleanSource = () => {
+  if (git(["rev-parse", "HEAD"]) !== sourceCommit || git(["status", "--porcelain", "--untracked-files=normal"])) {
+    throw new Error("GameSnacks release requires the same clean source commit throughout packaging");
   }
-  return files;
-}
-
-await mkdir(path.join(output, "marketing"), {recursive: true});
-await copyFile(path.join(repository, "docs/facebook/assets/icon-1024.png"), path.join(output, "marketing/icon.png"));
-await copyFile(path.join(repository, "docs/jest/assets/riddle-quest-hero.png"), path.join(output, "marketing/horizontal.png"));
-await copyFile(path.join(repository, "docs/common/web-game/visual-parity/current/05-game.png"), path.join(output, "marketing/vertical.png"));
-
-const allFiles = (await filesBelow(output)).filter((file) => file !== "game.json");
-let totalBytes = 0;
-for (const file of allFiles) {
-  if (file !== file.toLowerCase() || /[^a-z0-9._/-]/u.test(file)) throw new Error(`GameSnacks filename is invalid: ${file}`);
-  const bytes = (await stat(path.join(output, file))).size;
-  totalBytes += bytes;
-  if (bytes >= 10 * 1024 * 1024) throw new Error(`GameSnacks file exceeds 10 MiB: ${file}`);
-}
-if (totalBytes >= 100 * 1024 * 1024) throw new Error("GameSnacks bundle exceeds 100 MiB");
-const runtimeFiles = allFiles.filter((file) => !file.startsWith("marketing/"));
-const runtimeText = (await Promise.all(runtimeFiles.filter((file) => /\.(?:html|js|css|json)$/u.test(file))
-  .map((file) => readFile(path.join(output, file), "utf8")))).join("\n");
-if (!runtimeText.includes("GameSnacks")) throw new Error("GameSnacks SDK adapter is absent from the bundle");
-for (const [label, pattern] of [
-  ["Firebase", /firebaseio\.com|cloudfunctions\.net|\bfirebase(?:app|auth|firestore|functions|storage)\b/iu],
-  ["Facebook", /connect\.facebook\.net|\bFBInstant\b/iu],
-  ["Reddit", /\bdevvit(?:-internal)?\b/iu],
-  ["YouTube", /youtube\.com\/game_api|\bytgame\b/iu],
-  ["commerce", /\b(?:purchaseAsync|checkout|IAP)\b/iu],
-]) {
-  if (pattern.test(runtimeText)) throw new Error(`${label} integration found in GameSnacks bundle`);
-}
-const manifest = {
-  name: "Riddle Quest",
-  version: process.env.GITHUB_SHA?.slice(0, 12) || "1.0.0",
-  description: "Crack colour clues, solve word riddles and build your daily streak.",
-  genres: ["Puzzle", "Trivia", "Word"],
-  developer: {name: "Roobs World", logo: [{size: {width: 1024, height: 1024}, src: "marketing/icon.png"}]},
-  publisher: {name: "Roobs World"},
-  marketingAssets: {
-    horizontalBanners: [{size: {width: 1280, height: 720}, src: "marketing/horizontal.png"}],
-    verticalBanners: [{size: {width: 540, height: 1170}, src: "marketing/vertical.png"}],
-    screenshots: [{size: {width: 540, height: 1170}, src: "marketing/vertical.png"}],
-    gameIcons: [{size: {width: 1024, height: 1024}, src: "marketing/icon.png"}],
-  },
-  privacyPolicyUrl: "https://www.roobsworld.com/privacy",
-  aboutUrl: "https://www.roobsworld.com",
-  allowOfflineUse: true,
-  entrypoint: "index.html",
-  files: runtimeFiles,
-  orientation: "Any",
-  supportsLowEndDevices: false,
 };
-await writeFile(path.join(output, "game.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-// Provider metadata and marketing are added after Vite; bind them to the same
-// inventory while proving every previously audited runtime byte is unchanged.
-const inventoryPath = targetDependencyEvidencePath("gamesnacks", output);
-const inventory = JSON.parse(await readFile(inventoryPath, "utf8"));
-for (const row of inventory.files) {
-  const hash = createHash("sha256").update(await readFile(path.join(output, row.file))).digest("hex");
-  if (hash !== row.sha256) throw new Error(`Changed audited GameSnacks runtime: ${row.file}`);
+assertCleanSource();
+await mkdir(receipts, {recursive: true, mode: 0o700});
+const lockFile = path.join(receipts, "package.lock");
+const lock = await open(lockFile, "wx", 0o600);
+let temporary;
+try {
+  await lock.writeFile(JSON.stringify({pid: process.pid, sourceCommit, startedAt: new Date().toISOString()}));
+  execFileSync(process.execPath, ["platforms/web/gamesnacks/scripts/build-gamesnacks.mjs"], {cwd: repository, stdio: "inherit"});
+  assertCleanSource();
+  const report = await auditGameSnacksArtifact();
+  temporary = await mkdtemp(path.join(buildDirectory, ".package-"));
+  const temporaryArchive = path.join(temporary, "build-gamesnacks.zip");
+  execFileSync("zip", ["-qX", temporaryArchive, ...report.files.map(({file}) => file)], {cwd: report.root});
+  const entries = execFileSync("unzip", ["-Z1", temporaryArchive], {encoding: "utf8"}).trim().split("\n").sort();
+  if (JSON.stringify(entries) !== JSON.stringify(report.files.map(({file}) => file).sort())) {
+    throw new Error("GameSnacks ZIP does not match the audited runtime inventory");
+  }
+  for (const {file, sha256} of report.files) {
+    const archived = execFileSync("unzip", ["-p", temporaryArchive, file], {maxBuffer: 12 * 1024 * 1024});
+    if (digest(archived) !== sha256) throw new Error(`GameSnacks ZIP bytes differ from audited file: ${file}`);
+  }
+  assertCleanSource();
+  const archive = await readFile(temporaryArchive);
+  if (archive.byteLength >= 100 * 1024 * 1024) throw new Error("GameSnacks ZIP exceeds 100 MiB");
+  const sha256 = digest(archive);
+  const immutableArchive = path.join(receipts, `artifact-${sha256}.zip`);
+  try { await writeFile(immutableArchive, archive, {flag: "wx", mode: 0o400}); }
+  catch (error) {
+    if (error.code !== "EEXIST" || digest(await readFile(immutableArchive)) !== sha256) throw error;
+  }
+  const manifest = {
+    schemaVersion: 1, platform: "gamesnacks", artifact: "build-gamesnacks.zip", sourceCommit,
+    sha256, archiveBytes: archive.byteLength, entrypoint: "index.html", files: report.files,
+    runtimeBytes: report.runtimeBytes, totalBytes: report.totalBytes, contentSha256: report.contentSha256,
+    dependencyEvidenceSha256: report.dependencyEvidenceSha256,
+    scoreMetric: "Cumulative committed classic and daily wins",
+    submissionReady: report.submissionReady, readinessBlockers: report.readinessBlockers,
+    validation: {types: true, content: true, artifact: true, hostedPreview: false},
+    releaseBoundary: "Engineering candidate only. Canvas/WebGL rendering, compliant marketing assets, licensing, hosted SDK validation and GameSnacks approval remain outstanding.",
+  };
+  const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
+  const receiptFile = path.join(receipts, `artifact-${sha256}.json`);
+  try { await writeFile(receiptFile, manifestBytes, {flag: "wx", mode: 0o400}); }
+  catch (error) {
+    if (error.code !== "EEXIST" || await readFile(receiptFile, "utf8") !== manifestBytes) throw error;
+  }
+  assertCleanSource();
+  await copyFile(immutableArchive, path.join(temporary, "latest.zip"));
+  await writeFile(path.join(temporary, "latest.json"), manifestBytes);
+  await rename(path.join(temporary, "latest.zip"), path.join(buildDirectory, "build-gamesnacks.zip"));
+  await rename(path.join(temporary, "latest.json"), path.join(buildDirectory, "build-gamesnacks.zip.manifest.json"));
+  console.log(`GameSnacks immutable handoff: ${archive.byteLength} bytes / ${entries.length} files / sha256 ${sha256}`);
+  console.log(`Source: ${sourceCommit}. Candidate ${path.join(buildDirectory, "build-gamesnacks.zip")}; do not submit until readiness blockers are resolved.`);
+} finally {
+  if (temporary) await rm(temporary, {recursive: true, force: true});
+  await lock.close();
+  await rm(lockFile);
 }
-const metadataFiles = new Set(["game.json", "marketing/icon.png", "marketing/horizontal.png", "marketing/vertical.png"]);
-const packagedFiles = (await filesBelow(output)).sort();
-for (const file of packagedFiles) {
-  if (!inventory.files.some(row => row.file === file) && !metadataFiles.has(file)) throw new Error(`Untracked GameSnacks package file: ${file}`);
-}
-inventory.files = await Promise.all(packagedFiles.map(async file => ({file,
-  sha256: createHash("sha256").update(await readFile(path.join(output, file))).digest("hex")})));
-await writeFile(inventoryPath, `${JSON.stringify(inventory, null, 2)}\n`);
-const archivePath = path.join(repository, gamesnacksPaths.buildDirectory, "build-gamesnacks.zip");
-await unlink(archivePath).catch((error) => {
-  if (error?.code !== "ENOENT") throw error;
-});
-await execute("zip", ["-q", "-r", archivePath, "."], {cwd: output});
-const archive = await readFile(archivePath);
-await writeFile(path.join(repository, gamesnacksPaths.buildDirectory, "build-gamesnacks.zip.manifest.json"), `${JSON.stringify({
-  schemaVersion: 1,
-  platform: "gamesnacks",
-  artifact: "build-gamesnacks.zip",
-  sha256: createHash("sha256").update(archive).digest("hex"),
-  releaseBoundary: "GameSnacks licensing and authenticated Developer Console submission remain manual.",
-}, null, 2)}\n`);
-console.log(`Prepared GameSnacks bundle with ${runtimeFiles.length} runtime files.`);

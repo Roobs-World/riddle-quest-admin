@@ -13,6 +13,7 @@ const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
 /** A saved round's non-sensitive progress, suitable for optional host statistics. */
 export type LocalGameCompletion = Readonly<{
   kind: YouTubeResult["kind"];
+  mode: YouTubeResult["mode"];
   totalWins: YouTubeProgress["totalWins"];
   highestClassicLevel: YouTubeProgress["highestClassicLevel"];
   bestDailyStreak: YouTubeProgress["bestDailyStreak"];
@@ -27,6 +28,8 @@ export type LocalGameAppProps = {
   onLocaleReady?: (locale: YouTubeLocale) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  /** Optional host placement at the player's return from saved results to the menu. */
+  beforeResultDismiss?: () => Promise<void>;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
@@ -34,6 +37,7 @@ export function YouTubePlayableApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  beforeResultDismiss,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -144,7 +148,8 @@ export function YouTubePlayableApp({
     );
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted}
+    beforeResultDismiss={beforeResultDismiss} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -153,6 +158,7 @@ function ReadyYouTubeApp({
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  beforeResultDismiss,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -175,6 +181,8 @@ function ReadyYouTubeApp({
   const displayLetters = snapshot.displayLetters;
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
+  const dismissPending = useRef(false);
+  const [dismissingResult, setDismissingResult] = useState(false);
   const reportedResult = useRef<YouTubeResult | null>(null);
   useEffect(() => {
     const result = snapshot.lastResult;
@@ -182,13 +190,26 @@ function ReadyYouTubeApp({
       snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
     reportedResult.current = result;
     try {
-      onCompletionCommitted?.({kind: result.kind, totalWins: progression.totalWins,
+      onCompletionCommitted?.({kind: result.kind, mode: result.mode, totalWins: progression.totalWins,
         highestClassicLevel: progression.highestClassicLevel, bestDailyStreak: progression.bestDailyStreak});
     } catch { /* Optional host statistics cannot roll back an already saved round. */ }
   }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
   const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;
+  const dismissResult = async (): Promise<void> => {
+    if (dismissPending.current || materialDisabled || snapshot.pendingSaveRevision !== null) return;
+    if (!beforeResultDismiss) { authority.clearResult(); return; }
+    dismissPending.current = true;
+    setDismissingResult(true);
+    try { await beforeResultDismiss(); }
+    catch { /* A failed optional host placement must not trap saved results. */ }
+    finally {
+      authority.clearResult();
+      dismissPending.current = false;
+      setDismissingResult(false);
+    }
+  };
   /** Ephemeral drafts remain editable while the previous result saves. */
   const inputDisabled = snapshot.paused || snapshot.saveBlocked;
   /** Each committed edit uses the latest authority draft rather than the last rendered projection. */
@@ -240,7 +261,8 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          <button className="yt-primary" disabled={materialDisabled || dismissingResult || snapshot.pendingSaveRevision !== null}
+            onClick={() => void dismissResult()}>
             {text("continueToMenu")}
           </button>
         </section>

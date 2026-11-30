@@ -1,82 +1,160 @@
+import type {LocalGameCompletion} from "../../../../src/gameplay/components/local/LocalGameApp";
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
-/** Describes game snacks runtime. */
+
+/** The provider injects this SDK; the game must never load its own ad tag. */
 type GameSnacksRuntime = Readonly<{
-  /** Stores audio. */
   audio: Readonly<{
-    /** Indicates whether provider audio is enabled. */
-    isEnabled: boolean;
-    /** Subscribes to provider audio-state changes. */
+    // The reference specifies a method; its published example also uses a property.
+    isEnabled: boolean | (() => boolean);
     subscribe(callback: (enabled: boolean) => void): void;
   }>;
-  /** Stores game. */
   game: Readonly<{
-    /** Provides first frame ready behavior. */
     firstFrameReady(): void;
-    /** Provides ready behavior. */
     ready(): void;
-    /** Provides on pause behavior. */
+    gameOver(): void;
+    levelComplete(level: number): void;
     onPause(callback: () => void): void;
-    /** Provides on resume behavior. */
     onResume(callback: () => void): void;
   }>;
-  /** Stores storage. */
+  score: Readonly<{update(score: number): void}>;
+  ad: Readonly<{
+    break(options: Readonly<{
+      type: "browse";
+      name: string;
+      beforeAd(): void;
+      afterAd(): void;
+      adBreakDone(): void;
+    }>): void;
+  }>;
   storage: Readonly<{
-    /** Gets item. */
     getItem(key: string): string | null;
-    /** Sets item. */
     setItem(key: string, value: string): void;
   }>;
 }>;
-/** Documents global. */
+
 declare global {
-  /** Defines the contract for window. */
-  interface Window {
-    /** Stores the provider-injected GameSnacks runtime. */
-    GameSnacks?: GameSnacksRuntime;
-  }
+  interface Window { GameSnacks?: GameSnacksRuntime; }
 }
-/** Saves key. */
+export type GameSnacksSdkPort = YouTubeSdkPort & Readonly<{
+  reportCompletion(completion: LocalGameCompletion): void;
+  beforeResultDismiss(): Promise<void>;
+}>;
 const saveKey = "riddle-quest-save-v1";
-/** Provides runtime behavior. */
-function runtime(): GameSnacksRuntime {
-  /** Provides sdk behavior. */
+
+/** One provider subscription per page; React listeners can unsubscribe on remount. */
+export function createGameSnacksSdkPort(): GameSnacksSdkPort {
   const sdk = globalThis.window.GameSnacks;
   if (!sdk) throw new Error("gamesnacks-sdk-missing");
-  return sdk;
-}
-/** Adapts the provider-injected GameSnacks SDK to the self-contained playable runtime. */
-export function createGameSnacksSdkPort(): YouTubeSdkPort {
+  let loaded = false;
+  let firstFrameReported = false;
+  let readyReported = false;
+  let hostPaused = false;
+  let adShowing = false;
+  let paused = false;
+  let lastScore: number | undefined;
+  let pendingBreak: Promise<void> | undefined;
+  const audioListeners = new Set<(enabled: boolean) => void>();
+  const pauseListeners = new Set<() => void>();
+  const resumeListeners = new Set<() => void>();
+  const providerAudio = (): boolean => typeof sdk.audio.isEnabled === "function"
+    ? sdk.audio.isEnabled() : sdk.audio.isEnabled;
+  const audioEnabled = (): boolean => !adShowing && !hostPaused && providerAudio();
+  const emitAudio = (): void => { for (const callback of audioListeners) callback(audioEnabled()); };
+  const syncLifecycle = (): void => {
+    const nextPaused = hostPaused || adShowing;
+    // Audio and authority input pause are synchronous before the provider displays an ad.
+    emitAudio();
+    if (paused === nextPaused) return;
+    paused = nextPaused;
+    for (const callback of paused ? pauseListeners : resumeListeners) callback();
+  };
+  sdk.audio.subscribe(emitAudio);
+  sdk.game.onPause(() => { hostPaused = true; syncLifecycle(); });
+  sdk.game.onResume(() => { hostPaused = false; syncLifecycle(); });
+
   return {
     inPlayablesEnvironment: true,
-    firstFrameReady: () => runtime().game.firstFrameReady(),
-    gameReady: () => runtime().game.ready(),
-    /** Loads data. */
+    firstFrameReady() {
+      if (firstFrameReported) return;
+      sdk.game.firstFrameReady();
+      firstFrameReported = true;
+    },
+    gameReady() {
+      if (readyReported || paused) return;
+      sdk.game.ready();
+      readyReported = true;
+    },
     async loadData() {
-      return runtime().storage.getItem(saveKey) ?? "";
+      const data = sdk.storage.getItem(saveKey) ?? "";
+      loaded = true;
+      return data;
     },
-    /** Saves data. */
     async saveData(data) {
-      runtime().storage.setItem(saveKey, data);
+      if (!loaded) throw new Error("gamesnacks-save-before-load");
+      if (new TextEncoder().encode(data).byteLength >= 3 * 1024 * 1024) {
+        throw new Error("gamesnacks-save-too-large");
+      }
+      sdk.storage.setItem(saveKey, data);
     },
-    /** Gets language. */
-    async getLanguage() {
-      return globalThis.navigator.language || "en";
-    },
-    isAudioEnabled: () => runtime().audio.isEnabled,
-    /** Provides on audio enabled change behavior. */
+    async getLanguage() { return globalThis.navigator.language || "en"; },
+    isAudioEnabled: audioEnabled,
     onAudioEnabledChange(callback) {
-      runtime().audio.subscribe(callback);
-      return () => {};
+      audioListeners.add(callback);
+      return () => { audioListeners.delete(callback); };
     },
-    /** Provides on pause behavior. */
     onPause(callback) {
-      runtime().game.onPause(callback);
-      return () => {};
+      pauseListeners.add(callback);
+      if (paused) callback();
+      return () => { pauseListeners.delete(callback); };
     },
-    /** Provides on resume behavior. */
     onResume(callback) {
-      runtime().game.onResume(callback);
-      return () => {};
+      resumeListeners.add(callback);
+      return () => { resumeListeners.delete(callback); };
+    },
+    reportCompletion(completion) {
+      if (!loaded || !readyReported) return;
+      if (completion.kind === "win") {
+        if (Number.isSafeInteger(completion.totalWins) && completion.totalWins > 0 && lastScore !== completion.totalWins) {
+          try { sdk.score.update(completion.totalWins); lastScore = completion.totalWins; }
+          catch { /* Optional platform reporting cannot invalidate a committed save. */ }
+        }
+        // Classic victories advance an ordered one-based index; daily puzzles are unordered.
+        sdk.game.levelComplete(completion.mode === "classic" ? completion.highestClassicLevel : 0);
+      } else {
+        // Loss and explicit skip both end a round without solving its riddle.
+        sdk.game.gameOver();
+      }
+    },
+    beforeResultDismiss() {
+      if (pendingBreak) return pendingBreak;
+      if (!readyReported || paused) return Promise.resolve();
+      let finish!: () => void;
+      const request = new Promise<void>((resolve) => { finish = resolve; });
+      pendingBreak = request;
+      let finished = false;
+      const complete = (): void => {
+        if (finished) return;
+        finished = true;
+        adShowing = false;
+        pendingBreak = undefined;
+        syncLifecycle();
+        finish();
+      };
+      try {
+        sdk.ad.break({
+          type: "browse",
+          name: "riddle-results-to-menu",
+          beforeAd() {
+            if (finished) return;
+            adShowing = true;
+            syncLifecycle();
+          },
+          // Resume from the final callback, including no-fill and frequency-capped outcomes.
+          afterAd() {},
+          adBreakDone: complete,
+        });
+      } catch { complete(); }
+      return request;
     },
     logError: () => {},
     logWarning: () => {},

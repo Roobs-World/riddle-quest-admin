@@ -13,7 +13,7 @@
     "build": "pnpm prepare:functions && pnpm build:web && pnpm --dir firebase-functions build",
     "build:all-targets": "pnpm build:web && pnpm build:youtube && pnpm build:netflix && pnpm build:yahoo && pnpm build:gamesnacks && pnpm build:kongregate",
     "build:facebook": "pnpm check:target-boundaries && pnpm check:facebook-commerce-activation && pnpm check:locales && pnpm check:licenses && NODE_ENV=production tsc -b && FACEBOOK_BUILD=1 NODE_ENV=production vite build --mode facebook && pnpm audit:facebook-artifact",
-    "build:gamesnacks": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && GAMESNACKS_BUILD=1 NODE_ENV=production vite build --mode gamesnacks && node platforms/web/gamesnacks/scripts/package-gamesnacks.mjs",
+    "build:gamesnacks": "node platforms/web/gamesnacks/scripts/build-gamesnacks.mjs",
     "build:kongregate": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && KONGREGATE_BUILD=1 NODE_ENV=production vite build --mode kongregate && pnpm audit:kongregate-artifact",
     "build:jest": "pnpm check:target-boundaries && pnpm check:locales && pnpm check:licenses && pnpm check:jest-console && NODE_ENV=production tsc -b && JEST_BUILD=1 VITE_JEST_RUNTIME=1 NODE_ENV=production vite build --mode jest && pnpm audit:jest-artifact",
     "build:jest-facebook": "pnpm prepare:functions && pnpm build:jest && pnpm build:facebook",
@@ -130,7 +130,8 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "audit:gamesnacks-artifact": "node platforms/web/gamesnacks/scripts/audit-gamesnacks-artifact.mjs"
   },
   "engines": {
     "node": ">=24.17.0"
