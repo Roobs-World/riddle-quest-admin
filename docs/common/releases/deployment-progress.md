@@ -49,6 +49,59 @@ account's address has changed.
 
 Schema 2 adds `branch.url`, separate `account.dashboard` and `website` observations, `metrics`, and `distribution`. General platform or registration URLs do not prove active accounts. Dashboard status is `unverified`, `activation-required`, or `verified-active`; website status is independently `unverified`, `reported`, or `verified-public`. Verified records require a specific URL, observation date/time, source URL and scope note.
 
+### Account verification queue
+
+Use the canonical page's **Accounts needing verification** filter for every
+verification pass. Start by rechecking all previously unresolved records, then
+inspect remaining accounts without an observation. Reuse the existing account;
+do not infer that an account is absent because its dashboard is inaccessible.
+State whether the check concerns account access, email, identity, business or
+payout verification. Account access does not establish identity, payout or
+partner approval. Dashboard URLs, partner applications, game submissions and
+public release retain their separate evidence.
+
+Each target may add `account.verification`:
+
+```json
+{
+  "status": "owner-action",
+  "observedAt": "2026-11-30T10:00:00Z",
+  "url": "https://provider.example/account/verification",
+  "note": "The signed-in account requires phone verification.",
+  "nextAction": "Complete the provider's phone verification, then recheck the account status."
+}
+```
+
+| Status | Evidence and next step |
+| --- | --- |
+| `verified` | The provider confirms access or verification for the scope explicitly described in the note. A confirmed sign-in or admin session does not prove identity, email, payout or partner approval. |
+| `owner-action` | A concrete owner step remains, such as sign-in, CAPTCHA, phone confirmation or identity documents. Record the actual blocker. |
+| `provider-pending` | The required account verification was submitted and the provider reports it is awaiting a decision. Recheck the same application instead of submitting another. |
+| `not-required` | The observed route requires no account verification, such as an initial public contact form. It says nothing about later onboarding and does not count as a confirmed account or dashboard. |
+| `unverified` | The status has not been established. Keep the reason and the next inspection step explicit. |
+
+`note` and `nextAction` must be nonempty. `observedAt` accepts a valid
+ISO calendar date or timestamp with a timezone; `url` must use HTTPS and must
+not contain embedded credentials. Both may be null or omitted only for
+`unverified`. Every other status requires a dated source URL. Omitted
+`account.verification` records render as unverified and remain in the queue.
+The queue includes `owner-action`, `provider-pending` and `unverified`.
+
+Use the exact observed verification screen or a stable evidence URL. A generic
+provider guide can support a no-account requirement, but cannot prove an active
+dashboard or completed account verification. Preserve dashboard fields unless
+separate evidence supports changing them. An authenticated session alone does
+not establish that identity, business, email or payout verification is complete.
+Do not include email addresses, passwords, tokens, verification codes, identity
+documents or signed private URLs in the public record.
+
+After each provider response, update the dated note, blocker and next account
+step. Retain unresolved rows until a fresh observation establishes completion
+or that verification is not required. Regenerate, check, commit, sync and
+publish as described above, then compare the public bytes before reporting the
+queue updated. This is a maintained snapshot; a record is not automatically
+rechecked merely because the page remains online.
+
 Metrics carry an ID, readable label, numeric value or null, unit, reporting period, source, observation time and limitations. Unavailable is null, never zero. Original provider fields remain in IDs/notes: Jest daily activity series differ, and daily values cannot be summed into unique users. Transaction counts do not establish revenue or currency. Reddit installation observations retain the CLI/dashboard discrepancy. Provider-reported and compressed archive sizes remain separate metrics.
 
 Publication progress is the fraction of verified public destinations only. Other milestones are separate counts. See [central exports](distribution-exports.md) for artifact classifications, missing files and the future export command. After exports, run `node scripts/release/tracker/sync-distribution.mjs` before regenerating HTML.

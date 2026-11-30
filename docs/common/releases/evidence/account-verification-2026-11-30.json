@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T04:37:50Z",
+  "canonicalUrl": "https://roobsworld.com/deployment-progress.html",
+  "scope": "All 53 tracker destinations. Access, email/identity verification, partner approval and publication are distinct. No-account findings apply only to the stated initial route.",
+  "checks": [
+    {
+      "id": "addictinggames",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://addictinggameshelp.zendesk.com/hc/en-us/requests/new",
+      "note": "The official developer page links a public Zendesk request form with contact email, product, ticket type, subject and description fields. Sign-in is optional for opening this submission route. Submitting would accept the User Submission Agreement, which was not done during this verification.",
+      "nextAction": "Complete the existing game pitch and review the submission agreement before an authorized submission."
+    },
+    {
+      "id": "airconsole",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:32:41.233Z",
+      "url": "https://www.airconsole.com/developers",
+      "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked.",
+      "nextAction": "Review and accept the provider agreements before creating the game; authenticated access itself is confirmed."
+    },
+    {
+      "id": "amazon",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:30:49.117Z",
+      "url": "https://developer.amazon.com/home.html",
+      "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
+      "nextAction": "Sign in to the existing Amazon Developer account, then verify enrollment and any outstanding identity requirements."
+    },
+    {
+      "id": "android",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://play.google.com/console/u/0/developers/6506392664615971415/home",
+      "note": "Existing Grindhead Games organisation account is accessible but restricted. The console reports identity verification failed, organisation name/address no longer verified, unverified phone numbers and undeclared trader status. Its profile and apps were removed on 16 January 2026.",
+      "nextAction": "Upload the corrected identity document requested by Google Payments, resolve organisation details, verify the phone numbers and declare trader status in this existing account."
+    },
+    {
+      "id": "armor",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://developers.armorgames.com/docs/introduction/overview/",
+      "note": "Official developer documentation instructs developers to email a playable game to the publishing team and disclose generative-AI usage. This initial pitch route has no developer-account verification step; licensing and any subsequent SDK credentials remain separate.",
+      "nextAction": "Prepare the playable game and factual AI-use disclosure for authorized licensing outreach; do not create a duplicate consumer account as a substitute."
+    },
+    {
+      "id": "coolmath",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://developers.coolmathgames.com/",
+      "note": "Official developer page links a public Google game-submission form. The complete form is readable without authentication; Google sign-in is offered only to save progress. No Coolmath developer-account activation is required for this initial pitch route. Licensing and provider review remain separate.",
+      "nextAction": "Use the existing playable release in the official submission form when submission is authorized; retain provider review as a separate gate."
+    },
+    {
+      "id": "crazygames",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://developer.crazygames.com/games/ca04d0bb-1715-402c-b830-be2222501929",
+      "note": "Authenticated developer portal greets the account owner and opens the existing saved game draft and upload/QA workflow.",
+      "nextAction": "Reuse the existing account and draft; resolve the game configuration and hosted acceptance steps already tracked."
+    },
+    {
+      "id": "discord",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:32:47.620Z",
+      "url": "https://discord.com/developers/applications",
+      "note": "Developer portal requires Discord login. It offers email/password, mobile-app QR sign-in and a passkey; no authenticated developer account is visible.",
+      "nextAction": "Sign in with the existing Discord account or use its mobile/passkey flow, then inspect the application and account verification."
+    },
+    {
+      "id": "facebook",
+      "status": "unverified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
+      "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate.",
+      "nextAction": "Confirm the app-contact email status with Meta before closing that check. Keep the already-verified business record and complete the separate partner/review requirements."
+    },
+    {
+      "id": "famobi",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://accounts.famobi.com/",
+      "note": "Famobi dashboard login has empty email/password fields and no SSO option. Its privacy-acceptance checkbox is unchecked. No saved credentials were available; no login or acceptance was submitted. The separate initial game-pitch form remains public.",
+      "nextAction": "Provide or use the existing Famobi login and complete any owner-required privacy acceptance; use the public game pitch only when separately authorized."
+    },
+    {
+      "id": "farcaster",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://farcaster.xyz/~/settings/developer-tools",
+      "note": "The official login-by-email flow was attempted once for the owner-requested registration identity. Farcaster returned a transactional email stating No account found. No account was created. Phone login remains an alternative for any existing account under a different identity.",
+      "nextAction": "Identify an existing Farcaster account/phone or complete owner-authorized registration before enabling Developer Mode; do not treat email activation as the blocker."
+    },
+    {
+      "id": "gamedistribution",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:28:20.048Z",
+      "url": "https://gamedistribution.com/dev-panel/",
+      "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA.",
+      "nextAction": "Sign in to the existing GameDistribution account if present; otherwise complete owner-confirmed developer enrollment."
+    },
+    {
+      "id": "gameflare",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:31:36.961Z",
+      "url": "https://distribution.gameflare.com/login/",
+      "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established.",
+      "nextAction": "Sign in to the existing account; use resend activation only if that account reports email activation pending."
+    },
+    {
+      "id": "gamejolt",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:32:41.233Z",
+      "url": "https://gamejolt.com/dashboard/games/add",
+      "note": "Authenticated account reached the Add a Game developer form after skipping optional interest selection; account identity @craigbeswetherick was visible. No game was created or uploaded.",
+      "nextAction": "Use the existing account to configure the intended game record and provider settings."
+    },
+    {
+      "id": "gamemonetize",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:28:43.951Z",
+      "url": "https://gamemonetize.com/account/login.php",
+      "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified.",
+      "nextAction": "Sign in with the existing developer account, then verify My games and account email status."
+    },
+    {
+      "id": "gamepix",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://my.gamepix.com/games/riddle-quest",
+      "note": "Authenticated Roobs World Limited dashboard and existing Riddle Quest draft are accessible. Account access is confirmed; build review and publication remain separate.",
+      "nextAction": "Reuse the existing account and saved game draft; finish the remaining game integration and release steps."
+    },
+    {
+      "id": "gamepush",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:31:16.800Z",
+      "url": "https://gamepush.com/auth/",
+      "note": "GamePush shows Guest and Sign In / Create Account. Google sign-in requires acceptance of terms of service, privacy policy and personal-data processing terms.",
+      "nextAction": "Confirm the existing account and complete required sign-in/contract decisions before claiming developer access."
+    },
+    {
+      "id": "gamesnacks",
+      "status": "unverified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://developers.google.com/gamesnacks/developer/release-notes",
+      "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check.",
+      "nextAction": "Provide or obtain the existing GameSnacks developer-console invitation and confirm the game's distribution agreement, then verify that account directly."
+    },
+    {
+      "id": "greenhouse",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://dev.ghg.gg/",
+      "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed.",
+      "nextAction": "Confirm the existing Greenhouse creator identity and use its credentials or owner-confirmed Google sign-in, then inspect developer approval before upload."
+    },
+    {
+      "id": "htmlgames",
+      "status": "unverified",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://www.htmlgames.com/contact/",
+      "note": "Destination mismatch found: the tracker names HTMLGames.com but links to HTML5Games.com, which routes developers to Famobi. The actual HTMLGames.com is operated by Zygomatic and exposes a general contact form. No HTMLGames.com developer account or game-submission invitation was verified.",
+      "nextAction": "Confirm HTMLGames.com submission eligibility with Zygomatic and obtain the actual partner/API contract; do not substitute the separate HTML5Games.com/Famobi route."
+    },
+    {
+      "id": "huawei",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://developer.huawei.com/consumer/en/console",
+      "note": "The console requires HUAWEI ID login using credentials, SMS or phone scanning. No authenticated developer session or Google SSO option was observed. Developer identity and organisation verification remain uninspected.",
+      "nextAction": "Use the existing HUAWEI ID credentials or phone/SMS approval, then inspect the actual developer identity and organisation requirements."
+    },
+    {
+      "id": "itch",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://itch.io/user/settings/email-addresses",
+      "note": "Authenticated roobsworld account settings show the primary email as Verified. Existing project 5479960 remains the release project.",
+      "nextAction": "Reuse this verified account and existing project for future updates."
+    },
+    {
+      "id": "jest",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://jest.com/developers",
+      "note": "Authenticated Jest connector lists the RoobsWorld team and its existing published Riddle-Q game. This verifies account access; no browser-console URL was asserted.",
+      "nextAction": "Reuse the existing team and game. Recheck account access before the next release."
+    },
+    {
+      "id": "jiogames",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:31:04.125Z",
+      "url": "https://publish.jiogames.com/login",
+      "note": "Developer console presents email/password login, reCAPTCHA and a required terms/privacy acceptance checkbox; no authenticated account is visible.",
+      "nextAction": "Complete the existing developer login and required owner checks, then inspect approval and SDK access."
+    },
+    {
+      "id": "kizi",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://kizi.com/developers",
+      "note": "The official developer page directs studios and independent developers to contact the publishing team. It does not expose an initial developer-account activation requirement. Commercial review and later access remain separate.",
+      "nextAction": "Prepare authorized developer outreach and confirm non-exclusive commercial terms and SDK access with the provider."
+    },
+    {
+      "id": "kongregate",
+      "status": "provider-pending",
+      "observedAt": "2026-11-30T04:27:08.692Z",
+      "url": "https://www.kongregate.com/en/developer/apply",
+      "note": "Authenticated developer application page displays Application Submitted and says Kongregate will review and respond. Existing application remains pending.",
+      "nextAction": "Wait for the existing developer application decision; do not submit another application."
+    },
+    {
+      "id": "lagged",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:27:52.748Z",
+      "url": "https://lagged.dev/signup",
+      "note": "Developer signup requires an invite code, which the portal says must be requested by emailing the games, plus an AdSense Publisher ID. No authenticated dashboard was observed.",
+      "nextAction": "Confirm an existing developer login or obtain the required invite code before enrollment."
+    },
+    {
+      "id": "minipay",
+      "status": "unverified",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://developer.minipay.to/",
+      "note": "The current official MiniPay submission documentation links this URL, but the existing browser shows Not Eligible and says the user is not eligible to participate in this event. It does not expose a developer dashboard or an email-verification action.",
+      "nextAction": "Resolve eligibility or obtain the correct current submission portal through MiniPay; do not treat the linked event page as verified developer access."
+    },
+    {
+      "id": "miniplay",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://ssl.miniplay.com/dev/user/login",
+      "note": "The official developer portal has empty Developer Id and password fields, with no SSO option or saved credentials. No pending email activation was displayed.",
+      "nextAction": "Provide the existing Miniplay Developer Id and password through the browser, then verify the developer dashboard."
+    },
+    {
+      "id": "miro",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://miro.com/app/settings/user-profile/apps",
+      "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
+      "nextAction": "Confirm the existing Miro team or complete owner-approved team onboarding, then verify developer-app management; do not infer Marketplace eligibility from sign-in."
+    },
+    {
+      "id": "netflix",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://partnerconnect.netflixpartners.com/",
+      "note": "Netflix Partner Connect redirects to a partner username login. The username is empty, no credential is saved and no Google/consumer-account SSO is offered. Official Netflix help says partner access comes through the Netflix Games producer contact.",
+      "nextAction": "Provide the existing Netflix partner username/credentials or obtain access through the Netflix Games producer contact; a consumer subscription does not establish developer access."
+    },
+    {
+      "id": "newgrounds",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:26:59.375Z",
+      "url": "https://www.newgrounds.com/login",
+      "note": "Saved login reached one-time email-code challenge for the existing grindheadgames account. No dashboard access yet; connected Gmail search found no current code.",
+      "nextAction": "Enter the one-time code from the existing account's registered mailbox, then verify the game-project dashboard."
+    },
+    {
+      "id": "noadsgames",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://noadsgames.org/en/publish-game",
+      "note": "Official form and documented public submission API require contact details and game assets but no developer-account authentication. Existing submission 549 is awaiting provider decision; account activation is not the blocker.",
+      "nextAction": "Await the existing submission decision and verify its assigned public page without resubmitting."
+    },
+    {
+      "id": "ozogames",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://ozogames.com/for-developers/",
+      "note": "The official page exposes a public submission form with game title, studio, contact email, demo/build link and rights confirmation. There is no account gate on the initial form; editorial approval is separate. The testing tool explicitly requires no account.",
+      "nextAction": "Prepare the exact playable candidate and rights confirmation for an authorized editorial submission."
+    },
+    {
+      "id": "pi",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://developers.minepi.com/signin",
+      "note": "Pi's My apps sign-in opens a phone QR approval step: scan with the phone camera and tap Allow in Pi Browser. No active Pi developer session was present. The official portal says a Pi account is created in the Pi Browser phone app.",
+      "nextAction": "Complete the Pi Browser phone approval for the existing account, then inspect developer and applicable identity requirements."
+    },
+    {
+      "id": "playgama",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:30:05.163Z",
+      "url": "https://developer.playgama.com/auth?redirect=/",
+      "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible.",
+      "nextAction": "Sign in to the existing developer account and verify email/enrollment status before creating any duplicate."
+    },
+    {
+      "id": "playkovo",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:27:52.748Z",
+      "url": "https://developer.playkovo.com/developer",
+      "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified.",
+      "nextAction": "Use the existing developer workspace for the release; no duplicate account needed."
+    },
+    {
+      "id": "poki",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:32:05.484Z",
+      "url": "https://app.poki.dev/signin",
+      "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route.",
+      "nextAction": "Confirm whether an approved Poki developer account exists under another login; otherwise follow the initial application route and await approval."
+    },
+    {
+      "id": "rando",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://rando.gg/submit",
+      "note": "The official public form accepts game name and embeddable URL with optional studio and contact email, without a login gate. The recorded provider submission error is not an account-verification blocker.",
+      "nextAction": "Check the existing attempt and provider error before retrying, ensuring no earlier submission was accepted."
+    },
+    {
+      "id": "reddit",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
+      "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
+      "nextAction": "Review the linked Reddit earning eligibility requirements with the account owner and resolve eligibility before enabling payment capabilities; await existing app/domain review separately."
+    },
+    {
+      "id": "shockwave",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://shockwavehelp.zendesk.com/hc/en-us/requests/new",
+      "note": "The official Shockwave Developer Center sends submissions to a public Zendesk request form with contact email and description fields. No developer login is required to open this initial submission route. SDK integration and game review remain required separately.",
+      "nextAction": "Prepare the official SDK candidate and submission details; submit only under the release authorization."
+    },
+    {
+      "id": "slowden",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://slowden.com/submit/",
+      "note": "The official submission page explicitly states no account or sign-in is required. The existing acknowledged submission should not be repeated; listing verification remains separate from account access.",
+      "nextAction": "Recheck the existing submission's assigned public page and exact hosted game without sending a duplicate."
+    },
+    {
+      "id": "softgames",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://www.softgames.com/html5-game-publishing/",
+      "note": "Official publishing page exposes a contact form with name, contact email and background information. No developer-account activation is part of that initial contact route. The page describes a reporting dashboard for accepted developers, which is not yet verified for this owner.",
+      "nextAction": "Prepare an authorized publishing inquiry and obtain the provider's onboarding instructions before claiming dashboard access."
+    },
+    {
+      "id": "telegram",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://web.telegram.org/",
+      "note": "Telegram Web shows QR login, phone-number login and passkey options. No authenticated owner session or BotFather app-management access was observed. This is a device/account login requirement rather than email activation.",
+      "nextAction": "Sign in with the owner's Telegram phone/passkey and confirm the existing bot ownership before configuring the Mini App."
+    },
+    {
+      "id": "web",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://vercel.com/craig-beswethericks-projects-d44935d2/riddle-quest-web",
+      "note": "Authenticated Vercel CLI confirms the existing riddle-quest-web project and its Ready production deployment in the recorded team. This verifies hosting account access only; AdSense/H5 approval remains unverified.",
+      "nextAction": "Reuse the verified hosting project. Keep ads disabled until separate AdSense/H5 approval and consent requirements are satisfied."
+    },
+    {
+      "id": "wgplayground",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://dash.wgplayground.com/",
+      "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted.",
+      "nextAction": "Sign in with the existing WGPlayground email/password; if no account exists, complete owner-confirmed registration and terms before dashboard verification."
+    },
+    {
+      "id": "world",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://developer.world.org/",
+      "note": "World authentication shows an empty email field with Continue and Continue with World options. No saved identifier, password or Google SSO option is available; no authenticated developer account was observed.",
+      "nextAction": "Provide the existing World developer login or approve through the owner’s World app, then verify organisation and Mini App access."
+    },
+    {
+      "id": "y8",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:29:42.105Z",
+      "url": "https://developer.y8.com/",
+      "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session.",
+      "nextAction": "Sign in to the existing Y8 account and confirm developer/studio access before any upload."
+    },
+    {
+      "id": "yahoo",
+      "status": "unverified",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://www.yahoo.com/games/",
+      "note": "The linked consumer Games portal redirects in the current UK browser to /games/unavailable/ and states Games may not be available in this location. No developer dashboard, account or pending email-verification flow was established.",
+      "nextAction": "Obtain the actual Yahoo Games partner invitation and developer portal; retain the target as unverified until account access can be observed."
+    },
+    {
+      "id": "yalgames",
+      "status": "not-required",
+      "observedAt": "2026-11-30T04:29:43Z",
+      "url": "https://yalgames.com/developers/",
+      "note": "The official developers page instructs developers to send game details by email for consideration. The site's consumer Sign in link is separate; no developer-account verification is required for this initial contact route.",
+      "nextAction": "Prepare authorized publishing outreach and obtain provider acceptance and any subsequent onboarding requirements."
+    },
+    {
+      "id": "yandex",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:32:05.484Z",
+      "url": "https://games.yandex.com/console/",
+      "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified.",
+      "nextAction": "Resolve Yandex Games console authorization/enrollment for the intended existing account."
+    },
+    {
+      "id": "youtube",
+      "status": "owner-action",
+      "observedAt": "2026-11-30T04:30:00Z",
+      "url": "https://www.youtube.com/playables_portal",
+      "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher.",
+      "nextAction": "Obtain a Playables invitation for the intended channel, or provide access to another already onboarded channel with manager/editor permissions."
+    },
+    {
+      "id": "zoom",
+      "status": "verified",
+      "observedAt": "2026-11-30T04:36:53Z",
+      "url": "https://marketplace.zoom.us/user/build",
+      "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted.",
+      "nextAction": "Create/configure the authorized Zoom app on its target branch and verify the integration before Marketplace review."
+    }
+  ]
+}

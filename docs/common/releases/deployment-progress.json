@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:29:35Z",
+  "updatedAt": "2026-11-30T04:37:50Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -27,13 +27,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Jest connector verified the existing RoobsWorld team and Riddle-Q app. Public support address updated to the requested email; no duplicate account created.",
+        "note": "Authenticated Jest connector lists the RoobsWorld team and its existing published Riddle-Q game. This verifies account access; no browser-console URL was asserted.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated provider connector confirms team/game access; a browser dashboard URL has not been independently observed."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://jest.com/developers",
+          "note": "Authenticated Jest connector lists the RoobsWorld team and its existing published Riddle-Q game. This verifies account access; no browser-console URL was asserted.",
+          "nextAction": "Reuse the existing team and game. Recheck account access before the next release."
         }
       },
       "build": {
@@ -97,6 +104,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-active-version-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T03:57:15Z"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -336,13 +349,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Existing Meta app and account. General review is approved; remaining partner, policy and quality steps are separate.",
+        "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://developers.facebook.com/apps/1748953042991569/go_live/",
-          "observedAt": "2026-11-30T03:47:35Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-links-2026-11-30.json",
-          "note": "Owner portal verified on 29 November; authenticated Meta API access reconfirmed 2026-11-30T03:47:35Z. Publication remains incomplete."
+          "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate."
+        },
+        "verification": {
+          "status": "unverified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
+          "note": "Authenticated Meta verification page explicitly shows Roobs World Limited business verification as Verified. The app-contact email was previously recorded as unverified; current Basic settings expose its value but no confirmation status or verification control, so that earlier requirement is not marked resolved. Partner approval remains separate.",
+          "nextAction": "Confirm the app-contact email status with Meta before closing that check. Keep the already-verified business record and complete the separate partner/review requirements."
         }
       },
       "build": {
@@ -394,6 +414,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/facebook-metrics-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T03:47:35Z"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -542,14 +568,21 @@
         "sourceUrl": "https://developers.google.com/youtube/gaming/playables"
       },
       "account": {
-        "status": "required",
-        "note": "Playables developer access and an onboarded channel are required; current account access is unverified.",
+        "status": "owner-action",
+        "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "activation-required",
+          "url": "https://www.youtube.com/playables_portal",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://www.youtube.com/playables_portal",
+          "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher.",
+          "nextAction": "Obtain a Playables invitation for the intended channel, or provide access to another already onboarded channel with manager/editor permissions."
         }
       },
       "build": {
@@ -595,6 +628,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -671,14 +710,21 @@
         "sourceUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings"
       },
       "account": {
-        "status": "available",
-        "note": "Existing owner account and app riddle-quest; backend-domain review remains with Reddit.",
+        "status": "owner-action",
+        "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://developers.reddit.com/apps/riddle-quest/review-status",
-          "observedAt": "2026-11-30T03:30:26.696223+00:00",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-links-2026-11-30.json",
-          "note": "Authenticated Devvit account access verified by CLI; this is the recorded app review dashboard. Private build, no public approval."
+          "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
+          "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
+          "nextAction": "Review the linked Reddit earning eligibility requirements with the account owner and resolve eligibility before enabling payment capabilities; await existing app/domain review separately."
         }
       },
       "build": {
@@ -730,6 +776,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/reddit-metrics-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T03:30:26.696223+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -896,14 +948,21 @@
         "sourceUrl": "https://help.netflix.com/en/node/132197"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Netflix Partner Connect redirects to a partner username login. The username is empty, no credential is saved and no Google/consumer-account SSO is offered. Official Netflix help says partner access comes through the Netflix Games producer contact.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Netflix Partner Connect redirects to a partner username login. The username is empty, no credential is saved and no Google/consumer-account SSO is offered. Official Netflix help says partner access comes through the Netflix Games producer contact."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://partnerconnect.netflixpartners.com/",
+          "note": "Netflix Partner Connect redirects to a partner username login. The username is empty, no credential is saved and no Google/consumer-account SSO is offered. Official Netflix help says partner access comes through the Netflix Games producer contact.",
+          "nextAction": "Provide the existing Netflix partner username/credentials or obtain access through the Netflix Games producer contact; a consumer subscription does not establish developer access."
         }
       },
       "build": {
@@ -919,7 +978,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Use platforms/web/netflix/build/dist with the Netflix partner delivery tooling.",
+      "nextAction": "Obtain Netflix Games partner access through the producer contact, confirm the supported delivery contract, then prepare the exact approved partner artifact.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -949,6 +1008,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -1026,13 +1091,20 @@
       },
       "account": {
         "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "note": "The linked consumer Games portal redirects in the current UK browser to /games/unavailable/ and states Games may not be available in this location. No developer dashboard, account or pending email-verification flow was established.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "The linked consumer Games portal redirects in the current UK browser to /games/unavailable/ and states Games may not be available in this location. No developer dashboard, account or pending email-verification flow was established."
+        },
+        "verification": {
+          "status": "unverified",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://www.yahoo.com/games/",
+          "note": "The linked consumer Games portal redirects in the current UK browser to /games/unavailable/ and states Games may not be available in this location. No developer dashboard, account or pending email-verification flow was established.",
+          "nextAction": "Obtain the actual Yahoo Games partner invitation and developer portal; retain the target as unverified until account access can be observed."
         }
       },
       "build": {
@@ -1048,7 +1120,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Use platforms/web/yahoo/build/dist with the Yahoo partner delivery tooling.",
+      "nextAction": "Obtain the actual Yahoo Games partner invitation and developer portal, resolve access eligibility, then confirm its supported delivery contract.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -1078,6 +1150,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -1154,14 +1232,21 @@
         "sourceUrl": "https://developers.google.com/gamesnacks/developer/sdk"
       },
       "account": {
-        "status": "required",
-        "note": "Confirm developer-console access and the game’s distribution agreement before upload.",
+        "status": "unverified",
+        "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check."
+        },
+        "verification": {
+          "status": "unverified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://developers.google.com/gamesnacks/developer/release-notes",
+          "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check.",
+          "nextAction": "Provide or obtain the existing GameSnacks developer-console invitation and confirm the game's distribution agreement, then verify that account directly."
         }
       },
       "build": {
@@ -1219,6 +1304,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamesnacks/docs/gamesnacks/canvas-release-evidence-2026-11-30.md",
           "kind": "release-evidence",
           "date": "2026-11-30T03:55:21.162816+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -1350,13 +1441,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Existing roobsworld account and project 5479960; do not create a duplicate.",
+        "note": "Authenticated roobsworld account settings show the primary email as Verified. Existing project 5479960 remains the release project.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://itch.io/game/edit/5479960",
-          "observedAt": "2026-11-30T00:45:00Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-links-2026-11-30.json",
-          "note": "Owner edit/upload access previously verified; this specific edit tab was observed 2026-11-30T00:45Z."
+          "url": "https://itch.io/user/settings/email-addresses",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated roobsworld account settings show the primary email as Verified. Existing project 5479960 remains the release project."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://itch.io/user/settings/email-addresses",
+          "note": "Authenticated roobsworld account settings show the primary email as Verified. Existing project 5479960 remains the release project.",
+          "nextAction": "Reuse this verified account and existing project for future updates."
         }
       },
       "build": {
@@ -1402,6 +1500,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -1533,13 +1637,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Developer Portal now shows Welcome, Craig Beswetherick and the game submission checklist after Google registration. The owner approved the 14 April 2026 terms and confirmed an independent playtest.",
+        "note": "Authenticated developer portal greets the account owner and opens the existing saved game draft and upload/QA workflow.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developer.crazygames.com/games/ca04d0bb-1715-402c-b830-be2222501929",
-          "observedAt": "2026-11-30T03:10:23+00:00",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-links-2026-11-30.json",
-          "note": "Earlier authenticated owner draft/preview observation; no fresh browser acceptance claimed."
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated developer portal greets the account owner and opens the existing saved game draft and upload/QA workflow."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://developer.crazygames.com/games/ca04d0bb-1715-402c-b830-be2222501929",
+          "note": "Authenticated developer portal greets the account owner and opens the existing saved game draft and upload/QA workflow.",
+          "nextAction": "Reuse the existing account and draft; resolve the game configuration and hosted acceptance steps already tracked."
         }
       },
       "build": {
@@ -1621,6 +1732,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -1751,14 +1868,21 @@
         "sourceUrl": "https://www.newgrounds.io/help/components/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Saved login reached one-time email-code challenge for the existing grindheadgames account. No dashboard access yet; connected Gmail search found no current code.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:26:59.375Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Saved login reached one-time email-code challenge for the existing grindheadgames account. No dashboard access yet; connected Gmail search found no current code."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:26:59.375Z",
+          "url": "https://www.newgrounds.com/login",
+          "note": "Saved login reached one-time email-code challenge for the existing grindheadgames account. No dashboard access yet; connected Gmail search found no current code.",
+          "nextAction": "Enter the one-time code from the existing account's registered mailbox, then verify the game-project dashboard."
         }
       },
       "build": {
@@ -1804,6 +1928,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:26:59.375Z"
         }
       ],
       "website": {
@@ -1934,14 +2064,21 @@
         "sourceUrl": "https://gamejolt.com/dashboard/games/add"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Authenticated account reached the Add a Game developer form after skipping optional interest selection; account identity @craigbeswetherick was visible. No game was created or uploaded.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "verified-active",
+          "url": "https://gamejolt.com/dashboard/games/add",
+          "observedAt": "2026-11-30T04:32:41.233Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated account reached the Add a Game developer form after skipping optional interest selection; account identity @craigbeswetherick was visible. No game was created or uploaded."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:32:41.233Z",
+          "url": "https://gamejolt.com/dashboard/games/add",
+          "note": "Authenticated account reached the Add a Game developer form after skipping optional interest selection; account identity @craigbeswetherick was visible. No game was created or uploaded.",
+          "nextAction": "Use the existing account to configure the intended game record and provider settings."
         }
       },
       "build": {
@@ -1993,6 +2130,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamejolt/docs/gamejolt",
           "kind": "release-evidence",
           "date": "2026-11-30T03:55:21.162816+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:32:41.233Z"
         }
       ],
       "website": {
@@ -2123,14 +2266,21 @@
         "sourceUrl": "https://developers.coolmathgames.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Official developer page links a public Google game-submission form. The complete form is readable without authentication; Google sign-in is offered only to save progress. No Coolmath developer-account activation is required for this initial pitch route. Licensing and provider review remain separate.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://developers.coolmathgames.com/",
+          "note": "Official developer page links a public Google game-submission form. The complete form is readable without authentication; Google sign-in is offered only to save progress. No Coolmath developer-account activation is required for this initial pitch route. Licensing and provider review remain separate.",
+          "nextAction": "Use the existing playable release in the official submission form when submission is authorized; retain provider review as a separate gate."
         }
       },
       "build": {
@@ -2176,6 +2326,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -2306,14 +2462,21 @@
         "sourceUrl": "https://developers.armorgames.com/docs/introduction/overview/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Official developer documentation instructs developers to email a playable game to the publishing team and disclose generative-AI usage. This initial pitch route has no developer-account verification step; licensing and any subsequent SDK credentials remain separate.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://developers.armorgames.com/docs/introduction/overview/",
+          "note": "Official developer documentation instructs developers to email a playable game to the publishing team and disclose generative-AI usage. This initial pitch route has no developer-account verification step; licensing and any subsequent SDK credentials remain separate.",
+          "nextAction": "Prepare the playable game and factual AI-use disclosure for authorized licensing outreach; do not create a duplicate consumer account as a substitute."
         }
       },
       "build": {
@@ -2359,6 +2522,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -2490,13 +2659,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Roobs World Limited dashboard verified. Riddle Quest game 1DE8SQ has saved Info/Editorial and accepted icon/cover artwork; both branded thumbnails were rendered.",
+        "note": "Authenticated Roobs World Limited dashboard and existing Riddle Quest draft are accessible. Account access is confirmed; build review and publication remain separate.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://my.gamepix.com/games/riddle-quest",
-          "observedAt": "2026-11-30T04:22:00Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
-          "note": "Root CUA observed the active dashboard, saved draft and accepted icon/cover. The reports page loaded empty charts; no build upload or publication."
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated Roobs World Limited dashboard and existing Riddle Quest draft are accessible. Account access is confirmed; build review and publication remain separate."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://my.gamepix.com/games/riddle-quest",
+          "note": "Authenticated Roobs World Limited dashboard and existing Riddle Quest draft are accessible. Account access is confirmed; build review and publication remain separate.",
+          "nextAction": "Reuse the existing account and saved game draft; finish the remaining game integration and release steps."
         }
       },
       "build": {
@@ -2560,6 +2736,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamepix-draft-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:22:00Z"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -2690,14 +2872,21 @@
         "sourceUrl": "https://www.addictinggames.com/about/upload"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "The official developer page links a public Zendesk request form with contact email, product, ticket type, subject and description fields. Sign-in is optional for opening this submission route. Submitting would accept the User Submission Agreement, which was not done during this verification.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://addictinggameshelp.zendesk.com/hc/en-us/requests/new",
+          "note": "The official developer page links a public Zendesk request form with contact email, product, ticket type, subject and description fields. Sign-in is optional for opening this submission route. Submitting would accept the User Submission Agreement, which was not done during this verification.",
+          "nextAction": "Complete the existing game pitch and review the submission agreement before an authorized submission."
         }
       },
       "build": {
@@ -2743,6 +2932,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -2866,21 +3061,28 @@
         "observedOn": "2026-11-30T03:46:50.964453+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/htmlgames"
       },
-      "portalUrl": "https://html5games.com/Static/Developers",
+      "portalUrl": "https://www.htmlgames.com/contact/",
       "api": {
         "status": "partner-gated",
-        "note": "Confirm current partner eligibility and obtain the supported API contract.",
-        "sourceUrl": "https://html5games.com/Static/Developers"
+        "note": "HTMLGames.com is a separate Zygomatic destination from HTML5Games.com/Famobi. Its submission eligibility and supported partner/API contract remain unverified.",
+        "sourceUrl": "https://www.htmlgames.com/contact/"
       },
       "account": {
         "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "note": "Destination mismatch found: the tracker names HTMLGames.com but links to HTML5Games.com, which routes developers to Famobi. The actual HTMLGames.com is operated by Zygomatic and exposes a general contact form. No HTMLGames.com developer account or game-submission invitation was verified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Destination mismatch found: the tracker names HTMLGames.com but links to HTML5Games.com, which routes developers to Famobi. The actual HTMLGames.com is operated by Zygomatic and exposes a general contact form. No HTMLGames.com developer account or game-submission invitation was verified."
+        },
+        "verification": {
+          "status": "unverified",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://www.htmlgames.com/contact/",
+          "note": "Destination mismatch found: the tracker names HTMLGames.com but links to HTML5Games.com, which routes developers to Famobi. The actual HTMLGames.com is operated by Zygomatic and exposes a general contact form. No HTMLGames.com developer account or game-submission invitation was verified.",
+          "nextAction": "Confirm HTMLGames.com submission eligibility with Zygomatic and obtain the actual partner/API contract; do not substitute the separate HTML5Games.com/Famobi route."
         }
       },
       "build": {
@@ -2896,7 +3098,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "HTMLGames.com contact, commercial review and publication remain manual.",
+      "nextAction": "Confirm HTMLGames.com submission eligibility with Zygomatic and obtain the actual partner/API contract; do not substitute the separate HTML5Games.com/Famobi route.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -2926,6 +3128,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -3056,14 +3264,21 @@
         "sourceUrl": "https://developer.playkovo.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "verified-active",
+          "url": "https://developer.playkovo.com/developer",
+          "observedAt": "2026-11-30T04:27:52.748Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:27:52.748Z",
+          "url": "https://developer.playkovo.com/developer",
+          "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified.",
+          "nextAction": "Use the existing developer workspace for the release; no duplicate account needed."
         }
       },
       "build": {
@@ -3109,6 +3324,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:27:52.748Z"
         }
       ],
       "website": {
@@ -3240,13 +3461,20 @@
       },
       "account": {
         "status": "pending",
-        "note": "Existing developer application was refreshed and still showed Application Submitted on Nov30.",
+        "note": "Authenticated developer application page displays Application Submitted and says Kongregate will review and respond. Existing application remains pending.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:27:08.692Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated developer application page displays Application Submitted and says Kongregate will review and respond. Existing application remains pending."
+        },
+        "verification": {
+          "status": "provider-pending",
+          "observedAt": "2026-11-30T04:27:08.692Z",
+          "url": "https://www.kongregate.com/en/developer/apply",
+          "note": "Authenticated developer application page displays Application Submitted and says Kongregate will review and respond. Existing application remains pending.",
+          "nextAction": "Wait for the existing developer application decision; do not submit another application."
         }
       },
       "build": {
@@ -3286,6 +3514,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:27:08.692Z"
         }
       ],
       "website": {
@@ -3416,14 +3650,21 @@
         "sourceUrl": "https://lagged.dev/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state remain unverified. Official support describes invite-code requests with links to a game portfolio and games, prioritizing original, high-quality games.",
+        "status": "owner-action",
+        "note": "Developer signup requires an invite code, which the portal says must be requested by emailing the games, plus an AdSense Publisher ID. No authenticated dashboard was observed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:27:52.748Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer signup requires an invite code, which the portal says must be requested by emailing the games, plus an AdSense Publisher ID. No authenticated dashboard was observed."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:27:52.748Z",
+          "url": "https://lagged.dev/signup",
+          "note": "Developer signup requires an invite code, which the portal says must be requested by emailing the games, plus an AdSense Publisher ID. No authenticated dashboard was observed.",
+          "nextAction": "Confirm an existing developer login or obtain the required invite code before enrollment."
         }
       },
       "build": {
@@ -3481,6 +3722,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/lagged-invite-guidance-2026-11-30.md",
           "kind": "repository",
           "date": "2026-11-30"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:27:52.748Z"
         }
       ],
       "website": {
@@ -3611,14 +3858,21 @@
         "sourceUrl": "https://gamedistribution.com/developers/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:28:20.048Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:28:20.048Z",
+          "url": "https://gamedistribution.com/dev-panel/",
+          "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA.",
+          "nextAction": "Sign in to the existing GameDistribution account if present; otherwise complete owner-confirmed developer enrollment."
         }
       },
       "build": {
@@ -3634,7 +3888,7 @@
         "url": null,
         "note": "No GameDistribution upload or public release has been made."
       },
-      "nextAction": "Register the developer account and game, obtain its real game ID, commit that ID, rebuild/package, upload and complete hosted SDK activation and review.",
+      "nextAction": "Inspect and sign in to the existing developer account first. After account access is confirmed, register the intended game, obtain its real game ID, rebuild/package, upload and verify hosted SDK activation and review.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -3670,6 +3924,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:28:20.048Z"
         }
       ],
       "website": {
@@ -3800,14 +4060,21 @@
         "note": "Official SDK readiness, game pause/audio/resume events and player-selected native ad opportunities are implemented. The current official SDK exposes no verified rewarded grant, identity, cloud-save, leaderboard or purchase API; none is invented."
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:28:43.951Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:28:43.951Z",
+          "url": "https://gamemonetize.com/account/login.php",
+          "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified.",
+          "nextAction": "Sign in with the existing developer account, then verify My games and account email status."
         }
       },
       "build": {
@@ -3853,6 +4120,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:28:43.951Z"
         }
       ],
       "website": {
@@ -3965,14 +4238,21 @@
         "sourceUrl": "https://games.yandex.com/console/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:32:05.484Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:32:05.484Z",
+          "url": "https://games.yandex.com/console/",
+          "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified.",
+          "nextAction": "Resolve Yandex Games console authorization/enrollment for the intended existing account."
         }
       },
       "build": {
@@ -4024,6 +4304,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/yandex/docs/yandex/sdk-api-contract.md",
           "kind": "repository",
           "date": "2026-11-30T03:55:21.162816+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:32:05.484Z"
         }
       ],
       "website": {
@@ -4154,14 +4440,21 @@
         "sourceUrl": "https://core.telegram.org/bots/webapps"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Telegram Web shows QR login, phone-number login and passkey options. No authenticated owner session or BotFather app-management access was observed. This is a device/account login requirement rather than email activation.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Telegram Web shows QR login, phone-number login and passkey options. No authenticated owner session or BotFather app-management access was observed. This is a device/account login requirement rather than email activation."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://web.telegram.org/",
+          "note": "Telegram Web shows QR login, phone-number login and passkey options. No authenticated owner session or BotFather app-management access was observed. This is a device/account login requirement rather than email activation.",
+          "nextAction": "Sign in with the owner's Telegram phone/passkey and confirm the existing bot ownership before configuring the Mini App."
         }
       },
       "build": {
@@ -4207,6 +4500,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -4337,14 +4636,21 @@
         "sourceUrl": "https://developer.y8.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:42.105Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:29:42.105Z",
+          "url": "https://developer.y8.com/",
+          "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session.",
+          "nextAction": "Sign in to the existing Y8 account and confirm developer/studio access before any upload."
         }
       },
       "build": {
@@ -4390,6 +4696,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:42.105Z"
         }
       ],
       "website": {
@@ -4520,14 +4832,21 @@
         "sourceUrl": "https://wiki.playgama.com/playgama/bridge-sdk/setup"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:30:05.163Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:30:05.163Z",
+          "url": "https://developer.playgama.com/auth?redirect=/",
+          "note": "Developer portal displays Sign Up, Continue with Google and Log in; no authenticated developer dashboard is visible.",
+          "nextAction": "Sign in to the existing developer account and verify email/enrollment status before creating any duplicate."
         }
       },
       "build": {
@@ -4585,6 +4904,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:05.163Z"
         }
       ],
       "website": {
@@ -4697,14 +5022,21 @@
         "sourceUrl": "https://developer.amazon.com/apps-and-games"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:30:49.117Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:30:49.117Z",
+          "url": "https://developer.amazon.com/home.html",
+          "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
+          "nextAction": "Sign in to the existing Amazon Developer account, then verify enrollment and any outstanding identity requirements."
         }
       },
       "build": {
@@ -4750,6 +5082,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:49.117Z"
         }
       ],
       "website": {
@@ -4880,14 +5218,21 @@
         "sourceUrl": "https://developer.jiogames.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Developer console presents email/password login, reCAPTCHA and a required terms/privacy acceptance checkbox; no authenticated account is visible.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:31:04.125Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer console presents email/password login, reCAPTCHA and a required terms/privacy acceptance checkbox; no authenticated account is visible."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:31:04.125Z",
+          "url": "https://publish.jiogames.com/login",
+          "note": "Developer console presents email/password login, reCAPTCHA and a required terms/privacy acceptance checkbox; no authenticated account is visible.",
+          "nextAction": "Complete the existing developer login and required owner checks, then inspect approval and SDK access."
         }
       },
       "build": {
@@ -4933,6 +5278,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:31:04.125Z"
         }
       ],
       "website": {
@@ -5063,14 +5414,21 @@
         "sourceUrl": "https://famobi.com/developers/?locale=en"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Famobi dashboard login has empty email/password fields and no SSO option. Its privacy-acceptance checkbox is unchecked. No saved credentials were available; no login or acceptance was submitted. The separate initial game-pitch form remains public.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Famobi dashboard login has empty email/password fields and no SSO option. Its privacy-acceptance checkbox is unchecked. No saved credentials were available; no login or acceptance was submitted. The separate initial game-pitch form remains public."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://accounts.famobi.com/",
+          "note": "Famobi dashboard login has empty email/password fields and no SSO option. Its privacy-acceptance checkbox is unchecked. No saved credentials were available; no login or acceptance was submitted. The separate initial game-pitch form remains public.",
+          "nextAction": "Provide or use the existing Famobi login and complete any owner-required privacy acceptance; use the public game pitch only when separately authorized."
         }
       },
       "build": {
@@ -5116,6 +5474,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -5246,14 +5610,21 @@
         "sourceUrl": "https://gamepush.com/en/distribution/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "GamePush shows Guest and Sign In / Create Account. Google sign-in requires acceptance of terms of service, privacy policy and personal-data processing terms.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:31:16.800Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "GamePush shows Guest and Sign In / Create Account. Google sign-in requires acceptance of terms of service, privacy policy and personal-data processing terms."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:31:16.800Z",
+          "url": "https://gamepush.com/auth/",
+          "note": "GamePush shows Guest and Sign In / Create Account. Google sign-in requires acceptance of terms of service, privacy policy and personal-data processing terms.",
+          "nextAction": "Confirm the existing account and complete required sign-in/contract decisions before claiming developer access."
         }
       },
       "build": {
@@ -5299,6 +5670,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:31:16.800Z"
         }
       ],
       "website": {
@@ -5429,14 +5806,21 @@
         "sourceUrl": "https://www.softgames.com/html5-game-publishing/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Official publishing page exposes a contact form with name, contact email and background information. No developer-account activation is part of that initial contact route. The page describes a reporting dashboard for accepted developers, which is not yet verified for this owner.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://www.softgames.com/html5-game-publishing/",
+          "note": "Official publishing page exposes a contact form with name, contact email and background information. No developer-account activation is part of that initial contact route. The page describes a reporting dashboard for accepted developers, which is not yet verified for this owner.",
+          "nextAction": "Prepare an authorized publishing inquiry and obtain the provider's onboarding instructions before claiming dashboard access."
         }
       },
       "build": {
@@ -5482,6 +5866,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -5612,14 +6002,21 @@
         "sourceUrl": "https://www.wgplayground.com/developers"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://dash.wgplayground.com/",
+          "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted.",
+          "nextAction": "Sign in with the existing WGPlayground email/password; if no account exists, complete owner-confirmed registration and terms before dashboard verification."
         }
       },
       "build": {
@@ -5665,6 +6062,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -5795,14 +6198,21 @@
         "sourceUrl": "https://ssl.miniplay.com/dev/docs/overview"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "The official developer portal has empty Developer Id and password fields, with no SSO option or saved credentials. No pending email activation was displayed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "The official developer portal has empty Developer Id and password fields, with no SSO option or saved credentials. No pending email activation was displayed."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://ssl.miniplay.com/dev/user/login",
+          "note": "The official developer portal has empty Developer Id and password fields, with no SSO option or saved credentials. No pending email activation was displayed.",
+          "nextAction": "Provide the existing Miniplay Developer Id and password through the browser, then verify the developer dashboard."
         }
       },
       "build": {
@@ -5848,6 +6258,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -5978,14 +6394,21 @@
         "sourceUrl": "https://kizi.com/developers"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "The official developer page directs studios and independent developers to contact the publishing team. It does not expose an initial developer-account activation requirement. Commercial review and later access remain separate.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://kizi.com/developers",
+          "note": "The official developer page directs studios and independent developers to contact the publishing team. It does not expose an initial developer-account activation requirement. Commercial review and later access remain separate.",
+          "nextAction": "Prepare authorized developer outreach and confirm non-exclusive commercial terms and SDK access with the provider."
         }
       },
       "build": {
@@ -6031,6 +6454,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -6161,14 +6590,21 @@
         "sourceUrl": "https://developer.huawei.com/consumer/en/quickGame/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "The console requires HUAWEI ID login using credentials, SMS or phone scanning. No authenticated developer session or Google SSO option was observed. Developer identity and organisation verification remain uninspected.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "The console requires HUAWEI ID login using credentials, SMS or phone scanning. No authenticated developer session or Google SSO option was observed. Developer identity and organisation verification remain uninspected."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://developer.huawei.com/consumer/en/console",
+          "note": "The console requires HUAWEI ID login using credentials, SMS or phone scanning. No authenticated developer session or Google SSO option was observed. Developer identity and organisation verification remain uninspected.",
+          "nextAction": "Use the existing HUAWEI ID credentials or phone/SMS approval, then inspect the actual developer identity and organisation requirements."
         }
       },
       "build": {
@@ -6214,6 +6650,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -6344,14 +6786,21 @@
         "sourceUrl": "https://distribution.gameflare.com/developers/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:31:36.961Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:31:36.961Z",
+          "url": "https://distribution.gameflare.com/login/",
+          "note": "GameFlare Distribution shows a username/password login and Resend activation email route. No authenticated developer account or outstanding activation tied to this owner is established.",
+          "nextAction": "Sign in to the existing account; use resend activation only if that account reports email activation pending."
         }
       },
       "build": {
@@ -6397,6 +6846,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:31:36.961Z"
         }
       ],
       "website": {
@@ -6527,14 +6982,21 @@
         "sourceUrl": "https://developers.shockwave.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "The official Shockwave Developer Center sends submissions to a public Zendesk request form with contact email and description fields. No developer login is required to open this initial submission route. SDK integration and game review remain required separately.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://shockwavehelp.zendesk.com/hc/en-us/requests/new",
+          "note": "The official Shockwave Developer Center sends submissions to a public Zendesk request form with contact email and description fields. No developer login is required to open this initial submission route. SDK integration and game review remain required separately.",
+          "nextAction": "Prepare the official SDK candidate and submission details; submit only under the release authorization."
         }
       },
       "build": {
@@ -6550,7 +7012,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Shockwave registration, agreement review, official SDK access, integration, QA and publication remain manual.",
+      "nextAction": "Prepare the official SDK candidate and agreement details for the public submission form; verify provider acceptance, any later onboarding, and publication separately.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -6580,6 +7042,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -6710,14 +7178,21 @@
         "sourceUrl": "https://developers.airconsole.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "activation-required",
+          "url": "https://www.airconsole.com/developers",
+          "observedAt": "2026-11-30T04:32:41.233Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:32:41.233Z",
+          "url": "https://www.airconsole.com/developers",
+          "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked.",
+          "nextAction": "Review and accept the provider agreements before creating the game; authenticated access itself is confirmed."
         }
       },
       "build": {
@@ -6763,6 +7238,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:32:41.233Z"
         }
       ],
       "website": {
@@ -6893,14 +7374,21 @@
         "sourceUrl": "https://docs.world.org/mini-apps/quick-start/installing"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "World authentication shows an empty email field with Continue and Continue with World options. No saved identifier, password or Google SSO option is available; no authenticated developer account was observed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "World authentication shows an empty email field with Continue and Continue with World options. No saved identifier, password or Google SSO option is available; no authenticated developer account was observed."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://developer.world.org/",
+          "note": "World authentication shows an empty email field with Continue and Continue with World options. No saved identifier, password or Google SSO option is available; no authenticated developer account was observed.",
+          "nextAction": "Provide the existing World developer login or approve through the owner’s World app, then verify organisation and Mini App access."
         }
       },
       "build": {
@@ -6946,6 +7434,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -7076,14 +7570,21 @@
         "sourceUrl": "https://miniapps.farcaster.xyz/docs/getting-started"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "The official login-by-email flow was attempted once for the owner-requested registration identity. Farcaster returned a transactional email stating No account found. No account was created. Phone login remains an alternative for any existing account under a different identity.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "The official login-by-email flow was attempted once for the owner-requested registration identity. Farcaster returned a transactional email stating No account found. No account was created. Phone login remains an alternative for any existing account under a different identity."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://farcaster.xyz/~/settings/developer-tools",
+          "note": "The official login-by-email flow was attempted once for the owner-requested registration identity. Farcaster returned a transactional email stating No account found. No account was created. Phone login remains an alternative for any existing account under a different identity.",
+          "nextAction": "Identify an existing Farcaster account/phone or complete owner-authorized registration before enabling Developer Mode; do not treat email activation as the blocker."
         }
       },
       "build": {
@@ -7129,6 +7630,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -7259,14 +7766,21 @@
         "sourceUrl": "https://developers.minepi.com/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Pi's My apps sign-in opens a phone QR approval step: scan with the phone camera and tap Allow in Pi Browser. No active Pi developer session was present. The official portal says a Pi account is created in the Pi Browser phone app.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Pi's My apps sign-in opens a phone QR approval step: scan with the phone camera and tap Allow in Pi Browser. No active Pi developer session was present. The official portal says a Pi account is created in the Pi Browser phone app."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://developers.minepi.com/signin",
+          "note": "Pi's My apps sign-in opens a phone QR approval step: scan with the phone camera and tap Allow in Pi Browser. No active Pi developer session was present. The official portal says a Pi account is created in the Pi Browser phone app.",
+          "nextAction": "Complete the Pi Browser phone approval for the existing account, then inspect developer and applicable identity requirements."
         }
       },
       "build": {
@@ -7312,6 +7826,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -7443,13 +7963,20 @@
       },
       "account": {
         "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "note": "The current official MiniPay submission documentation links this URL, but the existing browser shows Not Eligible and says the user is not eligible to participate in this event. It does not expose a developer dashboard or an email-verification action.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "The current official MiniPay submission documentation links this URL, but the existing browser shows Not Eligible and says the user is not eligible to participate in this event. It does not expose a developer dashboard or an email-verification action."
+        },
+        "verification": {
+          "status": "unverified",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://developer.minipay.to/",
+          "note": "The current official MiniPay submission documentation links this URL, but the existing browser shows Not Eligible and says the user is not eligible to participate in this event. It does not expose a developer dashboard or an email-verification action.",
+          "nextAction": "Resolve eligibility or obtain the correct current submission portal through MiniPay; do not treat the linked event page as verified developer access."
         }
       },
       "build": {
@@ -7495,6 +8022,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -7625,14 +8158,21 @@
         "sourceUrl": "https://developers.zoom.us/docs/zoom-apps/create/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "verified-active",
+          "url": "https://marketplace.zoom.us/user/build",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://marketplace.zoom.us/user/build",
+          "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted.",
+          "nextAction": "Create/configure the authorized Zoom app on its target branch and verify the integration before Marketplace review."
         }
       },
       "build": {
@@ -7678,6 +8218,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -7808,14 +8354,21 @@
         "sourceUrl": "https://developers.miro.com/docs/publish-your-app"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://miro.com/app/settings/user-profile/apps",
+          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
+          "nextAction": "Confirm the existing Miro team or complete owner-approved team onboarding, then verify developer-app management; do not infer Marketplace eligibility from sign-in."
         }
       },
       "build": {
@@ -7861,6 +8414,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -7991,14 +8550,21 @@
         "sourceUrl": "https://docs.ghg.gg/getting-started"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "owner-action",
+        "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:36:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:36:53Z",
+          "url": "https://dev.ghg.gg/",
+          "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed.",
+          "nextAction": "Confirm the existing Greenhouse creator identity and use its credentials or owner-confirmed Google sign-in, then inspect developer approval before upload."
         }
       },
       "build": {
@@ -8044,6 +8610,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:36:53Z"
         }
       ],
       "website": {
@@ -8174,14 +8746,21 @@
         "sourceUrl": "https://ozogames.com/for-developers/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "The official page exposes a public submission form with game title, studio, contact email, demo/build link and rights confirmation. There is no account gate on the initial form; editorial approval is separate. The testing tool explicitly requires no account.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://ozogames.com/for-developers/",
+          "note": "The official page exposes a public submission form with game title, studio, contact email, demo/build link and rights confirmation. There is no account gate on the initial form; editorial approval is separate. The testing tool explicitly requires no account.",
+          "nextAction": "Prepare the exact playable candidate and rights confirmation for an authorized editorial submission."
         }
       },
       "build": {
@@ -8197,7 +8776,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "OzoGames email submission, publisher agreement, monetization review and publication remain manual.",
+      "nextAction": "Prepare the exact playable candidate and rights details for the public submission form, then verify editorial approval, publisher terms and publication.",
       "record": {
         "basis": "repository",
         "date": "2026-11-30",
@@ -8227,6 +8806,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -8358,13 +8943,20 @@
       },
       "account": {
         "status": "available",
-        "note": "No account or sign-in is required for this hosted-URL submission route. The form used the owner-requested contact address.",
+        "note": "The official submission page explicitly states no account or sign-in is required. The existing acknowledged submission should not be repeated; listing verification remains separate from account access.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://slowden.com/submit/",
+          "note": "The official submission page explicitly states no account or sign-in is required. The existing acknowledged submission should not be repeated; listing verification remains separate from account access.",
+          "nextAction": "Recheck the existing submission's assigned public page and exact hosted game without sending a duplicate."
         }
       },
       "build": {
@@ -8416,6 +9008,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -8529,13 +9127,20 @@
       },
       "account": {
         "status": "available",
-        "note": "The documented public submission API needs no developer account. The request used RoobsWorld and the owner-specified registration email.",
+        "note": "Official form and documented public submission API require contact details and game assets but no developer-account authentication. Existing submission 549 is awaiting provider decision; account activation is not the blocker.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://noadsgames.org/en/publish-game",
+          "note": "Official form and documented public submission API require contact details and game assets but no developer-account authentication. Existing submission 549 is awaiting provider decision; account activation is not the blocker.",
+          "nextAction": "Await the existing submission decision and verify its assigned public page without resubmitting."
         }
       },
       "build": {
@@ -8587,6 +9192,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -8717,14 +9328,21 @@
         "sourceUrl": "https://yalgames.com/developers/"
       },
       "account": {
-        "status": "unverified",
-        "note": "Account and registration state have not been checked for this rollout.",
+        "status": "available",
+        "note": "The official developers page instructs developers to send game details by email for consideration. The site's consumer Sign in link is separate; no developer-account verification is required for this initial contact route.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://yalgames.com/developers/",
+          "note": "The official developers page instructs developers to send game details by email for consideration. The site's consumer Sign in link is separate; no developer-account verification is required for this initial contact route.",
+          "nextAction": "Prepare authorized publishing outreach and obtain provider acceptance and any subsequent onboarding requirements."
         }
       },
       "build": {
@@ -8770,6 +9388,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -8901,13 +9525,20 @@
       },
       "account": {
         "status": "available",
-        "note": "No account or sign-in is required for this hosted-URL submission route. The form used the owner-requested contact address.",
+        "note": "The official public form accepts game name and embeddable URL with optional studio and contact email, without a login gate. The recorded provider submission error is not an account-verification blocker.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:29:43Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "No authenticated dashboard is established. The observed initial submission/contact route does not require a developer account; later onboarding remains separate."
+        },
+        "verification": {
+          "status": "not-required",
+          "observedAt": "2026-11-30T04:29:43Z",
+          "url": "https://rando.gg/submit",
+          "note": "The official public form accepts game name and embeddable URL with optional studio and contact email, without a login gate. The recorded provider submission error is not an account-verification blocker.",
+          "nextAction": "Check the existing attempt and provider error before retrying, ensuring no earlier submission was accepted."
         }
       },
       "build": {
@@ -8953,6 +9584,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:29:43Z"
         }
       ],
       "website": {
@@ -9066,13 +9703,20 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "29 November evidence records restrictions on the existing Google Play account pending identity/organisation/phone and trader requirements. No fresh dashboard state was observed here; do not create a duplicate account.",
+        "note": "Existing Grindhead Games organisation account is accessible but restricted. The console reports identity verification failed, organisation name/address no longer verified, unverified phone numbers and undeclared trader status. Its profile and apps were removed on 16 January 2026.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "activation-required",
+          "url": "https://play.google.com/console/u/0/developers/6506392664615971415/home",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Existing Grindhead Games organisation account is accessible but restricted. The console reports identity verification failed, organisation name/address no longer verified, unverified phone numbers and undeclared trader status. Its profile and apps were removed on 16 January 2026."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://play.google.com/console/u/0/developers/6506392664615971415/home",
+          "note": "Existing Grindhead Games organisation account is accessible but restricted. The console reports identity verification failed, organisation name/address no longer verified, unverified phone numbers and undeclared trader status. Its profile and apps were removed on 16 January 2026.",
+          "nextAction": "Upload the corrected identity document requested by Google Payments, resolve organisation details, verify the phone numbers and declare trader status in this existing account."
         }
       },
       "build": {
@@ -9124,6 +9768,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/android-historical-artifact-2026-11-30.json",
           "kind": "release-evidence",
           "date": "2026-11-30T04:20:16Z"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {
@@ -9218,14 +9868,21 @@
         "note": "Native SDK lifecycle, commercial/rewarded ads, profile/login, SDK-synchronized browser saves, Daily sharing, game-event telemetry and mobile pill placement are implemented. Server identity, authoritative online multiplayer and live-only AUDS remain outstanding; no paid checkout is exposed."
       },
       "account": {
-        "status": "unverified",
-        "note": "Check the existing account before registering a new one.",
+        "status": "owner-action",
+        "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:32:05.484Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:32:05.484Z",
+          "url": "https://app.poki.dev/signin",
+          "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route.",
+          "nextAction": "Confirm whether an approved Poki developer account exists under another login; otherwise follow the initial application route and await approval."
         }
       },
       "build": {
@@ -9271,6 +9928,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:32:05.484Z"
         }
       ],
       "website": {
@@ -9401,14 +10064,21 @@
         "sourceUrl": "https://docs.discord.com/developers/developer-tools/embedded-app-sdk"
       },
       "account": {
-        "status": "unverified",
-        "note": "Check the existing account before registering a new one.",
+        "status": "owner-action",
+        "note": "Developer portal requires Discord login. It offers email/password, mobile-app QR sign-in and a passkey; no authenticated developer account is visible.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "observedAt": "2026-11-30T04:32:47.620Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Developer portal requires Discord login. It offers email/password, mobile-app QR sign-in and a passkey; no authenticated developer account is visible."
+        },
+        "verification": {
+          "status": "owner-action",
+          "observedAt": "2026-11-30T04:32:47.620Z",
+          "url": "https://discord.com/developers/applications",
+          "note": "Developer portal requires Discord login. It offers email/password, mobile-app QR sign-in and a passkey; no authenticated developer account is visible.",
+          "nextAction": "Sign in with the existing Discord account or use its mobile/passkey flow, then inspect the application and account verification."
         }
       },
       "build": {
@@ -9466,6 +10136,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/discord-android-dist-checkpoint-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T04:20:16Z"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:32:47.620Z"
         }
       ],
       "website": {
@@ -9597,13 +10273,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Existing Vercel account verified; dedicated riddle-quest-web project created for this public game. Google H5 approval remains separate and unverified.",
+        "note": "Authenticated Vercel CLI confirms the existing riddle-quest-web project and its Ready production deployment in the recorded team. This verifies hosting account access only; AdSense/H5 approval remains unverified.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": null,
-          "sourceUrl": null,
-          "note": "No specific active account dashboard has been verified in this snapshot. Platform information is listed separately."
+          "status": "verified-active",
+          "url": "https://vercel.com/craig-beswethericks-projects-d44935d2/riddle-quest-web",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "note": "Authenticated Vercel CLI confirms the existing riddle-quest-web project and its Ready production deployment in the recorded team. This verifies hosting account access only; AdSense/H5 approval remains unverified."
+        },
+        "verification": {
+          "status": "verified",
+          "observedAt": "2026-11-30T04:30:00Z",
+          "url": "https://vercel.com/craig-beswethericks-projects-d44935d2/riddle-quest-web",
+          "note": "Authenticated Vercel CLI confirms the existing riddle-quest-web project and its Ready production deployment in the recorded team. This verifies hosting account access only; AdSense/H5 approval remains unverified.",
+          "nextAction": "Reuse the verified hosting project. Keep ads disabled until separate AdSense/H5 approval and consent requirements are satisfied."
         }
       },
       "build": {
@@ -9661,6 +10344,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/branch-audit-2026-11-30.json",
           "kind": "repository",
           "date": "2026-11-30T03:46:50.964453+00:00"
+        },
+        {
+          "label": "Account verification audit and next step",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T04:30:00Z"
         }
       ],
       "website": {

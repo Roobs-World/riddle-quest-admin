@@ -27,10 +27,41 @@ const labels = {
   "verified-live": "Verified public",
 };
 const basisLabels = {repository: "Repository planning record", "release-evidence": "Release evidence", "provider-observation": "Provider observation", "user-report": "Owner report"};
+const accountVerificationLabels = {
+  verified: "Access or verification confirmed",
+  "owner-action": "Owner action required",
+  "provider-pending": "Awaiting provider",
+  "not-required": "Not required for this route",
+  unverified: "Not yet verified",
+};
+const unresolvedAccountStates = new Set(["owner-action", "provider-pending", "unverified"]);
 const escape = value => String(value ?? "").replace(/[&<>"']/gu, character => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[character]);
 function assertUrl(value, label) {
   if (typeof value !== "string" || new URL(value).protocol !== "https:") throw new Error(`${label} needs an HTTPS URL`);
 }
+function validateAccountVerification(target) {
+  const verification = target.account?.verification;
+  if (verification === undefined) return;
+  const label = `${target.id}.account.verification`;
+  if (!verification || !Object.hasOwn(accountVerificationLabels, verification.status) ||
+      ![verification.note, verification.nextAction].every(value => typeof value === "string" && value.trim())) throw new Error(`Invalid ${label}`);
+  if (verification.observedAt != null) {
+    const value = verification.observedAt;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/u.test(value) ||
+        !Number.isFinite(Date.parse(value)) || new Date(`${value.slice(0, 10)}T00:00:00Z`).toISOString().slice(0, 10) !== value.slice(0, 10)) throw new Error(`Invalid ${label}.observedAt`);
+  }
+  if (verification.url != null) {
+    assertUrl(verification.url, `${label}.url`);
+    const url = new URL(verification.url);
+    if (url.username || url.password) throw new Error(`Credentials are not allowed in ${label}.url`);
+  }
+  if (verification.status !== "unverified" && (!verification.observedAt || !verification.url)) throw new Error(`Missing observation evidence for ${label}`);
+}
+const accountVerification = target => target.account.verification ?? {
+  status: "unverified", observedAt: null, url: null,
+  note: "Account verification has not been recorded. Dashboard access and public release have separate checks.",
+  nextAction: "Inspect the existing account and record any outstanding verification requirements before creating another account.",
+};
 if (data.schemaVersion !== 2 || !Array.isArray(data.targets)) throw new Error("Unsupported tracker schema");
 assertUrl(data.canonicalUrl, "canonicalUrl");
 const seen = new Set();
@@ -38,6 +69,7 @@ for (const target of data.targets) {
   if (!expected.has(target.id) || seen.has(target.id)) throw new Error(`Unexpected or duplicate target: ${target.id}`);
   seen.add(target.id);
   validateTrackerDetails(target);
+  validateAccountVerification(target);
   for (const [field, allowed] of Object.entries(states)) {
     if (!allowed.includes(target[field]?.status)) throw new Error(`Invalid ${target.id}.${field}.status`);
     if (field !== "branch" && !target[field].note) throw new Error(`Missing ${target.id}.${field}.note`);
@@ -62,6 +94,7 @@ const isLive = target => target.live.status === "verified-live";
 const ownerAction = target => ["required", "owner-action"].includes(target.account.status);
 const providerWait = target => target.account.status === "pending" || target.submission.status === "pending";
 const apiWork = target => ["needs-integration", "needs-review", "partner-gated"].includes(target.api.status);
+const accountCheckNeeded = target => unresolvedAccountStates.has(accountVerification(target).status);
 const count = predicate => rows.filter(predicate).length;
 const link = (url, label, className = "") => `<a${className ? ` class="${className}"` : ""} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}<span aria-hidden="true"> ↗</span></a>`;
 const tone = status => ["verified-live", "verified", "available", "accepted", "pushed"].includes(status) ? "good" : ["pending", "required", "owner-action", "partner-gated"].includes(status) ? "waiting" : "neutral";
@@ -69,9 +102,15 @@ function phase(target, key, title) {
   const value = target[key];
   return `<div class="phase"><dt>${title}</dt><dd class="${tone(value.status)}">${escape(labels[value.status])}</dd></div>`;
 }
+function accountVerificationMarkup(target) {
+  const verification = accountVerification(target);
+  const color = verification.status === "verified" ? "good" : ["owner-action", "provider-pending"].includes(verification.status) ? "waiting" : "neutral";
+  return `<section class="account-verification" aria-label="Account check"><p><strong>Account check: <span class="${color}">${escape(accountVerificationLabels[verification.status])}</span></strong><br><small>${verification.observedAt ? `Observed ${escape(verification.observedAt)}` : "No observation recorded"}</small></p><p>${escape(verification.note)}</p><p><strong>Next account step:</strong> ${escape(verification.nextAction)}</p>${verification.url ? `<p>${link(verification.url, "Open verification source")}</p>` : ""}</section>`;
+}
 function card(target) {
-  const flags = [isLive(target) && "live", ownerAction(target) && "owner", providerWait(target) && "waiting", apiWork(target) && "api", target.live.status === "unverified" && "unverified", target.account.dashboard.status === "verified-active" && "dashboard", target.distribution.status === "exported" && "exported", target.distribution.status === "review-only" && "historical", ["blocked", "unavailable"].includes(target.distribution.status) && "missing", target.metrics.some(metric => metric.status === "available" && !["archiveBytes", "runtimeBytes", "runtimeFileCount"].includes(metric.id)) && "metrics"].filter(Boolean).join(" ");
-  const search = [target.id, target.name, target.branch.name, target.nextAction, ...Object.keys(states).map(key => target[key].note ?? "")].join(" ").toLocaleLowerCase("en");
+  const verification = accountVerification(target);
+  const flags = [isLive(target) && "live", ownerAction(target) && "owner", accountCheckNeeded(target) && "account-verification", providerWait(target) && "waiting", apiWork(target) && "api", target.live.status === "unverified" && "unverified", target.account.dashboard.status === "verified-active" && "dashboard", target.distribution.status === "exported" && "exported", target.distribution.status === "review-only" && "historical", ["blocked", "unavailable"].includes(target.distribution.status) && "missing", target.metrics.some(metric => metric.status === "available" && !["archiveBytes", "runtimeBytes", "runtimeFileCount"].includes(metric.id)) && "metrics"].filter(Boolean).join(" ");
+  const search = [target.id, target.name, target.branch.name, target.nextAction, verification.note, verification.nextAction, accountVerificationLabels[verification.status], ...Object.keys(states).map(key => target[key].note ?? "")].join(" ").toLocaleLowerCase("en");
   const status = isLive(target) ? "Verified public" : providerWait(target) ? "Awaiting provider" : ownerAction(target) ? "Account access needed" : apiWork(target) ? "Integration & review" : "Verification needed";
   const statusTone = isLive(target) ? "good" : providerWait(target) || ownerAction(target) ? "waiting" : "neutral";
   return `<article class="target" id="target-${escape(target.id)}" data-flags="${flags}" data-search="${escape(search)}">
@@ -80,6 +119,7 @@ function card(target) {
   <p class="branch"><span>Branch</span> ${link(target.branch.url, target.branch.name)} <small>${escape(labels[target.branch.status])}</small></p>
   <dl class="phases">${phase(target, "api", "API")}${phase(target, "account", "Account")}${phase(target, "build", "Build")}${phase(target, "submission", "Submission")}${phase(target, "live", "Public release")}</dl>
   <div class="next"><p class="eyebrow">Next action</p><p>${escape(target.nextAction)}</p></div>
+  ${accountVerificationMarkup(target)}
   ${detailsMarkup(target)}
   ${metricsMarkup(target)}
   <details><summary>Details & evidence</summary><div class="detail-body">
@@ -106,6 +146,7 @@ const html = `<!doctype html>
 @media(min-width:1700px){.wrap{width:min(1600px,100% - 64px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.wrap{width:calc(100% - 28px)}header{padding-top:30px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:16px}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.target{padding:20px}.list-top{gap:8px}.notice{padding-left:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--surface:#f4f4f4;--line:#aaa;--text:#111;--muted:#444;--accent:#174f86;--good:#216b44;--waiting:#725000}header{background:none;padding:10px 0}.toolbar{display:none}.grid{grid-template-columns:1fr 1fr}.target{break-inside:avoid}.wrap{width:100%}footer{padding-bottom:0}}
 
 .publication-progress{display:grid;gap:8px;margin:20px 0;color:var(--muted)}.publication-progress progress{width:100%;height:18px;accent-color:var(--good)}.publication-progress small,.verified-links small{font-size:.75rem}.verified-links{font-size:.8rem;border-top:1px solid var(--line);padding:8px 0}.verified-links p{margin:8px 0 14px}.metric-list{margin:0}.metric-list>div{border-top:1px solid var(--line);padding:12px 0}.metric-list dt{font-weight:650;color:var(--text)}.metric-list dd{margin:4px 0 0}.metric-list small{font-size:.72rem}.metric-list strong{font-size:1rem}
+.account-verification{border-top:1px solid var(--line);padding:8px 0;font-size:.82rem}.account-verification p{margin:8px 0 12px}.account-verification small{font-size:.75rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -113,8 +154,9 @@ const html = `<!doctype html>
 <header><div class="wrap"><div class="brand"><span class="logo" aria-hidden="true">RQ</span><p>Riddle Quest <span class="eyebrow">/ Release desk</span></p></div><h1>Every platform.<br>One clear release record.</h1><p class="intro">Track the branch, platform APIs, account access and publication evidence for each destination. The next action stays visible until the release is verified.</p><div class="updated"><span>Updated ${escape(data.updatedAt)} · ${escape(data.timezone)}</span><span>Works offline · no external scripts</span></div></div></header>
 <main class="wrap">
 ${summaryMarkup(rows)}
+<aside class="notice" aria-label="Account verification totals"><p><strong>Account checks:</strong> ${count(target => accountVerification(target).status === "verified")} confirmed for the stated scope · ${count(target => accountVerification(target).status === "owner-action")} need owner action · ${count(target => accountVerification(target).status === "provider-pending")} await the provider · ${count(target => accountVerification(target).status === "unverified")} unverified · ${count(target => accountVerification(target).status === "not-required")} not required for the observed route.</p><p>Use “Accounts needing verification” below to revisit every unresolved account check. Account access does not establish identity, payout or partner approval. Publication remains separately tracked.</p></aside>
 <aside class="notice"><p>${escape(data.scopeNote)}</p><p>${escape(data.verificationNote)}</p></aside>
-<form class="toolbar" id="filters" role="search" hidden><label for="search">Find a destination<input id="search" type="search" placeholder="Search platform, branch or next action" autocomplete="off" aria-controls="target-grid"></label><label for="status">Show<select id="status" aria-controls="target-grid"><option value="all">All destinations</option><option value="live">Verified public</option><option value="owner">Account access / owner action</option><option value="waiting">Awaiting provider</option><option value="api">API work remaining</option><option value="unverified">Public status unverified</option><option value="dashboard">Verified dashboard access</option><option value="exported">Source-bound dist exports</option><option value="historical">Historical artifacts only</option><option value="missing">No verified dist export</option><option value="metrics">Observed provider metrics</option></select></label><button type="reset">Clear filters</button></form>
+<form class="toolbar" id="filters" role="search" hidden><label for="search">Find a destination<input id="search" type="search" placeholder="Search platform, branch or next action" autocomplete="off" aria-controls="target-grid"></label><label for="status">Show<select id="status" aria-controls="target-grid"><option value="all">All destinations</option><option value="live">Verified public</option><option value="account-verification">Accounts needing verification</option><option value="owner">Account access / owner action</option><option value="waiting">Awaiting provider</option><option value="api">API work remaining</option><option value="unverified">Public status unverified</option><option value="dashboard">Verified dashboard access</option><option value="exported">Source-bound dist exports</option><option value="historical">Historical artifacts only</option><option value="missing">No verified dist export</option><option value="metrics">Observed provider metrics</option></select></label><button type="reset">Clear filters</button></form>
 <section id="destinations" aria-labelledby="list-title"><div class="list-top"><h2 id="list-title">Deployment queue</h2><p id="result-count" role="status" aria-live="polite" aria-atomic="true">Showing ${rows.length} of ${rows.length} destinations</p></div><div class="grid" id="target-grid">${rows.map(card).join("\n")}</div><p class="empty" id="empty" hidden>No destinations match these filters. Try another name or clear the filters.</p></section>
 </main>
 <footer class="wrap"><p>${link(data.canonicalUrl, "Canonical progress page on roobsworld.com")} · Downloaded copies are snapshots of the date shown above.</p><p><strong>How to update:</strong> edit <code>docs/common/releases/deployment-progress.json</code>, retain the evidence and observation date, regenerate with <code>node scripts/release/build-deployment-progress.mjs</code>, then sync and publish the portfolio copy.</p><p>${link("https://github.com/Roobs-World/riddle-quest-admin/tree/release-progress/docs/common/releases", "Tracker source and maintenance guide")} · A source integration is separate from hosted API acceptance. Publication progress counts only verified public destinations. Other milestone categories can overlap. Missing metrics remain unavailable, not zero.</p></footer>
