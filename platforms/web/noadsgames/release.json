@@ -1,21 +1,36 @@
 {
   "target": "noadsgames",
-  "title": "NoAdsGames review",
-  "boundary": "local-manual-handoff",
+  "title": "NoAdsGames ad-free API release",
+  "displayName": "NoAdsGames",
+  "boundary": "local-reviewed-candidate",
   "publicCommand": "pnpm release:noadsgames",
-  "summary": "Create an ad-free HTML5 archive for NoAdsGames API submission and human review.",
-  "externalEffect": "None; authenticated API submission and mandatory human review remain external steps.",
+  "summary": "Build and audit a dedicated ad-free NoAdsGames artifact, then prepare an exact-hash publisher API request.",
+  "externalEffect": "None during preparation. The separate explicit submit command makes one documented multipart API POST for review.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "noadsgames"
+      "platforms/web/noadsgames/scripts/prepare-noadsgames-release.mjs"
     ]
   },
-  "handoff": "Submit the hosted HTTPS URL or ZIP only after confirming the artifact contains no advertising code.",
-  "runbook": "docs/common/releases/research/additional-release-targets-round-10-2026-09-21.md",
-  "displayName": "NoAdsGames",
-  "delivery": "neutral-html5",
-  "artifact": "build-noadsgames-review.zip",
-  "releaseGate": "NoAdsGames API submission and mandatory human review remain manual; the artifact must remain ad-free."
+  "handoff": "Inspect the immutable manifest and cover, then submit the exact candidate hash once through submit:noadsgames. HTTP 202 is pending review, not public availability.",
+  "runbook": "docs/noadsgames/release.md",
+  "delivery": "web-target",
+  "artifact": "build-noadsgames.zip",
+  "platformApi": {
+    "status": "not-required",
+    "reason": "No runtime SDK is documented for embedded HTML5 games. The applicable official publisher API is implemented in target release tooling.",
+    "officialSources": [
+      "https://noadsgames.org/en/publish-game"
+    ],
+    "checkedOn": "2026-11-30",
+    "publisherTransport": "platforms/web/noadsgames/scripts/submit-noadsgames.mjs"
+  },
+  "runtime": {
+    "entrypoint": "platforms/web/noadsgames/src/main.tsx",
+    "storage": "browser-local",
+    "advertising": false,
+    "externalSdk": false
+  },
+  "auditCommand": "node platforms/web/noadsgames/scripts/audit-noadsgames-artifact.mjs",
+  "releaseGate": "Exact candidate review and explicit API submission, then provider review and observation of the exact hosted build; a successful upload is not publication."
 }

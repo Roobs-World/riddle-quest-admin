@@ -21,6 +21,12 @@
 - GitHub Actions stays manual-only with the explicit runner-usage confirmation gate. A push or merge does not authorize enabling workflows or spending hosted runner allowance. See `docs/common/development/github-actions-cost-controls.md`.
 - After completing a Jest game build, upload and activate it through `pnpm release:jest` under the user's standing authorization. Treat the command's internal gate and rebuilds as one release, without recursive or duplicate uploads. Honor an explicit build-only, dry-run or inactive-build request. Confirm the exact uploaded version has finished processing and has the requested activation state before reporting completion. Other game uploads, game publication and review submission require an explicit user request. See `docs/jest/jest-html5-operations.md`.
 
+## NoAdsGames release branch exception
+
+- The user requested separate platform release branches. In this checkout, use `deploy/noadsgames` for NoAdsGames implementation, packaging and submission evidence. This scoped exception supersedes the main-only rules below for this target.
+- NoAdsGames requires an ad-free embedded game. Its documented publisher API is integrated in release tooling; no runtime SDK is documented or claimed. Keep the runtime self-contained, with local saves and no analytics, advertising, commerce, external identity or foreign provider SDK.
+- Release preparation is local. The separate submit command performs one explicit hash-bound API POST and preserves an attempt journal; an ambiguous attempt must never retry automatically.
+
 ## Branches
 
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.

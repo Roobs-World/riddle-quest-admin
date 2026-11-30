@@ -130,7 +130,10 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:noadsgames": "node platforms/web/noadsgames/scripts/build-noadsgames.mjs",
+    "audit:noadsgames-artifact": "node platforms/web/noadsgames/scripts/audit-noadsgames-artifact.mjs",
+    "submit:noadsgames": "node platforms/web/noadsgames/scripts/submit-noadsgames.mjs"
   },
   "engines": {
     "node": ">=24.17.0"
