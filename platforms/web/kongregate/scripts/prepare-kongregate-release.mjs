@@ -10,7 +10,7 @@ const buildDirectory = path.join(repository, "platforms/web/kongregate/build");
 const receipts = path.join(buildDirectory, ".kongregate-release-receipts");
 const git = args => execFileSync("git", args, {cwd: repository, encoding: "utf8"}).trim();
 const digest = value => createHash("sha256").update(value).digest("hex");
-if (git(["branch", "--show-current"]) !== "main") throw new Error("Kongregate release requires the main branch");
+if (git(["branch", "--show-current"]) !== "kongregate-release") throw new Error("Kongregate release requires the kongregate-release branch");
 const sourceCommit = git(["rev-parse", "HEAD"]);
 const assertCleanSource = () => {
   if (git(["rev-parse", "HEAD"]) !== sourceCommit || git(["status", "--porcelain", "--untracked-files=normal"])) {

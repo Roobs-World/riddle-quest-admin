@@ -11,10 +11,8 @@ if (configuredOutputFile !== undefined && !isAbsolute(configuredOutputFile)) {
   throw new Error("RIDDLE_QUEST_LICENSE_OUTPUT must be absolute when provided");
 }
 const outputFile = configuredOutputFile ?? resolve(portalDirectory, "public/third-party-licenses.txt");
-const firebaseLicenseFile = resolve(portalDirectory, "licenses/firebase-js-sdk.LICENSE");
-const bundledLicenseFiles = new Map([
-  ["twirp-ts", resolve(portalDirectory, "licenses/twirp-ts.LICENSE")],
-]);
+
+const bundledLicenseFiles = new Map();
 const mode = process.argv[2] ?? "--check";
 const pnpmModulesMetadata = JSON.parse(
   readFileSync(resolve(repositoryDirectory, "node_modules/.modules.yaml"), "utf8"),
@@ -50,7 +48,6 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.`;
-  if (license === "Apache-2.0") return normalizeNoticeText(readFileSync(firebaseLicenseFile, "utf8"));
   return undefined;
 };
 

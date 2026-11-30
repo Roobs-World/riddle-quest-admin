@@ -31,8 +31,7 @@ Quest. Work through Classic puzzles at your own pace or return for the Daily
 challenge. Earn coins through play, use hints when you need help, and follow your
 progress as you solve more riddles.
 
-Play with a keyboard or touch controls. Sound and reduced-motion options let you
-adjust the game to suit you.
+Play with a keyboard or touch controls. Open Progress to enable reduced motion.
 
 Recommended for ages 13 and up. English is available.
 
@@ -54,7 +53,7 @@ the game's code.
    next attempt before you run out of guesses.
 4. Use coins earned through play for available hints, skips or another guess.
 5. Solve the puzzle to earn progress, then continue. Open Progress to view your
-   results and Settings to adjust sound and reduced motion.
+   results and adjust reduced motion.
 
 Signing in uses Kongregate's own dialog. Guest and signed-in progress are
 separate, and signing in does not turn local progress into a cloud save.

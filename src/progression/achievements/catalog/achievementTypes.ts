@@ -1,5 +1,12 @@
 import {type AchievementMilestoneId} from "../achievementMilestones";
-import {type PlayerProgress, type PlayerStats} from "../../../platform/contracts/firestoreSchemas";
+import type {YouTubeProgress} from "../../../gameplay/local/types";
+
+type LocalAchievementStats = YouTubeProgress & {
+  highestLevelClassic: number;
+  bestStreak: number;
+  winRate: number;
+  averageGuesses: number;
+};
 
 /** Identifies the supported criteria used to unlock an achievement. */
 export type AchievementCriteriaType =
@@ -57,9 +64,7 @@ export type AchievementCriteriaType =
 /** Contains the subset of player data needed to evaluate achievement progress. */
 export type AchievementPlayerData = {
   /** Aggregated gameplay statistics used by achievement counters. */
-  stats?: Partial<PlayerStats> | null;
-  /** Persistent progression values used by mode-specific achievements. */
-  progress?: PlayerProgress | null;
+  stats?: Partial<LocalAchievementStats> | null;
   /** Current spendable balance used by coin achievements. */
   coins?: number | null;
   /** Indicates whether the player has completed a qualifying purchase. */

@@ -10,13 +10,14 @@ import {useYouTubePlayableBoot, type YouTubeRuntime} from "../../hooks/browser/u
 import {useYouTubeReadySession} from "../../hooks/browser/useLocalReadySession";
 /** Fixed Latin shortcut letters do not need splitting again for each answer or save projection. */
 const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
-/** A saved round's non-sensitive progress, suitable for optional host statistics. */
-export type LocalGameCompletion = Readonly<{
-  kind: YouTubeResult["kind"];
+/** Validated, committed progress suitable for optional host statistics. */
+export type LocalGameProgress = Readonly<{
   totalWins: YouTubeProgress["totalWins"];
   highestClassicLevel: YouTubeProgress["highestClassicLevel"];
   bestDailyStreak: YouTubeProgress["bestDailyStreak"];
 }>;
+/** A saved round's non-sensitive progress, suitable for optional host statistics. */
+export type LocalGameCompletion = LocalGameProgress & Readonly<{kind: YouTubeResult["kind"]}>;
 /** Optional host presentation remains outside the local game's platform policy. */
 export type LocalGameAppProps = {
   /** Local storage and lifecycle adapter. */
@@ -25,6 +26,8 @@ export type LocalGameAppProps = {
   renderSettings?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
   /** Reports the resolved content language to an optional host. */
   onLocaleReady?: (locale: YouTubeLocale) => void;
+  /** Reports restored progress once after validation and all recovery saves succeed. */
+  onProgressReady?: (progress: LocalGameProgress) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
 };
@@ -33,6 +36,7 @@ export function YouTubePlayableApp({
   sdk,
   renderSettings,
   onLocaleReady,
+  onProgressReady,
   onCompletionCommitted,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
@@ -144,7 +148,7 @@ export function YouTubePlayableApp({
     );
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
+    onLocaleReady={onLocaleReady} onProgressReady={onProgressReady} onCompletionCommitted={onCompletionCommitted} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -152,6 +156,7 @@ function ReadyYouTubeApp({
   sdk,
   renderSettings,
   onLocaleReady,
+  onProgressReady,
   onCompletionCommitted,
 }: LocalGameAppProps & {
   /** Stores runtime. */
@@ -175,6 +180,16 @@ function ReadyYouTubeApp({
   const displayLetters = snapshot.displayLetters;
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
+  const reportedProgress = useRef<typeof authority | null>(null);
+  useEffect(() => {
+    if (!onProgressReady || reportedProgress.current === authority || snapshot.busy || snapshot.paused ||
+      snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
+    reportedProgress.current = authority;
+    try {
+      onProgressReady({totalWins: progression.totalWins, highestClassicLevel: progression.highestClassicLevel,
+        bestDailyStreak: progression.bestDailyStreak});
+    } catch { /* Optional host statistics cannot prevent restored gameplay. */ }
+  }, [authority, snapshot, progression, onProgressReady]);
   const reportedResult = useRef<YouTubeResult | null>(null);
   useEffect(() => {
     const result = snapshot.lastResult;

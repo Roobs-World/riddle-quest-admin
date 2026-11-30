@@ -64,8 +64,9 @@ export function KongregatePlatformEntry() {
     {loginFailed && <p className="kongregate-notice" role="alert">{youtubeText(locale, "operationFailed")}</p>}
     <div className="kongregate-game">
       {startup.kind === "ready"
-        ? <YouTubePlayableApp key={startup.session.identity.id} sdk={startup.session.sdk}
-          onLocaleReady={setLocale} onCompletionCommitted={startup.session.onCompletionCommitted} />
+        ? <YouTubePlayableApp key={startup.session.instanceKey} sdk={startup.session.sdk}
+          onLocaleReady={setLocale} onProgressReady={startup.session.onProgressReady}
+          onCompletionCommitted={startup.session.onCompletionCommitted} />
         : <main className="yt-shell yt-center" aria-busy={startup.kind === "loading"}>
           <h1>{youtubeText(locale, "title")}</h1>
           <p role={startup.kind === "error" ? "alert" : "status"}>{youtubeText(locale,

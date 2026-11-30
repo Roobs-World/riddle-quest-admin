@@ -30,11 +30,8 @@
       "browser"
     ],
     "paths": {
-      "#shop-modal-page": [
-        "./src/commerce/components/ShopModalPage.tsx"
-      ],
       "#youtube-content": [
-        "./firebase-functions/content/youtube-fixtures/youtube-content-fixture-v1.json"
+        "./src/content/catalog/fixtures/local-content-fixture-v1.json"
       ]
     },
     "resolveJsonModule": true,
@@ -46,19 +43,15 @@
     "src",
     "vite.config.ts",
     "scripts/web/build",
-    "platforms/web/*/src",
-    "platforms/web/*/tooling"
+    "platforms/web/kongregate/src",
+    "platforms/web/kongregate/vite.config.ts"
   ],
   "exclude": [
-    "platforms/web/*/build",
     "src/**/__tests__/**",
-    "src/**/test/**",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "platforms/web/*/src/**/__tests__/**",
-    "platforms/web/*/src/**/*.test.ts",
-    "platforms/web/*/src/**/*.test.tsx",
-    "platforms/web/*/src/server/**",
-    "platforms/web/*/server/**"
+    "platforms/web/kongregate/src/**/__tests__/**",
+    "platforms/web/kongregate/src/**/*.test.ts",
+    "platforms/web/kongregate/src/**/*.test.tsx"
   ]
 }

@@ -4,7 +4,7 @@ Riddle Quest's Kongregate target uses the shared local game with an isolated
 Kongregate adapter. It must build its own SDK-integrated artifact; the older
 provider-neutral review ZIP is not this release.
 
-As of 29 November 2026, the owner signed in and the developer application for
+As rechecked on 30 November 2026, the owner is signed in and the developer application for
 Riddle Quest / Roobs World was submitted. Kongregate displayed **Application
 Submitted**; developer approval is pending. No game upload, private preview,
 game review submission or public publication has been established. Build and hosted
@@ -15,7 +15,7 @@ completed production package and the remaining portal steps.
 
 ## Source and artifact
 
-Work from `main`. Provider code and packaging belong in
+Work from the owner-authorized `kongregate-release` branch. Provider code and packaging belong in
 `platforms/web/kongregate`; common gameplay remains in `src`.
 
 ```bash
@@ -52,7 +52,7 @@ The adapter is intended to provide these existing game features:
 | Player presentation | Read `services.getUserId()`, `getUsername()` and `isGuest()`. Guest ID is `0`; names are not identity keys. |
 | Sign-in | An explicit player action calls `services.showRegistrationBox()`. A `login` listener observes guest conversion without reinitializing the SDK. |
 | Saves | Store validated progress locally, separately for each Kongregate user and the guest. This is browser-local storage, not Kongregate cloud save or a verified server account. |
-| Readiness and progress | For signed-in players, submit `initialized = 1` once per account after readiness and the three saved progress maxima after a committed win. Guests do not submit statistics. |
+| Readiness and progress | For signed-in players, submit `initialized = 1` after readiness and the three validated saved progress maxima at session readiness and after a committed win. Guests do not submit statistics. |
 | Lifecycle | Use browser visibility and focus handling. No documented web `gameReady`, pause or resume API was established. |
 | Privacy | Display the fixed Privacy Policy link in the game and store description. |
 
@@ -91,8 +91,10 @@ All use **Max** aggregation; repeat submission then cannot add duplicate wins.
 | `BestDailyStreak` | Best saved daily streak | Yes |
 
 Send finite, non-negative safe integers through `stats.submit(name, value)`.
-Progress maxima are submitted after a committed win; loading saved progress
-alone does not resubmit them. Guest progress stays local and is not submitted.
+Progress maxima are resubmitted after validated save loading and any required
+recovery writes have completed, and after a committed win. This recovers missed
+submissions without inventing a win or granting rewards. Guest progress stays
+local and is not submitted. See the [submission checklist](https://docs.kongregate.com/docs/submission-checklist-1).
 Kongregate owns the leaderboard display; these statistics do not award game
 currency or prove server-authoritative results. The call has no delivery callback.
 Actual receipt must be observed in the hosted preview. Badge selection and the
@@ -136,7 +138,7 @@ upload, review submission and publication.
 Hosted acceptance must include guest play; explicit login; account changes with
 separate saves; refreshing saved progress; storage failure/recovery; real stat
 receipt; Classic and Daily completion; keyboard/touch input; responsive frame
-layout; audio activation and hidden-tab handling; and the in-game privacy link.
+layout; hidden-tab pause/resume and reduced motion; and the in-game privacy link.
 Do not record these as passed from a mocked SDK or local artifact audit. Existing
 repository instructions separately govern when test suites may run.
 
