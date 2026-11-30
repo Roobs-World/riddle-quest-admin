@@ -1,5 +1,8 @@
 # Kongregate candidate — 29 November 2026
 
+This is historical evidence. Use the [30 November candidate](release-evidence-2026-11-30.md)
+for the owner-requested Kongregate-only branch and current archive.
+
 The SDK-integrated candidate is packaged. The developer application has been
 submitted from the owner's signed-in account and awaits Kongregate approval.
 The game archive has not been uploaded, submitted for game review or published;

@@ -10,8 +10,10 @@ Submitted**; developer approval is pending. No game upload, private preview,
 game review submission or public publication has been established. Build and hosted
 acceptance must be recorded separately; this runbook is not a passing receipt.
 
-The [29 November candidate evidence](release-evidence-2026-11-29.md) records the
-completed production package and the remaining portal steps.
+The [30 November candidate evidence](release-evidence-2026-11-30.md) records the
+Kongregate-only branch, current production package and remaining checks. The
+[29 November evidence](release-evidence-2026-11-29.md) records the original
+candidate and developer-application submission.
 
 ## Source and artifact
 
