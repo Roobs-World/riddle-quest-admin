@@ -40,7 +40,7 @@ try {
     throw new Error("Standalone web ZIP does not match audited runtime inventory");
   }
   for (const {file, sha256} of report.files) {
-    if (digest(execFileSync("unzip", ["-p", temporaryArchive, file])) !== sha256) throw new Error(`ZIP entry bytes differ: ${file}`);
+    if (digest(execFileSync("unzip", ["-p", temporaryArchive, file], {maxBuffer: 30_000_000})) !== sha256) throw new Error(`ZIP entry bytes differ: ${file}`);
   }
   const archive = await readFile(temporaryArchive);
   if (archive.byteLength > 30_000_000) throw new Error("Standalone web ZIP exceeds the 30 MB project budget");
