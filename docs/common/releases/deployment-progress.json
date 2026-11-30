@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T04:43:26Z",
+  "updatedAt": "2026-11-30T04:46:00Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2653,14 +2653,14 @@
       "branch": {
         "name": "deploy/gamepix",
         "status": "pushed",
-        "commit": "743c927c0e0881cbe43e27896e244f02dfdfe798",
-        "observedOn": "2026-11-30T04:20:16Z",
+        "commit": "b19e3ea327c209bb4bf4ce816468bdbbbe50568a",
+        "observedOn": "2026-11-30T04:44:15Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
       "api": {
-        "status": "needs-integration",
-        "note": "Existing v3 solo candidate integrates lifecycle, synchronized saves, account-change guards, locale, gameplay signals and interstitials. Current official guide also supports signed identity and native multiplayer rooms/friends/invites; expansion to the full hosted game is in progress. Hosted acceptance remains outstanding.",
+        "status": "integrated",
+        "note": "Native SDK identity/renewal, guest storage, lifecycle/audio, ads, friends, invites, room presence and backpack have real consumers. New SDK-free HTTPS gateway supports canonical hosted Classic/Daily, recorded/live races, saves/economy and account deletion/recreation. Exact package is a guest preview with hosted code gated by a null gateway. Commerce remains disabled pending approved native/Xsolla billing.",
         "sourceUrl": "https://my.gamepix.com/sdk/doc"
       },
       "account": {
@@ -2682,8 +2682,8 @@
         }
       },
       "build": {
-        "status": "candidate",
-        "note": "Source 1efabc18316a09fc9da9077c82d1ded59924a15e; ZIP SHA-256 e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b, 1,029,656 bytes/24 files. Type/content/boundary/build/artifact/ZIP-byte checks passed."
+        "status": "verified",
+        "note": "Packaged source51c459016203851d4f30b5e9d57278d559193e68, ZIP SHA2562832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3; 3,584,777 compressed bytes, 385 files. Build, TypeScript, 16 locales/content, backend/dependency/capacity and artifact audits passed. Browser excludes Firebase SDK, foreign provider SDKs and checkout. No hosted gameplay acceptance."
       },
       "submission": {
         "status": "not-submitted",
@@ -2694,7 +2694,7 @@
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "Finish signed native identity and multiplayer invites, upload the exact packaged build, verify the hosted game, then submit for review.",
+      "nextAction": "Consolidate the shared backend; bind stable GamePix identity secret and exact hosted origins, configure race policy and rate-limit TTL, deploy/verify the native JWT gateway, then rebuild with its real URL. Complete native multiplayer acceptance before ZIP upload/review. Keep shop disabled pending approved native/Xsolla billing.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T04:22:00Z",
@@ -2748,6 +2748,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Native GamePix hosted-source candidate and activation gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamepix/docs/gamepix/native-hosted-evidence-2026-11-30.json",
+          "kind": "release-evidence",
+          "date": "2026-11-30T04:44:15Z"
         }
       ],
       "website": {
@@ -2798,10 +2804,10 @@
           "id": "archiveBytes",
           "label": "Exported package bytes",
           "status": "available",
-          "value": 1029656,
+          "value": 3584777,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 1efabc18316a",
+            "label": "Exact exported artifact 51c459016203",
             "start": null,
             "end": null
           },
@@ -2809,17 +2815,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.301Z",
+          "observedAt": "2026-11-30T04:45:36.180Z",
           "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeBytes",
           "label": "Exported unpacked bytes",
           "status": "available",
-          "value": 1989529,
+          "value": 5735646,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 1efabc18316a",
+            "label": "Exact exported artifact 51c459016203",
             "start": null,
             "end": null
           },
@@ -2827,17 +2833,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.301Z",
+          "observedAt": "2026-11-30T04:45:36.180Z",
           "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeFileCount",
           "label": "Exported runtime/package files",
           "status": "available",
-          "value": 24,
+          "value": 385,
           "unit": "files",
           "period": {
-            "label": "Exact exported artifact 1efabc18316a",
+            "label": "Exact exported artifact 51c459016203",
             "start": null,
             "end": null
           },
@@ -2845,16 +2851,16 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.301Z",
+          "observedAt": "2026-11-30T04:45:36.180Z",
           "note": "native-candidate; this does not establish a public release."
         }
       ],
       "distribution": {
         "status": "exported",
         "note": "Hash-verified artifact copied; provider acceptance is separate.",
-        "latestPath": "dist/gamepix/1efabc18316a09fc9da9077c82d1ded59924a15e/e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b",
+        "latestPath": "dist/gamepix/51c459016203851d4f30b5e9d57278d559193e68/2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
         "classification": "native-candidate",
-        "exportCount": 2,
+        "exportCount": 3,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },

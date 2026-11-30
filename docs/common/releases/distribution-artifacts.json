@@ -303,9 +303,21 @@
           "runtimeBytes": 1997717,
           "runtimeFileCount": 24,
           "manifestSha256": "3f5c3abd610415a316d8943596055a7bb4098da7747280ccb8d0053d0758ed4b"
+        },
+        {
+          "path": "dist/gamepix/51c459016203851d4f30b5e9d57278d559193e68/2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
+          "sourceCommit": "51c459016203851d4f30b5e9d57278d559193e68",
+          "sourceCommitTime": 1796013785,
+          "artifactIdentity": "2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T04:45:36.180Z",
+          "archiveBytes": 3584777,
+          "runtimeBytes": 5735646,
+          "runtimeFileCount": 385,
+          "manifestSha256": "078be6c80ca140b8ed44bc5ff2c7312747dfd8b21e3f08d47c42dad3ce64e334"
         }
       ],
-      "latest": "dist/gamepix/1efabc18316a09fc9da9077c82d1ded59924a15e/e63a3b9eb47545f2b219e9ca83589a8b5225dd6c3c12b652f70865fa8da3d61b",
+      "latest": "dist/gamepix/51c459016203851d4f30b5e9d57278d559193e68/2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
       "rejected": []
     },
     {
