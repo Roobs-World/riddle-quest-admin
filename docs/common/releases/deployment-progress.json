@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T02:32:29+00:00",
+  "updatedAt": "2026-11-30T02:36:44+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -524,8 +524,8 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "1880e8ae28e79c9ad662f6bae9ce89dadbbd0ebe",
-        "observedOn": "2026-11-30T02:32:29+00:00"
+        "commit": "3ac52b6aa0403a19bb88a0f3e284d691333cb004",
+        "observedOn": "2026-11-30T02:36:44+00:00"
       },
       "portalUrl": "https://developer.crazygames.com/",
       "api": {
@@ -539,22 +539,22 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID."
+        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID. Provider startup observation after the Data setting correction reached the guest menu; no gameplay, two-player or paid checkout test is claimed."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Portal My Games was empty when inspected after browser control returned. In-memory form is configured for backend-associated accounts, two-player multiplayer and private lobbies. Files are required before Preview; no real game ID or completed new upload is yet confirmed. The new setup-only folder must not be submitted for review."
+        "note": "Sealed setup folder uploaded and saved as draft ca04d0bb-1715-402c-b830-be2222501929. Progress Save must use the SDK Data Module; selecting backend-associated progress disabled Data and was corrected. Preview build cbe2a801-f3aa-433b-b3be-9aa58aa4db6d now loads the guest menu and logs loadingStop. The draft UUID is not verified as the authentication gameId. No QA completion or review submission occurred."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Upload the sealed setup folder to obtain the actual portal game ID and iframe origin; configure/deploy the reviewed backend, build the ID-configured release and verify hosted identity/multiplayer. Obtain native Store activation and verify signed purchases/refunds before enabling paid checkout.",
+      "nextAction": "Resolve the verified User JWT game ID for the saved draft; configure/deploy the reviewed backend with observed origin https://riddle-quest-edo.game-files.crazygames.com, then build and verify the authenticated multiplayer release. Obtain Store activation and validate signed purchases/refunds before enabling paid checkout.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T02:32:29+00:00",
-        "note": "Owner-requested online multiplayer and paid shop source is pushed. Exact clean setup artifact and backend checks are recorded; independent security and frontend review completed with identified lifecycle fixes. Provider activation, hosted verification and publication remain separate."
+        "basis": "provider-observation",
+        "date": "2026-11-30T02:36:44+00:00",
+        "note": "Online multiplayer/shop source and clean setup artifact are pushed. The actual sealed folder was uploaded; correcting the Data Module setting restored guest startup. Provider activation, trusted authentication game ID, online hosted verification and publication remain outstanding."
       },
       "evidence": [
         {
@@ -598,6 +598,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/1880e8ae28e79c9ad662f6bae9ce89dadbbd0ebe/docs/crazygames/commerce.md",
           "kind": "repository",
           "date": "2026-11-30T02:32:29+00:00"
+        },
+        {
+          "label": "Uploaded setup draft and observed guest startup",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/3ac52b6aa0403a19bb88a0f3e284d691333cb004/docs/crazygames/online-build-evidence-2026-11-30.md",
+          "kind": "provider-observation",
+          "date": "2026-11-30T02:36:44+00:00"
         }
       ]
     },
