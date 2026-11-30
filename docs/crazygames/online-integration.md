@@ -77,3 +77,10 @@ and seals a separate `build-crazygames-portal-setup.zip` receipt with
 `purpose: portal-setup-only`. Its signed-in online path remains unavailable.
 Do not submit it for review. Once the actual game ID and iframe origin are known,
 configure/deploy the backend and create a new committed release candidate.
+
+Setup upload now exists as draft `ca04d0bb-1715-402c-b830-be2222501929` with
+observed iframe origin `https://riddle-quest-edo.game-files.crazygames.com`.
+The draft UUID is not yet verified as the User JWT's game ID. Keep Progress Save
+set to the SDK Data Module: selecting the mutually exclusive backend progress
+radio disables Data and prevents guest/recovery loading. The corrected preview
+loads the guest menu; online authority and purchases remain unverified.

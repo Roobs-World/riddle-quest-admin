@@ -59,3 +59,25 @@ fulfillment. Native Store and leaderboards require provider invitation and remai
 disabled until configured. Instant multiplayer placement remains unselected:
 the current entry opens the race lobby rather than automatically creating a room.
 No CrazyGames publication or hosted acceptance is claimed by this receipt.
+
+## Provider setup observation
+
+The sealed folder was uploaded through the portal's documented directory chooser.
+The saved draft is
+`ca04d0bb-1715-402c-b830-be2222501929`; this submission UUID has **not** been
+verified as the authentication token's `gameId` and must not be substituted for it.
+
+The initial preview exposed a disabled Data Module because the progress-save
+radio was set to backend-associated accounts. Selecting **Yes, using the Data
+Module from the CrazyGames SDK** corrected startup without changing or reuploading
+the artifact. That setting is required for both guest saves and signed-in client
+recovery/preferences; trusted backend identity and currency remain separate.
+
+The current [setup preview](https://www.crazygames.com/preview/ca04d0bb-1715-402c-b830-be2222501929?gameBuildId=cbe2a801-f3aa-433b-b3be-9aa58aa4db6d&qaTool=true&role=developer)
+uses provider build `cbe2a801-f3aa-433b-b3be-9aa58aa4db6d`. The actual observed
+iframe origin is `https://riddle-quest-edo.game-files.crazygames.com`.
+The guest menu displayed Classic 1/180, the Daily puzzle and progress controls;
+the visible SDK log included `loadingStart`, `loadingStop` and 0% completion.
+This is limited startup evidence. No puzzle was played, paid order made, two-player
+session exercised, QA completion clicked or final review submitted. Authentication
+`gameId`, backend deployment and Store activation still require resolution.

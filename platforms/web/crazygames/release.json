@@ -11,7 +11,7 @@
       "platforms/web/crazygames/scripts/prepare-crazygames-release.mjs"
     ]
   },
-  "handoff": "Select the source-bound build/candidates/<sourceCommit>/dist folder printed by the packager in the Developer Portal (ZIPs are rejected), configure verified backend-associated accounts, and verify the exact hosted preview before submission. The explicit --portal-bootstrap mode is setup-only for obtaining the game ID; never submit that artifact as an online release.",
+  "handoff": "Select the source-bound build/candidates/<sourceCommit>/dist folder printed by the packager in the Developer Portal (ZIPs are rejected), select Progress Save using the CrazyGames SDK Data Module, and verify the exact hosted preview before submission. Backend JWT identity is independent of that save setting. The explicit --portal-bootstrap mode is setup-only for obtaining the game ID; never submit that artifact as an online release.",
   "runbook": "docs/crazygames/crazygames-release.md",
   "displayName": "CrazyGames",
   "delivery": "web-target",
