@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "target": "gamemonetize",
+  "builtAt": "2026-11-30T03:05:39.710Z",
+  "sourceCommit": "d4245717dc19776aec92bc8d4392739d74fc246f",
+  "purpose": "unconfigured-sdk-candidate",
+  "gameIdConfigured": false,
+  "providerUpload": false,
+  "publicRelease": false,
+  "runtimeFiles": 24,
+  "runtimeBytes": 1990029,
+  "htmlSha256": "ba7c82bb8e6bb745209373cf322fb86efddbcc6f4062daa32dfb968fa22a7f1a",
+  "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+  "dependencyEvidenceSha256": "986786a8f7e6b1c0371389eed79d54e6625c0d1be6892dbf43c677759ad9185f",
+  "files": [
+    {
+      "file": "assets/core-game-DqdaH1dU.js",
+      "sha256": "3a5e1d5888d03e074071e9fa25a78d6c66c6927ed5f46c36a1418d95388d588f"
+    },
+    {
+      "file": "assets/index-DeM13YrX.js",
+      "sha256": "af211ff7574ff8ede41df7cfe803b169802f2c077fabf6e659a7d38c19cd6c8c"
+    },
+    {
+      "file": "assets/index-DGrA6zly.css",
+      "sha256": "2c14aa3597a87f2a9dbec12c322900bc93ffbcbe2a88d12681b3c3a122ec71ae"
+    },
+    {
+      "file": "assets/playable-pack-ar-BaCCgw0o.js",
+      "sha256": "dcef09ef3fa4374c72c79e1a0df068b50376ea6d6ffb843b415c4ee44e2bb694"
+    },
+    {
+      "file": "assets/playable-pack-de-iyTjOKvm.js",
+      "sha256": "cabf4ad4137180f5d85cf996690798d3dc52377b62981c966a6af50e3978b1f0"
+    },
+    {
+      "file": "assets/playable-pack-en-CeF_m1Hs.js",
+      "sha256": "21af561e520ac3ce5f0a379e06a0b69113e0077c641442c6386e5f449da29a02"
+    },
+    {
+      "file": "assets/playable-pack-es-DKwLT1uH.js",
+      "sha256": "f4f95165113acff9479dce8227643c4b4bc2a6d696206bdec381aa81ee308828"
+    },
+    {
+      "file": "assets/playable-pack-fr-DuauFYim.js",
+      "sha256": "418d3b5fe75c7a5912735c26cc632cec47c7c3385e48db5b63c707b9ac893389"
+    },
+    {
+      "file": "assets/playable-pack-hi-D9mATSuE.js",
+      "sha256": "981f261edd5e044b11e1f1ec3137061a1944acbb84823363a4cf00e50d4b1148"
+    },
+    {
+      "file": "assets/playable-pack-id-DTpt-YQC.js",
+      "sha256": "44bc33d2ea049d47b55077cd42c2b43c93f55a00f0febcb44fd79428df8d7201"
+    },
+    {
+      "file": "assets/playable-pack-it-DE7i5xIH.js",
+      "sha256": "b4994d8c9ffb9ed011d34abf80fae17fa01df7f14e5fdb38f5672977c993e534"
+    },
+    {
+      "file": "assets/playable-pack-ja-B0f0HYKp.js",
+      "sha256": "15bc5ccc04a036a7e83e132aa1c74501b74883c9b07fd13dcc53624254fa5ef6"
+    },
+    {
+      "file": "assets/playable-pack-ko-Zbf_lDjm.js",
+      "sha256": "ed68eb80388a7068e84e4d2538594203e697dfc8bbe4eb9b5296c6809d56302a"
+    },
+    {
+      "file": "assets/playable-pack-nl-CcMM69av.js",
+      "sha256": "6327af5c92259534823d7c097a6d071994c49d8e34becf997c24ba1b833f8570"
+    },
+    {
+      "file": "assets/playable-pack-pl-CehVVgAJ.js",
+      "sha256": "c4bb5ec8111fca185ad0a6e32987af8a8a9bb9d72f8711675383ae2936eb1ab7"
+    },
+    {
+      "file": "assets/playable-pack-pt-CIdy5u7k.js",
+      "sha256": "ca65a8d5af439dfcda984fd4d0b04c7d440533b6fdf6ca38c50475762d937417"
+    },
+    {
+      "file": "assets/playable-pack-ru-DaAE0nvZ.js",
+      "sha256": "ecf4d0b58aa154d185c59fc54e4602c60a0bc2b0afad60dc7cba9a85c2e4c20f"
+    },
+    {
+      "file": "assets/playable-pack-tr-C6hjKmrn.js",
+      "sha256": "f89d24562a4560ce042a2a5c70f882e499667f17e45173c4e123a29bb8df2c3e"
+    },
+    {
+      "file": "assets/playable-pack-vi-D7bAoZlP.js",
+      "sha256": "09f48bd477e388c05a3eb5f79b45f732fb566a1b91e7bea328a482b8e5c000d2"
+    },
+    {
+      "file": "assets/rolldown-runtime-B8xr6ykz.js",
+      "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+    },
+    {
+      "file": "assets/vendor-react-CHjv26nY.js",
+      "sha256": "b3524ed93105637470f365485fdef9f9097fa52cbce90cdb4515ccc17b2fd4ce"
+    },
+    {
+      "file": "index.html",
+      "sha256": "ba7c82bb8e6bb745209373cf322fb86efddbcc6f4062daa32dfb968fa22a7f1a"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "sha256": "c16db40cae682122f67c155914ad9411d2163880dcc4a56e87a7a7898437910f"
+    }
+  ],
+  "validation": {
+    "platformLayout": true,
+    "sourceBoundaries": true,
+    "types": true,
+    "releaseContent": true,
+    "locales": true,
+    "productionBuild": true,
+    "artifactAudit": true,
+    "testsRun": false,
+    "browserHarnessRun": false,
+    "hostedAcceptance": false
+  },
+  "packageGate": {
+    "status": "blocked-before-build-and-zip",
+    "reason": "assigned Game ID is missing"
+  },
+  "officialSources": [
+    "https://gamemonetize.com/sdk",
+    "https://github.com/MonetizeGame/GameMonetize.com-SDK"
+  ]
+}

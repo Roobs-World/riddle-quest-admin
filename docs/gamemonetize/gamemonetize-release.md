@@ -102,3 +102,6 @@ bytes, SHA-256 `5e4c72efe5d28c256d7b769c863dbde2f51e39a2fc1bddd844b5d07969dfe798
 It was inspected as source, not executed or copied into the artifact. The CDN URL
 is provider-managed and mutable; this sample hash is research evidence, not a
 runtime integrity pin or hosted acceptance claim.
+
+Exact local build and remaining activation gates are recorded in the
+[30 November build evidence](build-evidence-2026-11-30.md).
