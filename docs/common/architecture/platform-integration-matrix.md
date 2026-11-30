@@ -11,6 +11,7 @@ Each release owns its provider SDK and exposes only capabilities approved for th
 | Netflix | Partner contract required | Engineering-only local save adapter | Blocked until the private Netflix Games SDK and credentials are supplied | No ads unless Netflix's partner contract explicitly approves them |
 | Yahoo | Partner contract required | Engineering-only local save adapter | Provider identity, commerce and social features stay absent until an approved contract is available | No approved Yahoo in-game ad integration |
 | GameSnacks | GameSnacks SDK | Target-owned save and lifecycle adapter | Only capabilities permitted by the self-contained target | No Facebook ad integration |
+| GamePix | GamePix JavaScript SDK v3 | SDK-synchronized compact save; account-change write guard | Manual lifecycle, locale and committed success/failure signals; no backend/social parity | Native interstitials at saved-result boundaries; hosted acceptance outstanding |
 | Kongregate | Kongregate JavaScript API | Native player/guest presentation, native login and identity-scoped local saves | Statistics from committed progress; Kreds remains disabled pending approval and authoritative integration | No ads |
 
 For every release, provider API readiness is recorded separately from packaging

@@ -63,9 +63,9 @@
     },
     {
       "platform": "GamePix",
-      "iap": "Unavailable in reviewed public integration",
-      "ads": "Provider-gated; isolated GamePix adapter required",
-      "gate": "Accept terms, obtain account access and decide syndication"
+      "iap": "Absent from the classic/daily local target; Xsolla commerce would require a separate verified backend and product design",
+      "ads": "Native GamePix v3 interstitials integrated at committed result-to-menu actions; hosted monetization unverified",
+      "gate": "Complete hosted SDK validation, terms, account access and explicit distribution choice"
     },
     {
       "platform": "GameDistribution",
