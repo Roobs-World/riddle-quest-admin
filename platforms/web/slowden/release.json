@@ -1,21 +1,27 @@
 {
   "target": "slowden",
-  "title": "SlowDen review",
-  "boundary": "local-manual-handoff",
+  "title": "SlowDen hosted submission",
+  "boundary": "local-hosted-submission-preparation",
   "publicCommand": "pnpm release:slowden",
-  "summary": "Create a neutral archive and metadata handoff for SlowDen hosted-link review.",
-  "externalEffect": "None; form submission, editorial review and public listing approval remain manual.",
+  "summary": "Verify every selected public runtime file and cover, then prepare a hosted-URL submission record without building or copying a neutral ZIP.",
+  "externalEffect": "Read-only HTTPS GET requests; no account creation, form submission, upload or publication.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
+      "scripts/release/prepare-hosted-url-submission.mjs",
       "slowden"
     ]
   },
-  "handoff": "Submit the canonical neutral URL and record the listing only after it becomes public.",
-  "runbook": "docs/common/releases/research/additional-release-targets-round-9-2026-09-21.md",
+  "handoff": "Use the checked playable URL in the official form; retain the actual provider response and inspect the final listing before claiming publication.",
+  "runbook": "docs/slowden/release.md",
   "displayName": "SlowDen",
-  "delivery": "neutral-html5",
-  "artifact": "build-slowden-review.zip",
-  "releaseGate": "SlowDen form submission, terms confirmation, editorial review and listing approval remain manual."
+  "delivery": "hosted-url",
+  "artifact": "hosted-submission.json",
+  "releaseGate": "SlowDen publishes accepted form submissions immediately, followed by checks; owner confirmation of the exact terms and actual public-listing observation remain separate.",
+  "platformApi": {
+    "status": "not-required",
+    "contract": "docs/slowden/api-contract.md",
+    "runtime": "The official hosted-URL submission route requires an embeddable browser game and no documented destination runtime SDK. Browser-local game authority stays on the selected canonical web deployment.",
+    "auditCommand": "node scripts/release/prepare-hosted-url-submission.mjs slowden"
+  }
 }

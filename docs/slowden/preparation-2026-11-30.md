@@ -1,0 +1,19 @@
+# Hosted submission preparation — 30 November 2026
+
+The dedicated hosted-URL preparation passed at `2026-11-30T02:47:24.760Z`.
+All 25 selected runtime files matched their committed size and SHA-256 inventory
+(1,991,272 bytes), as did the existing 54,752-byte JPEG cover. The playable URL
+and entry returned HTTP 200 without X-Frame-Options or a response frame-ancestors
+policy. The hosted manifest declares advertising disabled.
+
+[Exact read-only report](evidence/hosted-submission-2026-11-30.json).
+This check did not execute gameplay, create an account or submit a form. No test
+suite or browser harness ran. It does not establish framed browser storage or
+provider acceptance.
+
+## Provider observation
+
+The root browser operator prepared the official form. A catalog search for Riddle Quest returned no games. Exact terms confirmation and final form submission remain outstanding; no public listing is claimed.
+
+The selected game is already public on its canonical Vercel host. That fact is
+separate from publication on this destination.
