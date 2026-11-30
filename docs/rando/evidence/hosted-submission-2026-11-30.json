@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "target": "rando",
+  "verifiedAt": "2026-11-30T02:47:47.321Z",
+  "publicUrl": "https://riddle-quest-web.vercel.app/",
+  "runtimeSourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+  "sourceEvidenceCommit": "65c52490b4505b47ec0f59962354cef22a40568d",
+  "deploymentId": "dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF",
+  "fileCount": 25,
+  "runtimeBytes": 1991272,
+  "allExact": true,
+  "framingHeaders": {
+    "xFrameOptions": null,
+    "frameAncestors": null
+  },
+  "ads": "disabled",
+  "files": [
+    {
+      "file": "assets/core-game-CbKm5SL-.js",
+      "bytes": 2265,
+      "sha256": "d434de20ec0904e372448e25f3f173181ce7bdbdd2848d63bb05e453fd92f6a3",
+      "url": "https://riddle-quest-web.vercel.app/assets/core-game-CbKm5SL-.js",
+      "status": 200
+    },
+    {
+      "file": "assets/index-Ba_50JAH.css",
+      "bytes": 8836,
+      "sha256": "62b04513a639af8c5b468085be4ad4410883ddbbcfe45182e3808822c94f0c9b",
+      "url": "https://riddle-quest-web.vercel.app/assets/index-Ba_50JAH.css",
+      "status": 200
+    },
+    {
+      "file": "assets/index-BrpDq7Bq.js",
+      "bytes": 204377,
+      "sha256": "0602d2ea11371b0786e6c65a514d9dd971e79dfa5046f1631f19038736ee1559",
+      "url": "https://riddle-quest-web.vercel.app/assets/index-BrpDq7Bq.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-ar-DGSjyr2O.js",
+      "bytes": 102128,
+      "sha256": "edbc598d3591edf9798e790fef78eae9d05063a258dc0cc682f1ae5d91e354c9",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-ar-DGSjyr2O.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-de-BYXXmiJI.js",
+      "bytes": 92152,
+      "sha256": "482b862e560828a6cb2a7164d8b47c63c1b2a5e8c5b710d8d8ea544831f8640f",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-de-BYXXmiJI.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-en-BHDwPIQm.js",
+      "bytes": 87860,
+      "sha256": "f1013b16d06a4f1970d4634702bfd9b1e4ac98559cf30210a5be6a922d22bcf2",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-en-BHDwPIQm.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-es-Dkvj61Et.js",
+      "bytes": 91654,
+      "sha256": "f0c32dfd65fa8b4b33b5a409616d135fdbd0abf2e36487a98c169d44332ce887",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-es-Dkvj61Et.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-fr-BJzRn7L_.js",
+      "bytes": 93560,
+      "sha256": "9c9156b23212acbeee9a4f1a4c8c794fceab4addaeb202f789580c13ed5dc23c",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-fr-BJzRn7L_.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-hi-s5N9vDnl.js",
+      "bytes": 134492,
+      "sha256": "59eb9befe6749817496ad33b71746eb291680d9eb9a752b5f09290882bffb0c6",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-hi-s5N9vDnl.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-id-DQkGtg-Z.js",
+      "bytes": 91212,
+      "sha256": "1a851e11ce1b10fbb6c6c023cc91eae1b226e7e5b07a916c2779b88ba5b3b55b",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-id-DQkGtg-Z.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-it-KhtC0yFQ.js",
+      "bytes": 91352,
+      "sha256": "6c16920834e8ad6a1dbd7e2b7c562c7fc2c2b477898246fbb834d51aedc011b4",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-it-KhtC0yFQ.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-ja-C853564v.js",
+      "bytes": 94664,
+      "sha256": "c1737a93755483cfc3155ca8398d172e4b01c2ee15e81dc1841b6de749bbca98",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-ja-C853564v.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-ko-CNqwYLtx.js",
+      "bytes": 97362,
+      "sha256": "c574973bb5d8ddfa4246b4809991ddeb6ccf726e4370eb26cd6b8cd202eb78db",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-ko-CNqwYLtx.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-nl-ClnMj6BI.js",
+      "bytes": 90548,
+      "sha256": "76839f09871e27352b419e83dda88ac3ad51e2db7a6fc81425b0a946d1eceb42",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-nl-ClnMj6BI.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-pl-Cxoy883k.js",
+      "bytes": 92708,
+      "sha256": "3c6ea0e74183433b2b81d7ec5466f0400d6b344f450551081e8dd9e4f0c5ac72",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-pl-Cxoy883k.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-pt-ukYd5TNk.js",
+      "bytes": 90154,
+      "sha256": "488ebfe57ef4dc1b154079aa3367a1ab1c5bb7ff7d51860da420cf56b5283e50",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-pt-ukYd5TNk.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-ru-DsOpLx2o.js",
+      "bytes": 114092,
+      "sha256": "c15ee1778b9ae741fcbc6fc8918abfd15d1200733f4581b999c8c62192b59560",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-ru-DsOpLx2o.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-tr-cc3-pqnH.js",
+      "bytes": 92540,
+      "sha256": "102f61bee76499cd3ab79bbb468e722d6a07bf8093a70ac53964df886cfe7948",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-tr-cc3-pqnH.js",
+      "status": 200
+    },
+    {
+      "file": "assets/playable-pack-vi-BupXVSim.js",
+      "bytes": 96788,
+      "sha256": "0cba54a4789b26e81e32186fc61f08051924d507e9526756a70ef5a9658de8cc",
+      "url": "https://riddle-quest-web.vercel.app/assets/playable-pack-vi-BupXVSim.js",
+      "status": 200
+    },
+    {
+      "file": "assets/rolldown-runtime-B8xr6ykz.js",
+      "bytes": 182,
+      "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e",
+      "url": "https://riddle-quest-web.vercel.app/assets/rolldown-runtime-B8xr6ykz.js",
+      "status": 200
+    },
+    {
+      "file": "assets/vendor-react-CHjv26nY.js",
+      "bytes": 218870,
+      "sha256": "b3524ed93105637470f365485fdef9f9097fa52cbce90cdb4515ccc17b2fd4ce",
+      "url": "https://riddle-quest-web.vercel.app/assets/vendor-react-CHjv26nY.js",
+      "status": 200
+    },
+    {
+      "file": "index.html",
+      "bytes": 1048,
+      "sha256": "e6ea3c57a014dc15878ba4079675299bc48dec279d7a840725c5026c68c398bb",
+      "url": "https://riddle-quest-web.vercel.app/index.html",
+      "status": 200
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "bytes": 1797,
+      "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91",
+      "url": "https://riddle-quest-web.vercel.app/third-party-licenses.txt",
+      "status": 200
+    },
+    {
+      "file": "web-platform-manifest.json",
+      "bytes": 158,
+      "sha256": "236cdb51fbb91210ecd7186ad00f324ad6dfeb567aa195496e5328a6d7d623f0",
+      "url": "https://riddle-quest-web.vercel.app/web-platform-manifest.json",
+      "status": 200
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "bytes": 473,
+      "sha256": "bc42b2ddfc6b9a9dc8e1f1fa65f737cdce4b86db4f2a66a95ce5bad4b97d1bd4",
+      "url": "https://riddle-quest-web.vercel.app/youtube-content-manifest.json",
+      "status": 200
+    }
+  ],
+  "cover": {
+    "url": "https://img.itch.zone/aW1nLzMzMDQyMzc0LmpwZw==/original/%2BCiHTw.jpg",
+    "sha256": "34b2b86e84bbcf7b8103f991630008b3278f7107245fd631af2a4c4d66341c19",
+    "bytes": 54752,
+    "source": "https://roobsworld.itch.io/riddle-quest",
+    "scope": "Existing gameplay cover from the released itch.io edition; its itch.io header differs from the selected web edition."
+  },
+  "submission": {
+    "title": "Riddle Quest",
+    "developer": "RoobsWorld",
+    "playableUrl": "https://riddle-quest-web.vercel.app/",
+    "description": "Solve 180 Classic riddles and a Daily challenge. Type your answer, use earned in-game coins for hints, and keep your progress in this browser. This free, ad-free solo edition supports 16 languages. No account or purchase is required.",
+    "instructions": "Choose Classic or Daily. Type your answer and submit it. Use earned coins for hints when you need help. Progress is stored in this browser and does not sync between devices."
+  },
+  "scope": "Read-only HTTPS bytes and framing headers; no browser gameplay, destination submission or public listing is implied."
+}
