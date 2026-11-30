@@ -388,7 +388,7 @@
       "portalUrl": "https://developers.google.com/gamesnacks/developer/requirements",
       "api": {
         "status": "needs-integration",
-        "note": "Readiness, lifecycle, audio and storage SDK integration exists. Required score and advertising interfaces still need implementation and hosted verification.",
+        "note": "Readiness, lifecycle, audio and storage SDK integration exists. Required score and advertising interfaces still need implementation and hosted verification. The dedicated deployment branch is being extended to cover these interfaces.",
         "sourceUrl": "https://developers.google.com/gamesnacks/developer/requirements"
       },
       "account": {
@@ -506,37 +506,37 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+        "commit": "d584fe309e5fee69493c5fcf05da365d69a735f2",
         "observedOn": "2026-11-30T00:53:35.212Z"
       },
       "portalUrl": "https://developer.crazygames.com/",
       "api": {
-        "status": "needs-integration",
-        "note": "Basic Launch can be SDK-free and has no monetization. The requested full integration still needs lifecycle, account/save and advertising APIs where applicable.",
-        "sourceUrl": "https://docs.crazygames.com/requirements/intro/"
+        "status": "integrated",
+        "note": "Official SDK v3 Data Module saves, account/login transitions, identity display, locale, mute, loading/gameplay signals, progression, support context and native interstitial callbacks are implemented. Existing classic/daily solo modes remain; full online parity is not claimed.",
+        "sourceUrl": "https://docs.crazygames.com/sdk/html5/intro/"
       },
       "account": {
         "status": "owner-action",
         "note": "The owner approved the 14 April 2026 Developer Terms and Privacy Policy for non-exclusive registration with the nominated Google account. Google sign-in remains incomplete; account creation is not confirmed."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Immutable ZIP built from 6a333b104828791927fd2012ae212c60fbf81d2e; SHA-256 f58ae339ba28535f995ec74ce6861e1cea8243a010e035a030a72f49e055eb7a. 24 runtime files, 1,031,552 ZIP bytes. Build/type/content/locale/artifact/package checks passed. Minor audio callback timing follow-up remains before hosted acceptance."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No account, upload or submission is confirmed. Portal must enable Progress Save using SDK Data Module."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Complete the staged Google sign-in, verify account creation, finish SDK package review and upload the exact candidate to the developer portal.",
+      "nextAction": "Complete the staged Google sign-in; align muting with adStarted, package the final revision, enable SDK Data Module progress save in the portal, upload and verify hosted SDK behavior.",
       "record": {
-        "basis": "repository",
+        "basis": "release-evidence",
         "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "note": "Dedicated source and immutable local candidate are verified. Static review found no blocking save/account/ad-lifetime defects. Hosted acceptance and publication remain separate."
       },
       "evidence": [
         {
@@ -555,6 +555,12 @@
           "label": "Verified remote branch",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
           "kind": "repository",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "CrazyGames immutable SDK candidate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/crazygames/docs/crazygames/release-evidence-2026-11-30.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
