@@ -21,6 +21,8 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).
 
+Keep the public website current through the [website progress maintenance guide](common/releases/website-progress.md). The [public deployment tracker](https://roobsworld.com/deployment-progress.html) is the canonical dated release snapshot.
+
 ## Monitoring
 
 The background Sentry worker has its own [runbook](sentry-worker/README.md) and [evidence](sentry-worker/evidence/).
