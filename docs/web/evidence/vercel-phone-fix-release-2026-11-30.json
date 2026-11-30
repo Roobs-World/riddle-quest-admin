@@ -1,0 +1,16 @@
+{
+  "state": "public-verified",
+  "sourceCommit": "cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c",
+  "archiveSha256": "fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
+  "projectId": "prj_ZggaCuw9CC8oVmhpUdHVm1YVsjvu",
+  "previousDeployment": "dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF",
+  "deploymentId": "dpl_7cxjbgxMEHAfLV1nife2R6BQ3Aqq",
+  "deploymentUrl": "https://riddle-quest-n5tea9mgi-craig-beswethericks-projects-d44935d2.vercel.app",
+  "publicVerifiedAt": "2026-11-30T04:48:42.234836+00:00",
+  "publicFilesVerified": 395,
+  "publicUrl": "https://riddle-quest-web.vercel.app",
+  "runtimeBytes": 5964491,
+  "scope": "Guest Classic/Daily phone navigation and keyboard fixes. Online accounts, multiplayer, Stripe and Google H5 ads remain configuration-gated and disabled.",
+  "verification": "CLI dry-run upload inventory exactly matched all395 runtime files. Staged and public anonymous HTTP bytes matched every SHA256. Vercel READY and production promotion observed; alias lookup resolves new deployment. No backend/configuration/security changes.",
+  "deviceVerification": "Post-deployment ADB acceptance in progress; separate from file-byte proof."
+}
