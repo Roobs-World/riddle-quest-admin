@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T02:53:05+00:00",
+  "updatedAt": "2026-11-30T03:10:23+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -524,13 +524,13 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "3ac52b6aa0403a19bb88a0f3e284d691333cb004",
-        "observedOn": "2026-11-30T02:36:44+00:00"
+        "commit": "4903fde3e6ce9c212cb16466a5a78d618a040bfa",
+        "observedOn": "2026-11-30T03:10:23+00:00"
       },
       "portalUrl": "https://developer.crazygames.com/",
       "api": {
         "status": "integrated",
-        "note": "Full online source is implemented and reviewed: verified native JWT/App Check identity, authoritative Classic/Daily and recorded/live multiplayer, native rooms and invitation resume, history, opt-in presence, Store catalog/checkout/inventory/consumption with signed Xsolla grants/refunds, Data saves, friends, lifecycle/audio and native ads. Store and leaderboard activation remain provider-gated. Hosted acceptance is not yet verified.",
+        "note": "Full online source is implemented and reviewed: verified native JWT/App Check identity, authoritative Classic/Daily and recorded/live multiplayer, native rooms and invitation resume, history, opt-in presence, Store catalog/checkout/inventory/consumption with signed Xsolla grants/refunds, Data saves, friends, lifecycle/audio and native ads. Store and leaderboard activation remain provider-gated. Hosted acceptance is not yet verified. Authentication and release guards now share the documented opaque-string game-ID contract while retaining exact signed claim matching.",
         "sourceUrl": "https://docs.crazygames.com/sdk/intro/"
       },
       "account": {
@@ -539,7 +539,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID. Provider startup observation after the Data setting correction reached the guest menu; no gameplay, two-player or paid checkout test is claimed."
+        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID. Provider startup observation after the Data setting correction reached the guest menu; no gameplay, two-player or paid checkout test is claimed. The later opaque-ID validation fix passed frontend/backend checks but is not in the uploaded setup artifact; it needs a new configured release receipt."
       },
       "submission": {
         "status": "not-submitted",
@@ -552,9 +552,9 @@
       },
       "nextAction": "Resolve the verified User JWT game ID for the saved draft; configure/deploy the reviewed backend with observed origin https://riddle-quest-edo.game-files.crazygames.com, then build and verify the authenticated multiplayer release. Obtain Store activation and validate signed purchases/refunds before enabling paid checkout.",
       "record": {
-        "basis": "provider-observation",
-        "date": "2026-11-30T02:36:44+00:00",
-        "note": "Online multiplayer/shop source and clean setup artifact are pushed. The actual sealed folder was uploaded; correcting the Data Module setting restored guest startup. Provider activation, trusted authentication game ID, online hosted verification and publication remain outstanding."
+        "basis": "release-evidence",
+        "date": "2026-11-30T03:10:23+00:00",
+        "note": "Later validation correction built under the pinned backend runtime and independently reviewed. The previously observed setup upload is unchanged; actual authentication game ID, backend activation, Store enablement and hosted online acceptance remain unresolved."
       },
       "evidence": [
         {
@@ -604,6 +604,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/3ac52b6aa0403a19bb88a0f3e284d691333cb004/docs/crazygames/online-build-evidence-2026-11-30.md",
           "kind": "provider-observation",
           "date": "2026-11-30T02:36:44+00:00"
+        },
+        {
+          "label": "Opaque game-ID validation and unchanged setup artifact",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/crazygames/docs/crazygames/game-id-validation-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30"
         }
       ]
     },
@@ -1310,55 +1316,55 @@
       "branch": {
         "name": "deploy/gamemonetize",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "b6d0015d76cdbde9e9cc994674c3060ff1b9dfcd",
+        "observedOn": "2026-11-30T03:10:23+00:00"
       },
       "portalUrl": "https://gamemonetize.com/developers",
       "api": {
-        "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
-        "sourceUrl": "https://gamemonetize.com/developers"
+        "status": "integrated",
+        "sourceUrl": "https://gamemonetize.com/sdk",
+        "note": "Official SDK readiness, game pause/audio/resume events and player-selected native ad opportunities are implemented. The current official SDK exposes no verified rewarded grant, identity, cloud-save, leaderboard or purchase API; none is invented."
       },
       "account": {
         "status": "unverified",
         "note": "Account and registration state have not been checked for this rollout."
       },
       "build": {
-        "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Exact clean source d4245717dc19776aec92bc8d4392739d74fc246f built 24 files/1,990,029 bytes. Type/content/locale/source/dependency/artifact checks passed. The assigned Game ID is missing, so candidate startup and release packaging correctly refuse unregistered activation; no ZIP was created."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No account, game record, upload, Verify Game response or activation request is confirmed."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No hosted SDK acceptance or public GameMonetize release has been verified."
       },
-      "nextAction": "GameMonetize account setup, GameId issuance, SDK integration, upload and activation remain manual.",
+      "nextAction": "Create or access the developer account and game record, commit the real assigned Game ID, then package/upload the exact SDK build and complete Verify Game, activation and publication.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "release-evidence",
+        "date": "2026-11-30T03:10:23+00:00",
+        "note": "Dedicated SDK source and exact clean-source candidate built and reviewed; provider configuration and hosted acceptance remain separate."
       },
       "evidence": [
         {
-          "label": "Release definition",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/platforms/web/gamemonetize/release.json",
+          "label": "Official SDK and provider verification route",
+          "url": "https://gamemonetize.com/sdk",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Native API contract and actual game consumers",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamemonetize/docs/gamemonetize/gamemonetize-release.md",
           "kind": "repository",
           "date": "2026-11-30"
         },
         {
-          "label": "Release runbook",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
-          "kind": "repository",
-          "date": "2026-11-30"
-        },
-        {
-          "label": "Verified remote branch",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
-          "kind": "repository",
+          "label": "Clean-source build and missing-ID packaging guard",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamemonetize/docs/gamemonetize/build-evidence-2026-11-30.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
