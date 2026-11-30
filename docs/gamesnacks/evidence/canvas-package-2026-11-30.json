@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamesnacks",
+  "artifact": "build-gamesnacks.zip",
+  "sourceCommit": "3b7ea91ccf62402a109b08f3ae08cdd378e3e86c",
+  "sha256": "734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9",
+  "archiveBytes": 1817787,
+  "entrypoint": "index.html",
+  "files": [
+    {
+      "file": "assets/core-game.js",
+      "sha256": "6ad2717cdba39c81066a7b54ba4f67ad1f9690ef7e743b2a0d6ac702d7363216"
+    },
+    {
+      "file": "assets/index.css",
+      "sha256": "ea7c86f7551812dd5de1112f1dfe9ebf0f67177222bfb2edae639b0612f19784"
+    },
+    {
+      "file": "assets/index.js",
+      "sha256": "f712956508867600a267c9183903d10aed955c54e7bd58701de325cf112b0692"
+    },
+    {
+      "file": "assets/playable-pack-ar.js",
+      "sha256": "3d827ec0fe2039f78847d7486a65288272c116ee7a03312911b478119533c80b"
+    },
+    {
+      "file": "assets/playable-pack-de.js",
+      "sha256": "17a45aa300febcbe4f0b53f7ad60e3c1b6e040d282d40bd781c91ca27aefcfd4"
+    },
+    {
+      "file": "assets/playable-pack-en.js",
+      "sha256": "3a67646f40052c8aaa086cceca7ba3bc764b389c8d8f9d154de3adf9d4ce5b3d"
+    },
+    {
+      "file": "assets/playable-pack-es.js",
+      "sha256": "de645be38d48788920c2a7df1ab1efa19047d03b9d3e8e9888d7a41ff7b4e5fb"
+    },
+    {
+      "file": "assets/playable-pack-fr.js",
+      "sha256": "4ee2e359564b71bc0bdf6cfffcc3c78b25537106d14c4941fc859e4f8b0b8747"
+    },
+    {
+      "file": "assets/playable-pack-hi.js",
+      "sha256": "c9fe46256db53b594b94e6b8234ede78fca1dad0a524599f51735194533242a1"
+    },
+    {
+      "file": "assets/playable-pack-id.js",
+      "sha256": "cf77c57d94677e46fb20426827bce8c698e8951ad29dd61937130e3ed26f5277"
+    },
+    {
+      "file": "assets/playable-pack-it.js",
+      "sha256": "dce8afd019a5cd79392088ff23041d45281f9a2f5dfbff6cacf4819df2bffa8b"
+    },
+    {
+      "file": "assets/playable-pack-ja.js",
+      "sha256": "cdf993d572706d40debe6eda0322ddc4eaf0149b6c3ed410abac62cd94210a07"
+    },
+    {
+      "file": "assets/playable-pack-ko.js",
+      "sha256": "79e2e65c4f6e56e07a7537cc10c62270c3dfd61fff60845c0638f7d6367455ac"
+    },
+    {
+      "file": "assets/playable-pack-nl.js",
+      "sha256": "a848b0f21bed39948c0723d910bf218cc2cc135395ad36a29fdc1b28f6cdf26e"
+    },
+    {
+      "file": "assets/playable-pack-pl.js",
+      "sha256": "676b89a803f8e82c4df71bbecbd330c9514ca576c967e99eaab794f41481bbc9"
+    },
+    {
+      "file": "assets/playable-pack-pt.js",
+      "sha256": "b0eb25edcb1b5aca31d47e28946d259dccb9c516c8c62ec19edea79b576c6933"
+    },
+    {
+      "file": "assets/playable-pack-ru.js",
+      "sha256": "bc2aa64c3c71d81ba06761350bf15e48aff97ffe6377dadf7b1524418bea9638"
+    },
+    {
+      "file": "assets/playable-pack-tr.js",
+      "sha256": "8d5fd4396aea4ef58a507dac68a4d5483c8353c2a6aaed4bf2542242b1a0571a"
+    },
+    {
+      "file": "assets/playable-pack-vi.js",
+      "sha256": "4e7af8aa3f732a406c2fd83bdbaaf0179984dd017a6ef41d8b7d5843fcce13f5"
+    },
+    {
+      "file": "assets/rolldown-runtime.js",
+      "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+    },
+    {
+      "file": "assets/vendor-react.js",
+      "sha256": "d7673032f8d3531a12e277e219f06da10f7ff7913fe27e6cd0975be3594c7cb2"
+    },
+    {
+      "file": "game.json",
+      "sha256": "4599d3a35510f0efd6af1ca445043ac1a117dcdb4e8f2874f44c70b2ed1b37b2"
+    },
+    {
+      "file": "index.html",
+      "sha256": "26c685b54c90d5e2a1f59200401bb6bf8d3d452bf529841ce6d5702502636fbb"
+    },
+    {
+      "file": "marketing/horizontal.png",
+      "sha256": "af5520b4e2e36b2252d2abe4cf8b51ba4d9b4aebb58ad9f7aecccde116996eac"
+    },
+    {
+      "file": "marketing/icon.png",
+      "sha256": "2697efc7d9442b1cc865b63a3f4034993af07f75f58b1690a312609ceb0a7053"
+    },
+    {
+      "file": "marketing/vertical.png",
+      "sha256": "0c48450091da15c21b118655e2ad07b49a5b4d165f4810310e14e0be66fa169c"
+    },
+    {
+      "file": "third-party-licenses.txt",
+      "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+    },
+    {
+      "file": "youtube-content-manifest.json",
+      "sha256": "ef5a8a39398a1ac47ca86935885e9249ebae59dfafad8f9eb5ac1e4d3a4abdd4"
+    }
+  ],
+  "runtimeBytes": 2019781,
+  "totalBytes": 2807310,
+  "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+  "dependencyEvidenceSha256": "b458d24025220a2767ca7c8daee8eeb05eb20f79b4c459f983d79a06599def7d",
+  "renderer": "Canvas 2D with transparent native input and accessible semantic controls",
+  "scoreMetric": "Cumulative committed classic and daily wins",
+  "submissionReady": false,
+  "readinessBlockers": [
+    "Canvas touch, keyboard, IME, accessibility, responsive layout and performance require provider-hosted device validation.",
+    "Developer licensing, provider-hosted SDK validation and publication are not verified.",
+    "A 1920x1080 horizontal banner is required.",
+    "A 1080x1920 vertical banner is required.",
+    "Three different full-resolution 16:9 or 9:16 screenshots are required.",
+    "512x512 game and developer icons are required, with no transparency or shadows."
+  ],
+  "validation": {
+    "types": true,
+    "content": true,
+    "artifact": true,
+    "hostedPreview": false
+  },
+  "releaseBoundary": "Canvas engineering candidate only. Hosted rendering/input/accessibility/performance validation, compliant marketing assets, licensing, hosted SDK validation and GameSnacks approval remain outstanding."
+}
