@@ -19,8 +19,8 @@
   "releaseGate": "Authenticated project upload, hosted acceptance and public project visibility remain separate steps.",
   "platformApi": {
     "status": "not-required",
-    "contract": "https://itch.io/docs/creators/html5",
-    "runtime": "Standalone HTML5 iframe; no provider SDK",
+    "contract": "docs/itch/itch-release.md",
+    "runtime": "Standalone HTML5 iframe running the full game on a browser-local save; no provider SDK, account or purchases",
     "auditCommand": "pnpm audit:itch-artifact"
   }
 }
