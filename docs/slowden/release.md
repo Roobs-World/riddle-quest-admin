@@ -14,7 +14,9 @@ needed for this command.
 
 [Official API contract](api-contract.md) records the provider-specific requirements.
 [Current preparation evidence](preparation-2026-11-30.md) separates local readiness
-from the portal observation.
+from the portal observation. The form was sent once and acknowledged; public
+publication remains unverified. No owner approval remains, and another release
+preparation must not be mistaken for permission to send a duplicate submission.
 
 ## Selected hosted release
 

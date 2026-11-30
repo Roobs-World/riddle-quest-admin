@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "target": "slowden",
+  "recordedAt": "2026-11-30T02:48:44Z",
+  "observationSource": "Root browser operator reported the actual form result and follow-up catalog/page observations in this session.",
+  "submission": {
+    "status": "acknowledged",
+    "attempts": 1,
+    "formUrl": "https://slowden.com/submit/",
+    "responseUrl": "https://slowden.com/thanks/",
+    "responseHeading": "Thanks \u2014 your game reached me",
+    "responseSummary": "The response page says game submissions publish automatically but supplied no actual game link.",
+    "publicListingUrl": null,
+    "retryPerformed": false
+  },
+  "ownerApproval": {
+    "status": "complete",
+    "termsDate": "2026-11-22",
+    "scope": "The owner explicitly approved the presented SlowDen terms and privacy policy; the browser operator checked the rights confirmation before sending.",
+    "remainingOwnerAction": null
+  },
+  "selectedRelease": {
+    "publicUrl": "https://riddle-quest-web.vercel.app/",
+    "runtimeSourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+    "sourceEvidenceCommit": "65c52490b4505b47ec0f59962354cef22a40568d",
+    "deploymentId": "dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF",
+    "candidateSha256": "a09867ab9a23043611fe163da3421c29075241fba319f22475037be00eb86ea4",
+    "selectionSha256": "abd63a4c80eb6a908319fb8e2b134e219c3d203914629779659e2bd22bf14d14",
+    "readinessReportSha256": "6be2922ba36f80061f5e3589227e90b96ba79f64c1afbb7f2e8f3c62cdea33cf"
+  },
+  "form": {
+    "title": "Riddle Quest",
+    "developer": "RoobsWorld",
+    "playableUrl": "https://riddle-quest-web.vercel.app/",
+    "coverUrl": "https://img.itch.zone/aW1nLzMzMDQyMzc0LmpwZw==/original/%2BCiHTw.jpg",
+    "descriptionScope": "180 Classic riddles and Daily solo play, hints and browser-local progress; ad-free edition.",
+    "instructionsProvided": true,
+    "processRating": 4,
+    "processRatingMaximum": 5,
+    "optionalCommentProvided": true
+  },
+  "publication": {
+    "status": "unverified",
+    "catalogSearch": "Riddle Quest search returned no games.",
+    "checkedExpectedUrl": "https://slowden.com/games/riddle-quest/",
+    "expectedUrlResult": "That game is not here / No game is published at /games/riddle-quest/.",
+    "note": "The guessed slug was inspected only as a follow-up; it is not an assigned provider URL. Submission acknowledgement does not establish acceptance or a live listing."
+  },
+  "nextAction": "Recheck the existing submission and public catalog for an assigned game page. Do not submit a duplicate. No owner approval or account action remains for this submission."
+}

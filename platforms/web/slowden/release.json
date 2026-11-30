@@ -12,12 +12,12 @@
       "slowden"
     ]
   },
-  "handoff": "Use the checked playable URL in the official form; retain the actual provider response and inspect the final listing before claiming publication.",
+  "handoff": "The existing form submission is acknowledged. Recheck its actual public listing without sending a duplicate; no owner account or terms approval remains.",
   "runbook": "docs/slowden/release.md",
   "displayName": "SlowDen",
   "delivery": "hosted-url",
   "artifact": "hosted-submission.json",
-  "releaseGate": "SlowDen publishes accepted form submissions immediately, followed by checks; owner confirmation of the exact terms and actual public-listing observation remain separate.",
+  "releaseGate": "The 30 November form submission is acknowledged at /thanks/, but no assigned game URL or public listing is verified. Await and inspect publication; do not submit a duplicate.",
   "platformApi": {
     "status": "not-required",
     "contract": "docs/slowden/api-contract.md",
