@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T10:10:00.760Z",
+  "updatedAt": "2026-11-30T10:27:48.121Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4891,16 +4891,16 @@
       "priority": 100,
       "scope": "release-registry",
       "branch": {
-        "name": "deploy/playgama",
+        "name": "main",
         "status": "pushed",
-        "commit": "8904eb3d6",
-        "observedOn": "2026-11-30T08:49:05.423Z",
-        "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
+        "commit": "9906859cd31cb844df65651a650df64520af7c8e",
+        "observedOn": "2026-11-30T10:27:48.121Z",
+        "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/main"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
       "api": {
         "status": "integrated",
-        "note": "Official Bridge lifecycle, locale/device controls, scoped storage, identity, result signals and native interstitial consumers are integrated. The corrected archive uses official adapter selection, initializes before game assets and separates QA identity/storage from native sessions. Playgama detected Bridge 2.4.4 in its automatic QA startup check; native login, cloud saves and ads still need hosted verification.",
+        "note": "Official Bridge lifecycle, locale/device controls, scoped storage, identity, result signals and native interstitial consumers are integrated. Main commit 9906859 accepts the public sandbox channel in startup. The repaired archive passed Playgama Bridge 2.4.4 automatic analysis and reached game_ready in the QA Tool; native login, cloud saves and ads still need hosted verification.",
         "sourceUrl": "https://wiki.playgama.com/playgama/bridge-sdk/setup"
       },
       "account": {
@@ -4923,22 +4923,22 @@
       },
       "build": {
         "status": "verified",
-        "note": "Source 27dc448c6159f1c8d77769e6d9d61b49f603d945 produced a hash-verified 6,029,592-byte ZIP (33 files; 6,901,361 unpacked bytes), with licensed audio, saved mute controls, SVG icons, device controls, tutorial and 140 curated riddles in each of 16 languages. Local artifact checks and the provider automatic Bridge startup check passed. Full gameplay/device QA remains outstanding. The same checked archive is now served in the public desktop sandbox; full gameplay/device acceptance remains outstanding."
+        "note": "Main source 9906859cd31cb844df65651a650df64520af7c8e produced hash-verified ZIP ccb889364ad49c499ec3123f9066c0a2bd39e9e712314f0513bf8bd93b802889 (6,029,781 bytes, 33 files). Playgama archive cmx34cl9i56vrn70h6cfvsw7w passed automatic checks with Bridge 2.4.4; its QA page initialized and signaled game_ready. Public propagation and gameplay/device acceptance are separate."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Archive cmx2vh4zu4nnyn50hrkvr45r9 passed automatic QA and is public in the unmoderated sandbox. The current provider submission-state readback says MODERATION_UNAVAILABLE and catalogAvailable false for this draft; human certification and catalog moderation have not occurred."
+        "note": "Playgama automatically accepted the repaired archive and reports sandbox publication cmx34f3eg56yrn70h9da76jsk PUBLISHED on revision cmx34f75y56yxn70hido0v0r1. Catalog submission remains unavailable (MODERATION_UNAVAILABLE); human certification and catalog moderation have not occurred."
       },
       "live": {
-        "status": "verified-live",
+        "status": "reported-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "note": "Provider publication PUBLISHED at 2026-11-30T08:27:36.344Z, site ACTIVE/VISIBLE, revision cmx3097jj4tkxn50h4hud9s8b serves the checked archive. This is a public desktop sandbox, not catalog publication."
+        "note": "Provider reports the repaired sandbox revision PUBLISHED and site ACTIVE/VISIBLE. Fresh public HTML at the observed time still embeds old archive cmx2vh4zu4nnyn50hrkvr45r9, which displays a startup error in Firefox. Public gameplay is not verified; developer support was contacted."
       },
-      "nextAction": "Complete human QA/certification and native account/save/audio/ad/device acceptance; capture real gameplay screenshots, review rights/distribution declarations, then submit to catalog moderation in the provider console. No traffic campaign has started.",
+      "nextAction": "Verify the public Playgama page embeds repaired archive cmx34cl9i56vrn70h6cfvsw7w and launches through the first puzzle; follow up with developer support if it keeps serving the old archive. Then complete human certification, native account/save/audio/ad/device acceptance and catalog moderation. Do not claim the sandbox playable until verified.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T10:07:37.906Z",
-        "note": "Authenticated Playgama readback reconfirms sandbox ACTIVE/VISIBLE on the approved archive. Catalog submission is currently unavailable (MODERATION_UNAVAILABLE); human certification and catalog approval remain outstanding."
+        "date": "2026-11-30T10:27:48.121Z",
+        "note": "Repaired archive passed provider QA and publication reports PUBLISHED, but direct public page and Firefox play still serve the old broken archive. Public playability downgraded pending propagation/support."
       },
       "evidence": [
         {
@@ -5030,14 +5030,20 @@
           "url": "https://playgama.ai/play/3iujclsuwbft6x",
           "kind": "provider-observation",
           "date": "2026-11-30T08:49:05.423Z"
+        },
+        {
+          "label": "Sandbox repair, QA and public-page discrepancy",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-sandbox-repair-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T10:27:48.121Z"
         }
       ],
       "website": {
-        "status": "verified-public",
+        "status": "reported",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "observedAt": "2026-11-30T08:49:05.423Z",
-        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/sandbox-publication-2026-11-30.md",
-        "note": "Provider publication PUBLISHED at 2026-11-30T08:27:36.344Z, site ACTIVE/VISIBLE, revision cmx3097jj4tkxn50h4hud9s8b serves the checked archive. This is a public desktop sandbox, not catalog publication."
+        "observedAt": "2026-11-30T10:27:48.121Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-sandbox-repair-2026-11-30.json",
+        "note": "Provider reports the repaired sandbox revision PUBLISHED and site ACTIVE/VISIBLE. Fresh public HTML at the observed time still embeds old archive cmx2vh4zu4nnyn50hrkvr45r9, which displays a startup error in Firefox. Public gameplay is not verified; developer support was contacted."
       },
       "metrics": [
         {

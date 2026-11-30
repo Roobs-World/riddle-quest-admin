@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-11-30T10:27:48.121Z",
+  "sourceCommit": "9906859cd31cb844df65651a650df64520af7c8e",
+  "archive": {
+    "id": "cmx34cl9i56vrn70h6cfvsw7w",
+    "sha256": "ccb889364ad49c499ec3123f9066c0a2bd39e9e712314f0513bf8bd93b802889",
+    "bytes": 6029781,
+    "files": 33,
+    "check": "PASSED",
+    "bridgeVersion": "2.4.4",
+    "qaUrl": "https://developer.playgama.com/qa-tool/cmx34cl9i56vrn70h6cfvsw7w",
+    "qaObservation": "Bridge initialized and game_ready signaled; visual QA showed the tutorial."
+  },
+  "publication": {
+    "id": "cmx34f3eg56yrn70h9da76jsk",
+    "status": "PUBLISHED",
+    "revisionId": "cmx34f75y56yxn70hido0v0r1",
+    "reportedArchiveId": "cmx34cl9i56vrn70h6cfvsw7w",
+    "url": "https://playgama.ai/play/3iujclsuwbft6x"
+  },
+  "publicObservation": {
+    "method": "Fresh Firefox page and no-cache HTML request",
+    "embeddedArchiveId": "cmx2vh4zu4nnyn50hrkvr45r9",
+    "result": "Startup error: That action could not be completed.",
+    "playableVerified": false
+  },
+  "support": {
+    "senderMessageId": "1a22bfea8c48f0e7",
+    "state": "sent; provider response pending"
+  }
+}
