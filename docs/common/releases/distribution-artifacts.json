@@ -606,9 +606,33 @@
           "runtimeBytes": 2004305,
           "runtimeFileCount": 29,
           "manifestSha256": "2dfd506cf971ce6fc522b43d51ddb9a8ae8f3618a4792eea678bafb06e3ff540"
+        },
+        {
+          "path": "dist/playgama/db7e8778774f80997719eb13d54eb005d6c423ec/156bb9c8097205a52ff61f2ad0eb3b029a2ed428e5af059d103d6d796556d7de",
+          "sourceCommit": "db7e8778774f80997719eb13d54eb005d6c423ec",
+          "sourceCommitTime": 1796018757,
+          "artifactIdentity": "156bb9c8097205a52ff61f2ad0eb3b029a2ed428e5af059d103d6d796556d7de",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T06:07:42.791Z",
+          "archiveBytes": 6029723,
+          "runtimeBytes": 6901322,
+          "runtimeFileCount": 33,
+          "manifestSha256": "3e06c80ce5fb503dae9e481af937dae51edc61da9264a8074ccae7725b22ad74"
+        },
+        {
+          "path": "dist/playgama/27dc448c6159f1c8d77769e6d9d61b49f603d945/02d9cc6c2e3fc6d8e2962c531225278f560807cdffe316456696e7b62db83020",
+          "sourceCommit": "27dc448c6159f1c8d77769e6d9d61b49f603d945",
+          "sourceCommitTime": 1796019196,
+          "artifactIdentity": "02d9cc6c2e3fc6d8e2962c531225278f560807cdffe316456696e7b62db83020",
+          "classification": "native-candidate",
+          "exportedAt": "2026-11-30T06:14:10.479Z",
+          "archiveBytes": 6029592,
+          "runtimeBytes": 6901361,
+          "runtimeFileCount": 33,
+          "manifestSha256": "e771f570885879b62e4855fd5c2b503fdf7f3e1144d429413a422c3c121c14cc"
         }
       ],
-      "latest": "dist/playgama/595ae6f21cae7c0112a25eb6a9f554eb502f372b/9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+      "latest": "dist/playgama/27dc448c6159f1c8d77769e6d9d61b49f603d945/02d9cc6c2e3fc6d8e2962c531225278f560807cdffe316456696e7b62db83020",
       "rejected": [
         {
           "receipt": "riddle-quest-playgama/platforms/web/playgama/build/evidence/target-dependencies.json",
