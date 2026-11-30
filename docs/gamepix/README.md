@@ -2,6 +2,8 @@
 
 `deploy/gamepix` owns a real GamePix JavaScript SDK v3 target. It replaces the neutral review archive with the dedicated `build-gamepix.zip`. Source integration and local packaging are complete; account setup, dashboard configuration, terms, distribution choice, hosted verification and publication remain separate.
 
+The [2026-11-30 release evidence](release-evidence-2026-11-30.md) records the packaged source and archive hash.
+
 ## Game scope
 
 The package retains the canonical classic and daily game: 180 classic riddles per language, all 16 locale packs, saved progression, local coins/XP, hints, daily streaks and achievements. Its compact save stays below the shared 60 KiB serialization budget. It has no paid goods, cross-platform account/economy, multiplayer, referral system or notifications. These are explicit scope differences from the Firebase-backed game.
