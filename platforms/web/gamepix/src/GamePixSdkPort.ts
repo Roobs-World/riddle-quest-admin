@@ -1,41 +1,13 @@
 import type {LocalGameCompletion} from "../../../../src/gameplay/components/local/LocalGameApp";
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
-
-type AuthResult = Readonly<{
-  success: boolean;
-  code: number;
-  user?: Readonly<{id: string}> | null;
-}>;
-/** Public v3 contract. Tokens and backend features are deliberately not consumed. */
-type GamePixRuntime = Readonly<{
-  lifecycle: Readonly<{
-    loading(percentage: number): number | string;
-    loaded(): Promise<unknown>;
-    gameStart(): boolean;
-  }>;
-  events: Readonly<{
-    on(event: "pause" | "resume", callback: () => void): () => void;
-    on(event: "authChanged", callback: (auth: AuthResult) => void): () => void;
-  }>;
-  ads: Readonly<{interstitial(): Promise<Readonly<{success: boolean; message?: string}>>}>;
-  happyMoment(type?: string): void;
-  sadMoment(type?: string): null;
-  lang(): string;
-  user: Readonly<{getUser(): Promise<AuthResult>}>;
-}>;
-declare global {
-  interface Window {
-    GamePix?: GamePixRuntime;
-    GamePixConfig?: Readonly<{lifecycle: "manual"}>;
-  }
-}
+import type {GamePixAuth} from "./sdkTypes";
 export type GamePixSdkPort = YouTubeSdkPort & Readonly<{
   onGameplayActivityChange(active: boolean): void;
   reportCompletion(completion: LocalGameCompletion): void;
   beforeResultDismiss(): Promise<void>;
 }>;
 const saveKey = "riddle-quest:gamepix:save:v1";
-const scopeOf = (auth: AuthResult): string | undefined => {
+const scopeOf = (auth: GamePixAuth): string | undefined => {
   if (auth.success && auth.code === 200 && typeof auth.user?.id === "string" && auth.user.id) return `user:${auth.user.id}`;
   if (!auth.success && (auth.code === 401 || auth.code === 404)) return "guest";
   return undefined;

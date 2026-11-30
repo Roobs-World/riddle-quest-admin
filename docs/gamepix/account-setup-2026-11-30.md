@@ -9,9 +9,13 @@ and instructions to check the registration inbox.
 
 The provider's welcome message arrived at **2026-11-30T03:32:56Z**. Signing in at
 <https://my.gamepix.com/login> reached “Please complete your Account”, with new
-password and repeat-password fields. Browser control was handed to the owner to
-create the password. The account therefore exists, but password setup and an
-authenticated dashboard remain unverified. Do not register a duplicate account.
+password and repeat-password fields. The owner completed password setup and
+returned control. The coordinating agent subsequently verified the active
+**Roobs World Limited** owner dashboard and created
+[Riddle Quest](https://my.gamepix.com/games/riddle-quest), game ID **1DE8SQ**.
+Info and Editorial were saved successfully. Observation: **2026-11-30T04:11:00Z**,
+CUA owner dashboard, observed during 04:05–04:11 UTC; this timestamp summarizes
+that observed interval. No screenshot file is claimed. Do not register a duplicate account.
 Credentials and the owner's birth date are deliberately excluded from this record.
 
 The form links the [License and Distribution Agreement](https://public.gamepix.com/partners/terms-conditions/developer-tc.pdf),
@@ -24,8 +28,12 @@ verified. The form also requires specific approval of the enumerated clauses,
 including payment, termination, liability and arbitration provisions. These
 agreements were accepted under the owner's explicit approval for this registration.
 
-The existing [SDK artifact receipt](release-evidence-2026-11-30.md) remains the
-upload candidate. No game upload, distribution-setting change, review submission
-or public GamePix release has occurred. The next step after password setup is to
-verify the active dashboard, create the game record and upload the existing
-SDK candidate through the provider's submission flow.
+The existing [SDK artifact receipt](release-evidence-2026-11-30.md) is the earlier
+solo candidate. Its upload is pending while the native hosted multiplayer
+integration is implemented. The saved description currently describes solo play,
+180 riddles and 16 languages; update it when the replacement artifact is verified.
+No build upload, distribution-setting change, review submission or public GamePix
+release is established by this account observation. Required artwork is a
+256×256 JPG/PNG icon up to 1 MB and 1360×850 cover up to 1.5 MB; a game ZIP must
+contain root `index.html` and remain below 2 GB. Artwork/build completion is not
+claimed here.
