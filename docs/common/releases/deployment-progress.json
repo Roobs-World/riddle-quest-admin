@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T03:10:23+00:00",
+  "updatedAt": "2026-11-30T03:17:26+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -3200,49 +3200,55 @@
       "branch": {
         "name": "deploy/poki",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T00:53:35.212Z"
+        "commit": "f0185c35232639d709badc52ab45f9889e73de64",
+        "observedOn": "2026-11-30T03:17:26+00:00"
       },
       "portalUrl": "https://developers.poki.com/guide/share",
       "api": {
-        "status": "needs-integration",
-        "note": "No active executable target or Poki SDK adapter was found. A compatible non-exclusive agreement is needed for this distribution plan.",
-        "sourceUrl": "https://developers.poki.com/guide/share"
+        "status": "integrated",
+        "sourceUrl": "https://developers.poki.com/guide/sdk-html5",
+        "note": "Native SDK lifecycle, commercial/rewarded ads, profile/login, SDK-synchronized browser saves, Daily sharing, game-event telemetry and mobile pill placement are implemented. Server identity, authoritative online multiplayer and live-only AUDS remain outstanding; no paid checkout is exposed."
       },
       "account": {
         "status": "unverified",
         "note": "Check the existing account before registering a new one."
       },
       "build": {
-        "status": "unverified",
-        "note": "No current release candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Clean source 5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d; ZIP SHA-256 e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09, 1,037,464 bytes/26 runtime files. Build/type/content/locale/isolation/ZIP-byte checks and static review passed. Complete Classic/Daily content in 16 locales. Hosted/device acceptance remains unverified."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No current provider upload, Inspector acceptance or review request has been verified."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "No public Poki release has been verified."
       },
-      "nextAction": "Submit the existing playable for consideration, review non-exclusive terms, then implement the official SDK and release requirements.",
+      "nextAction": "Confirm developer access and a compatible non-exclusive agreement, supply factual listing details and three gameplay screenshots, then upload this exact candidate for Inspector/device acceptance and provider review. Obtain credentials before implementing authoritative online account services.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Repository and prior research establish an opportunity, not current account eligibility or release readiness."
+        "basis": "release-evidence",
+        "date": "2026-11-30T03:17:26+00:00",
+        "note": "Dedicated native SDK candidate built, reviewed, packaged and pushed; no account, provider upload or publication action was performed."
       },
       "evidence": [
         {
-          "label": "Operations and requirements",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+          "label": "Official HTML5 SDK contract",
+          "url": "https://developers.poki.com/guide/sdk-html5",
+          "kind": "official-source",
+          "date": "2026-11-30"
+        },
+        {
+          "label": "Native API scope and remaining activation gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/poki/docs/poki/sdk-contract.md",
           "kind": "repository",
           "date": "2026-11-30"
         },
         {
-          "label": "Verified remote branch",
-          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/deployment-branches-2026-11-30.json",
-          "kind": "repository",
+          "label": "Exact clean-source SDK candidate and static review",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/poki/docs/poki/evidence/2026-11-30-sdk-candidate.md",
+          "kind": "release-evidence",
           "date": "2026-11-30"
         }
       ]
