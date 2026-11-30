@@ -19,6 +19,9 @@ function checkoutParameters(order: WebStripeOrder): Stripe.Checkout.SessionCreat
   const metadata = {provider: "web", orderId: order.orderId, uid: order.uid, generation: String(order.generation)};
   return {mode: "payment", ui_mode: "hosted_page", client_reference_id: order.uid, currency: product.currency,
     line_items: [{price: product.priceId, quantity: 1}], allowed_payment_method_types: ["card"],
+    // The game is the merchant of record and verifies its own tax and settlement; account-level Managed Payments
+    // (Stripe as merchant of record) is disabled for these sessions only and stays unchanged for other products.
+    managed_payments: {enabled: false},
     payment_intent_data: {metadata}, metadata, allow_promotion_codes: false, adaptive_pricing: {enabled: false},
     automatic_tax: {enabled: order.config.taxPolicy === "automatic"},
     success_url: `${order.config.origin}/?checkout_order=${order.orderId}`, cancel_url: `${order.config.origin}/?checkout_order=${order.orderId}`,
