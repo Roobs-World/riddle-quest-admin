@@ -847,7 +847,7 @@
       "api": {
         "status": "integrated",
         "note": "Official v3 lifecycle, synchronized saves, account-change guards, language, saved-result signals and native interstitials are integrated. Deprecated numeric score and gameStop methods are omitted per current SDK docs. Hosted acceptance remains outstanding.",
-        "sourceUrl": "https://docs.gamepix.com/"
+        "sourceUrl": "https://partners.gamepix.com/sdk/doc/javascript"
       },
       "account": {
         "status": "unverified",
