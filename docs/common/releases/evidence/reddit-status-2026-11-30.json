@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-30T01:24:49.464Z",
+  "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+  "version": "0.0.3",
+  "versionId": "faae11c5-10e8-4c50-ab64-645751158f29",
+  "visibility": 1,
+  "buildStatus": 1,
+  "fetchDomainRequests": [
+    {
+      "domain": "roobsworld.com",
+      "status": 0,
+      "updatedAt": "2026-11-29T04:06:29.806Z"
+    },
+    {
+      "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+      "status": 2,
+      "updatedAt": "2026-08-21T19:53:24.204Z"
+    }
+  ],
+  "interpretation": "Pinned Devvit 0.15.4 provider readback: version 0.0.3 remains Private (visibility 1), build READY (1); configured roobsworld.com fetch request remains PENDING (0). No write, upload or publication request was made."
+}

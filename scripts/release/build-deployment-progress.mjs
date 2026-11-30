@@ -31,6 +31,7 @@ function assertUrl(value, label) {
   if (typeof value !== "string" || new URL(value).protocol !== "https:") throw new Error(`${label} needs an HTTPS URL`);
 }
 if (data.schemaVersion !== 1 || !Array.isArray(data.targets)) throw new Error("Unsupported tracker schema");
+assertUrl(data.canonicalUrl, "canonicalUrl");
 const seen = new Set();
 for (const target of data.targets) {
   if (!expected.has(target.id) || seen.has(target.id)) throw new Error(`Unexpected or duplicate target: ${target.id}`);
@@ -93,6 +94,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Evidence-based Riddle Quest deployment progress across web platforms and Android.">
+<link rel="canonical" href="${escape(data.canonicalUrl)}">
 <title>${escape(data.title)}</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--surface:#18243b;--line:#30405c;--text:#edf3ff;--muted:#b1bfd6;--accent:#90c5ff;--good:#99e1bb;--waiting:#ffd394;--focus:#ffe6a6}
@@ -109,7 +111,7 @@ const html = `<!doctype html>
 <form class="toolbar" id="filters" role="search" hidden><label for="search">Find a destination<input id="search" type="search" placeholder="Search platform, branch or next action" autocomplete="off" aria-controls="target-grid"></label><label for="status">Show<select id="status" aria-controls="target-grid"><option value="all">All destinations</option><option value="live">Verified public</option><option value="owner">Account access / owner action</option><option value="waiting">Awaiting provider</option><option value="api">API work remaining</option><option value="unverified">Public status not checked</option></select></label><button type="reset">Clear filters</button></form>
 <section id="destinations" aria-labelledby="list-title"><div class="list-top"><h2 id="list-title">Deployment queue</h2><p id="result-count" role="status" aria-live="polite" aria-atomic="true">Showing ${rows.length} of ${rows.length} destinations</p></div><div class="grid" id="target-grid">${rows.map(card).join("\n")}</div><p class="empty" id="empty" hidden>No destinations match these filters. Try another name or clear the filters.</p></section>
 </main>
-<footer class="wrap"><p><strong>How to update:</strong> edit <code>docs/common/releases/deployment-progress.json</code>, retain the evidence and observation date, then run <code>node scripts/release/build-deployment-progress.mjs</code>.</p><p>${link("https://github.com/Roobs-World/riddle-quest-admin/tree/release-progress/docs/common/releases", "Tracker source and maintenance guide")} · A source integration is separate from hosted API acceptance. Account-action and waiting categories can overlap; the counts do not imply a completion percentage.</p></footer>
+<footer class="wrap"><p>${link(data.canonicalUrl, "Canonical progress page on roobsworld.com")} · Downloaded copies are snapshots of the date shown above.</p><p><strong>How to update:</strong> edit <code>docs/common/releases/deployment-progress.json</code>, retain the evidence and observation date, regenerate with <code>node scripts/release/build-deployment-progress.mjs</code>, then sync and publish the portfolio copy.</p><p>${link("https://github.com/Roobs-World/riddle-quest-admin/tree/release-progress/docs/common/releases", "Tracker source and maintenance guide")} · A source integration is separate from hosted API acceptance. Account-action and waiting categories can overlap; the counts do not imply a completion percentage.</p></footer>
 <script>
 const form=document.getElementById('filters');
 const search=document.getElementById('search');

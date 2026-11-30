@@ -1,5 +1,11 @@
 # Deployment progress tracker
 
+The owner-designated canonical progress page is
+[roobsworld.com/deployment-progress.html](https://www.roobsworld.com/deployment-progress.html).
+Publish each accepted status update there and verify the public response against
+the generated file. A local or downloaded copy is a dated snapshot. Git retains
+the editable source and evidence; the public page is the rollout's point of truth.
+
 Open [deployment-progress.html](deployment-progress.html) directly in a browser.
 It is a standalone file with embedded styles and filtering logic. It makes no
 network requests until a person opens an evidence, platform or game link. The
@@ -29,6 +35,9 @@ node scripts/release/build-deployment-progress.mjs --check
 This command is a static document check. It does not run game tests, upload,
 register accounts, contact providers or modify a release. Commit the JSON and
 generated HTML together with any supporting evidence. Do not hand-edit the HTML.
+Then sync the generated page into the portfolio's public directory and deploy
+the portfolio update through its verified existing Vercel project. Do not report
+the canonical page as updated until its public bytes match the generated HTML.
 
 The JSON includes the owner's requested registration email as an operational
 field. The renderer deliberately omits that address from the HTML. Never put
