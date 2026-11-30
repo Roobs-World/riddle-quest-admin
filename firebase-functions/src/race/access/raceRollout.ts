@@ -69,7 +69,7 @@ export async function getRaceAccessForUser(
   locale: RaceLocale,
   dbInput?: Firestore,
 ): Promise<RaceAccessResponse> {
-  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && raceProviderScope(userId) !== "android") {
+  if (locale !== "en" && !isFacebookFirebaseUid(userId) && !isRedditFirebaseUid(userId) && !["android", "discord"].includes(raceProviderScope(userId) ?? "")) {
     return {enabled: false, locale, reason: "rollout_disabled"};
   }
   /** Provides db behavior. */

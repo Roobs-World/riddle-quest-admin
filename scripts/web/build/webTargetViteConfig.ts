@@ -50,6 +50,7 @@ const netflixHtmlEntry = fileURLToPath(new URL("../../../platforms/web/netflix/i
 const yahooHtmlEntry = fileURLToPath(new URL("../../../platforms/web/yahoo/index.html", import.meta.url));
 /** Provides GameSnacks html entry behavior. */
 const gameSnacksHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamesnacks/index.html", import.meta.url));
+const discordHtmlEntry = fileURLToPath(new URL("../../../platforms/web/discord/index.html", import.meta.url));
 const kongregateHtmlEntry = fileURLToPath(new URL("../../../platforms/web/kongregate/index.html", import.meta.url));
 /** Provides youtube release content behavior. */
 const youtubeReleaseContent = fileURLToPath(
@@ -67,7 +68,7 @@ const youtubeLocales = [
 ] as const;
 
 /** Supported compile-time Web Targets, each with its own artifact boundary. */
-export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate";
+export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "discord";
 
 /** Provides canonical build output directories behavior. */
 const canonicalBuildOutputDirectories = Object.freeze(Object.fromEntries(
@@ -324,6 +325,7 @@ function targetHtmlPlugin(profile: WebTargetProfile, targetRoot: string): Plugin
 
 /** Provides target profiles behavior. */
 const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.freeze({
+  discord: Object.freeze({id: "discord", shopEntry: sharedShopModalPage, publicDirectory: "public", input: discordHtmlEntry, htmlOutputs: Object.freeze([{source: discordHtmlEntry, fileName: "index.html"}] as const), createArtifactPlugins: () => []}),
   jest: Object.freeze({
     id: "jest",
     shopEntry: sharedShopModalPage,
@@ -515,6 +517,7 @@ export function createWebTargetViteConfig({
     netflix: environment.NETFLIX_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.netflix,
     yahoo: environment.YAHOO_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.yahoo,
     gamesnacks: environment.GAMESNACKS_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamesnacks,
+    discord: canonicalBuildOutputDirectories.discord,
     kongregate: environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.kongregate,
   };
   /** Provides selected build out dir behavior. */

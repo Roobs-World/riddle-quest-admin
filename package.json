@@ -130,7 +130,9 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:discord": "NODE_ENV=production tsc -b && NODE_ENV=production vite build --mode discord && node platforms/web/discord/scripts/audit-discord.mjs",
+    "release:discord": "node scripts/release/run-platform-release.mjs discord"
   },
   "engines": {
     "node": ">=24.17.0"

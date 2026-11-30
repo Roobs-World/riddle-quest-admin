@@ -184,7 +184,8 @@
         "src/races/transport/browser/**",
         "src/scenery/**",
         "src/settings/**",
-        "src/sharing/**"
+        "src/sharing/**",
+        "src/gameplay/audio/**"
       ],
       "coverageExtras": [
         "src/accounts/profile/**",

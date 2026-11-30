@@ -1,6 +1,6 @@
 # Discord Activity integration contract
 
-Researched 30 November 2026. This is implementation preparation, not an integrated build or a provider submission. The existing `deploy/discord` branch has been checked out for this destination. The owner authorized native API integration and release, with account approvals where required.
+Researched 30 November 2026. This records the initial implementation research. The implemented consumers, exact build process and remaining provider gates are maintained in [the release runbook](release.md); this research is not a provider submission. The existing `deploy/discord` branch has been checked out for this destination. The owner authorized native API integration and release, with account approvals where required.
 
 ## Runtime and account boundary
 

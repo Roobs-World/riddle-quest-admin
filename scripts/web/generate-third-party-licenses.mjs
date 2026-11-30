@@ -73,7 +73,7 @@ function readLicenseInventory(packageNames) {
   const prefixArguments = usesNodeEntrypoint ? [npmExecutable] : [];
   const output = execFileSync(
     command,
-    [...prefixArguments, "--filter", licensePackage, "licenses", "list", ...(packageNames ? [] : ["--prod"]), "--json"],
+    [...prefixArguments, "--filter", licensePackage, ...(packageNames?.has("@discord/embedded-app-sdk") ? ["--filter", "@riddle-quest/discord-activity"] : []), "licenses", "list", ...(packageNames ? [] : ["--prod"]), "--json"],
     {
       cwd: repositoryDirectory,
       encoding: "utf8",

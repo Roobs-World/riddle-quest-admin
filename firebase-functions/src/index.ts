@@ -88,6 +88,7 @@ import {
   createYahooStripeCheckout,
   yahooStripeWebhook,
 } from "../../platforms/web/yahoo/server/yahooStripeEndpoints";
+export {beginDiscordAuthorization, exchangeDiscordIdentity} from "../../platforms/web/discord/server/auth/exchange";
 export {
   spendCoins,
   grantFacebookRewardedContinue,
@@ -187,3 +188,9 @@ export {syncFacebookManagerRegistration} from "../../platforms/web/facebook/serv
 export {createNotificationEnrollment, getNotificationEnrollmentStatus} from "./notifications/notificationEnrollment";
 export {notificationBrowserBridge} from "./notifications/notificationBrowserBridge";
 export {dispatchFirebaseNotification} from "./notifications/notificationDispatch";
+export {joinDiscordActivityRace} from "../../platforms/web/discord/server/multiplayer/join";
+export {discordStorage} from "../../platforms/web/discord/server/api/storage";
+
+export {getDiscordCommerceConfiguration, reconcileDiscordEntitlements} from "../../platforms/web/discord/server/commerce/reconcile";
+export {cleanDiscordEphemeralRecords} from "../../platforms/web/discord/server/auth/retention";
+export {discordCommerceWebhook, processDiscordCommerceEvents} from "../../platforms/web/discord/server/commerce/webhook";

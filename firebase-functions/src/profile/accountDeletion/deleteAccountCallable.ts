@@ -12,6 +12,9 @@ import {isFacebookFirebaseUid} from "../../../../platforms/web/facebook/server/f
 import {deleteFacebookAccountGeneration} from "../../../../platforms/web/facebook/server/facebookAccountDeletion";
 import {defineSecret} from "firebase-functions/params";
 
+import {isDiscordUid, assertDiscordClaims} from "../../../../platforms/web/discord/server/auth/identity";
+import {deleteDiscordAccountGeneration} from "../../../../platforms/web/discord/server/auth/deletion";
+
 /** Provides facebook uid secret behavior. */
 const facebookUidSecret = defineSecret("FACEBOOK_UID_SECRET");
 
@@ -48,7 +51,9 @@ export const deleteAccount = onCallWithSentry(
       throw new HttpsError("failed-precondition", "The authenticated Facebook identity is inconsistent.");
     }
     try {
-      if (facebookGeneration !== undefined) {
+      if (isDiscordUid(request.auth.uid) || request.auth.token.provider === "discord") {
+        await deleteDiscordAccountGeneration({uid: request.auth.uid, accountGeneration: assertDiscordClaims(request.auth.uid, request.auth.token)});
+      } else if (facebookGeneration !== undefined) {
         await deleteFacebookAccountGeneration(
           {uid: request.auth.uid, accountGeneration: facebookGeneration},
           {uidSecret: facebookUidSecret.value()},

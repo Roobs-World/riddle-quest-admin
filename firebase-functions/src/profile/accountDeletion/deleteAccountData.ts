@@ -29,6 +29,8 @@ interface UserOwnedCollection {
 
 /** Top-level collections containing documents owned directly by a player. */
 const USER_OWNED_COLLECTIONS: readonly UserOwnedCollection[] = [
+  {collection: "discordActivityRooms", field: "creatorUid"},
+  {collection: "discordCommerceEvents", field: "uid"},
   {collection: "purchaseAnalytics", field: "userId"},
   {collection: "notificationHistory", field: "userId"},
   {collection: "userClassicProgress", field: "userId"},

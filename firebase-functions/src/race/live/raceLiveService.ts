@@ -192,7 +192,7 @@ export async function joinLiveRaceForUser(userId: string, input: JoinLiveRace, o
       ...(rematch ? {rematchOfTicketId: input.rematchOfTicketId, inviteRecipientId: rematch.recipientId} : {}), createdAtMs: nowMs, seenAtMs: nowMs,
       run: liveRun({...deck, locale: input.locale, categoryId: input.categoryId}, userId, ticketId)};
     if (privateEntry) {
-      if (!rematch && !["jest", "facebook", "android"].includes(raceProviderScope(userId) ?? ""))
+      if (!rematch && !["jest", "facebook", "android", "discord"].includes(raceProviderScope(userId) ?? ""))
         throw new HttpsError("permission-denied", "Platform invitations unavailable.");
       /** Private seats are recoverable but cannot be selected by public searches. */
       const expiresAt = admin.firestore.Timestamp.fromMillis(nowMs + 7 * 86_400_000);
