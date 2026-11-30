@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T06:14:51Z",
+  "updatedAt": "2026-11-30T08:49:05.423Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -699,8 +699,8 @@
       "branch": {
         "name": "reddit",
         "status": "pushed",
-        "commit": "7b62867c7302cd319c822050c0cfdc9ebb5676a3",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "9f550ba08",
+        "observedOn": "2026-11-30T08:49:05.423Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/reddit"
       },
       "portalUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
@@ -743,8 +743,8 @@
       "nextAction": "Await Reddit’s app and backend-domain decisions, then verify signed-in gameplay and the remaining hosted acceptance journeys.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T01:24:49.464Z",
-        "note": "Fresh read-only provider API check confirms version 0.0.3 still Private and READY, with the configured backend hostname pending approval. The previously observed gameplay connection failure is not resolved by this check."
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "Fresh read-only provider API check confirms version 0.0.3 still Private and READY, with the configured backend hostname pending approval. The previously observed gameplay connection failure is not resolved by this check. A fresh 08:22:49 UTC API check again found backend domain approval pending, version 0.0.3 PRIVATE/BUILT, and no approved HTTP domains."
       },
       "evidence": [
         {
@@ -782,6 +782,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Fresh Reddit provider state recheck",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/deployment-recheck-2026-11-30.md",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
         }
       ],
       "website": {
@@ -1429,8 +1435,8 @@
       "branch": {
         "name": "itch-release",
         "status": "pushed",
-        "commit": "8d3d3ec49f0c36cd63441cdef67324284a3085da",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "4937e2cd9",
+        "observedOn": "2026-11-30T08:49:05.423Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/itch-release"
       },
       "portalUrl": "https://itch.io/docs/creators/html5",
@@ -1473,8 +1479,8 @@
       "nextAction": "Keep the existing public project. Verify any future update against its exact upload and preserve its saves.",
       "record": {
         "basis": "release-evidence",
-        "date": "2026-11-30",
-        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification."
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "User confirmed deployment; the dedicated branch records public visibility, hosted gameplay and exact-file verification. Fresh 08:23:36 UTC anonymous public page and all 23 hosted file hashes matched."
       },
       "evidence": [
         {
@@ -1506,6 +1512,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Current itch public release recheck",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/itch-release/docs/itch/evidence/public-recheck-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
         }
       ],
       "website": {
@@ -2294,19 +2306,19 @@
         "note": "Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "pending",
+        "note": "One initial non-exclusive licensing game submission was sent through the official Coolmath Games Google Form on 30 November 2026. The form displayed a thank-you confirmation. Editorial acceptance and licensing remain unverified."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Coolmath licensing review remains manual; this neutral archive is for the non-exclusive pitch only.",
+      "nextAction": "Wait for Coolmath editorial interest and licensing review. The submitted playable link is the verified existing itch.io release; provider integration and publication follow any approved agreement.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "Official developer-linked submission form accepted one Riddle Quest pitch and displayed its thank-you confirmation; no license, SDK integration, upload or public Coolmath release is claimed."
       },
       "evidence": [
         {
@@ -2338,6 +2350,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:43Z"
+        },
+        {
+          "label": "Official Coolmath Games submission form",
+          "url": "https://docs.google.com/forms/d/1Fnpoh88PSLFMLnLbg9XtRLgRwGWvIVm_36yg3dAIW7Y/viewform",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
         }
       ],
       "website": {
@@ -3870,8 +3888,8 @@
         "sourceUrl": "https://gamedistribution.com/developers/"
       },
       "account": {
-        "status": "owner-action",
-        "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA.",
+        "status": "pending",
+        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3–5 business days. No approval email observed. No duplicate registration attempted.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -3900,11 +3918,11 @@
         "url": null,
         "note": "No GameDistribution upload or public release has been made."
       },
-      "nextAction": "Inspect and sign in to the existing developer account first. After account access is confirmed, register the intended game, obtain its real game ID, rebuild/package, upload and verify hosted SDK activation and review.",
+      "nextAction": "Await curation approval for the existing developer registration, then register the game, obtain its real game ID, rebuild/package, upload and verify hosted SDK activation and review.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "SDK source and local build checked in the dedicated deployment branch; provider account and hosted acceptance remain outstanding."
+        "basis": "provider-observation",
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "Registration acknowledgement email confirms existing GameDistribution application under curation; approval, game record and hosted release remain outstanding."
       },
       "evidence": [
         {
@@ -4833,8 +4851,8 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "a818d02d897cefb2c767d9adf325b6dc437c084b",
-        "observedOn": "2026-11-30T06:14:51Z",
+        "commit": "8904eb3d6",
+        "observedOn": "2026-11-30T08:49:05.423Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
@@ -4845,7 +4863,7 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Playgama MCP access and the saved Riddle Quest draft naming Roobs World Limited are verified. The corrected QA archive is uploaded and has passed automatic startup analysis; organization verification remains a separate check.",
+        "note": "Authenticated saved draft and publisher verified. The Playgama public sandbox is active and serves the approved exact archive; organization verification remains separate.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -4862,23 +4880,23 @@
         }
       },
       "build": {
-        "status": "candidate",
-        "note": "Source 27dc448c6159f1c8d77769e6d9d61b49f603d945 produced a hash-verified 6,029,592-byte ZIP (33 files; 6,901,361 unpacked bytes), with licensed audio, saved mute controls, SVG icons, device controls, tutorial and 140 curated riddles in each of 16 languages. Local artifact checks and the provider automatic Bridge startup check passed. Full gameplay/device QA remains outstanding."
+        "status": "verified",
+        "note": "Source 27dc448c6159f1c8d77769e6d9d61b49f603d945 produced a hash-verified 6,029,592-byte ZIP (33 files; 6,901,361 unpacked bytes), with licensed audio, saved mute controls, SVG icons, device controls, tutorial and 140 curated riddles in each of 16 languages. Local artifact checks and the provider automatic Bridge startup check passed. Full gameplay/device QA remains outstanding. The same checked archive is now served in the public desktop sandbox; full gameplay/device acceptance remains outstanding."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "QA archive cmx2vh4zu4nnyn50hrkvr45r9 is uploaded: processing DONE, automatic state PASSED, Bridge FOUND (2.4.4/javascript). This supersedes an earlier archive that failed startup because its forced production adapter prevented the QA handshake. The game remains DRAFT; no human certification or moderation submission has occurred."
+        "note": "Archive cmx2vh4zu4nnyn50hrkvr45r9 passed automatic QA and was published to the unmoderated sandbox on owner approval. Human certification and catalog moderation submission have not occurred."
       },
       "live": {
-        "status": "not-live",
-        "url": null,
-        "note": "No sandbox page, active archive or catalog publication exists. Accessible QA files and a passed automatic startup check do not establish a public game release."
+        "status": "verified-live",
+        "url": "https://playgama.ai/play/3iujclsuwbft6x",
+        "note": "Provider publication PUBLISHED at 2026-11-30T08:27:36.344Z, site ACTIVE/VISIBLE, revision cmx3097jj4tkxn50h4hud9s8b serves the checked archive. This is a public desktop sandbox, not catalog publication."
       },
-      "nextAction": "Complete human QA/certification and the square, portrait and landscape covers; verify native account, save, audio/ad and device behavior. Review remaining rights, locale and distribution declarations before human moderation submission. Public sandbox/catalog publication remains a separate authorized action.",
+      "nextAction": "Complete human QA/certification and native account/save/audio/ad/device acceptance; capture real gameplay screenshots, review rights/distribution declarations, then submit to catalog moderation in the provider console. No traffic campaign has started.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T06:14:51Z",
-        "note": "Authenticated MCP readback confirms the exact corrected archive is unpacked and passed automatic startup analysis with Bridge 2.4.4. Source and package audits cover 16 curated locale packs and licensed MP3 assets. Native gameplay acceptance, human certification/moderation and public availability remain outstanding."
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "Authenticated Playgama readback confirms the exact approved archive is PUBLISHED to the public sandbox with all three covers. Human certification, catalog approval, mobile acceptance and campaign traffic remain outstanding."
       },
       "evidence": [
         {
@@ -4958,14 +4976,26 @@
           "url": "https://developer.playgama.com/qa-tool/cmx2vh4zu4nnyn50hrkvr45r9",
           "kind": "provider-observation",
           "date": "2026-11-30T06:14:51Z"
+        },
+        {
+          "label": "Public Playgama sandbox and cover receipt",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/sandbox-publication-2026-11-30.md",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
+        },
+        {
+          "label": "Playgama public desktop sandbox",
+          "url": "https://playgama.ai/play/3iujclsuwbft6x",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
         }
       ],
       "website": {
-        "status": "unverified",
-        "url": null,
-        "observedAt": "2026-11-30T06:14:51Z",
-        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/qa-upload-2026-11-30.md",
-        "note": "No sandbox page, active archive or catalog publication exists. Accessible QA files and a passed automatic startup check do not establish a public game release."
+        "status": "verified-public",
+        "url": "https://playgama.ai/play/3iujclsuwbft6x",
+        "observedAt": "2026-11-30T08:49:05.423Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/sandbox-publication-2026-11-30.md",
+        "note": "Provider publication PUBLISHED at 2026-11-30T08:27:36.344Z, site ACTIVE/VISIBLE, revision cmx3097jj4tkxn50h4hud9s8b serves the checked archive. This is a public desktop sandbox, not catalog publication."
       },
       "metrics": [
         {
@@ -10333,8 +10363,8 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "86f3be3ecc0c3fd837b84ef3579ed8f6d4053aed",
-        "observedOn": "2026-11-30T04:52:43.917360+00:00",
+        "commit": "79b03a3da",
+        "observedOn": "2026-11-30T08:49:05.423Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/web"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
@@ -10377,8 +10407,8 @@
       "nextAction": "Resume phone keyboard, draft and lifecycle acceptance after ADB reconnects. Consolidate/configure the backend and real Google/Stripe credentials, catalog and tax policy before online activation. H5 ads retain their approval/consent gate.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T04:52:43.917360+00:00",
-        "note": "New source is public and all 395 runtime files matched. Post-deployment phone refresh shows Resume Daily with 365 coins and Classic 2/180; disabled Classic cannot start over. ADB disconnected before remaining keyboard/draft/rotation checks. Earlier complete Classic/Daily observations remain separately source-bound. No active online services or Lighthouse guarantee is claimed."
+        "date": "2026-11-30T08:49:05.423Z",
+        "note": "New source is public and all 395 runtime files matched. Post-deployment phone refresh shows Resume Daily with 365 coins and Classic 2/180; disabled Classic cannot start over. ADB disconnected before remaining keyboard/draft/rotation checks. Earlier complete Classic/Daily observations remain separately source-bound. No active online services or Lighthouse guarantee is claimed. Fresh 08:22:52 UTC exact-file check verified all 395 live runtime files, 5,964,491 bytes and the current production deployment, with no mismatches."
       },
       "evidence": [
         {
@@ -10446,6 +10476,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/evidence/android-phone-fix-partial-2026-11-30.json",
           "kind": "release-evidence",
           "date": "2026-11-30T04:52:43.917360+00:00"
+        },
+        {
+          "label": "Current public web deployment exact-file recheck",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/deployment-recheck-2026-11-30.md",
+          "kind": "provider-observation",
+          "date": "2026-11-30T08:49:05.423Z"
         }
       ],
       "website": {
