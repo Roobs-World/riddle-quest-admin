@@ -83,7 +83,7 @@ export function WebHostedGame({credentials, locale, onLocaleReady, onExit}: {cre
     {state.kind !== "loading" && <button type="button" onClick={onExit}>{youtubeText(locale, "back")}</button>}
   </main>;
   const copy = webAccountCopy(locale);
-  return <div><header className="web-header"><strong>Riddle Quest</strong><button type="button" onClick={() => {state.retire(); onExit();}}>{copy.signOut}</button></header>
+  return <div className="web-hosted"><header className="web-header"><strong>Riddle Quest</strong><button type="button" onClick={() => {state.retire(); onExit();}}>{copy.signOut}</button></header>
     {pending.length > 0 && <aside className="web-payment-recovery"><p role="status">{copy.pending}</p><button type="button" disabled={checking} onClick={() => {
       setChecking(true);
       void (async () => {

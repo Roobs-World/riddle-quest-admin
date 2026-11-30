@@ -39,3 +39,16 @@
 .web-sign-in p {line-height: 1.5;}
 .web-sign-in button, .web-header button, .web-payment-recovery button {font: inherit; min-height: 44px; padding: .6rem 1rem; cursor: pointer;}
 .web-payment-recovery {padding: 1rem; max-width: 52rem; margin: auto;}
+
+/* Signed-in full game: header row plus the hosted game filling the remaining viewport. */
+.web-hosted {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.web-hosted > .player-save-layout {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
