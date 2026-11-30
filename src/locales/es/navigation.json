@@ -1,0 +1,17 @@
+{
+  "Navigation": {
+    "BUY_COINS_BUTTON": "Comprar monedas",
+    "CREDITS": "Créditos",
+    "GAME": "Juego",
+    "HINT_BUTTON": "Pista",
+    "LANDING": "Inicio",
+    "PLAY_BUTTON": "Jugar",
+    "PROFILE_BUTTON": "Perfil",
+    "SETTINGS_BUTTON": "Configuración"
+  },
+  "NavigationMessages": {
+    "ERROR_LOADING_NEXT_RIDDLE": "Error al cargar el siguiente acertijo clásico:",
+    "NO_CLASSIC_RIDDLE_FOUND": "⚠️ No se encontró ningún acertijo clásico en el índice ",
+    "SERVER_GENERATES_RIDDLES": ". El servidor generará nuevos acertijos automáticamente cuando envíes tus conjeturas."
+  }
+}

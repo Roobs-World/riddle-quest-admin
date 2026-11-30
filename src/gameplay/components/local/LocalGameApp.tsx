@@ -10,14 +10,13 @@ import {useYouTubePlayableBoot, type YouTubeRuntime} from "../../hooks/browser/u
 import {useYouTubeReadySession} from "../../hooks/browser/useLocalReadySession";
 /** Fixed Latin shortcut letters do not need splitting again for each answer or save projection. */
 const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
-/** Validated, committed progress suitable for optional host statistics. */
-export type LocalGameProgress = Readonly<{
+/** A saved round's non-sensitive progress, suitable for optional host statistics. */
+export type LocalGameCompletion = Readonly<{
+  kind: YouTubeResult["kind"];
   totalWins: YouTubeProgress["totalWins"];
   highestClassicLevel: YouTubeProgress["highestClassicLevel"];
   bestDailyStreak: YouTubeProgress["bestDailyStreak"];
 }>;
-/** A saved round's non-sensitive progress, suitable for optional host statistics. */
-export type LocalGameCompletion = LocalGameProgress & Readonly<{kind: YouTubeResult["kind"]}>;
 /** Optional host presentation remains outside the local game's platform policy. */
 export type LocalGameAppProps = {
   /** Local storage and lifecycle adapter. */
@@ -26,18 +25,18 @@ export type LocalGameAppProps = {
   renderSettings?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
   /** Reports the resolved content language to an optional host. */
   onLocaleReady?: (locale: YouTubeLocale) => void;
-  /** Reports restored progress once after validation and all recovery saves succeed. */
-  onProgressReady?: (progress: LocalGameProgress) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  /** Optional host break at the player's saved-result navigation boundary. */
+  beforeResultContinue?: () => Promise<void>;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
   sdk,
   renderSettings,
   onLocaleReady,
-  onProgressReady,
   onCompletionCommitted,
+  beforeResultContinue,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -148,7 +147,7 @@ export function YouTubePlayableApp({
     );
   }
   return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onProgressReady={onProgressReady} onCompletionCommitted={onCompletionCommitted} />;
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} beforeResultContinue={beforeResultContinue} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
@@ -156,8 +155,8 @@ function ReadyYouTubeApp({
   sdk,
   renderSettings,
   onLocaleReady,
-  onProgressReady,
   onCompletionCommitted,
+  beforeResultContinue,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
@@ -165,9 +164,10 @@ function ReadyYouTubeApp({
   /** Provides {locale, content, authority} behavior. */
   const {locale, content, authority} = runtime;
   /** Provides [screen, set screen] behavior. */
-  const [screen, setScreen] = useState<"menu" | "progress" | "settings">("menu");
+  const [screen, setScreen] = useState<"menu" | "play" | "progress" | "settings">("menu");
   /** Provides input ref behavior. */
   const inputRef = useRef<HTMLInputElement>(null);
+  const resumeRef = useRef<HTMLButtonElement>(null);
   /** Ready-session lifecycle and authority projection. */
   const {snapshot, today, notice, run} = useYouTubeReadySession(authority, sdk, inputRef);
   /** Provides text behavior. */
@@ -180,17 +180,22 @@ function ReadyYouTubeApp({
   const displayLetters = snapshot.displayLetters;
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
-  const reportedProgress = useRef<typeof authority | null>(null);
-  useEffect(() => {
-    if (!onProgressReady || reportedProgress.current === authority || snapshot.busy || snapshot.paused ||
-      snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
-    reportedProgress.current = authority;
-    try {
-      onProgressReady({totalWins: progression.totalWins, highestClassicLevel: progression.highestClassicLevel,
-        bestDailyStreak: progression.bestDailyStreak});
-    } catch { /* Optional host statistics cannot prevent restored gameplay. */ }
-  }, [authority, snapshot, progression, onProgressReady]);
   const reportedResult = useRef<YouTubeResult | null>(null);
+  const continuingRef = useRef(false);
+  const [continuing, setContinuing] = useState(false);
+  const continueResult = async () => {
+    if (continuingRef.current) return;
+    if (!beforeResultContinue) { authority.clearResult(); return; }
+    continuingRef.current = true;
+    setContinuing(true);
+    try { await beforeResultContinue(); }
+    catch { /* Optional host services cannot prevent returning to the game menu. */ }
+    finally {
+      authority.clearResult();
+      continuingRef.current = false;
+      setContinuing(false);
+    }
+  };
   useEffect(() => {
     const result = snapshot.lastResult;
     if (!result || result === reportedResult.current || snapshot.busy || snapshot.paused ||
@@ -203,7 +208,7 @@ function ReadyYouTubeApp({
   }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
-  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;
+  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked || continuing;
   /** Ephemeral drafts remain editable while the previous result saves. */
   const inputDisabled = snapshot.paused || snapshot.saveBlocked;
   /** Each committed edit uses the latest authority draft rather than the last rendered projection. */
@@ -212,6 +217,14 @@ function ReadyYouTubeApp({
   const backspace = (): void => authority.backspace();
   /** A user-invoked editing action returns physical typing to the native editor immediately. */
   const focusAnswerInput = (): void => inputRef.current?.focus();
+  const hasActiveGame = Boolean(active);
+  const showingPuzzle = screen === "play" && Boolean(active && riddle && displayLetters) && !snapshot.lastResult;
+  const awaitingContinue = active?.awaitingContinue;
+  useEffect(() => {
+    if (inputDisabled) return;
+    if (showingPuzzle && !awaitingContinue) inputRef.current?.focus();
+    else if (screen === "menu" && hasActiveGame) resumeRef.current?.focus();
+  }, [screen, showingPuzzle, inputDisabled, awaitingContinue, hasActiveGame]);
 
   if (snapshot.lastResult) {
     /** Provides result behavior. */
@@ -255,7 +268,7 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          <button className="yt-primary" disabled={materialDisabled} aria-busy={continuing} onClick={() => { void continueResult(); }}>
             {text("continueToMenu")}
           </button>
         </section>
@@ -263,7 +276,7 @@ function ReadyYouTubeApp({
     );
   }
 
-  if (active && riddle && displayLetters) {
+  if (showingPuzzle && active && riddle && displayLetters) {
     /** Provides latin shortcut behavior. */
     const latinShortcut = canShowLatinShortcut(riddle.answer);
     return (
@@ -281,6 +294,14 @@ function ReadyYouTubeApp({
             {text(notice)}
           </p>
         )}
+        <nav className="yt-run-navigation" aria-label={text("chooseMode")}>
+          <button className="yt-back" disabled={materialDisabled} onClick={() => {
+            inputRef.current?.blur();
+            setScreen("menu");
+          }}>
+            ← {text("back")}
+          </button>
+        </nav>
         <section className="yt-puzzle" aria-busy={snapshot.busy}>
           <p className="yt-eyebrow">
             {text(active.mode === "classic" ? "classic" : "daily")} · {text("riddle")}
@@ -547,11 +568,18 @@ function ReadyYouTubeApp({
           <p className="yt-eyebrow">{text("title")}</p>
           <h1>{text("chooseMode")}</h1>
         </div>
+        {active && (
+          <button ref={resumeRef} className="yt-primary yt-progress-button" disabled={materialDisabled}
+            onClick={() => setScreen("play")}>
+            {text("resume")} · {text(active.mode === "classic" ? "classic" : "daily")}
+          </button>
+        )}
         <div className="yt-mode-grid">
           <button
             className="yt-mode-card"
-            disabled={materialDisabled || classicComplete}
+            disabled={materialDisabled || hasActiveGame || classicComplete}
             onClick={() => {
+              setScreen("play");
               void run(() => authority.start("classic"));
             }}
           >
@@ -565,8 +593,9 @@ function ReadyYouTubeApp({
           </button>
           <button
             className="yt-mode-card"
-            disabled={materialDisabled || dailyComplete}
+            disabled={materialDisabled || hasActiveGame || dailyComplete}
             onClick={() => {
+              setScreen("play");
               void run(() => authority.start("daily"));
             }}
           >

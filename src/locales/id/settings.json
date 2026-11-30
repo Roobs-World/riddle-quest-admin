@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ABOUT_BUTTON": "Tentang",
+    "ACCOUNT_DELETION_BUTTON": "Hapus Akun",
+    "ANALYTICS_DESCRIPTION": "Analisis penggunaan opsional dengan Google untuk membantu meningkatkan game. Menggunakan cookie analitik. Aktif secara default; nonaktifkan di sini kapan saja.",
+    "ANALYTICS_TOGGLE": "Google Analytics",
+    "CLOSE_BUTTON": "Tutup",
+    "CREDITS_BUTTON": "Kredit",
+    "DATA_EXPORT_BUTTON": "Ekspor Data Saya",
+    "HELP_BUTTON": "Bantuan",
+    "LANGUAGE_LABEL": "Bahasa",
+    "LANGUAGE_SELECTED": "Terpilih",
+    "LICENSES_BUTTON": "Lisensi",
+    "LOGOUT_BUTTON": "Keluar",
+    "LOGOUT_ERROR_MESSAGE": "Tidak dapat keluar. Silakan coba lagi.",
+    "LOGOUT_ERROR_TITLE": "Kesalahan",
+    "NOTIFICATIONS": "Notifikasi",
+    "SOUND_TOGGLE": "Suara",
+    "TERMS_BUTTON": "Ketentuan Penggunaan",
+    "TITLE": "Pengaturan",
+    "TOGGLE_OFF": "Mati",
+    "TOGGLE_ON": "Hidup"
+  }
+}

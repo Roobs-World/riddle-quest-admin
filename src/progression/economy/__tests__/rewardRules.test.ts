@@ -7,6 +7,8 @@ import {
   SOLO_COIN_COSTS,
   SOLO_WIN_COINS,
 } from "../rewardRules";
+import {DEFAULT_PRODUCT_PRICING} from "../../../commerce/pricing/catalog";
+import {REDDIT_GOLD_PRODUCTS} from "../../../../platforms/web/reddit/src/shared/redditCatalog";
 
 describe("solo coin economy", () => {
   it("pays more for harder content while keeping a hint affordable after one easy win", () => {
@@ -32,6 +34,24 @@ describe("solo coin economy", () => {
     for (const amount of [-1, NaN, Infinity, 1.5]) {
       expect(getCoinPackBuyingPower(amount)).toEqual({hints: 0, continues: 0});
     }
+  });
+
+  it("gives progressively better value in each USD and Reddit Gold bundle tier", () => {
+    /** Configured USD coin value at each bundle tier. */
+    const usdValues = DEFAULT_PRODUCT_PRICING.map((product) => {
+      /** USD price owned by the trusted default catalog. */
+      const price = product.regionalPrices.find(({currency}) => currency === "USD")!;
+      return product.coins / price.amount;
+    });
+    /** Reddit coin value at each Gold bundle tier. */
+    const goldValues = REDDIT_GOLD_PRODUCTS.map((product) => product.coins / product.goldCost);
+    for (const values of [usdValues, goldValues]) {
+      for (let index = 1; index < values.length; index += 1) {
+        expect(values[index]).toBeGreaterThan(values[index - 1]);
+      }
+    }
+    expect(getCoinPackBuyingPower(DEFAULT_PRODUCT_PRICING[0].coins)).toEqual({hints: 10, continues: 5});
+    expect(getCoinPackBuyingPower(DEFAULT_PRODUCT_PRICING.at(-1)!.coins)).toEqual({hints: 280, continues: 140});
   });
 
   it("keeps one-off bonuses smaller than any base win so they never dwarf a riddle reward", () => {

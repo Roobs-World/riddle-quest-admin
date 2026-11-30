@@ -48,15 +48,26 @@ export async function auditItchArtifact(rootDirectory = canonicalOutput) {
     ["Firebase", /firebaseio\.com|googleapis\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
     ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
     ["direct network API", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["commerce or ads", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|AdMob)\b/iu],
+    // The shared full game carries a dormant purchase flow; itch.io supplies no products, so only real payment or ad
+    // integrations are rejected here (SDK calls and hosted checkout endpoints), not the shared UI's "checkout" wording.
+    ["commerce or ads", /\b(?:purchaseAsync|IAP|showInterstitialAd|showRewardedAd|AdMob)\b|js\.stripe\.com|checkout\.stripe\.com|pay\.jest\.com/iu],
     ["server credentials", /\b(?:ITCH_API_KEY|KONGREGATE_API_KEY|game_auth_token|getGameAuthToken)\b/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
   ]) {
     if (pattern.test(runtime)) throw new Error(`${label} found in itch.io artifact`);
   }
+  // Reviewed reference-only hosts: documentation links in the 3D engine's shader comments and the schema identifier
+  // used by the validation library. None are requested at runtime; any other new host still fails this audit.
+  const referenceOnlyHosts = new Set(["belcour.github.io", "blog.selfshadow.com", "byteblacksmith.com", "casual-effects.com",
+    "cdn2.unrealengine.com", "filmicworlds.com", "github.com", "google.github.io", "graphicrants.blogspot.com",
+    "graphics.stanford.edu", "iolite-engine.com", "jcgt.org", "json-schema.org", "mmikk.github.io", "modelviewer.dev",
+    "seblagarde.files.wordpress.com", "twitter.com", "www.cs.utah.edu", "www.itu.int", "www.jcgt.org", "www.shadertoy.com",
+    "www.thetenthplanet.de"]);
   for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
+    // Template-literal fragments such as "http://[${host}]" are code, not addresses.
+    if (match[0].includes("${")) continue;
     const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
+    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname) && !referenceOnlyHosts.has(url.hostname)) {
       throw new Error(`Unreviewed URL in itch.io runtime: ${url.origin}`);
     }
   }
@@ -72,7 +83,7 @@ export async function auditItchArtifact(rootDirectory = canonicalOutput) {
       !Array.isArray(dependencies.files)) throw new Error("itch.io dependency evidence is missing or mismatched");
   for (const module of dependencies.modules) assertTargetDependency("itch", path.resolve(repository, module));
   for (const required of ["platforms/web/itch/src/main.tsx", "platforms/web/itch/src/ItchPlatformEntry.tsx",
-    "platforms/web/itch/src/ItchSdkPort.ts", "src/gameplay/components/local/LocalGameApp.tsx"]) {
+    "platforms/web/itch/src/ItchSdkPort.ts", "src/app/components/LocalFullGame.tsx", "src/app/components/PlayHostApp.tsx"]) {
     if (!dependencies.modules.includes(required)) throw new Error(`itch.io emitted graph is missing its game entry: ${required}`);
   }
   const expected = dependencies.files.map(({file}) => file).sort();

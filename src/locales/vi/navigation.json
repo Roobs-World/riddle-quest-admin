@@ -1,0 +1,17 @@
+{
+  "Navigation": {
+    "BUY_COINS_BUTTON": "Mua xu",
+    "CREDITS": "Đội ngũ thực hiện",
+    "GAME": "Trò chơi",
+    "HINT_BUTTON": "Gợi ý",
+    "LANDING": "Trang chủ",
+    "PLAY_BUTTON": "Chơi",
+    "PROFILE_BUTTON": "Hồ sơ",
+    "SETTINGS_BUTTON": "Cài đặt"
+  },
+  "NavigationMessages": {
+    "ERROR_LOADING_NEXT_RIDDLE": "Lỗi khi tải câu đố cổ điển tiếp theo:",
+    "NO_CLASSIC_RIDDLE_FOUND": "⚠️ Không tìm thấy câu đố cổ điển nào tại chỉ mục ",
+    "SERVER_GENERATES_RIDDLES": ". Máy chủ sẽ tự động tạo ra các câu đố mới khi bạn gửi dự đoán."
+  }
+}

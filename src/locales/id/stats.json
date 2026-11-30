@@ -1,8 +1,21 @@
 {
   "StatsModal": {
     "AVG_GUESSES": "Rata-rata Tebak (menang)",
+    "BEST_STREAK": "Rentetan Terbaik",
+    "CHALLENGE_WINS": "Kemenangan Tantangan",
+    "CURRENT_STREAK": "Rentetan Saat Ini",
+    "DAILY_PUZZLES": "Teka-teki Harian",
+    "GAMEPLAY_SECTION": "Permainan",
     "GAMES_PLAYED": "Game yang Dimainkan",
+    "HIGHEST_CLASSIC_LEVEL": "Level Klasik Tertinggi",
+    "HINTS_USED": "Petunjuk yang Digunakan",
+    "PERFORMANCE_SECTION": "Kinerja",
+    "TITLE": "Statistik",
+    "TOTAL_SCORE": "Total Skor",
     "TOTAL_WINS": "Total Kemenangan",
-    "WIN_RATE": "Tingkat Kemenangan"
+    "TOTAL_WORDS_GUESSED": "Total Kata yang Ditebak",
+    "WIN_RATE": "Tingkat Kemenangan",
+    "WINS_STREAKS_SECTION": "Kemenangan & Rentetan",
+    "XP": "XP"
   }
 }

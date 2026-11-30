@@ -1,0 +1,20 @@
+{
+  "Instructions": {
+    "COLOR_CLUES_TITLE": "Pistas de Cor",
+    "COLOR_CORRECT": "A letra está correta e na posição certa",
+    "COLOR_MISPLACED": "A letra está na palavra, mas na posição errada",
+    "COLOR_WRONG": "A letra não está na palavra",
+    "GOAL_DESCRIPTION": "Adivinhe o enigma oculto em 5 tentativas usando as pistas de cor.",
+    "GOAL_TITLE": "O Objetivo",
+    "GOT_IT_BUTTON": "Entendi!"
+  },
+  "WelcomeBackModal": {
+    "TAP_TO_CONTINUE": "Toque para continuar",
+    "TITLE": "Bem-vindo de volta"
+  },
+  "WelcomeModal": {
+    "EARN_COINS_TEXT": "Ganhe moedas, supere desafios diários e suba no placar.",
+    "LETS_PLAY": "Vamos Jogar",
+    "SOLVE_RIDDLES_TEXT": "Resolva enigmas adivinhando a resposta letra por letra. Use as pistas de cor para guiar cada tentativa."
+  }
+}

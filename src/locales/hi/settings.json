@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ABOUT_BUTTON": "के बारे में",
+    "ACCOUNT_DELETION_BUTTON": "खाता हटाएं",
+    "ANALYTICS_DESCRIPTION": "गेम को बेहतर बनाने के लिए Google के साथ उपयोग का वैकल्पिक विश्लेषण। इसमें विश्लेषण कुकीज़ का उपयोग होता है। डिफ़ॉल्ट रूप से चालू है; इसे यहाँ कभी भी बंद कर सकते हैं।",
+    "ANALYTICS_TOGGLE": "Google Analytics",
+    "CLOSE_BUTTON": "बंद करें",
+    "CREDITS_BUTTON": "क्रेडिट",
+    "DATA_EXPORT_BUTTON": "मेरा डेटा निर्यात करें",
+    "HELP_BUTTON": "सहायता",
+    "LANGUAGE_LABEL": "भाषा",
+    "LANGUAGE_SELECTED": "चयनित",
+    "LICENSES_BUTTON": "लाइसेंस",
+    "LOGOUT_BUTTON": "लॉगआउट",
+    "LOGOUT_ERROR_MESSAGE": "लॉग आउट नहीं हो सका। कृपया पुनः प्रयास करें.",
+    "LOGOUT_ERROR_TITLE": "त्रुटि",
+    "NOTIFICATIONS": "सूचनाएँ",
+    "SOUND_TOGGLE": "आवाज़",
+    "TERMS_BUTTON": "उपयोग की शर्तें",
+    "TITLE": "सेटिंग्स",
+    "TOGGLE_OFF": "बंद",
+    "TOGGLE_ON": "चालू"
+  }
+}

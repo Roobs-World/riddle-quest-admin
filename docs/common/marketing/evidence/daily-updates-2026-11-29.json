@@ -1,0 +1,19 @@
+{
+  "installed_at": "2026-11-29T12:10:15.616239+00:00",
+  "source_commit": "1e4139967ec01381b42fd3aa4c5a1296cc8c7f98",
+  "script_sha256": "5a64584caf3b5b23524e4961dac41f35a8f752f85494c1219ff74606f7ca90cf",
+  "cron_schedule": "0 18 * * *",
+  "timezone": "Europe/London",
+  "cron_active": true,
+  "existing_crontab_preserved": true,
+  "marked_job_count": 1,
+  "config_valid": true,
+  "delivery_check": "not yet run",
+  "today_post_status": "published; same-date draft prevents duplicate request",
+  "next_eligible_draft": "2026-11-30 18:00 Europe/London",
+  "page_id": "780398588501222",
+  "approved_post_url": "https://business.facebook.com/latest/insights/object_insights/?asset_id=780398588501222&content_id=122146917993097774",
+  "publication_confirmed": "Meta Business Suite showed Published on29November12:05 and exact approved text",
+  "automatic_publication": false,
+  "approval_channel": "existing chat; separate explicit approval for each exact post and destination"
+}

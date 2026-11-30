@@ -1,0 +1,24 @@
+import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
+type Copy = {online: string; signOut: string; separate: string; recreate: string; finishDelete: string; pending: string; checkPayment: string};
+const rows: Record<YouTubeLocale, readonly [string, string, string, string, string, string, string]> = {
+  en: ["Play online", "Sign out", "Your online account has separate progress. Guest coins are not transferred.", "Create a new account after deletion", "Finish deleting my account", "A payment may still be processing. Check its status before buying again.", "Check payment"],
+  es: ["Jugar en línea", "Cerrar sesión", "Tu cuenta en línea tiene su propio progreso. Las monedas de invitado no se transfieren.", "Crear una cuenta nueva tras eliminarla", "Terminar de eliminar mi cuenta", "Un pago puede seguir procesándose. Consulta su estado antes de volver a comprar.", "Consultar pago"],
+  pt: ["Jogar online", "Sair", "A conta online tem progresso separado. As moedas de visitante não são transferidas.", "Criar uma nova conta após a exclusão", "Concluir a exclusão da minha conta", "Um pagamento pode estar em processamento. Confira antes de comprar novamente.", "Verificar pagamento"],
+  fr: ["Jouer en ligne", "Se déconnecter", "Le compte en ligne a sa propre progression. Les pièces invité ne sont pas transférées.", "Créer un compte après suppression", "Terminer la suppression de mon compte", "Un paiement peut être en cours. Vérifiez son état avant de racheter.", "Vérifier le paiement"],
+  de: ["Online spielen", "Abmelden", "Das Online-Konto hat einen eigenen Fortschritt. Gastmünzen werden nicht übertragen.", "Nach Löschung ein neues Konto erstellen", "Kontolöschung abschließen", "Eine Zahlung wird möglicherweise noch verarbeitet. Vor erneutem Kauf prüfen.", "Zahlung prüfen"],
+  ja: ["オンラインで遊ぶ", "ログアウト", "オンラインアカウントの進行状況は別です。ゲストのコインは移行されません。", "削除後に新しいアカウントを作成", "アカウントの削除を完了", "支払いの処理中かもしれません。再購入する前に状態を確認してください。", "支払いを確認"],
+  ko: ["온라인 플레이", "로그아웃", "온라인 계정의 진행 상황은 별도입니다. 게스트 코인은 이전되지 않습니다.", "삭제 후 새 계정 만들기", "계정 삭제 완료하기", "결제가 처리 중일 수 있습니다. 다시 구매하기 전에 확인하세요.", "결제 확인"],
+  hi: ["ऑनलाइन खेलें", "साइन आउट", "ऑनलाइन खाते की प्रगति अलग है। अतिथि सिक्के स्थानांतरित नहीं होते।", "हटाने के बाद नया खाता बनाएँ", "मेरा खाता हटाना पूरा करें", "भुगतान अभी जारी हो सकता है। दोबारा खरीदने से पहले स्थिति जाँचें।", "भुगतान जाँचें"],
+  ru: ["Играть онлайн", "Выйти", "Прогресс онлайн-аккаунта хранится отдельно. Гостевые монеты не переносятся.", "Создать новый аккаунт после удаления", "Завершить удаление аккаунта", "Платёж может ещё обрабатываться. Проверьте его перед новой покупкой.", "Проверить платёж"],
+  tr: ["Çevrimiçi oyna", "Çıkış yap", "Çevrimiçi hesabın ilerlemesi ayrıdır. Misafir paraları aktarılmaz.", "Silindikten sonra yeni hesap oluştur", "Hesabımı silmeyi tamamla", "Ödeme işleniyor olabilir. Yeniden satın almadan önce durumunu kontrol edin.", "Ödemeyi kontrol et"],
+  ar: ["العب عبر الإنترنت", "تسجيل الخروج", "تقدم حساب الإنترنت منفصل. لا تُنقل عملات الضيف.", "إنشاء حساب جديد بعد الحذف", "إكمال حذف حسابي", "قد تكون الدفعة قيد المعالجة. تحقق من حالتها قبل الشراء مجددًا.", "التحقق من الدفع"],
+  id: ["Main online", "Keluar", "Akun online memiliki progres terpisah. Koin tamu tidak dipindahkan.", "Buat akun baru setelah penghapusan", "Selesaikan penghapusan akun saya", "Pembayaran mungkin masih diproses. Periksa sebelum membeli lagi.", "Periksa pembayaran"],
+  it: ["Gioca online", "Esci", "L'account online ha progressi separati. Le monete ospite non vengono trasferite.", "Crea un nuovo account dopo l'eliminazione", "Completa l'eliminazione del mio account", "Un pagamento potrebbe essere in corso. Verifica prima di riacquistare.", "Verifica pagamento"],
+  nl: ["Online spelen", "Uitloggen", "Je online account heeft aparte voortgang. Gastmunten worden niet overgedragen.", "Een nieuw account maken na verwijdering", "Mijn accountverwijdering afronden", "Een betaling wordt mogelijk nog verwerkt. Controleer dit voor een nieuwe aankoop.", "Betaling controleren"],
+  pl: ["Graj online", "Wyloguj", "Konto online ma osobne postępy. Monety gościa nie są przenoszone.", "Utwórz nowe konto po usunięciu", "Dokończ usuwanie konta", "Płatność może nadal być przetwarzana. Sprawdź ją przed kolejnym zakupem.", "Sprawdź płatność"],
+  vi: ["Chơi trực tuyến", "Đăng xuất", "Tài khoản trực tuyến có tiến trình riêng. Xu của khách không được chuyển.", "Tạo tài khoản mới sau khi xóa", "Hoàn tất xóa tài khoản của tôi", "Thanh toán có thể vẫn đang xử lý. Hãy kiểm tra trước khi mua lại.", "Kiểm tra thanh toán"],
+};
+export function webAccountCopy(locale: YouTubeLocale): Copy {
+  const [online, signOut, separate, recreate, finishDelete, pending, checkPayment] = rows[locale];
+  return {online, signOut, separate, recreate, finishDelete, pending, checkPayment};
+}

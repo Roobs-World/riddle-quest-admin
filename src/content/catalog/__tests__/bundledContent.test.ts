@@ -1,5 +1,5 @@
 import {describe, expect, it} from "@jest/globals";
-import fixture from "../../../content/catalog/fixtures/local-content-fixture-v1.json";
+import fixture from "../../../../firebase-functions/content/youtube-fixtures/youtube-content-fixture-v1.json";
 import {createYouTubeContentSource, type YouTubeContentEnvelope} from "../bundledContent";
 
 /** Transport envelope used by the decoder test. */

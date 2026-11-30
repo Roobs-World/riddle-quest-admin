@@ -1,0 +1,20 @@
+{
+  "Instructions": {
+    "COLOR_CLUES_TITLE": "Renk İpuçları",
+    "COLOR_CORRECT": "Harf doğru ve doğru konumda",
+    "COLOR_MISPLACED": "Harf kelimede var ama yanlış konumda",
+    "COLOR_WRONG": "Harf kelimede yok",
+    "GOAL_DESCRIPTION": "Renk ipuçlarını kullanarak 5 denemede gizli bilmecenin yanıtını bulun.",
+    "GOAL_TITLE": "Amaç",
+    "GOT_IT_BUTTON": "Anladım!"
+  },
+  "WelcomeBackModal": {
+    "TAP_TO_CONTINUE": "Devam etmek için dokun",
+    "TITLE": "Tekrar hoş geldin"
+  },
+  "WelcomeModal": {
+    "EARN_COINS_TEXT": "Para kazanın, günlük görevleri tamamlayın ve sıralama listesinde yükselin.",
+    "LETS_PLAY": "Oynayalım",
+    "SOLVE_RIDDLES_TEXT": "Cevabı harf harf tahmin ederek bilmeceleri çözün. Renk ipuçları her tahmininize rehberlik eder."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ABOUT_BUTTON": "Hakkında",
+    "ACCOUNT_DELETION_BUTTON": "Hesabı Sil",
+    "ANALYTICS_DESCRIPTION": "Oyunu geliştirmek için Google ile isteğe bağlı kullanım analizi. Analiz çerezleri kullanır. Varsayılan olarak açıktır; buradan istediğiniz zaman kapatabilirsiniz.",
+    "ANALYTICS_TOGGLE": "Google Analytics",
+    "CLOSE_BUTTON": "Kapat",
+    "CREDITS_BUTTON": "Emeği Geçenler",
+    "DATA_EXPORT_BUTTON": "Verilerimi Dışa Aktar",
+    "HELP_BUTTON": "Yardım",
+    "LANGUAGE_LABEL": "Dil",
+    "LANGUAGE_SELECTED": "Seçili",
+    "LICENSES_BUTTON": "Lisanslar",
+    "LOGOUT_BUTTON": "Oturumu Kapat",
+    "LOGOUT_ERROR_MESSAGE": "Oturum kapatılamadı. Lütfen tekrar deneyin.",
+    "LOGOUT_ERROR_TITLE": "Hata",
+    "NOTIFICATIONS": "Bildirimler",
+    "SOUND_TOGGLE": "Ses",
+    "TERMS_BUTTON": "Kullanım Koşulları",
+    "TITLE": "Ayarlar",
+    "TOGGLE_OFF": "Kapalı",
+    "TOGGLE_ON": "Açık"
+  }
+}

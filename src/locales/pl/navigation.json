@@ -1,0 +1,17 @@
+{
+  "Navigation": {
+    "BUY_COINS_BUTTON": "Kup monety",
+    "CREDITS": "Twórcy",
+    "GAME": "Gra",
+    "HINT_BUTTON": "Podpowiedź",
+    "LANDING": "Strona główna",
+    "PLAY_BUTTON": "Graj",
+    "PROFILE_BUTTON": "Profil",
+    "SETTINGS_BUTTON": "Ustawienia"
+  },
+  "NavigationMessages": {
+    "ERROR_LOADING_NEXT_RIDDLE": "Błąd podczas ładowania następnej klasycznej zagadki:",
+    "NO_CLASSIC_RIDDLE_FOUND": "⚠️ Nie znaleziono klasycznej zagadki pod indeksem ",
+    "SERVER_GENERATES_RIDDLES": ". Serwer automatycznie wygeneruje nowe zagadki, gdy zgadniesz."
+  }
+}

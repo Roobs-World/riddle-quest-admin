@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ABOUT_BUTTON": "Sobre",
+    "ACCOUNT_DELETION_BUTTON": "Excluir Conta",
+    "ANALYTICS_DESCRIPTION": "Estatísticas de uso opcionais com o Google para melhorar o jogo. Usa cookies de análise. Ativadas por padrão; desative aqui a qualquer momento.",
+    "ANALYTICS_TOGGLE": "Google Analytics",
+    "CLOSE_BUTTON": "Fechar",
+    "CREDITS_BUTTON": "Créditos",
+    "DATA_EXPORT_BUTTON": "Exportar meus dados",
+    "HELP_BUTTON": "Ajuda",
+    "LANGUAGE_LABEL": "Idioma",
+    "LANGUAGE_SELECTED": "Selecionado",
+    "LICENSES_BUTTON": "Licenças",
+    "LOGOUT_BUTTON": "Sair",
+    "LOGOUT_ERROR_MESSAGE": "Não foi possível efetuar logout. Tente novamente.",
+    "LOGOUT_ERROR_TITLE": "Erro",
+    "NOTIFICATIONS": "Notificações",
+    "SOUND_TOGGLE": "Som",
+    "TERMS_BUTTON": "Termos de uso",
+    "TITLE": "Configurações",
+    "TOGGLE_OFF": "Desligado",
+    "TOGGLE_ON": "Ligado"
+  }
+}

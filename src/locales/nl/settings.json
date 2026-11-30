@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ABOUT_BUTTON": "Over",
+    "ACCOUNT_DELETION_BUTTON": "Account verwijderen",
+    "ANALYTICS_DESCRIPTION": "Optionele gebruiksanalyse met Google om het spel te verbeteren. Gebruikt analysecookies. Standaard aan; je kunt dit hier op elk moment uitschakelen.",
+    "ANALYTICS_TOGGLE": "Google Analytics",
+    "CLOSE_BUTTON": "Sluiten",
+    "CREDITS_BUTTON": "Credits",
+    "DATA_EXPORT_BUTTON": "Mijn gegevens exporteren",
+    "HELP_BUTTON": "Hulp",
+    "LANGUAGE_LABEL": "Taal",
+    "LANGUAGE_SELECTED": "Geselecteerd",
+    "LICENSES_BUTTON": "Licenties",
+    "LOGOUT_BUTTON": "Uitloggen",
+    "LOGOUT_ERROR_MESSAGE": "Kan niet uitloggen. Probeer het opnieuw.",
+    "LOGOUT_ERROR_TITLE": "Fout",
+    "NOTIFICATIONS": "Meldingen",
+    "SOUND_TOGGLE": "Geluid",
+    "TERMS_BUTTON": "Gebruiksvoorwaarden",
+    "TITLE": "Instellingen",
+    "TOGGLE_OFF": "Uit",
+    "TOGGLE_ON": "Aan"
+  }
+}

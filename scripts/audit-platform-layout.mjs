@@ -40,7 +40,7 @@ for (const target of webApplications) {
     if (!existsSync(resolve(root, base, file))) failures.push(`Missing platform owner: ${base}/${file}`);
   }
   const manifest = read(`${base}/package.json`);
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "itch"].includes(target)) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "web", "itch"].includes(target)) {
     for (const name of Object.keys(manifest.dependencies ?? {})) {
       if (/^(?:firebase|@firebase\/|@sentry\/|@devvit\/)/u.test(name)) failures.push(`${base} declares forbidden provider dependency ${name}.`);
     }
@@ -69,6 +69,6 @@ function inspect(directory) {
     }
   }
 }
-for (const directory of ["src", ...webApplications.map(target => `platforms/web/${target}/src`)]) inspect(resolve(root, directory));
+for (const directory of ["src", ...webApplications.map(target => `platforms/web/${target}/src`), "platforms/native/android/src"]) inspect(resolve(root, directory));
 if (failures.length) throw new Error(failures.join("\n"));
-console.log(`Platform layout passed: ${webApplications.length} web apps, ${targets.length} release owner.`);
+console.log(`Platform layout passed: ${webApplications.length} web apps, ${targets.length} release owners and Android.`);
