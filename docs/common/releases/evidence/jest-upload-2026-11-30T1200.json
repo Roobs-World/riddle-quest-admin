@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-11-30T12:00:40Z",
+  "authorization": "Owner requested 'complete all steps and deploy to all platforms' on 30 November 2026; standing Jest upload-and-activate instruction applies.",
+  "sourceBranch": "deploy/jest",
+  "sourceCommit": "d2ca060812b0fb0a6c10d2f7c507f58f39563226",
+  "gateFix": "Removed stale Profile.DELETE_ACCOUNT_SUCCESS_TITLE from the Facebook visible-copy audit (key already absent from every locale). YouTube, Netflix and Yahoo artifacts were built from the same commit so the W3C gate had its required inputs.",
+  "buildVersion": "1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7",
+  "versionId": "01a22c54-e8d4-7747-9be0-25c00d2b237f",
+  "archive": {"bytes": "2.47 MB", "entries": 105, "sha256": "e9f4fc89c72552d08fb84eb318405c6490cec33a3285199248cfbfebe29e433b"},
+  "gate": "verify:production passed; W3C zero findings on built and extracted artifact; upload preflight passed.",
+  "providerResponse": "HTTP 202: accepted for processing with activation requested. Processing and activation are not yet confirmed.",
+  "previousActiveVersion": "01a21b74-dc62-77e0-8f8b-52c37bda0f85",
+  "notRun": ["Unit tests", "Browser harnesses", "Simulator checklist", "Sandbox gameplay/purchase acceptance"]
+}

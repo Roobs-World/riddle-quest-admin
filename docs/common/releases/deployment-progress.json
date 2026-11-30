@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T11:54:10.100Z",
+  "updatedAt": "2026-11-30T12:00:40.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -15,8 +15,8 @@
       "branch": {
         "name": "deploy/jest",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "d2ca060812b0fb0a6c10d2f7c507f58f39563226",
+        "observedOn": "2026-11-30T12:00:40.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/jest"
       },
       "portalUrl": "https://jest.com/developers",
@@ -45,7 +45,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Provider confirms approved active build 1.0.0-dev.20261127052208.c3b74fa3773e.7a3069ec, version ID 01a21b74-dc62-77e0-8f8b-52c37bda0f85, ready and active. This launch did not upload the newer deploy/jest source."
+        "note": "New upload from deploy/jest d2ca0608: build 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7, version 01a22c54-e8d4-7747-9be0-25c00d2b237f, accepted by Jest (HTTP 202) with activation requested; processing and activation are not yet confirmed. Until confirmed, the last verified active build is 1.0.0-dev.20261127052208.c3b74fa3773e.7a3069ec (01a21b74-dc62-77e0-8f8b-52c37bda0f85)."
       },
       "submission": {
         "status": "accepted",
@@ -56,11 +56,11 @@
         "url": "https://jest.com/g/riddle-q",
         "note": "Authenticated provider API readback confirms approved publication, Public visibility and launchedAt 2026-11-30T01:12:24.097Z. Gameplay was not re-run during this launch operation."
       },
-      "nextAction": "Keep the approved build public. Prepare and verify the newer dedicated branch before replacing the current live version.",
+      "nextAction": "Confirm in the Jest Developer Console or build-completion email that version 01a22c54-e8d4-7747-9be0-25c00d2b237f is ready and active, then run the Simulator checklist and sandbox gameplay/purchase acceptance on that exact version.",
       "record": {
-        "basis": "provider-observation",
-        "date": "2026-11-30T01:12:24.097Z",
-        "note": "Jest connector update and independent readback verified the public launch with unchanged active build and images."
+        "basis": "release-evidence",
+        "date": "2026-11-30T12:00:40.000Z",
+        "note": "Production gate passed and the exact 2.47 MB archive (SHA-256 e9f4fc89…e433b) was uploaded with activation requested. Provider confirmation of ready/active status, Simulator checks and sandbox acceptance remain outstanding. Public listing and visibility were not changed."
       },
       "evidence": [
         {
@@ -110,6 +110,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "deploy/jest upload accepted, activation pending",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-upload-2026-11-30T1200.json",
+          "kind": "release-evidence",
+          "date": "2026-11-30T12:00:40.000Z"
         }
       ],
       "website": {
