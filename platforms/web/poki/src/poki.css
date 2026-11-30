@@ -1,0 +1,112 @@
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+body { overflow: auto; }
+.poki-host {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 12px;
+}
+.poki-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding: 8px 52px 8px 96px;
+}
+.poki-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+}
+.poki-profile img { border-radius: 50%; }
+.poki-header button, .poki-share button, .poki-pause button {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #7e7561;
+  border-radius: 12px;
+  background: #2b253c;
+  color: #fff;
+}
+.poki-notice {
+  margin: 8px auto;
+  max-width: 900px;
+  padding: 10px 16px;
+  background: #392c18;
+  border: 1px solid #d0a86c;
+  border-radius: 10px;
+}
+.poki-game .yt-shell {
+  max-width: 1100px;
+  min-height: calc(100dvh - 64px);
+}
+.poki-game .yt-actions button { min-height: 48px; }
+.poki-game .yt-actions button:not(.yt-primary) { background: #302944; color: #fff; }
+.poki-game .yt-actions:has(.yt-rewarded-hint) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.poki-game .yt-actions:has(.yt-rewarded-hint) button { white-space: normal; overflow-wrap: anywhere; }
+.poki-game .yt-actions:has(.yt-rewarded-hint) button:not(.yt-rewarded-hint) { min-width: 0; width: 100%; }
+.poki-game .yt-actions:has(.yt-rewarded-hint) .yt-primary,
+.poki-game .yt-actions:has(.yt-rewarded-hint) button:nth-child(2) { grid-column: 1 / -1; }
+.poki-game .yt-actions .yt-rewarded-hint {
+  grid-column: 1 / -1;
+  max-width: 50%;
+  justify-self: center;
+  background: #302944;
+  border-color: #a79ac1;
+}
+.poki-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px;
+}
+.poki-share label { display: grid; gap: 6px; max-width: 100%; font-size: .8rem; }
+.poki-share input {
+  max-width: 100%;
+  width: 400px;
+  padding: 8px;
+  background: #201e1a;
+  border: 1px solid #a4977c;
+  color: #fff;
+}
+.poki-overlay, .poki-pause {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #12101aeb;
+  color: #fff;
+  z-index: 20;
+}
+.poki-pause button { min-width: 180px; }
+.poki-header button:focus-visible, .poki-share button:focus-visible,
+.poki-pause button:focus-visible, .poki-share input:focus-visible {
+  outline: 3px solid #ffe4a3;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .poki-header { padding-left: 58px; padding-right: 8px; }
+  .poki-host { padding: 0 8px; }
+  .poki-game .yt-shell { padding: 16px 8px; }
+  .poki-game .yt-actions { gap: 8px; }
+  .poki-share { margin: 16px 4px; }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  .poki-header { padding-top: 2px; padding-bottom: 2px; }
+  .poki-game .yt-shell { padding-top: 8px; }
+  .poki-game .yt-puzzle h1 { font-size: clamp(1rem, 3vh, 1.6rem); }
+}

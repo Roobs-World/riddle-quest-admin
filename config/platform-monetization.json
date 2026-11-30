@@ -87,9 +87,9 @@
     },
     {
       "platform": "Poki",
-      "iap": "Prohibited",
-      "ads": "On hold; Poki ads required if a non-exclusive release is accepted",
-      "gate": "Take no action unless a written non-exclusive offer is accepted"
+      "iap": "Prohibited; no checkout or paid shop in the Poki artifact",
+      "ads": "Native SDK v2 commercial breaks and optional rewarded hints implemented in the isolated Poki candidate",
+      "gate": "Obtain a compatible non-exclusive agreement and complete exact-artifact hosted SDK acceptance and provider review"
     },
     {
       "platform": "Coolmath Games",

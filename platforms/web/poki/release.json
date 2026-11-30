@@ -1,0 +1,26 @@
+{
+  "target": "poki",
+  "title": "Poki SDK candidate",
+  "boundary": "local-immutable-handoff",
+  "publicCommand": "pnpm release:poki",
+  "summary": "Build and package the isolated Poki SDK v2 target from a clean deploy/poki source commit.",
+  "externalEffect": "None; account, agreement, Inspector acceptance, review and publication remain provider steps.",
+  "command": {
+    "executable": "node",
+    "args": [
+      "platforms/web/poki/scripts/prepare-poki-release.mjs"
+    ]
+  },
+  "handoff": "Upload the exact SDK candidate to Poki Inspector after account/terms setup, then complete QA and nonexclusive release review.",
+  "runbook": "docs/poki/README.md",
+  "displayName": "Poki",
+  "delivery": "web-target",
+  "artifact": "build-poki.zip",
+  "releaseGate": "Account access, nonexclusive agreement, required marketing assets, hosted SDK acceptance and provider review remain outstanding.",
+  "platformApi": {
+    "status": "integrated",
+    "runtime": "Poki JavaScript SDK v2",
+    "contract": "docs/poki/sdk-contract.md",
+    "auditCommand": "node platforms/web/poki/scripts/audit-poki-artifact.mjs"
+  }
+}

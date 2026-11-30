@@ -130,7 +130,10 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:poki": "node platforms/web/poki/scripts/build-poki.mjs",
+    "audit:poki-artifact": "node platforms/web/poki/scripts/audit-poki-artifact.mjs",
+    "release:poki": "node scripts/release/run-platform-release.mjs poki"
   },
   "engines": {
     "node": ">=24.17.0"

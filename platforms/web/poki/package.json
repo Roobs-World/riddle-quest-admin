@@ -1,0 +1,22 @@
+{
+  "name": "@riddle-quest/web-poki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode poki",
+    "build": "node scripts/build-poki.mjs",
+    "check:types": "node ../../../node_modules/@typescript/native/bin/tsc -p ../../../tsconfig.json --noEmit",
+    "release:candidate": "node scripts/prepare-poki-release.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "^8.3.8"
+  }
+}

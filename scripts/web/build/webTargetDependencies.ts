@@ -132,6 +132,7 @@ export function webTargetDependencyPlugin(
           dynamicEntry: chunk.isDynamicEntry,
           imports: chunk.imports,
           dynamicImports: chunk.dynamicImports,
+          modules: Object.keys(chunk.modules).map((id) => path.relative(repository, id).replaceAll("\\", "/")).sort(),
           sha256: createHash("sha256").update(chunk.code).digest("hex"),
         })),
       });
