@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T02:09:11+00:00",
+  "updatedAt": "2026-11-30T02:32:29+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -524,13 +524,13 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "b0e7917e847b6fcee095cd3adb4452a620ca0842",
-        "observedOn": "2026-11-30T02:09:11+00:00"
+        "commit": "1880e8ae28e79c9ad662f6bae9ce89dadbbd0ebe",
+        "observedOn": "2026-11-30T02:32:29+00:00"
       },
       "portalUrl": "https://developer.crazygames.com/",
       "api": {
-        "status": "needs-integration",
-        "note": "Native SDK checkpoint is implemented and pushed: Data saves/auth/lifecycle, optional rewarded hints, midgame ads on result dismissal, visible menu banners, ad-block handling and friends. Encrypted leaderboard source is disabled pending provider invitation. The owner explicitly added full online multiplayer and paid shop; verified backend identity/App Check, race admission, rooms and Store/Xsolla fulfillment are now being implemented. Full online parity is not yet complete.",
+        "status": "integrated",
+        "note": "Full online source is implemented and reviewed: verified native JWT/App Check identity, authoritative Classic/Daily and recorded/live multiplayer, native rooms and invitation resume, history, opt-in presence, Store catalog/checkout/inventory/consumption with signed Xsolla grants/refunds, Data saves, friends, lifecycle/audio and native ads. Store and leaderboard activation remain provider-gated. Hosted acceptance is not yet verified.",
         "sourceUrl": "https://docs.crazygames.com/sdk/intro/"
       },
       "account": {
@@ -539,22 +539,22 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Expanded native SDK checkpoint b0e7917e847b6fcee095cd3adb4452a620ca0842 passed production compilation, types, 16-locale/content/boundary checks and 24-file artifact audit in an engineering output. Shared YouTube regression build also passed. No new upload package or hosted verification is claimed. Earlier source 242e5025 and ZIP 2b008e40… are retained historical candidates and superseded for the full online release."
+        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Developer account is confirmed and the owner confirmed an independent playtest. No completed upload or submission is confirmed. Portal requires a folder (rejects ZIP); earlier folder-selection handoff is superseded by the full online scope."
+        "note": "Portal My Games was empty when inspected after browser control returned. In-memory form is configured for backend-associated accounts, two-player multiplayer and private lobbies. Files are required before Preview; no real game ID or completed new upload is yet confirmed. The new setup-only folder must not be submitted for review."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Complete and review the signed-in online game, multiplayer and native shop; obtain the real portal game ID and provider Store activation; verify the exact new folder in the hosted preview before review submission.",
+      "nextAction": "Upload the sealed setup folder to obtain the actual portal game ID and iframe origin; configure/deploy the reviewed backend, build the ID-configured release and verify hosted identity/multiplayer. Obtain native Store activation and verify signed purchases/refunds before enabling paid checkout.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30T02:09:11+00:00",
-        "note": "Owner explicitly confirmed online multiplayer and paid shop. Native SDK checkpoint pushed and build/audit reviewed; online implementation is in progress. Live provider acceptance remains unverified."
+        "basis": "release-evidence",
+        "date": "2026-11-30T02:32:29+00:00",
+        "note": "Owner-requested online multiplayer and paid shop source is pushed. Exact clean setup artifact and backend checks are recorded; independent security and frontend review completed with identified lifecycle fixes. Provider activation, hosted verification and publication remain separate."
       },
       "evidence": [
         {
@@ -586,6 +586,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/b0e7917e847b6fcee095cd3adb4452a620ca0842/docs/crazygames/sdk-api-inventory.md",
           "kind": "repository",
           "date": "2026-11-30T02:09:11+00:00"
+        },
+        {
+          "label": "Online multiplayer/shop build and setup artifact evidence",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/1880e8ae28e79c9ad662f6bae9ce89dadbbd0ebe/docs/crazygames/online-build-evidence-2026-11-30.md",
+          "kind": "release-evidence",
+          "date": "2026-11-30T02:32:29+00:00"
+        },
+        {
+          "label": "Native Store activation and payment recovery contract",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/1880e8ae28e79c9ad662f6bae9ce89dadbbd0ebe/docs/crazygames/commerce.md",
+          "kind": "repository",
+          "date": "2026-11-30T02:32:29+00:00"
         }
       ]
     },
