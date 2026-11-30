@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-11-30T10:27:48.121Z",
+  "updatedAt": "2026-11-30T10:41:11.974Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -349,7 +349,7 @@
       },
       "account": {
         "status": "available",
-        "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact the existing contact mailbox has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
+        "note": "Authenticated Meta settings confirm business verification is complete. The app contact was changed to the connected owner mailbox and read back successfully, but Meta still reports contact_email_verified=false; no verification message was observed. This does not complete Instant Games partner approval.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
@@ -359,10 +359,10 @@
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T09:02:05.714Z",
-          "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
-          "note": "Meta developer API confirms Roobs World Limited business verification passes, but configured app contact the existing contact mailbox has contact_email_verified=false. Existing contact must be verified through Meta; no email change or duplicate app was made.",
-          "nextAction": "Verify the configured contact mailbox in Meta, then resolve Instant Games publication requirements in the existing app."
+          "observedAt": "2026-11-30T10:41:11.974Z",
+          "url": "https://developers.facebook.com/apps/1748953042991569/settings/basic/",
+          "note": "Authenticated Meta settings confirm business verification is complete. The app contact was changed to the connected owner mailbox and read back successfully, but Meta still reports contact_email_verified=false; no verification message was observed. This does not complete Instant Games partner approval.",
+          "nextAction": "Complete the app-contact verification when Meta presents the email challenge; the connected owner mailbox is configured but unverified. The Instant Games partner application also needs confirmed business details and Meta guidance on the legacy Apple Team ID field."
         }
       },
       "build": {
@@ -371,18 +371,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Partner/Policy/Quality submissions are incomplete; Apple Team ID is missing."
+        "note": "The general Meta app review is approved, but the separate Instant Games review page shows Approved Partner Program Review, Policy Review and Quality Review all Not Submitted. Business Verification is Verified; optional In App Ads Review is Approved. Policy + Quality Create submission remains disabled pending partner prerequisites."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "The recorded app state is Unpublished."
       },
-      "nextAction": "Verify existing app contact email, complete remaining Instant Games publish and platform requirements, then confirm the exact published build. App Review approval alone does not make the game live.",
+      "nextAction": "Complete contact-email verification and the Instant Games Approved Partner Program application using confirmed business details; obtain Meta guidance on the legacy Apple Team ID field for this HTML5 game. Then submit policy and quality reviews, verify the exact hosted build, and separately approve public publication.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T09:02:05.714Z",
-        "note": "Authenticated Meta API confirms approved Instant Games Zero Permission Access review (submission 1748953122991561, ACTIONED), app still dev_mode/is_live=false, and configured contact email unverified. Business verification and privacy policy pass separately."
+        "date": "2026-11-30T10:41:11.974Z",
+        "note": "Authenticated Meta publish and Instant Games review pages expose partner, policy and quality reviews as not submitted despite approved general app review. App contact changed to connected owner mailbox but remains unverified; app remains dev_mode/unpublished."
       },
       "evidence": [
         {
@@ -426,6 +426,18 @@
           "url": "https://developers.facebook.com/apps/1748953042991569/dashboard/",
           "kind": "provider-observation",
           "date": "2026-11-30T09:02:05.714Z"
+        },
+        {
+          "label": "Meta Instant Games review and contact readback",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/main/docs/facebook/evidence/facebook-instant-games-review-2026-11-30.json",
+          "kind": "provider-observation",
+          "date": "2026-11-30T10:41:11.974Z"
+        },
+        {
+          "label": "Official Instant Games review page",
+          "url": "https://developers.facebook.com/apps/1748953042991569/instant-games/review/?use_case_enum=INSTANT_GAMES",
+          "kind": "provider-observation",
+          "date": "2026-11-30T10:41:11.974Z"
         }
       ],
       "website": {
