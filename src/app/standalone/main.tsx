@@ -1,6 +1,6 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
-import {LocalFullGame} from "../components/LocalFullGame";
+import {SdkLocalFullGame} from "../components/SdkLocalFullGame";
 import {createStandaloneSdkPort} from "./standaloneSdk";
 import "../../gameplay/styles/local-game.css";
 import "./standalone.css";
@@ -13,10 +13,9 @@ if (!root) throw new Error(`${target}-root-missing`);
 
 /** Provider-neutral hosts get the full game on the browser-local save. */
 const sdk = createStandaloneSdkPort();
-const store = {load: () => sdk.loadData(), save: (value: string) => sdk.saveData(value)};
 
 createRoot(root).render(
   <StrictMode>
-    <div className="standalone-full"><LocalFullGame store={store} /></div>
+    <div className="standalone-full"><SdkLocalFullGame sdk={sdk} /></div>
   </StrictMode>,
 );
