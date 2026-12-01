@@ -1,0 +1,169 @@
+{
+  "recordedOn": "2026-11-30",
+  "observation": "Local configured package; no provider upload or hosted acceptance performed by this packaging task.",
+  "application": {
+    "id": "cmx2tw0o14lwxn50hu3s20hif",
+    "title": "Riddle Quest",
+    "engine": "js",
+    "state": "DRAFT",
+    "source": "Authenticated MCP draft-creation result supplied by the coordinating agent."
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "platform": "playgama",
+    "artifact": "build-playgama.zip",
+    "sourceCommit": "595ae6f21cae7c0112a25eb6a9f554eb502f372b",
+    "sha256": "9f25d3596c2ea9e58ef47b6b798e6987abdabccb6f21fa9b89948a641b0f9df5",
+    "archiveBytes": 1037142,
+    "entrypoint": "index.html",
+    "files": [
+      {
+        "file": "assets/core-game-CbKm5SL-.js",
+        "sha256": "d434de20ec0904e372448e25f3f173181ce7bdbdd2848d63bb05e453fd92f6a3"
+      },
+      {
+        "file": "assets/index-CoEZQVxx.js",
+        "sha256": "0bb4b7d8f436c82434c28cc31ce37f996491f637cac3df936023b51abadbc7c9"
+      },
+      {
+        "file": "assets/localGameCopy-BpJkf1x9.js",
+        "sha256": "51b7f51c53c8bea6cc8b8ecae83860db40e4513fe3127eed69664e0a7d7b8e78"
+      },
+      {
+        "file": "assets/mountPlaygamaGame-CT0EPg0w.js",
+        "sha256": "d66489463961f3fbe843eeac4fb7e97aaf7b2b358c06e785cd7a796e07389c0b"
+      },
+      {
+        "file": "assets/mountPlaygamaGame-L0F-CQN8.css",
+        "sha256": "471e3830d78e3e6ed941e092089c11da779c9464ca69653771f7a57856edd230"
+      },
+      {
+        "file": "assets/playable-pack-ar-BxonfcjO.js",
+        "sha256": "a6725cd54eca537179237e3b70cefc2d22511bdb493d96b2a9c9f5e68ec7d354"
+      },
+      {
+        "file": "assets/playable-pack-de-CL7CgGkT.js",
+        "sha256": "b04674961b5e7b140b618f984710f0e34a62821d136f3c4aec875ab8c7f04f67"
+      },
+      {
+        "file": "assets/playable-pack-en-B475wsjZ.js",
+        "sha256": "366be72c7852a0c24acf17f99c87d91082c8c833f38741806002c9cded583ad9"
+      },
+      {
+        "file": "assets/playable-pack-es-jfU_VQiF.js",
+        "sha256": "35b3d2b69c671af6ea4d7488a980b1ce66a4744bad4616a8d6391fda8f79803d"
+      },
+      {
+        "file": "assets/playable-pack-fr-B7rkVRSY.js",
+        "sha256": "6ea0a5c50a3da0329749564d3430483ca32f3f1ef50d27d8b70dbb309695ff9f"
+      },
+      {
+        "file": "assets/playable-pack-hi-C4zjvbPA.js",
+        "sha256": "bce4cecd1b3eef8d3fce30894cc670ca6c3dcb6830d2b3adfc8861f6c3086e0c"
+      },
+      {
+        "file": "assets/playable-pack-id-IMGdgROr.js",
+        "sha256": "27ea7f4d00eccea908817d495fca674527c1137d1ba2d58648f86e11961f0adb"
+      },
+      {
+        "file": "assets/playable-pack-it-IoNgURbB.js",
+        "sha256": "a0636109bce47729dd854dc1bc26a8c31d610701bef92c4a21fd0b40fac6f78c"
+      },
+      {
+        "file": "assets/playable-pack-ja-DBBfuiRc.js",
+        "sha256": "747639878711221b17687c81f373a025fd69c498bf0115381e05b6117411919e"
+      },
+      {
+        "file": "assets/playable-pack-ko-2TMTOUPj.js",
+        "sha256": "f980df0cd29dff899cf1c643d3125b7a09f9fb0a8fa7787098d62f8359f003c2"
+      },
+      {
+        "file": "assets/playable-pack-nl-CoDRgjVE.js",
+        "sha256": "d8b5ce9c2028ed272280b1fff29de4da232784d0e1ded8760fb366348995d1b7"
+      },
+      {
+        "file": "assets/playable-pack-pl-h-zpdlup.js",
+        "sha256": "e665732692ac737cffe5f7eae3b902b20c013cd9fe03a8dcfb493f18cbe233e6"
+      },
+      {
+        "file": "assets/playable-pack-pt-CQ9wUFBy.js",
+        "sha256": "72400ee121a3a32272c0a1d7081c4ebc74d61df435ea3a798938b063397bb6e4"
+      },
+      {
+        "file": "assets/playable-pack-ru-C8G_3ONm.js",
+        "sha256": "c61485e0e63cb8c58559dcfecb8284e15665d4465b09a567e9911ac765186865"
+      },
+      {
+        "file": "assets/playable-pack-tr-oCwYdvqR.js",
+        "sha256": "2088445354a8e0033235aa0243c3ef42d3416fe54b8d7129f7da26708c9da294"
+      },
+      {
+        "file": "assets/playable-pack-vi-Da4Um0x7.js",
+        "sha256": "3887086d83bf18bfba66c781f8b424a41505fda641bec621166d12b2a30d4dfb"
+      },
+      {
+        "file": "assets/playgama-CyTb3bNk.js",
+        "sha256": "da4a364b1e10ceb6a04f2153cdd96659cefa33403a687c66b369f26e65e9b040"
+      },
+      {
+        "file": "assets/playgamaStartupError-D51qNTF6.js",
+        "sha256": "43d57e7353f54f4dd61eae26ff4613c26aa4c19975d0f41105b3fb57c8f7d75d"
+      },
+      {
+        "file": "assets/rolldown-runtime-B8xr6ykz.js",
+        "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+      },
+      {
+        "file": "assets/vendor-react-DAOhMpgL.js",
+        "sha256": "eca4722fdffcc01d49e2526a5e910ccf98ca721614a0aa59389e1c812954fe4b"
+      },
+      {
+        "file": "index.html",
+        "sha256": "ed22c94d142b69e9caeb80a98390402386584346b9de924d8e96a64945bb28b5"
+      },
+      {
+        "file": "playgama-bridge-config.json",
+        "sha256": "5da432bc8b1d75101a37cb525d23c14ab5baa755e2a7b00aeb00b3f7dd6b9669"
+      },
+      {
+        "file": "third-party-licenses.txt",
+        "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+      },
+      {
+        "file": "youtube-content-manifest.json",
+        "sha256": "6c1ab4dabef2eda8e36b2c17acaf448a06dda9c016e92d8491c300720bb93c78"
+      }
+    ],
+    "runtimeBytes": 2004305,
+    "sdkUrl": "https://bridge.playgama.com/v2/stable/playgama-bridge.js",
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "dependencyEvidenceSha256": "308c1185490f6683f4bf2a2a4df85162022b96fc990209c0a03b31e445a76536",
+    "configuration": {
+      "projectId": "cmx2tw0o14lwxn50hu3s20hif",
+      "channel": "playgama"
+    },
+    "bridgeMinimumVersion": "2.4.4",
+    "validation": {
+      "types": true,
+      "content": true,
+      "artifact": true,
+      "hostedPreview": false
+    },
+    "releaseBoundary": "Private portal upload, native Bridge/lifecycle/storage/ad verification, and Playgama review/publication remain outstanding."
+  },
+  "manifestSha256": "87c020266d0b7129ad43c78490fd6dd162fdf87b21aacacbbd51a12df905ca44",
+  "buildLogSha256": "7b77d6ceaa60deb230761d7fafcf509d001fc50ba4d0ca5a88804b50ccc7664d",
+  "remainingAcceptance": [
+    "Provider archive processing and Bridge analysis",
+    "Exact hosted artifact identity",
+    "Native lifecycle, guest/signed-in storage, account changes and ad behavior",
+    "Device and locale acceptance",
+    "Current checklist review",
+    "Distribution choices",
+    "Moderation and public availability"
+  ],
+  "testsRun": false,
+  "browserHarnessRun": false,
+  "providerUploadPerformed": false,
+  "publicationPerformed": false
+}
