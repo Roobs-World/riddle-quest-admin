@@ -1,0 +1,32 @@
+.playgama-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--yt-border);
+  border-radius: 0.65rem;
+  background: var(--yt-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.playgama-audio-toggle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.playgama-audio-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.playgama-audio-toggle:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
