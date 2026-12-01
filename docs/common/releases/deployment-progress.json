@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T21:15:00.000Z",
+  "updatedAt": "2026-12-01T21:30:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1726,11 +1726,11 @@
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "1 Dec 2026 21:00 UTC: the consolidated shared backend (backend/platform-integrations b2bb0bc2d) is deployed to production by explicit name; its CrazyGames identity and commerce endpoints are live but unconfigured and fail closed. Verified game ID 190927. Next: configure CRAZYGAMES_GAME_ID=190927, origins and Firebase app ID, redeploy those endpoints, set VITE_CRAZYGAMES_GAME_ID and build/verify the authenticated release. The Xsolla webhook stays undeployed until the real webhook secret replaces its placeholder; Store activation is still needed before paid checkout.",
+      "nextAction": "1 Dec 2026: the consolidated backend is in production, and the CrazyGames identity endpoints are configured for game ID 190927 and the observed draft iframe origin (commerce and rewarded continue stay disabled). Next: set VITE_CRAZYGAMES_GAME_ID=190927, build the authenticated release and verify hosted QA-preview sign-in before upload. The Xsolla webhook stays undeployed until the real webhook secret replaces its placeholder; Store activation is still needed before paid checkout.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-01T03:29:13Z",
-        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). 1 Dec 2026: CrazyGames backend endpoints deployed with the consolidated backend; provider configuration is still outstanding."
+        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). 1 Dec 2026: CrazyGames identity endpoints deployed and configured in production; hosted sign-in is not yet verified."
       },
       "evidence": [
         {
