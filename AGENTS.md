@@ -23,6 +23,8 @@
 
 ## Branches
 
+- Scoped user-authorized exception: maintain this Playgama integration and release packaging on `deploy/playgama`. This target may use Playgama native interstitials at saved round boundaries. This exception supersedes the main-only and Facebook-only ad rules for this target; it does not change other platforms, backend deployment or monitoring policy. Confirm `deploy/playgama` before editing or packaging; keep source under `platforms/web/playgama` with minimal shared contract/build changes.
+
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
 - Monitoring repair PRs target `main` and retain signed main-base, deployed-version, exact-head and deployment-authority checks. Release authorization requirements still apply to activation, publication, review submission and deployment. Historical branch/worktree records do not change the current main-only policy.

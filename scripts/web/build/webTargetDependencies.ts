@@ -77,6 +77,8 @@ export function webTargetDependencyPlugin(
   options: {
     /** Stores evidence directory. */
     evidenceDirectory?: string;
+    /** Optional target-owned asset licenses included in the emitted notice. */
+    assetNoticeFile?: string;
   } = {},
 ): Plugin {
   /** Actual artifact directory selected by Vite. */
@@ -118,7 +120,8 @@ export function webTargetDependencyPlugin(
       /** Runtime packages that need target-specific license notices. */
       const packages = [...new Set(modules.map(runtimePackage).filter((name): name is string => name !== null))].sort();
       /** License text contains only packages in this artifact. */
-      const notice = createNotice(new Set(packages), {includeHomepages: target !== "youtube"});
+      const notice = createNotice(new Set(packages), {includeHomepages: target !== "youtube"}) +
+        (options.assetNoticeFile ? `\n${readFileSync(options.assetNoticeFile, "utf8")}` : "");
       this.emitFile({type: "asset", fileName: "third-party-licenses.txt", source: notice});
       pendingInventory = JSON.stringify({
         schemaVersion: 1,
