@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T02:34:17Z",
+  "target": "playgama",
+  "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
+  "source": {
+    "branch": "deploy/playgama",
+    "commit": "0149315379c349da9732da9fb415e1fa4bd396d7",
+    "change": "Merged deploy/web full game (PlayHostApp with solar system) onto Playgama Bridge storage, lifecycle, audio and sign-in; owner-approved audit narrowing"
+  },
+  "package": {
+    "file": "riddle-quest-playgama-014931537-fullgame.zip",
+    "bytes": 8571951,
+    "files": 422,
+    "sha256": "99aae6496c9296381d25af01d7014575c54b8ea4c786b85d477aa48df3ce15db",
+    "artifactAudit": "passed"
+  },
+  "upload": {
+    "archiveId": "cmx42zxxz13nfie0hefy89wsb",
+    "archiveUpload": 201,
+    "s3Put": 200,
+    "confirm": 201,
+    "approvedBy": "owner (upload for QA only)"
+  },
+  "qaTool": {
+    "url": "https://developer.playgama.com/qa-tool/cmx42zxxz13nfie0hefy89wsb",
+    "platformId": "qa_tool",
+    "bridge": "2.4.4",
+    "logs": [
+      "SDK initialized",
+      "storage get",
+      "game_ready",
+      "gameplay_started",
+      "storage set"
+    ],
+    "loadingMs": 632,
+    "initialDownloadKB": 167,
+    "rendered": "full game: Classic riddle, coins, keyboard, Hint/Skip, menu bar, tutorial 1/2",
+    "screenshot": "playgama-full-game-qa-2026-12-01.png"
+  },
+  "sandbox": {
+    "updated": false,
+    "note": "'Update in Sandbox' and 'Save Changes' were not used; the public sandbox still serves the previous archive."
+  },
+  "notVerified": [
+    "answer progression",
+    "native login",
+    "cloud save across devices",
+    "interstitial ads (natural-break interstitials are not wired into the full game)",
+    "mobile layouts",
+    "human certification"
+  ],
+  "testsRun": false
+}
