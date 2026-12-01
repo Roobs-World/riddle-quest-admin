@@ -399,7 +399,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   gamemonetize: Object.freeze({
     id: "gamemonetize",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/gamemonetize/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: gameMonetizeHtmlEntry,
     htmlOutputs: Object.freeze([{source: gameMonetizeHtmlEntry, fileName: "index.html"}] as const),

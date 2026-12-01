@@ -64,8 +64,14 @@ export async function auditGameMonetizeArtifact(rootDirectory = canonicalOutput)
     if (pattern.test(runtime)) throw new Error(`${label} found in GameMonetize artifact`);
   }
   for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
+    // Inert references are not requests: three.js GLSL source comments, JSON Schema
+    // identifiers and URL templates. Network APIs are rejected separately above.
+    const lineStart = runtime.lastIndexOf("\n", match.index) + 1;
+    const before = runtime.slice(lineStart, match.index);
+    if (before.length <= 160 && /(?:^|\s)\/\/\s|^\s*\*/u.test(before)) continue;
+    if (!URL.canParse(match[0])) continue;
     const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
+    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev", "json-schema.org"].includes(url.hostname)) {
       throw new Error(`Unreviewed URL in GameMonetize runtime: ${url.origin}`);
     }
   }
@@ -85,7 +91,7 @@ export async function auditGameMonetizeArtifact(rootDirectory = canonicalOutput)
       throw new Error(`GameMonetize emitted graph is missing its native consumer: ${required}`);
     }
   }
-  for (const required of ["src/gameplay/components/local/LocalGameApp.tsx", "src/gameplay/local/hooks/useYouTubePlayableBoot.ts", "src/gameplay/local/LocalSoloAuthority.ts", "src/gameplay/persistence/YouTubeSaveGate.ts"]) {
+  for (const required of ["src/app/components/SdkLocalFullGame.tsx", "src/app/components/LocalFullGame.tsx", "src/app/services/localHostServices.ts", "src/gameplay/persistence/localSave.ts"]) {
     if (!dependencies.modules.includes(required)) throw new Error(`GameMonetize gameplay lifecycle/save consumer missing: ${required}`);
   }
   const expected = dependencies.files.map(({file}) => file).sort();

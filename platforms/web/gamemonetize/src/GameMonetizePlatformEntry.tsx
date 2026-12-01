@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../../../../src/app/components/SdkLocalFullGame";
 import {youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import {createGameMonetizeSession} from "./GameMonetizeSdkPort";
 
@@ -22,5 +22,5 @@ export function GameMonetizePlatformEntry() {
     <h1>{youtubeText("en", "title")}</h1>
     <p role={startup.kind === "error" ? "alert" : "status"}>{youtubeText("en", startup.kind === "error" ? "loadFailed" : "loading")}</p>
   </main>;
-  return <YouTubePlayableApp sdk={startup.session.sdk} onNaturalBreak={startup.session.onNaturalBreak} />;
+  return <div className="sdk-full"><SdkLocalFullGame sdk={startup.session.sdk} onBeforeResultDismiss={startup.session.onNaturalBreak} /></div>;
 }
