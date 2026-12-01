@@ -38,3 +38,16 @@ The four `*_UID_SECRET` values are random server-generated keys; the Game Jolt p
 3. Firestore TTL policies: `crazyGamesIdentityRateLimits.expiresAt`, `webIdentityChallenges.expiresAt`, `webIdentityRateLimits.expiresAt`, `gamePixRateLimits.expiresAt`.
 4. Capture current revisions, regions and non-secret configuration before replacement; keep zero warm instances.
 5. After deployment, verify Jest and web sign-in, purchases and races before activating CrazyGames, Game Jolt or GamePix online configuration.
+
+## Deployment result — 1 December 2026
+
+The owner lifted the Firebase freeze and approved deployment. The backend union at `e1fe18af7` was deployed to `riddle-quest-ec2b2` at about 21:00 UTC by explicit name (`firebase deploy --only functions:<125 names>`, Node 22, non-interactive).
+
+- **Deployed:** 125 endpoint names (172 regional instances), including the new CrazyGames identity/commerce, GamePix gateway, `discordStorage`, `discordCommerceWebhook` and `cleanDiscordEphemeralRecords` endpoints. All 178 instances report `ACTIVE`; all 179 Cloud Run services serve their latest ready revision.
+- **Transient quota errors:** Cloud Functions and Cloud Run per-minute write quotas returned 429 for about 30 services at 20:59 UTC. The CLI retried and each service received a new revision at 21:00 UTC; the deploy exited 0.
+- **Untouched legacy functions:** `blockLiveRaceOpponent`, `listLiveRaceHistoryPage`, `reportLiveRaceOpponent`, `sendAndroidDailyReminders`, `setLiveRacePushSubscription`.
+- **Deferred (not deployed):** `beginDiscordAuthorization`, `exchangeDiscordIdentity`, `joinDiscordActivityRace`, `getDiscordCommerceConfiguration`, `reconcileDiscordEntitlements`, `processDiscordCommerceEvents`, `exchangeGameJoltIdentity`, `gameJoltNative`, `crazyGamesXsollaWebhook`.
+- **Secrets:** `CRAZYGAMES_UID_SECRET`, `DISCORD_UID_SECRET`, `GAMEJOLT_UID_SECRET` and `GAMEPIX_UID_SECRET` were created with random values. The Firebase CLI requires every declared secret to exist even when its endpoints are excluded, so with owner approval `DISCORD_BOT_TOKEN`, `DISCORD_CLIENT_SECRET`, `GAMEJOLT_PRIVATE_KEY` and `CRAZYGAMES_XSOLLA_WEBHOOK_SECRET` hold random **placeholder** values labelled `placeholder=true`. No deployed endpoint binds them. Before deploying the nine deferred endpoints, set the real provider values with `firebase functions:secrets:set <NAME>`.
+- **TTL policies:** all four required `expiresAt` policies are `ACTIVE`.
+- **Smoke checks:** the standalone web game and the Jest listing return HTTP 200; public HTTP endpoints reject unauthenticated GETs as expected. Signed-in web/Jest play, purchases and races have not yet been exercised end to end after this deploy.
+- **Rollback:** redeploy the affected endpoints by name from `deploy/web` at `0340e79b2`.
