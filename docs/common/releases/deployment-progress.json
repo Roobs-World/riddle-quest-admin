@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T03:29:13Z",
+  "updatedAt": "2026-12-01T15:44:21.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -15,8 +15,8 @@
       "branch": {
         "name": "deploy/jest",
         "status": "pushed",
-        "commit": "d2ca060812b0fb0a6c10d2f7c507f58f39563226",
-        "observedOn": "2026-11-30T12:00:40.000Z",
+        "commit": "c1523153ceeac8b20b5a0489d792f3f2d0c182f9",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/jest"
       },
       "portalUrl": "https://jest.com/developers",
@@ -45,7 +45,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Active build is now 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7 (version 01a22c54-e8d4-7747-9be0-25c00d2b237f) from deploy/jest d2ca0608: the public game page embeds it and it started in visible Chrome at 12:18 UTC. Exact-byte comparison was not possible (signed CDN). Previous active build 01a21b74-dc62-77e0-8f8b-52c37bda0f85 is superseded."
+        "note": "1 Dec 2026: merged main; hosted full game already; merge brings the shared race-service multiplayer gate with no Jest gameplay change; no new Jest upload. Active build is now 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7 (version 01a22c54-e8d4-7747-9be0-25c00d2b237f) from deploy/jest d2ca0608: the public game page embeds it and it started in visible Chrome at 12:18 UTC. Exact-byte comparison was not possible (signed CDN). Previous active build 01a21b74-dc62-77e0-8f8b-52c37bda0f85 is superseded."
       },
       "submission": {
         "status": "accepted",
@@ -985,8 +985,8 @@
       "branch": {
         "name": "deploy/netflix",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "2cbb1122af91d010c96e20ba872baf0f20a3e61b",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/netflix"
       },
       "portalUrl": "https://help.netflix.com/en/node/132197",
@@ -1015,7 +1015,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -1127,8 +1127,8 @@
       "branch": {
         "name": "deploy/yahoo",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "41ce176826531ecfb7e8c31c25b35f85dbf0d90c",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/yahoo"
       },
       "portalUrl": "https://www.yahoo.com/games/",
@@ -1157,7 +1157,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game on the provider-neutral local port, empty shop. The target build and its artifact audit passed locally. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -1917,8 +1917,8 @@
       "branch": {
         "name": "deploy/newgrounds",
         "status": "pushed",
-        "commit": "c79061f9336e80870feab52195d37b4a42c3fd76",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "842103aeb35092ac149b94d0d2d475ac233c2f7f",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/newgrounds"
       },
       "portalUrl": "https://www.newgrounds.com/projects/games/new",
@@ -1947,7 +1947,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source c79061f9336e80870feab52195d37b4a42c3fd76 passed type/content/locale/layout/boundary/build/artifact checks (24 files, 2,004,735 bytes). Packaging correctly rejects absent real project IDs, cloud origin and reviewed settings; no upload ZIP exists yet."
+        "note": "1 Dec 2026: branch carries the shared full game on the Newgrounds port with medals and scoreboards, empty shop. The target build and its artifact audit passed locally. No upload or submission. Clean source c79061f9336e80870feab52195d37b4a42c3fd76 passed type/content/locale/layout/boundary/build/artifact checks (24 files, 2,004,735 bytes). Packaging correctly rejects absent real project IDs, cloud origin and reviewed settings; no upload ZIP exists yet."
       },
       "submission": {
         "status": "not-submitted",
@@ -2321,8 +2321,8 @@
       "branch": {
         "name": "deploy/coolmath",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "8307940e0dff1eb774a2bebd55413b1265a65e88",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/coolmath"
       },
       "portalUrl": "https://developers.coolmathgames.com/",
@@ -2351,7 +2351,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -2523,8 +2523,8 @@
       "branch": {
         "name": "deploy/armor",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "a4dbf79b69f9bbaf8dec9059c1ce21108f144a42",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/armor"
       },
       "portalUrl": "https://developers.armorgames.com/docs/introduction/overview/",
@@ -2553,7 +2553,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -2725,8 +2725,8 @@
       "branch": {
         "name": "deploy/gamepix",
         "status": "pushed",
-        "commit": "b19e3ea327c209bb4bf4ce816468bdbbbe50568a",
-        "observedOn": "2026-11-30T04:44:15Z",
+        "commit": "e77df4ae19e183f1a97662694459d28e0026c544",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
@@ -2755,7 +2755,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Packaged source 51c459016203851d4f30b5e9d57278d559193e68, ZIP SHA256 2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3; 3,584,777 compressed bytes, 385 files. Build, TypeScript, 16 locales/content, backend/dependency/capacity and artifact audits passed. Browser excludes Firebase SDK, foreign provider SDKs and checkout. No hosted gameplay acceptance."
+        "note": "1 Dec 2026: branch carries the shared full game on the GamePix port for guests (signed-in online play unchanged), empty shop. The target build and its artifact audit passed locally. No upload or submission. Packaged source 51c459016203851d4f30b5e9d57278d559193e68, ZIP SHA256 2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3; 3,584,777 compressed bytes, 385 files. Build, TypeScript, 16 locales/content, backend/dependency/capacity and artifact audits passed. Browser excludes Firebase SDK, foreign provider SDKs and checkout. No hosted gameplay acceptance."
       },
       "submission": {
         "status": "not-submitted",
@@ -2945,8 +2945,8 @@
       "branch": {
         "name": "deploy/addictinggames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "52fd3f566b213797f1bc8a5c0abbbd4b055ed042",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/addictinggames"
       },
       "portalUrl": "https://www.addictinggames.com/about/upload",
@@ -2975,7 +2975,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -3153,8 +3153,8 @@
       "branch": {
         "name": "deploy/htmlgames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "2dd2cc1c75bf718b99cff693b632772adf1cb9e2",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/htmlgames"
       },
       "portalUrl": "https://www.htmlgames.com/contact/",
@@ -3183,7 +3183,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -3355,8 +3355,8 @@
       "branch": {
         "name": "deploy/playkovo",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "e768e92cb19f6bc4ec4501290a49ffa0c7d8f6fa",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playkovo"
       },
       "portalUrl": "https://developer.playkovo.com/",
@@ -3385,7 +3385,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -3753,8 +3753,8 @@
       "branch": {
         "name": "deploy/lagged",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "d15c1dde554c0d87e4de69c40b9d3a984af9f380",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/lagged"
       },
       "portalUrl": "https://lagged.dev/",
@@ -3783,7 +3783,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -3967,8 +3967,8 @@
       "branch": {
         "name": "deploy/gamedistribution",
         "status": "pushed",
-        "commit": "07e954e3bf889800145439a6778c8f66d2fb1140",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "a73c7c28b2024fd5ba7a17c3b401defb88e42c59",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamedistribution"
       },
       "portalUrl": "https://gamedistribution.com/developers/",
@@ -3997,7 +3997,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Type/content/locale/source/dependency/artifact checks passed: 24 files, 1,990,081 bytes. Real gameId is absent; packaging correctly refuses before ZIP/receipt creation."
+        "note": "1 Dec 2026: branch carries the shared full game on the GameDistribution SDK with its natural break before the next riddle, empty shop. The target build and its artifact audit passed locally. No upload or submission. Type/content/locale/source/dependency/artifact checks passed: 24 files, 1,990,081 bytes. Real gameId is absent; packaging correctly refuses before ZIP/receipt creation."
       },
       "submission": {
         "status": "not-submitted",
@@ -4169,8 +4169,8 @@
       "branch": {
         "name": "deploy/gamemonetize",
         "status": "pushed",
-        "commit": "b6d0015d76cdbde9e9cc994674c3060ff1b9dfcd",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "f66f421f6fbe84fbcd6d499bdf71af956713a6d8",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamemonetize"
       },
       "portalUrl": "https://gamemonetize.com/developers",
@@ -4199,7 +4199,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Exact clean source d4245717dc19776aec92bc8d4392739d74fc246f built 24 files/1,990,029 bytes. Type/content/locale/source/dependency/artifact checks passed. The assigned Game ID is missing, so candidate startup and release packaging correctly refuse unregistered activation; no ZIP was created."
+        "note": "1 Dec 2026: branch carries the shared full game on the GameMonetize SDK with its natural break before the next riddle, empty shop. The target build and its artifact audit passed locally. No upload or submission. Exact clean source d4245717dc19776aec92bc8d4392739d74fc246f built 24 files/1,990,029 bytes. Type/content/locale/source/dependency/artifact checks passed. The assigned Game ID is missing, so candidate startup and release packaging correctly refuse unregistered activation; no ZIP was created."
       },
       "submission": {
         "status": "not-submitted",
@@ -4347,8 +4347,8 @@
       "branch": {
         "name": "deploy/yandex",
         "status": "pushed",
-        "commit": "58fc921d8fc3b7a871d564950be090388a485bd5",
-        "observedOn": "2026-11-30T03:55:21.162816+00:00",
+        "commit": "fd2aa65031a603f774feb48126b1be97f53cc2bf",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/yandex"
       },
       "portalUrl": "https://games.yandex.com/console/",
@@ -4377,7 +4377,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -4549,8 +4549,8 @@
       "branch": {
         "name": "deploy/telegram",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "402537751d54e9ac42c930dcb28bedde6c141424",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/telegram"
       },
       "portalUrl": "https://core.telegram.org/bots/webapps",
@@ -4579,7 +4579,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -4745,8 +4745,8 @@
       "branch": {
         "name": "deploy/y8",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "796262775f381606f94ca5ad6f46efa007448eef",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/y8"
       },
       "portalUrl": "https://developer.y8.com/",
@@ -4775,7 +4775,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -5229,8 +5229,8 @@
       "branch": {
         "name": "deploy/amazon",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "920f788522c89f30ec803eb70bda8610ea016d58",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/amazon"
       },
       "portalUrl": "https://developer.amazon.com/apps-and-games",
@@ -5259,7 +5259,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -5425,8 +5425,8 @@
       "branch": {
         "name": "deploy/jiogames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "6a93d86bd07ee1b616a8ec615271ca413fe147b6",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/jiogames"
       },
       "portalUrl": "https://developer.jiogames.com/",
@@ -5455,7 +5455,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -5621,8 +5621,8 @@
       "branch": {
         "name": "deploy/famobi",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "221fad805c17f0ef6ad4bc407c2d7845c16bf9fc",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/famobi"
       },
       "portalUrl": "https://famobi.com/developers/?locale=en",
@@ -5651,7 +5651,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -5823,8 +5823,8 @@
       "branch": {
         "name": "deploy/gamepush",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "5ba2f3548fe857b4928c240a7a51bb99912f7eaa",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepush"
       },
       "portalUrl": "https://gamepush.com/en/distribution/",
@@ -5853,7 +5853,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -6019,8 +6019,8 @@
       "branch": {
         "name": "deploy/softgames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "6ac6cff55ad147305db6051fafc1ff7d96995e55",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/softgames"
       },
       "portalUrl": "https://www.softgames.com/html5-game-publishing/",
@@ -6049,7 +6049,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -6221,8 +6221,8 @@
       "branch": {
         "name": "deploy/wgplayground",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "959ac0d00d1bd7c59bc410a561cf3589fa7bc0b6",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/wgplayground"
       },
       "portalUrl": "https://www.wgplayground.com/developers",
@@ -6251,7 +6251,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -6417,8 +6417,8 @@
       "branch": {
         "name": "deploy/miniplay",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "198e2cfed2b95a53d526f456528d9e3eb992297a",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/miniplay"
       },
       "portalUrl": "https://ssl.miniplay.com/dev/docs/overview",
@@ -6447,7 +6447,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -6613,8 +6613,8 @@
       "branch": {
         "name": "deploy/kizi",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "95a6c7faf8d48ea0c60a497be61e12e9426685b7",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/kizi"
       },
       "portalUrl": "https://kizi.com/developers",
@@ -6643,7 +6643,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -6815,8 +6815,8 @@
       "branch": {
         "name": "deploy/huawei",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "6f46cb9caab63d028efc3eda56ef1bc51fa1c25b",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/huawei"
       },
       "portalUrl": "https://developer.huawei.com/consumer/en/quickGame/",
@@ -6845,7 +6845,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -7011,8 +7011,8 @@
       "branch": {
         "name": "deploy/gameflare",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "335eb4b8d44332aff35ec1bd713f4d6b49e24413",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gameflare"
       },
       "portalUrl": "https://distribution.gameflare.com/developers/",
@@ -7041,7 +7041,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -7219,8 +7219,8 @@
       "branch": {
         "name": "deploy/shockwave",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "7918265dedd1d450393a5a5f16b46f93d843ed8b",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/shockwave"
       },
       "portalUrl": "https://developers.shockwave.com/",
@@ -7249,7 +7249,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -7421,8 +7421,8 @@
       "branch": {
         "name": "deploy/airconsole",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "c7e37555c2cce218b9b453deda75643971de1d8d",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/airconsole"
       },
       "portalUrl": "https://developers.airconsole.com/",
@@ -7451,7 +7451,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -7617,8 +7617,8 @@
       "branch": {
         "name": "deploy/world",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "5e2bafb1ed2296d9f42919cb81176acbf93d9c1f",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/world"
       },
       "portalUrl": "https://docs.world.org/mini-apps/quick-start/installing",
@@ -7647,7 +7647,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -7813,8 +7813,8 @@
       "branch": {
         "name": "deploy/farcaster",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "864bed0ec6886c5b8e1d84cc0214d2b611d9381c",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/farcaster"
       },
       "portalUrl": "https://miniapps.farcaster.xyz/docs/getting-started",
@@ -7843,7 +7843,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8009,8 +8009,8 @@
       "branch": {
         "name": "deploy/pi",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "8c9bb7d0db3ec354831a19e9f3ca4b3ba3bc6577",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/pi"
       },
       "portalUrl": "https://developers.minepi.com/",
@@ -8039,7 +8039,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8205,8 +8205,8 @@
       "branch": {
         "name": "deploy/minipay",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "f91f0f5f751ea049c3fd20e7015b2fd0b28f4185",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/minipay"
       },
       "portalUrl": "https://docs.minipay.xyz/",
@@ -8235,7 +8235,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8401,8 +8401,8 @@
       "branch": {
         "name": "deploy/zoom",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "2bbc3eea75b1e23bcdb0550e6d07cab174cf4209",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/zoom"
       },
       "portalUrl": "https://developers.zoom.us/docs/zoom-apps/create/",
@@ -8431,7 +8431,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8597,8 +8597,8 @@
       "branch": {
         "name": "deploy/miro",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "3a0ef25518e625f0c022a32a30e254d12a1479e3",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/miro"
       },
       "portalUrl": "https://developers.miro.com/docs/publish-your-app",
@@ -8627,7 +8627,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8793,8 +8793,8 @@
       "branch": {
         "name": "deploy/greenhouse",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "921f18133d93dac776e8219b184c801c498c8bcd",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/greenhouse"
       },
       "portalUrl": "https://docs.ghg.gg/getting-started",
@@ -8823,7 +8823,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "unverified",
@@ -8989,8 +8989,8 @@
       "branch": {
         "name": "deploy/ozogames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "dfcb0f9c40fe4f38537ce58a8c046c128d34d7f4",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/ozogames"
       },
       "portalUrl": "https://ozogames.com/for-developers/",
@@ -9019,7 +9019,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -9191,8 +9191,8 @@
       "branch": {
         "name": "deploy/slowden",
         "status": "pushed",
-        "commit": "a65dd33271e66c77ca973285fc3de0b0b8f30d25",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "597496a384b7d0cf7a668322e182472fe2117da4",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/slowden"
       },
       "portalUrl": "https://slowden.com/submit/",
@@ -9221,7 +9221,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Selected existing public runtime source 0a64e94000a612fabade1222b3f23e1102dc78f9; deployment dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF. All 25 files (1,991,272 bytes) and the existing cover matched committed hashes. Framing headers allow embedding; provider gameplay acceptance is unverified."
+        "note": "1 Dec 2026: merged main; hosted-URL record; its playable is the canonical web edition, which already serves the full game. Selected existing public runtime source 0a64e94000a612fabade1222b3f23e1102dc78f9; deployment dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF. All 25 files (1,991,272 bytes) and the existing cover matched committed hashes. Framing headers allow embedding; provider gameplay acceptance is unverified."
       },
       "submission": {
         "status": "pending",
@@ -9381,8 +9381,8 @@
       "branch": {
         "name": "deploy/noadsgames",
         "status": "pushed",
-        "commit": "49de2f188fa30b10c3587cddc6de214723554e5d",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "e20cff20b1ab306d1e163e6504ec18fe494170cd",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/noadsgames"
       },
       "portalUrl": "https://noadsgames.org/en/publish-game",
@@ -9411,7 +9411,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Source 07a776ea2c025ee3933f9a6acf74c10b5074f170; 24 files, 1,028,754-byte ZIP, SHA-256 325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b. Type/content/locale/boundary/artifact/ZIP-byte checks passed; hosted gameplay not yet verified."
+        "note": "1 Dec 2026: branch carries the shared full game on the NoAdsGames local port, empty shop. The target build and its artifact audit passed locally. No upload or submission. Source 07a776ea2c025ee3933f9a6acf74c10b5074f170; 24 files, 1,028,754-byte ZIP, SHA-256 325a9dfe22aef751410ea1edb1c2028d8de5ea377e4d73ffba3cecab95d13d3b. Type/content/locale/boundary/artifact/ZIP-byte checks passed; hosted gameplay not yet verified."
       },
       "submission": {
         "status": "pending",
@@ -9589,8 +9589,8 @@
       "branch": {
         "name": "deploy/yalgames",
         "status": "pushed",
-        "commit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "13b913be07b657692b29036d67199feb20d3f23b",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/yalgames"
       },
       "portalUrl": "https://yalgames.com/developers/",
@@ -9619,7 +9619,7 @@
       },
       "build": {
         "status": "unverified",
-        "note": "Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
         "status": "pending",
@@ -9791,8 +9791,8 @@
       "branch": {
         "name": "deploy/rando",
         "status": "pushed",
-        "commit": "9acd1778c",
-        "observedOn": "2026-11-30T09:23:27.361Z",
+        "commit": "63f487a89c3a1d02b234ded450a4f9d3f91abd34",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/rando"
       },
       "portalUrl": "https://rando.gg/submit",
@@ -9821,7 +9821,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Selected existing public runtime source 0a64e94000a612fabade1222b3f23e1102dc78f9; deployment dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF. All 25 files (1,991,272 bytes) and the existing cover matched committed hashes. Framing headers allow embedding; provider gameplay acceptance is unverified."
+        "note": "1 Dec 2026: merged main; hosted-URL record; its playable is the canonical web edition, which already serves the full game. Selected existing public runtime source 0a64e94000a612fabade1222b3f23e1102dc78f9; deployment dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF. All 25 files (1,991,272 bytes) and the existing cover matched committed hashes. Framing headers allow embedding; provider gameplay acceptance is unverified."
       },
       "submission": {
         "status": "not-submitted",
@@ -10165,8 +10165,8 @@
       "branch": {
         "name": "deploy/poki",
         "status": "pushed",
-        "commit": "f0185c35232639d709badc52ab45f9889e73de64",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "9afcbdde4c21ac26af019e1d5b7f6397e3ac254b",
+        "observedOn": "2026-12-01T15:44:21.000Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/poki"
       },
       "portalUrl": "https://developers.poki.com/guide/share",
@@ -10195,7 +10195,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source 5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d; ZIP SHA-256 e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09, 1,037,464 bytes/26 runtime files. Build/type/content/locale/isolation/ZIP-byte checks and static review passed. Complete Classic/Daily content in 16 locales. Hosted/device acceptance remains unverified."
+        "note": "1 Dec 2026: branch carries the shared full game on the Poki SDK with gameplayStart/Stop, statistics and the commercial break before the next riddle (rewarded hint retired), empty shop. The target build and its artifact audit passed locally. No upload or submission. Clean source 5a9a0b9b5ef2bb9f7c0732cf3ccf553ab4f27d5d; ZIP SHA-256 e57f12bf47d788b2538e46ce14506593dd2e6714ed080a6ca0ae16cfda581c09, 1,037,464 bytes/26 runtime files. Build/type/content/locale/isolation/ZIP-byte checks and static review passed. Complete Classic/Daily content in 16 locales. Hosted/device acceptance remains unverified."
       },
       "submission": {
         "status": "not-submitted",
