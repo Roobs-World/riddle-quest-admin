@@ -26,7 +26,7 @@ The SDK records ad playback itself. Our measures describe gameplay and offer use
 | --- | --- |
 | `getUser()` | After load, show the native username/avatar if available. Null permits guest login; rejection hides unavailable account controls. Avatar URLs must be HTTPS on Poki's CDN. |
 | `login()` | Optional Settings button, capability-gated and user-invoked. Pause during authentication; reload on success so account saves initialize afresh. Cancellation returns to the current guest session. |
-| Automatic cloud gamesaves | Only `riddle-quest:poki:save:v1` is persisted, after SDK initialization. Native cloud synchronization owns logged-in save restoration. We do not key saves by mutable usernames or manually copy guest saves into another account. Browser-storage errors retain the current in-memory save and show a translated warning. Shared serialization caps saves below 60 KiB with 64 replay receipts. |
+| Automatic cloud gamesaves | Game progress persists only in `riddle-quest:poki:save:v1`, after SDK initialization. The shared full game also keeps player preferences and its in-progress guess journal in browser storage, and clears its keys from session storage during resets. Native cloud synchronization owns logged-in save restoration. We do not key saves by mutable usernames or manually copy guest saves into another account. Browser-storage errors retain the current in-memory save and show a translated warning. Shared serialization caps saves below 60 KiB with 64 replay receipts. |
 
 The native account feature controls availability and cloud synchronization; browser saves do not establish server identity. [Accounts and cloud gamesaves](https://developers.poki.com/guide/accounts).
 

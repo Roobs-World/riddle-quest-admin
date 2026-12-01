@@ -398,7 +398,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   poki: Object.freeze({
     id: "poki",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/poki/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: pokiHtmlEntry,
     htmlOutputs: Object.freeze([{source: pokiHtmlEntry, fileName: "index.html"}] as const),

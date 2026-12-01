@@ -27,7 +27,7 @@ The manifest binds the source commit, archive SHA-256, per-file SHA-256, depende
 
 ## What the candidate includes
 
-See the [native API inventory and ownership boundaries](sdk-contract.md). Native commercial breaks occur only at an explicit return to gameplay; optional rewarded ads reveal one hint through the existing save transaction. Poki owns ad frequency. SDK failure leaves the local game playable, and unavailable browser storage produces a translated unsaved-progress warning. Login is optional. Daily invitations select only today's puzzle and require the player to start it.
+See the [native API inventory and ownership boundaries](sdk-contract.md). Players get the shared full game. Native commercial breaks occur only when the player leaves a won result for the next riddle; the full game spends coins on hints, so no rewarded hint is offered. Poki owns ad frequency. SDK failure leaves the local game playable, and unavailable browser storage produces a translated unsaved-progress warning. Login is optional. Login and the daily share link sit in the Poki header outside active gameplay.
 
 The paid shop and authoritative online multiplayer remain unavailable in this candidate. That does not mark the broader multiplayer integration complete. Poki token verification needs an account-manager key and approved backend access; the existing server economy must stay authoritative. Netlib and AUDS are documented separately in the inventory rather than presented as implemented capabilities.
 

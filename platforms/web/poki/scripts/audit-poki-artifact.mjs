@@ -57,15 +57,22 @@ export async function auditPokiArtifact(rootDirectory = canonicalOutput) {
     ["direct network API", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
     ["foreign commerce or ad service", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|AdMob)\b|adsbygoogle|googlesyndication/iu],
     ["foreign distribution", /\b(?:GamePix|gdsdk|GameMonetize|Playgama|GD_OPTIONS|SDK_OPTIONS)\b/u],
-    ["unsupported storage", /\b(?:sessionStorage|indexedDB)\b|document\.cookie/u],
+    // The shared full game clears its keys from sessionStorage inside guarded resets; it never persists there.
+    ["unsupported storage", /\bindexedDB\b|document\.cookie/u],
     ["server credentials or unused tokens", /\b(?:POKI_GAME_TOKEN|POKI_TEAM_API_KEY|X-Poki-Team-Api-Key|getToken|verify-token)\b/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
   ]) {
     if (pattern.test(runtime)) throw new Error(`${label} found in Poki artifact`);
   }
   for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
+    // Inert references are not requests: three.js GLSL source comments, JSON Schema
+    // identifiers and URL templates. Network APIs are rejected separately above.
+    const lineStart = runtime.lastIndexOf("\n", match.index) + 1;
+    const before = runtime.slice(lineStart, match.index);
+    if (before.length <= 160 && /(?:^|\s)\/\/\s|^\s*\*/u.test(before)) continue;
+    if (!URL.canParse(match[0])) continue;
     const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
+    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev", "json-schema.org"].includes(url.hostname)) {
       throw new Error(`Unreviewed URL in Poki runtime: ${url.origin}`);
     }
   }
@@ -85,7 +92,8 @@ export async function auditPokiArtifact(rootDirectory = canonicalOutput) {
       throw new Error(`Poki emitted graph is missing its native consumer: ${required}`);
     }
   }
-  if (!dependencies.modules.includes("src/gameplay/components/local/LocalGameApp.tsx")) {
+  if (!["src/app/components/SdkLocalFullGame.tsx", "src/app/components/LocalFullGame.tsx", "src/app/services/localHostServices.ts"]
+    .every(module => dependencies.modules.includes(module))) {
     throw new Error("Poki lacks its committed-result and gameplay consumers");
   }
   const moduleScripts = [...html.matchAll(/<script\b([^>]*)>/giu)]

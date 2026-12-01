@@ -110,3 +110,8 @@ body { overflow: auto; }
   .poki-game .yt-shell { padding-top: 8px; }
   .poki-game .yt-puzzle h1 { font-size: clamp(1rem, 3vh, 1.6rem); }
 }
+
+/* Full game: fills the area below the Poki header. */
+.poki-host { display: flex; flex-direction: column; height: 100dvh; min-height: 0; }
+.poki-game { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+.poki-game > .player-save-layout { flex: 1 1 0; height: auto; min-height: 0; }
