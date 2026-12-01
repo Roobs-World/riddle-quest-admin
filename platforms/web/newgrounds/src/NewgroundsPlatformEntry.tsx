@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../../../../src/app/components/SdkLocalFullGame";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import {createNewgroundsConnection, type ConnectionView, type NewgroundsConnection} from "./NewgroundsConnection";
@@ -13,7 +13,7 @@ type Host = {connection: NewgroundsConnection; view: ConnectionView; game: Newgr
 export function NewgroundsPlatformEntry() {
   const [host, setHost] = useState<Host | null>(null);
   const [configFailed, setConfigFailed] = useState(false);
-  const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
+  const [locale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
   const copy = newgroundsCopy(locale);
   useEffect(() => {
     try {
@@ -50,8 +50,8 @@ export function NewgroundsPlatformEntry() {
     {host?.view.failed && <p className="newgrounds-notice" role="alert">{youtubeText(locale, "operationFailed")}</p>}
     {host?.view.loginPending && <p className="newgrounds-notice" role="status">{youtubeText(locale, "loading")}</p>}
     <div className="newgrounds-game">
-      {host ? <YouTubePlayableApp key={host.game.scope.revision} sdk={host.game.sdk}
-        onLocaleReady={setLocale} onCompletionCommitted={host.game.onCompletionCommitted} />
+      {host ? <SdkLocalFullGame key={host.game.scope.revision} sdk={host.game.sdk}
+        onCompletionCommitted={host.game.onCompletionCommitted} />
         : <main className="yt-shell yt-center" aria-busy={!configFailed}><h1>{youtubeText(locale, "title")}</h1>
           <p role={configFailed ? "alert" : "status"}>{youtubeText(locale, configFailed ? "operationFailed" : "loading")}</p>
         </main>}

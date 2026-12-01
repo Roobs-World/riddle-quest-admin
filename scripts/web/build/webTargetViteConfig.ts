@@ -399,7 +399,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   newgrounds: Object.freeze({
     id: "newgrounds",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/newgrounds/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: newgroundsHtmlEntry,
     htmlOutputs: Object.freeze([{source: newgroundsHtmlEntry, fileName: "index.html"}] as const),

@@ -48,3 +48,7 @@
   min-height: 0;
   min-width: 0;
 }
+
+/* Full game: fills the area below the Newgrounds header. */
+.newgrounds-game { display: flex; flex-direction: column; }
+.newgrounds-game > .player-save-layout { flex: 1 1 0; height: auto; min-height: 0; }
