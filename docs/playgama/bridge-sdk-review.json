@@ -1,0 +1,11 @@
+{
+  "reviewedOn": "2026-11-30",
+  "sdkUrl": "https://bridge.playgama.com/v2/stable/playgama-bridge.js",
+  "observedVersion": "2.4.4",
+  "observedBytes": 147071,
+  "observedSha256": "0624f52342fb5865215f53ca924ceb0681f621e21b064e8ec37e5f73a9e6a715",
+  "sourceTag": "v2.4.4",
+  "sourceCommit": "f5c0072a119c84fa074d8ec3055ff8ca745410de",
+  "sourceUrl": "https://github.com/Playgama/bridge/tree/v2.4.4",
+  "boundary": "Read-only CDN and official source inspection. No SDK code was vendored. Stable CDN/downstream SDK bytes are provider-controlled and are not covered by the local artifact hashes. No hosted acceptance was observed."
+}
