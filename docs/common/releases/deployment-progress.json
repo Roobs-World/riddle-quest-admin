@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T16:05:23.000Z",
+  "updatedAt": "2026-12-01T16:22:49.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2979,18 +2979,18 @@
       },
       "submission": {
         "status": "pending",
-        "note": "Request 405933 (09:29 UTC) offered the public itch.io link. Follow-up request 405935, received 13:10 UTC after owner email verification, attaches the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3…d9a8). Editorial acceptance, integration and publication remain separate."
+        "note": "In review queue. Addicting Games Support updated request 405935 on 1 December 2026 at 16:21 UTC: \"Your game has been added to the review queue!\" The queued build is the HTML5 ZIP attached on 30 November (SHA-256 cb2d58f3…d9a8, the ad-free solo edition), not the newer full game. Request 405933 (09:29 UTC) offered the public itch.io link. Follow-up request 405935, received 13:10 UTC after owner email verification, attaches the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3…d9a8). Editorial acceptance, integration and publication remain separate."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Await Addicting Games responses on requests 405933 and 405935; confirm any SDK, licensing and exact hosted build requirements before release. Do not send another submission.",
+      "nextAction": "Await the Addicting Games review decision on the queued build (request 405935). Do not send another submission; offer the full-game build only if they ask for an update.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T13:10:00.000Z",
-        "note": "Zendesk confirmation for request 405935 observed in the owner mailbox. No Addicting Games acceptance or release is claimed."
+        "date": "2026-12-01T16:22:49.000Z",
+        "note": "Provider queue confirmation observed in the sender mailbox."
       },
       "evidence": [
         {
@@ -7252,19 +7252,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "pending",
-        "note": "Official Shockwave developer-linked form received request 364134 after email verification at 2026-11-30T09:31:44Z. The request offers the existing playable itch.io game for editorial consideration and asks for current SDK/delivery terms; no SDK-integrated build was uploaded."
+        "status": "not-submitted",
+        "note": "Developer request 364134 declined. Shockwave Support replied on 1 December 2026 at 00:28 UTC: \"At this time we are not accepting submissions from external developers.\" No build was uploaded."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "Shockwave is not accepting external submissions; no listing."
       },
-      "nextAction": "Await Shockwave response on developer request 364134, obtain current SDK and agreement requirements, build and verify an exact native candidate, then upload and seek publication if accepted.",
+      "nextAction": "Shockwave is not accepting external developer submissions (1 December 2026). No further release action unless they reopen submissions.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T09:32:10.008Z",
-        "note": "Official Zendesk confirmation and provider email show request 364134 received. This is developer intake only; game integration, review approval and publication remain outstanding."
+        "date": "2026-12-01T16:22:49.000Z",
+        "note": "Provider decline observed in the sender mailbox."
       },
       "evidence": [
         {
