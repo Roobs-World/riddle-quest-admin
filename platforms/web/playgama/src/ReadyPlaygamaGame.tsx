@@ -87,6 +87,6 @@ export function ReadyPlaygamaGame({session, bridge, locale, onLocaleReady, onLog
       <p>{youtubeText(locale, "saveFailed")}</p>
       <button type="button" disabled={!controlsEnabled} onClick={() => persistMuted(audio.getSnapshot())}>{youtubeText(locale, "retry")}</button>
     </div>}
-    {audio && <div className="playgama-full"><LocalFullGame store={store} onCompletionCommitted={completed} /></div>}
+    {audio && <div className="playgama-full"><LocalFullGame store={store} naturalBreak={session.onNaturalBreak} onCompletionCommitted={completed} /></div>}
   </div>;
 }

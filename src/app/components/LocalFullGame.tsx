@@ -6,9 +6,11 @@ import {loadYouTubeContent, resolveYouTubeLocale, youtubeContentVersion} from ".
 import "../styles/game.css";
 
 /** The full game UI on browser-local services: no account, backend, multiplayer or purchases. */
-export function LocalFullGame({store, multiplayerSignIn, onCompletionCommitted}: {
+export function LocalFullGame({store, multiplayerSignIn, naturalBreak, onCompletionCommitted}: {
   store: LocalSaveStore;
   multiplayerSignIn?: () => void;
+  /** Host natural break (for example an interstitial) before the player's chosen next riddle. */
+  naturalBreak?: () => Promise<void>;
   /** Host statistics/lifecycle hook, called after each finished round is saved. */
   onCompletionCommitted?: (completion: LocalCompletionCommitted) => void;
 }) {
@@ -22,7 +24,7 @@ export function LocalFullGame({store, multiplayerSignIn, onCompletionCommitted}:
       store,
       onCompletionCommitted: completion => completionHook.current?.(completion),
     }),
-    platformCapabilities: {accountManagement: {username: true, avatar: false, deletion: true}, ...(multiplayerSignIn ? {multiplayerSignIn} : {})},
+    platformCapabilities: {accountManagement: {username: true, avatar: false, deletion: true}, ...(multiplayerSignIn ? {multiplayerSignIn} : {}), ...(naturalBreak ? {naturalBreak} : {})},
     platformPlayerId: LOCAL_PLAYER_ID,
     initialPlayerData: null,
     hostConfigurationWarning: null,
@@ -32,6 +34,6 @@ export function LocalFullGame({store, multiplayerSignIn, onCompletionCommitted}:
     raceAvailable: false,
     economyAvailable: true,
     raceLocalePolicy: "all",
-  }), [store, multiplayerSignIn]);
+  }), [store, multiplayerSignIn, naturalBreak]);
   return <div className="player-save-layout"><div className="player-save-game"><PlayHostApp session={session} /></div></div>;
 }

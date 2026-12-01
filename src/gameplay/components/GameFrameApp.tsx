@@ -83,6 +83,7 @@ export function GameFrameApp({
   contextBoard,
   attemptRecovery,
   multiplayerSignIn,
+  naturalBreak,
   raceLocalePolicy = "english-only",
   onPresenceStateChange,
 }: {
@@ -138,6 +139,8 @@ export function GameFrameApp({
   attemptRecovery?: AttemptRecoveryCapability;
   /** Host sign-in for guests; shows the Multiplayer button when multiplayer itself is unavailable. */
   multiplayerSignIn?: () => void;
+  /** Host natural break awaited before the player's chosen next riddle; failures never block play. */
+  naturalBreak?: () => Promise<void>;
   /** Stores race locale policy. */
   raceLocalePolicy?: "english-only" | "all";
   /** Stores on presence state change. */
@@ -190,6 +193,8 @@ export function GameFrameApp({
   const offlineDialogRef = useRef<HTMLDivElement | null>(null);
   /** Provides state ref behavior. */
   const stateRef = useRef(state);
+  /** One host natural break at a time; a second Next press waits for the first. */
+  const naturalBreakPending = useRef(false);
   stateRef.current = state;
   /** Current target continuation hook supplies modal pending state and its guarded action. */
   const recovery = useAttemptRecovery({capability: isFacebookWebTarget ? attemptRecovery : undefined, state, dispatch});
@@ -516,7 +521,14 @@ export function GameFrameApp({
               onRecoverAttempt={isFacebookWebTarget && attemptRecovery ? recovery.request : undefined}
               continuationPending={recovery.pending || !coinActionsReady}
               onPurchase={requestPurchase}
-              onNext={requestRiddle}
+              onNext={naturalBreak ? () => {
+                if (naturalBreakPending.current) return;
+                naturalBreakPending.current = true;
+                // Called synchronously so the host keeps the player's gesture.
+                let pause: Promise<void>;
+                try { pause = naturalBreak(); } catch { pause = Promise.resolve(); }
+                void pause.catch(() => undefined).then(() => { naturalBreakPending.current = false; requestRiddle(); });
+              } : requestRiddle}
               onOpenModal={(modal) => dispatch({type: "openModal", modal})}
               onToggleMute={() => dispatch({type: "toggleMute"})}
               commerceAvailable={commerceAvailable}
