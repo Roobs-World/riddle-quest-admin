@@ -1,12 +1,12 @@
 import {lazy, Suspense, useEffect, useState, useSyncExternalStore} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import {createCrazyGamesSession, type CrazyGamesSession} from "./CrazyGamesSdkPort";
 import {crazyGamesAvatar, initializeCrazyGames, type CrazyGamesApi, type CrazyGamesUser} from "./crazyGamesSdk";
 import {crazyGamesCopy} from "./crazyGamesCopy";
-import {CrazyGamesMenu} from "./CrazyGamesMenu";
+import {CrazyGamesLocalFullGame} from "./CrazyGamesLocalFullGame";
+import {crazyGamesBackendConfiguration} from "./crazyGamesBackendConfiguration";
 const HostedGame = lazy(() => import("./hosted/CrazyGamesHostedGame").then(module => ({default: module.CrazyGamesHostedGame})));
 
 type Startup = {kind: "loading" | "error"} | {
@@ -21,6 +21,9 @@ function ReadyGame({startup, locale, onLocaleReady}: {
   const [loginFailed, setLoginFailed] = useState(false);
   const avatar = crazyGamesAvatar(user);
   const copy = crazyGamesCopy[locale];
+  // Online accounts need the configured identity backend; until then every player gets the full local game.
+  const hostedAvailable = Boolean(crazyGamesBackendConfiguration()) && !startup.api.game.isOfflineMode;
+  useEffect(() => { onLocaleReady(locale); }, [locale, onLocaleReady]);
   return <>
     {accountAvailable && <header className="crazygames-header">
       <div>{avatar && <img src={avatar} alt="" width="28" height="28" referrerPolicy="no-referrer" />}
@@ -32,16 +35,9 @@ function ReadyGame({startup, locale, onLocaleReady}: {
     </header>}
     {loginFailed && <p role="alert" className="crazygames-notice">{youtubeText(locale, "operationFailed")}</p>}
     {state.adStatus && <p role="status" className="crazygames-notice">{state.adStatus === "blocked" ? copy.adBlocked : copy.adUnavailable}</p>}
-    {user ? <Suspense fallback={<main className="yt-shell yt-center" aria-busy="true"><p role="status">{youtubeText(locale, "loading")}</p></main>}>
+    {user && hostedAvailable ? <Suspense fallback={<main className="yt-shell yt-center" aria-busy="true"><p role="status">{youtubeText(locale, "loading")}</p></main>}>
       <HostedGame api={startup.api} session={session} user={user} locale={locale} onLocaleReady={onLocaleReady} />
-    </Suspense> : <YouTubePlayableApp sdk={session.sdk} onLocaleReady={onLocaleReady}
-      onGameplayActivityChange={session.onGameplayActivityChange}
-      onProgressCommitted={session.onProgressCommitted}
-      onCompletionCommitted={session.onCompletionCommitted}
-      onBeforeResultDismiss={session.onBeforeResultDismiss}
-      rewardedHint={state.rewardedAvailable ? {label: copy.rewardedHint, request: session.requestRewardedHint} : undefined}
-      renderMenuFooter={({locale: menuLocale, disabled}) => <CrazyGamesMenu session={session} locale={menuLocale}
-        disabled={disabled || state.paused} showBanner={state.bannerAvailable} />} />}
+    </Suspense> : <CrazyGamesLocalFullGame session={session} locale={locale} />}
   </>;
 }
 

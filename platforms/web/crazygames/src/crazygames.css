@@ -32,3 +32,6 @@
 .crazygames-presence { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem 1rem; }
 .crazygames-presence input { width: 20px; height: 20px; }
 .crazygames-presence input:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }
+.crazygames-host { display: flex; flex-direction: column; height: 100dvh; box-sizing: border-box; }
+.crazygames-online-shell { flex: 1 1 0; }
+.crazygames-online-shell > .player-save-layout { flex: 1 1 0; height: auto; min-height: 0; }
