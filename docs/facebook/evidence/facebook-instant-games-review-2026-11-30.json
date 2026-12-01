@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-30T10:40:39Z",
+  "appId": "1748953042991569",
+  "source": "Authenticated Meta developer console and Meta Social Technologies MCP",
+  "generalAppReview": "approved",
+  "businessVerification": "verified",
+  "instantGames": {
+    "approvedPartnerProgramReview": "not-submitted",
+    "policyReview": "not-submitted",
+    "qualityReview": "not-submitted",
+    "policyQualityCreateSubmissionEnabled": false,
+    "publicVisibility": false,
+    "publishPageMessage": "Instant Game business is not approved to develop on the Instant Games platform"
+  },
+  "contact": {
+    "changedToConnectedOwnerMailbox": true,
+    "readBackMatches": true,
+    "verified": false,
+    "verificationMessageObserved": false
+  },
+  "blockers": [
+    "Approved Partner Program application still has inherited business details requiring owner confirmation",
+    "The legacy Apple Team ID field needs Meta guidance for an HTML5 game",
+    "Instant Games policy and quality submissions are unavailable before the partner review prerequisites"
+  ]
+}
