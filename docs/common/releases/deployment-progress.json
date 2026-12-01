@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T03:22:23Z",
+  "updatedAt": "2026-12-01T03:29:13Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1685,8 +1685,8 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "8eac4611f6bba3ad7143aa1b182ba432f564dad4",
-        "observedOn": "2026-12-01T02:58:13Z",
+        "commit": "3c398966638c8c675a3c8b990a72ba6dd5b46d29",
+        "observedOn": "2026-12-01T03:29:13Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/crazygames"
       },
       "portalUrl": "https://developer.crazygames.com/",
@@ -1726,11 +1726,11 @@
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Resolve the verified User JWT game ID for the saved draft; configure/deploy the reviewed backend with observed origin https://riddle-quest-edo.game-files.crazygames.com, then build and verify the authenticated multiplayer release. Obtain Store activation and validate signed purchases/refunds before enabling paid checkout.",
+      "nextAction": "Verified game ID 190927 (from a CrazyGames User Token's claims). Consolidate the shared backend so one deployment serves web, Jest, CrazyGames and Game Jolt; then configure CRAZYGAMES_GAME_ID=190927, origins, Firebase app ID and UID secret, deploy deliberately, set VITE_CRAZYGAMES_GAME_ID and build/verify the authenticated release. Store activation is still needed before paid checkout.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T03:10:23+00:00",
-        "note": "Later validation correction built under the pinned backend runtime and independently reviewed. The previously observed setup upload is unchanged; actual authentication game ID, backend activation, Store enablement and hosted online acceptance remain unresolved."
+        "basis": "provider-observation",
+        "date": "2026-12-01T03:29:13Z",
+        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). Backend not deployed: deployed shared functions lack CrazyGames support."
       },
       "evidence": [
         {
@@ -2154,7 +2154,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Configure actual Game API private key, score table and trophy IDs for draft 1124209, preserve other providers in the canonical backend, then capture the package iframe origin and rebuild/verify hosted APIs. Complete thumbnail, maturity and package before publication; Stripe permission remains unverified.",
+      "nextAction": "Consolidate the shared backend (the deployed functions lack this branch's Game Jolt support in 13 shared files), then configure the Game API private key, score table and trophy IDs for draft 1124209, deploy deliberately and rebuild/verify hosted APIs. Complete thumbnail, maturity and package before publication.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T04:43:26Z",
