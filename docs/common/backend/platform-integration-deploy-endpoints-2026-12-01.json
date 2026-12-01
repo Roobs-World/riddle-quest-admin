@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "b5a942a6ac137a087122bb7f7891fe4b3f0cc04a",
+  "baselineCount": 103,
+  "addedCount": 31,
+  "totalCount": 134,
+  "endpoints": [
+    {
+      "name": "abandonRaceRun",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "acceptFacebookNotificationPermissionPrompt",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "acknowledgeCrazyGamesPurchase",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "aggregatePresenceStatus",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "beginDiscordAuthorization",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN",
+        "DISCORD_CLIENT_SECRET",
+        "DISCORD_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "beginWebIdentity",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "bindAndroidReferralEntry",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "bindFacebookReferral",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "blockRival",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "cancelCrazyGamesPurchase",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "cancelRaceInvite",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "claimCrazyGamesConsumption",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "claimFacebookNotificationPermissionPrompt",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "cleanDiscordEphemeralRecords",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "schedule"
+    },
+    {
+      "name": "completeCrazyGamesConsumption",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "completeGame",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "confirmLiveGuessReceipt",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "confirmYahooStripeCheckout",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "crazyGamesXsollaWebhook",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "CRAZYGAMES_XSOLLA_WEBHOOK_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "createAndroidReferral",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "createFacebookReferral",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "createNotificationEnrollment",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "createWebStripeCheckout",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "createYahooStripeCheckout",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "dailyChallengeScheduler",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "OPENAI_API_KEY"
+      ],
+      "trigger": "schedule"
+    },
+    {
+      "name": "deleteAccount",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_UID_SECRET",
+        "WEB_STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "deleteRedditAccount",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "REDDIT_GATEWAY_SECRET",
+        "REDDIT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "deliverAndroidReferralPlay",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "deliverLiveRaceChallengePush",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "deliverRacePerformanceEvent",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "deliverRaceSettlementEvent",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "discordCommerceWebhook",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "https"
+    },
+    {
+      "name": "discordStorage",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "dispatchAndroidNotification",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "NOTIFICATION_FCM_EDGE_SECRET",
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "dispatchFacebookManagerNotification",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "dispatchFirebaseNotification",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeAndroidAttestation",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeCrazyGamesIdentity",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "CRAZYGAMES_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeDiscordIdentity",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN",
+        "DISCORD_CLIENT_SECRET",
+        "DISCORD_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeFacebookIdentity",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "FACEBOOK_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeGameJoltIdentity",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "GAMEJOLT_PRIVATE_KEY",
+        "GAMEJOLT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeJestIdentity",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "JEST_SHARED_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeRedditIdentity",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "REDDIT_GATEWAY_SECRET",
+        "REDDIT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "exchangeWebIdentity",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY",
+        "WEB_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "facebookDataDeletionCallback",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "FACEBOOK_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "facebookDataDeletionStatus",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "https"
+    },
+    {
+      "name": "facebookPaymentWebhook",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "FACEBOOK_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "findRaceMatch",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "gameJoltNative",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "GAMEJOLT_PRIVATE_KEY",
+        "GAMEJOLT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "gamePixGateway",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "GAMEPIX_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "getAndroidReferralStatus",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getClassicRiddleBuffer",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getCrazyGamesClientConfiguration",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getCrazyGamesCommerceConfig",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getCurrentClassicRiddle",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getCurrentDailyChallenge",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getDiscordCommerceConfiguration",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "getFacebookClientConfiguration",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getHint",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getJestNotificationPlan",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "getLeaderboard",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getLiveRaceChallenge",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getNotificationEnrollmentStatus",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getPlayerProfile",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getRaceAccess",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getRaceChallenge",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getRaceEntry",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getRaceOutcome",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "getWebStripeCatalog",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "grantAndroidPurchase",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "grantCrazyGamesRewardedContinue",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "grantFacebookPurchase",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "FACEBOOK_UID_SECRET"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "grantFacebookRewardedContinue",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "grantJestPurchase",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "JEST_SHARED_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "issueAndroidAttestationNonce",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "https"
+    },
+    {
+      "name": "issueFacebookIdentityNonce",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "FACEBOOK_APP_SECRET",
+        "FACEBOOK_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "joinDiscordActivityRace",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "joinFacebookContext",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "joinLiveRace",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "leaveFacebookContext",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listFacebookContextBoard",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listFacebookTournament",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listLiveRaceChallenges",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listLiveRaceHistory",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listPendingWebStripeCheckouts",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "listRaceCategories",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "listRaceInbox",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "notificationBrowserBridge",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "prepareCrazyGamesPurchase",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "processDiscordCommerceEvents",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN"
+      ],
+      "trigger": "schedule"
+    },
+    {
+      "name": "provisionAndroidAccount",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "publishRaceChallenge",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "readyRaceRun",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "reconcileCrazyGamesPurchases",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "reconcileDiscordEntitlements",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "DISCORD_BOT_TOKEN"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "reconcileWebStripeCheckout",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "recordFacebookContextRun",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "recordFacebookTournament",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "recordRaceAnalytics",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "redditGameplay",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "REDDIT_GATEWAY_SECRET",
+        "REDDIT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "redditStorage",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "REDDIT_GATEWAY_SECRET",
+        "REDDIT_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "renewWebAppCheck",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_UID_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "replenishClassicSupplyOnDemand",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "OPENAI_API_KEY"
+      ],
+      "trigger": "event"
+    },
+    {
+      "name": "reportRival",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "requestRaceHint",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "reserveRaceInvite",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "resumeRaceRun",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "retireLiveRaceJoin",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "retryClassicSupplyOnDemand",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "OPENAI_API_KEY"
+      ],
+      "trigger": "event"
+    },
+    {
+      "name": "retryJestAccountDeletion",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "JEST_SHARED_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "sendLiveRaceChallenge",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "setAndroidPushSubscription",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "callable"
+    },
+    {
+      "name": "setNotificationPreference",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "setPresenceConsent",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "skipRaceRiddle",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "skipRiddle",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "spendCoins",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "startRaceRun",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "submitRaceGuess",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "submitSinglePlayerGuess",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "syncAndroidSubscriptions",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "syncBlockedRivalPresenceVisibility",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "syncFacebookManagerRegistration",
+      "regions": [
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "NOTIFICATION_MANAGER_BRIDGE_SECRET"
+      ],
+      "trigger": "event"
+    },
+    {
+      "name": "syncJestAvatar",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "syncJestSubscriptions",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "JEST_SHARED_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "syncKnownRivalPresenceVisibility",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "event"
+    },
+    {
+      "name": "updateAvatar",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "updateLiveRace",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "updateUsername",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [],
+      "trigger": "callable"
+    },
+    {
+      "name": "verifyJestReferrals",
+      "regions": [],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "JEST_SHARED_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "webStripeWebhook",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "WEB_STRIPE_SECRET_KEY",
+        "WEB_STRIPE_WEBHOOK_SECRET"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "yahooOAuthCallback",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "Yahoo"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "yahooOAuthStart",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "Yahoo"
+      ],
+      "trigger": "https"
+    },
+    {
+      "name": "yahooStripeWebhook",
+      "regions": [
+        "us-central1"
+      ],
+      "runtime": "nodejs22",
+      "minInstances": 0,
+      "secrets": [
+        "STRIPE_SECRET_KEY",
+        "STRIPE_WEBHOOK_SECRET"
+      ],
+      "trigger": "https"
+    }
+  ],
+  "legacyDeployedNamesToPreserve": [
+    "blockLiveRaceOpponent",
+    "listLiveRaceHistoryPage",
+    "reportLiveRaceOpponent",
+    "sendAndroidDailyReminders",
+    "setLiveRacePushSubscription"
+  ]
+}
