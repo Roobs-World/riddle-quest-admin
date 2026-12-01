@@ -53,7 +53,14 @@ export type YouTubeCopyKey =
   | "dailyUnavailable"
   | "back"
   | "reducedMotion"
-  | "settings";
+  | "settings"
+  | "howToPlay"
+  | "guideDesktop"
+  | "guideTouch"
+  | "guideFeedback"
+  | "guideCorrect"
+  | "guidePresent"
+  | "guideAbsent";
 /** Describes you tube dictionary. */
 type YouTubeDictionary = Record<YouTubeCopyKey, string>;
 /** Provides en behavior. */
@@ -111,6 +118,13 @@ const en: YouTubeDictionary = {
   back: "Back",
   reducedMotion: "Reduced motion",
   settings: "Settings",
+  howToPlay: "How to play",
+  guideDesktop: "Read the riddle. Type your answer, click a slot to edit, and press Enter or Submit. Backspace deletes a letter.",
+  guideTouch: "Read the riddle. Tap an answer slot to use your keyboard. Fill every slot, then tap Submit.",
+  guideFeedback: "Tap all three sample tiles to reveal their colour clues.",
+  guideCorrect: "Green: right letter, right place.",
+  guidePresent: "Yellow: this letter belongs elsewhere.",
+  guideAbsent: "Red: this letter is absent, or already matched.",
 };
 /** Provides es behavior. */
 const es: YouTubeDictionary = {
@@ -167,6 +181,13 @@ const es: YouTubeDictionary = {
   back: "Atrás",
   reducedMotion: "Movimiento reducido",
   settings: "Configuración",
+  howToPlay: "Cómo jugar",
+  guideDesktop: "Lee el acertijo. Escribe tu respuesta, haz clic en una casilla para editar y pulsa Intro o Enviar. Retroceso borra una letra.",
+  guideTouch: "Lee el acertijo. Toca una casilla para usar tu teclado. Rellénalas todas y toca Enviar.",
+  guideFeedback: "Toca las tres casillas de ejemplo para descubrir las pistas de sus colores.",
+  guideCorrect: "Verde: letra y posición correctas.",
+  guidePresent: "Amarillo: esta letra va en otro lugar.",
+  guideAbsent: "Rojo: esta letra no está o ya se ha encontrado.",
 };
 /** Provides pt behavior. */
 const pt: YouTubeDictionary = {
@@ -223,6 +244,13 @@ const pt: YouTubeDictionary = {
   back: "Voltar",
   reducedMotion: "Movimento reduzido",
   settings: "Configurações",
+  howToPlay: "Como jogar",
+  guideDesktop: "Leia o enigma. Digite a resposta, clique numa casa para editar e pressione Enter ou Enviar. Backspace apaga uma letra.",
+  guideTouch: "Leia o enigma. Toque numa casa para usar o teclado. Preencha todas e toque em Enviar.",
+  guideFeedback: "Toque nas três casas de exemplo para descobrir as pistas das cores.",
+  guideCorrect: "Verde: letra certa, lugar certo.",
+  guidePresent: "Amarelo: esta letra fica em outro lugar.",
+  guideAbsent: "Vermelho: esta letra não existe ou já foi encontrada.",
 };
 /** Provides fr behavior. */
 const fr: YouTubeDictionary = {
@@ -279,6 +307,13 @@ const fr: YouTubeDictionary = {
   back: "Retour",
   reducedMotion: "Mouvements réduits",
   settings: "Paramètres",
+  howToPlay: "Comment jouer",
+  guideDesktop: "Lis l’énigme. Saisis ta réponse, clique sur une case pour la modifier, puis appuie sur Entrée ou Valider. Retour arrière efface une lettre.",
+  guideTouch: "Lis l’énigme. Touche une case pour utiliser ton clavier. Remplis toutes les cases, puis touche Valider.",
+  guideFeedback: "Touche les trois cases d’exemple pour découvrir les indices de couleur.",
+  guideCorrect: "Vert : bonne lettre, bonne place.",
+  guidePresent: "Jaune : cette lettre est ailleurs.",
+  guideAbsent: "Rouge : cette lettre est absente ou déjà trouvée.",
 };
 /** Provides de behavior. */
 const de: YouTubeDictionary = {
@@ -335,6 +370,13 @@ const de: YouTubeDictionary = {
   back: "Zurück",
   reducedMotion: "Reduzierte Bewegung",
   settings: "Einstellungen",
+  howToPlay: "Spielanleitung",
+  guideDesktop: "Lies das Rätsel. Tippe deine Antwort, klicke zum Ändern auf ein Feld und drücke Eingabe oder Senden. Die Rücktaste löscht einen Buchstaben.",
+  guideTouch: "Lies das Rätsel. Tippe auf ein Antwortfeld, um die Tastatur zu öffnen. Fülle alle Felder und tippe auf Senden.",
+  guideFeedback: "Tippe auf alle drei Beispielfelder, um ihre Farbhinweise aufzudecken.",
+  guideCorrect: "Grün: richtiger Buchstabe, richtiger Platz.",
+  guidePresent: "Gelb: Dieser Buchstabe gehört woanders hin.",
+  guideAbsent: "Rot: Dieser Buchstabe fehlt oder wurde schon zugeordnet.",
 };
 /** Provides ja behavior. */
 const ja: YouTubeDictionary = {
@@ -391,6 +433,13 @@ const ja: YouTubeDictionary = {
   back: "戻る",
   reducedMotion: "モーションを減らす",
   settings: "設定",
+  howToPlay: "遊び方",
+  guideDesktop: "なぞなぞを読んで答えを入力します。マスをクリックすると編集でき、Enterキーか「回答」で回答します。Backspaceキーで文字を消せます。",
+  guideTouch: "なぞなぞを読み、答えのマスをタップしてキーボードで入力します。すべてのマスを埋めて「回答」をタップしましょう。",
+  guideFeedback: "3つの見本のマスをタップして、色のヒントを確認しましょう。",
+  guideCorrect: "緑：文字も位置も正解です。",
+  guidePresent: "黄：この文字は別の位置にあります。",
+  guideAbsent: "赤：答えにない文字か、すでに対応する文字が見つかっています。",
 };
 /** Provides ko behavior. */
 const ko: YouTubeDictionary = {
@@ -447,6 +496,13 @@ const ko: YouTubeDictionary = {
   back: "뒤로",
   reducedMotion: "모션 줄이기",
   settings: "설정",
+  howToPlay: "게임 방법",
+  guideDesktop: "수수께끼를 읽고 답을 입력하세요. 칸을 클릭하면 수정할 수 있습니다. Enter 키나 제출을 누르면 답을 확인하고, Backspace 키로 글자를 지웁니다.",
+  guideTouch: "수수께끼를 읽고 답 칸을 탭하여 키보드로 입력하세요. 모든 칸을 채운 다음 제출을 누르세요.",
+  guideFeedback: "예시 칸 세 개를 모두 눌러 색깔 힌트를 확인하세요.",
+  guideCorrect: "초록: 글자와 위치가 모두 맞아요.",
+  guidePresent: "노랑: 이 글자는 다른 위치에 있어요.",
+  guideAbsent: "빨강: 답에 없는 글자이거나 이미 짝을 찾은 글자예요.",
 };
 /** Provides hi behavior. */
 const hi: YouTubeDictionary = {
@@ -503,6 +559,13 @@ const hi: YouTubeDictionary = {
   back: "वापस",
   reducedMotion: "कम गति प्रभाव",
   settings: "सेटिंग्स",
+  howToPlay: "कैसे खेलें",
+  guideDesktop: "पहेली पढ़ें। उत्तर लिखें, बदलने के लिए किसी खाने पर क्लिक करें और Enter या जमा करें दबाएँ। Backspace से अक्षर मिटता है।",
+  guideTouch: "पहेली पढ़ें। कीबोर्ड खोलने के लिए उत्तर के किसी खाने पर टैप करें। सभी खाने भरें, फिर जमा करें पर टैप करें।",
+  guideFeedback: "रंगों के संकेत जानने के लिए उदाहरण के तीनों खानों पर टैप करें।",
+  guideCorrect: "हरा: सही अक्षर, सही जगह।",
+  guidePresent: "पीला: यह अक्षर किसी दूसरी जगह है।",
+  guideAbsent: "लाल: यह अक्षर उत्तर में नहीं है या पहले ही मिल चुका है।",
 };
 /** Provides ru behavior. */
 const ru: YouTubeDictionary = {
@@ -559,6 +622,13 @@ const ru: YouTubeDictionary = {
   back: "Назад",
   reducedMotion: "Уменьшение движения",
   settings: "Настройки",
+  howToPlay: "Как играть",
+  guideDesktop: "Прочитайте загадку. Введите ответ, нажмите на клетку для правки, затем нажмите Enter или «Ответить». Backspace удаляет букву.",
+  guideTouch: "Прочитайте загадку. Коснитесь клетки ответа, чтобы открыть клавиатуру. Заполните все клетки и нажмите «Ответить».",
+  guideFeedback: "Нажмите на все три клетки примера, чтобы узнать цветовые подсказки.",
+  guideCorrect: "Зелёный: верная буква на верном месте.",
+  guidePresent: "Жёлтый: эта буква стоит в другом месте.",
+  guideAbsent: "Красный: этой буквы нет или она уже найдена.",
 };
 /** Provides tr behavior. */
 const tr: YouTubeDictionary = {
@@ -615,6 +685,13 @@ const tr: YouTubeDictionary = {
   back: "Geri",
   reducedMotion: "Azaltılmış hareket",
   settings: "Ayarlar",
+  howToPlay: "Nasıl oynanır",
+  guideDesktop: "Bilmeceyi oku. Cevabını yaz, düzenlemek için bir kutuya tıkla ve Enter veya Gönder’e bas. Backspace bir harfi siler.",
+  guideTouch: "Bilmeceyi oku. Klavyeyi açmak için bir cevap kutusuna dokun. Tüm kutuları doldur ve Gönder’e dokun.",
+  guideFeedback: "Renk ipuçlarını görmek için üç örnek kutunun tümüne dokun.",
+  guideCorrect: "Yeşil: doğru harf, doğru yer.",
+  guidePresent: "Sarı: bu harf başka bir yerde.",
+  guideAbsent: "Kırmızı: bu harf yok veya zaten eşleşti.",
 };
 /** Provides ar behavior. */
 const ar: YouTubeDictionary = {
@@ -671,6 +748,13 @@ const ar: YouTubeDictionary = {
   back: "رجوع",
   reducedMotion: "تقليل الحركة",
   settings: "الإعدادات",
+  howToPlay: "طريقة اللعب",
+  guideDesktop: "اقرأ اللغز واكتب إجابتك. انقر على خانة لتعديلها، ثم اضغط Enter أو إرسال. يحذف مفتاح Backspace حرفًا.",
+  guideTouch: "اقرأ اللغز. المس خانة الإجابة لفتح لوحة المفاتيح. املأ جميع الخانات ثم المس إرسال.",
+  guideFeedback: "المس خانات المثال الثلاث لتكتشف دلالات ألوانها.",
+  guideCorrect: "الأخضر: الحرف الصحيح في المكان الصحيح.",
+  guidePresent: "الأصفر: هذا الحرف في مكان آخر.",
+  guideAbsent: "الأحمر: هذا الحرف غير موجود أو تمت مطابقته بالفعل.",
 };
 /** Provides id behavior. */
 const id: YouTubeDictionary = {
@@ -727,6 +811,13 @@ const id: YouTubeDictionary = {
   back: "Kembali",
   reducedMotion: "Kurangi gerakan",
   settings: "Pengaturan",
+  howToPlay: "Cara bermain",
+  guideDesktop: "Baca teka-teki. Ketik jawaban, klik kotak untuk mengedit, lalu tekan Enter atau Kirim. Backspace menghapus huruf.",
+  guideTouch: "Baca teka-teki. Ketuk kotak jawaban untuk memakai papan ketik. Isi semua kotak, lalu ketuk Kirim.",
+  guideFeedback: "Ketuk ketiga kotak contoh untuk melihat petunjuk warnanya.",
+  guideCorrect: "Hijau: huruf benar, posisi benar.",
+  guidePresent: "Kuning: huruf ini ada di posisi lain.",
+  guideAbsent: "Merah: huruf ini tidak ada atau sudah cocok.",
 };
 /** Provides it behavior. */
 const it: YouTubeDictionary = {
@@ -783,6 +874,13 @@ const it: YouTubeDictionary = {
   back: "Indietro",
   reducedMotion: "Movimento ridotto",
   settings: "Impostazioni",
+  howToPlay: "Come giocare",
+  guideDesktop: "Leggi l’indovinello. Digita la risposta, clicca su una casella per modificarla e premi Invio o Invia. Backspace cancella una lettera.",
+  guideTouch: "Leggi l’indovinello. Tocca una casella per usare la tastiera. Riempi tutte le caselle e tocca Invia.",
+  guideFeedback: "Tocca tutte e tre le caselle di esempio per scoprire gli indizi dei colori.",
+  guideCorrect: "Verde: lettera giusta, posto giusto.",
+  guidePresent: "Giallo: questa lettera è in un altro posto.",
+  guideAbsent: "Rosso: questa lettera non c’è o è già stata trovata.",
 };
 /** Provides nl behavior. */
 const nl: YouTubeDictionary = {
@@ -839,6 +937,13 @@ const nl: YouTubeDictionary = {
   back: "Terug",
   reducedMotion: "Verminderde beweging",
   settings: "Instellingen",
+  howToPlay: "Zo speel je",
+  guideDesktop: "Lees het raadsel. Typ je antwoord, klik op een vakje om te wijzigen en druk op Enter of Indienen. Backspace wist een letter.",
+  guideTouch: "Lees het raadsel. Tik op een antwoordvakje om je toetsenbord te gebruiken. Vul alle vakjes en tik op Indienen.",
+  guideFeedback: "Tik op alle drie de voorbeeldvakjes om hun kleurhints te ontdekken.",
+  guideCorrect: "Groen: juiste letter, juiste plek.",
+  guidePresent: "Geel: deze letter hoort ergens anders.",
+  guideAbsent: "Rood: deze letter ontbreekt of is al gevonden.",
 };
 /** Provides pl behavior. */
 const pl: YouTubeDictionary = {
@@ -895,6 +1000,13 @@ const pl: YouTubeDictionary = {
   back: "Wstecz",
   reducedMotion: "Ograniczenie ruchu",
   settings: "Ustawienia",
+  howToPlay: "Jak grać",
+  guideDesktop: "Przeczytaj zagadkę. Wpisz odpowiedź, kliknij pole, aby je poprawić, i naciśnij Enter lub Wyślij. Backspace usuwa literę.",
+  guideTouch: "Przeczytaj zagadkę. Dotknij pola odpowiedzi, aby użyć klawiatury. Wypełnij wszystkie pola i dotknij Wyślij.",
+  guideFeedback: "Dotknij wszystkich trzech przykładowych pól, aby poznać znaczenie kolorów.",
+  guideCorrect: "Zielony: właściwa litera na właściwym miejscu.",
+  guidePresent: "Żółty: ta litera jest w innym miejscu.",
+  guideAbsent: "Czerwony: tej litery nie ma lub została już dopasowana.",
 };
 /** Provides vi behavior. */
 const vi: YouTubeDictionary = {
@@ -951,6 +1063,13 @@ const vi: YouTubeDictionary = {
   back: "Quay lại",
   reducedMotion: "Giảm chuyển động",
   settings: "Cài đặt",
+  howToPlay: "Cách chơi",
+  guideDesktop: "Đọc câu đố. Nhập đáp án, nhấp vào ô để sửa rồi nhấn Enter hoặc Gửi. Backspace xóa một chữ.",
+  guideTouch: "Đọc câu đố. Chạm vào ô đáp án để mở bàn phím. Điền tất cả các ô rồi chạm Gửi.",
+  guideFeedback: "Chạm vào cả ba ô ví dụ để xem gợi ý từ màu sắc.",
+  guideCorrect: "Xanh lá: đúng chữ, đúng vị trí.",
+  guidePresent: "Vàng: chữ này nằm ở vị trí khác.",
+  guideAbsent: "Đỏ: chữ này không có hoặc đã được khớp.",
 };
 /** Defines the youtube copy value. */
 export const YOUTUBE_COPY: Readonly<Record<YouTubeLocale, YouTubeDictionary>> = Object.freeze({
