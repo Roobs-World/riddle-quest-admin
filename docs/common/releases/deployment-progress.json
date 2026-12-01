@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T16:05:07.000Z",
+  "updatedAt": "2026-12-01T16:05:23.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -5241,7 +5241,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
+        "note": "An Amazon Developer Account exists for the owner mailbox. Amazon Appstore emailed on 30 November 2026 at 04:36 UTC asking the owner to complete identity verification for it; until that is done, enrollment remains incomplete. Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
         "dashboard": {
           "status": "unverified",
           "url": null,
