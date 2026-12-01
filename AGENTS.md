@@ -24,6 +24,7 @@
 ## Branches
 
 - User-authorized Yandex exception (2026-11-30): maintain this target on exactly `deploy/yandex`, with platform code under `platforms/web/yandex` and documentation under `docs/yandex`. Commit and push completed scoped units to that branch. This newer per-target instruction supersedes the older main-only policy for Yandex. Native Yandex ads and native billing are permitted where supported; identity, purchases and competitive grants remain server-verified and idempotent. No account/provider writes, deployment or browser/testing work is authorized by this research checkpoint.
+- Scoped user-authorized exception: maintain this Playgama integration and release packaging on `deploy/playgama`. This target may use Playgama native interstitials at saved round boundaries. This exception supersedes the main-only and Facebook-only ad rules for this target; it does not change other platforms, backend deployment or monitoring policy. Confirm `deploy/playgama` before editing or packaging; keep source under `platforms/web/playgama` with minimal shared contract/build changes.
 
 - Use `main` for all development, releases, Jest uploads and monitoring repairs. Platform ownership follows `platforms/native/android` and `platforms/web/<provider>` folders. There are no separate maintained platform, deployment or worker branches.
 - Confirm `git branch --show-current` returns `main` before editing or releasing. Commit and push each completed unit to `origin/main` as work progresses. Preserve unrelated edits and coordinate file ownership before parallel changes.
