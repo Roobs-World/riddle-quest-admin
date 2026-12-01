@@ -1,6 +1,6 @@
-import {lazy, Suspense, useMemo, useState} from "react";
+import {lazy, Suspense, useEffect, useMemo, useState} from "react";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {LocalFullGame} from "../../../../src/app/components/LocalFullGame";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import type {YouTubeLocale} from "../../../../src/platform/contracts/localGamePolicy";
 import {gameJoltBackendConfiguration} from "./gameJoltBackendConfiguration";
@@ -14,9 +14,11 @@ export function GameJoltPlatformEntry() {
   const [proof, setProof] = useState<GameJoltProof>();
   const [login, setLogin] = useState(false);
   const guest = useMemo(createGameJoltGuestSdk, []);
+  const guestStore = useMemo(() => ({load: () => guest.loadData(), save: (value: string) => guest.saveData(value)}), [guest]);
+  useEffect(() => { void guest.getLanguage().then(tag => setLocale(resolveYouTubeLocale(tag))); }, [guest]);
   const copy = gameJoltCopy[locale];
   const configured = gameJoltBackendConfiguration() !== null;
-  return <div lang={locale} dir={youtubeDirection(locale)}>
+  return <div className="gj-host" lang={locale} dir={youtubeDirection(locale)}>
     {!proof && <header className="gj-header"><strong>Game Jolt · Riddle Quest</strong>
       {configured && <button type="button" onClick={() => setLogin(value => !value)}>{copy.login}</button>}
     </header>}
@@ -33,6 +35,6 @@ export function GameJoltPlatformEntry() {
     </form>}
     {proof ? <Suspense fallback={<p role="status">{youtubeText(locale, "loading")}</p>}>
       <Hosted proof={proof} locale={locale} onLocaleReady={setLocale} onExit={() => setProof(undefined)} />
-    </Suspense> : <><p className="gj-notice">{copy.guest}</p><YouTubePlayableApp sdk={guest} onLocaleReady={setLocale} /></>}
+    </Suspense> : <><p className="gj-notice">{copy.guest}</p><div className="gj-full"><LocalFullGame store={guestStore} /></div></>}
   </div>;
 }

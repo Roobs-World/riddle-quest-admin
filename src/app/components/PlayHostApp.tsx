@@ -442,7 +442,7 @@ export function PlayHostApp({
           initialRaceInbox={initialRaceInbox}
           initialRaceLobby={initialRaceLobby}
           initialRaceTournamentLocale={platformCapabilities?.tournaments ? initialRaceTournamentLocale : undefined}
-          raceFeatureEnabled={raceBuildEnabled}
+          raceFeatureEnabled={raceBuildEnabled && Boolean(authority.race)}
           prefetchedRaceCategories={prefetchedRaceCategories}
           nativeSocial={platformCapabilities?.nativeSocial}
           matchmaking={platformCapabilities?.matchmaking}
