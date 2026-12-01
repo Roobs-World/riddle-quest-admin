@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T16:22:49.000Z",
+  "updatedAt": "2026-12-01T21:15:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1726,11 +1726,11 @@
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Verified game ID 190927 (from a CrazyGames User Token's claims). Consolidate the shared backend so one deployment serves web, Jest, CrazyGames and Game Jolt; then configure CRAZYGAMES_GAME_ID=190927, origins, Firebase app ID and UID secret, deploy deliberately, set VITE_CRAZYGAMES_GAME_ID and build/verify the authenticated release. Store activation is still needed before paid checkout.",
+      "nextAction": "1 Dec 2026 21:00 UTC: the consolidated shared backend (backend/platform-integrations b2bb0bc2d) is deployed to production by explicit name; its CrazyGames identity and commerce endpoints are live but unconfigured and fail closed. Verified game ID 190927. Next: configure CRAZYGAMES_GAME_ID=190927, origins and Firebase app ID, redeploy those endpoints, set VITE_CRAZYGAMES_GAME_ID and build/verify the authenticated release. The Xsolla webhook stays undeployed until the real webhook secret replaces its placeholder; Store activation is still needed before paid checkout.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-01T03:29:13Z",
-        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). Backend not deployed: deployed shared functions lack CrazyGames support."
+        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). 1 Dec 2026: CrazyGames backend endpoints deployed with the consolidated backend; provider configuration is still outstanding."
       },
       "evidence": [
         {
@@ -2120,7 +2120,7 @@
       "portalUrl": "https://gamejolt.com/dashboard/games/add",
       "api": {
         "status": "integrated",
-        "note": "Native Game API 1.2 and signed server integration are implemented with full hosted live/recorded multiplayer. Guest local progression remains separate. Real app/key/origin configuration and backend deployment are outstanding; no paid checkout is exposed.",
+        "note": "Native Game API 1.2 and signed server integration are implemented with full hosted live/recorded multiplayer. Guest local progression remains separate. The consolidated backend was deployed on 1 Dec 2026, but the Game Jolt identity and native API endpoints stay undeployed until the real Game API private key replaces its placeholder secret; no paid checkout is exposed.",
         "sourceUrl": "https://gamejolt.com/dashboard/games/add"
       },
       "account": {
@@ -2154,7 +2154,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Consolidate the shared backend (the deployed functions lack this branch's Game Jolt support in 13 shared files), then configure the Game API private key, score table and trophy IDs for draft 1124209, deploy deliberately and rebuild/verify hosted APIs. Complete thumbnail, maturity and package before publication.",
+      "nextAction": "Owner: set the real GAMEJOLT_PRIVATE_KEY (firebase functions:secrets:set). Then configure score table, trophy IDs and origins for draft 1124209, deploy exchangeGameJoltIdentity and gameJoltNative by name and rebuild/verify hosted APIs. Complete thumbnail, maturity and package before publication.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T04:43:26Z",
@@ -2766,7 +2766,7 @@
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "Consolidate the shared backend; bind stable GamePix identity secret and exact hosted origins, configure race policy and rate-limit TTL, deploy/verify the native JWT gateway, then rebuild with its real URL. Complete native multiplayer acceptance before ZIP upload/review. Keep shop disabled pending approved native/Xsolla billing.",
+      "nextAction": "1 Dec 2026 21:00 UTC: the consolidated shared backend (backend/platform-integrations b2bb0bc2d) is deployed to production by explicit name; gamePixGateway is live in europe-west1 but unconfigured and fails closed (HTTP 503); its UID secret and rate-limit TTL are active. Next: configure exact hosted origins and race policy, redeploy and verify the native JWT gateway, then rebuild with its real URL. Complete native multiplayer acceptance before ZIP upload/review. Keep shop disabled pending approved native/Xsolla billing.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T04:22:00Z",
