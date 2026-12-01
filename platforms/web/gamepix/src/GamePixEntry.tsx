@@ -1,5 +1,5 @@
 import {lazy, Suspense, useEffect, useState} from "react";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../../../../src/app/components/SdkLocalFullGame";
 import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledContent";
 import {youtubeDirection, youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import {detectDeviceLanguage} from "../../../../src/localization/browser/i18n";
@@ -69,7 +69,7 @@ export function GamePixEntry({port}: {port: GamePixSdkPort}) {
         incoming={incoming} instant={!incoming && sdk.multiplayer.isInstantMultiplayer} onExit={() => {
           sdk.multiplayer.leftRoom(); window.location.hash = ""; setOnline(false); setIncoming(undefined);
         }} />
-    </Suspense> : <YouTubePlayableApp sdk={port} onLocaleReady={setLocale} onCompletionCommitted={port.reportCompletion}
-      onGameplayActivityChange={port.onGameplayActivityChange} beforeResultDismiss={port.beforeResultDismiss} />}
+    </Suspense> : <div className="gpx-full"><SdkLocalFullGame sdk={port} onCompletionCommitted={port.reportCompletion}
+      onGameplayActivityChange={port.onGameplayActivityChange} onBeforeResultDismiss={port.beforeResultDismiss} /></div>}
   </div>;
 }

@@ -108,7 +108,8 @@ export async function auditGamePixArtifact(rootDirectory = canonicalOutput) {
       throw new Error(`GamePix emitted graph is missing its native consumer: ${required}`);
     }
   }
-  if (!dependencies.modules.includes("src/gameplay/components/local/LocalGameApp.tsx")) {
+  if (!["src/app/components/SdkLocalFullGame.tsx", "src/app/components/LocalFullGame.tsx", "src/app/services/localHostServices.ts"]
+    .every(module => dependencies.modules.includes(module))) {
     throw new Error("GamePix lacks its committed-result and gameplay consumers");
   }
   for (const required of ["src/app/components/PlayHostApp.tsx", "src/gameplay/components/GameFrameApp.tsx",

@@ -10,3 +10,6 @@
 .gpx-hosted{padding-bottom:env(safe-area-inset-bottom)}
 .gpx-hosted [inert]{pointer-events:none}
 @media(max-width:480px){.gpx-header strong{font-size:.9rem}.gpx-menu{font-size:.9rem}}
+/* Full game: guests get the shared full game below the GamePix header. */
+.gpx-full{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.gpx-full>.player-save-layout{flex:1 1 0;height:auto;min-height:0}
