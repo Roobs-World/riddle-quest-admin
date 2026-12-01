@@ -2,6 +2,8 @@
 
 Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
 
+User-authorized exception: this Playgama release is maintained on `deploy/playgama` under the scoped AGENTS.md rule. Its native interstitials remain inside the Playgama target; other targets and backend deployment are unchanged.
+
 ## Target roots
 
 | Target | Canonical source | Boundary |
@@ -15,7 +17,8 @@ Use `main` for every platform, shared source folder, release, Jest upload and mo
 | Yahoo | `platforms/web/yahoo` | Local game and optional hosted push client; no partner SDK, identity or commerce |
 | GameSnacks | `platforms/web/gamesnacks` | Self-contained target entry and GameSnacks adapter |
 | Kongregate | `platforms/web/kongregate` | Native identity/login and statistics SDK, account-scoped local saves and dedicated upload package |
-| 41 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
+| Playgama | `platforms/web/playgama` | Official Bridge initialization, host lifecycle/audio, player-scoped storage and native round-boundary interstitials |
+| 40 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
 
 Each of the 49 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
 
@@ -33,7 +36,7 @@ The notification management website is a separate top-level workspace at `notifi
 
 Root `pnpm build:<target>` and `pnpm release:<target>` commands retain their provider-specific behavior. Vite selects one provider HTML root and one SDK integration at compile time. Each successful build audits resolved source ownership and runtime packages before accepting the artifact. Web artifacts exclude native modules and foreign provider SDKs. Every web game's generated files belong under `platforms/web/<target>/build/`. Runtime files use `build/dist/`; ZIPs, manifests and private release receipts are siblings outside that runtime folder so rebuilding cannot delete or package release history. Reddit's final Devvit package uses `build/devvit/{client,server}`. Platform build-plugin source belongs in `tooling/`, outside generated output.
 
-The shared release registry defines these paths for the eight browser targets and every neutral handoff destination. The neutral source ZIP is prepared in Netflix's build folder, then copied into each destination's own build folder. Android already writes APKs and AABs into its Gradle project's `android/app/build/outputs/`. Backend and notification-manager outputs have separate project contracts.
+The shared release registry defines these paths for the nine browser targets and every neutral handoff destination. The neutral source ZIP is prepared in Netflix's build folder, then copied into each destination's own build folder. Android already writes APKs and AABs into its Gradle project's `android/app/build/outputs/`. Backend and notification-manager outputs have separate project contracts.
 
 For a checkout with older root build files, run `pnpm migrate:game-builds` to inspect the relocation plan and `pnpm migrate:game-builds --apply` to move them. The Linux migration uses GNU `mv` without copying or replacing existing files, refuses destination conflicts or unresolved release attempts, and preserves archive and receipt contents. Re-run the target preflight before a future upload to regenerate its singleton gate with the new path and current source revision. Historical receipts are not rewritten. Existing test reports are evidence rather than game build artifacts and retain their recorded locations.
 

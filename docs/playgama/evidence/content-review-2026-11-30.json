@@ -1,0 +1,2106 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-30",
+  "requirementsUrl": "https://wiki.playgama.com/playgama/game-requirements/content-requirements.md",
+  "sourcePath": "src/content/generated/youtube-content-v1.json",
+  "sourceSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+  "scope": {
+    "englishQuestionsRead": 180,
+    "localizedRecordsStructurallyInspectedAndTermScreened": 2880,
+    "locales": 16,
+    "method": "Read all English questions and answers; screen every locale question and answer with the recorded term patterns; read matching and borderline historical/film records in context. This is a bounded editorial screen, not native-speaker proofreading or provider approval."
+  },
+  "result": {
+    "excludedCanonicalIds": 40,
+    "retainedCanonicalIds": 140,
+    "excludedLocalizedRecords": 640,
+    "retainedLocalizedRecords": 2240,
+    "difficultyBands": {
+      "easy": 43,
+      "medium": 48,
+      "hard": 49
+    },
+    "contentVersion": "playgama-content-v1-77a775b92a5d007a",
+    "contentSha256": "065382afc6c6602ab004805141432598ff2b9b4dae78146232cf5fb9a8c99ba9"
+  },
+  "excluded": [
+    {
+      "id": "race:history:01",
+      "rule": "4.1.2",
+      "reason": "Augustus and imperial rulers"
+    },
+    {
+      "id": "race:history:04",
+      "rule": "4.1.2",
+      "reason": "Tudor royal house and named monarchs"
+    },
+    {
+      "id": "race:history:05",
+      "rule": "4.1.2",
+      "reason": "Viking raids and conflict"
+    },
+    {
+      "id": "race:history:06",
+      "rule": "4.1.2",
+      "reason": "Caesar and the crossing of the Rubicon"
+    },
+    {
+      "id": "race:history:07",
+      "rule": "4.1.2",
+      "reason": "Gandhi and political independence"
+    },
+    {
+      "id": "race:history:08",
+      "rule": "4.1.2",
+      "reason": "Sparta's warrior society"
+    },
+    {
+      "id": "race:history:10",
+      "rule": "4.1.2",
+      "reason": "King John and Magna Carta"
+    },
+    {
+      "id": "race:history:12",
+      "rule": "4.1.3",
+      "reason": "Luther and the religious Reformation"
+    },
+    {
+      "id": "race:history:13",
+      "rule": "4.1.2",
+      "reason": "Crimean War"
+    },
+    {
+      "id": "race:history:15",
+      "rule": "4.1.2",
+      "reason": "Henry VIII and Anne Boleyn"
+    },
+    {
+      "id": "race:history:16",
+      "rule": "4.1.2",
+      "reason": "First World War and Verdun"
+    },
+    {
+      "id": "race:history:17",
+      "rule": "4.1.2",
+      "reason": "Yalta conference and named political leaders"
+    },
+    {
+      "id": "race:history:18",
+      "rule": "4.1.2",
+      "reason": "Imperial capital and emperor references in translations"
+    },
+    {
+      "id": "race:history:19",
+      "rule": "4.1.2",
+      "reason": "Shivaji and a political confederacy"
+    },
+    {
+      "id": "race:history:20",
+      "rule": "4.1.2",
+      "reason": "Sakoku foreign policy"
+    },
+    {
+      "id": "race:history:24",
+      "rule": "4.1.2",
+      "reason": "Punic Wars"
+    },
+    {
+      "id": "race:history:25",
+      "rule": "4.1.2",
+      "reason": "Emperor Hadrian and a military defensive wall"
+    },
+    {
+      "id": "race:history:26",
+      "rule": "4.1.2",
+      "reason": "Spanish Armada"
+    },
+    {
+      "id": "race:history:27",
+      "rule": "4.1.2",
+      "reason": "Meiji Restoration political transition"
+    },
+    {
+      "id": "race:history:28",
+      "rule": "4.1.3",
+      "reason": "Angkor Wat religious monument"
+    },
+    {
+      "id": "race:history:30",
+      "rule": "4.1.2",
+      "reason": "Qin dynasty and political unification"
+    },
+    {
+      "id": "race:geography:12",
+      "rule": "4.1.2",
+      "reason": "Gross National Happiness government policy"
+    },
+    {
+      "id": "race:music:27",
+      "rule": "4.1.3",
+      "reason": "Explicit Jewish religious or cultural identity reference"
+    },
+    {
+      "id": "race:film:08",
+      "rule": "4.1.2,4.2.3",
+      "reason": "Star Wars fictional war, franchise and character references"
+    },
+    {
+      "id": "race:film:29",
+      "rule": "4.1.2,4.2.3",
+      "reason": "Named movies and performer; Japanese text names the Civil War; Italian movie title explicitly names war"
+    },
+    {
+      "id": "race:film:01",
+      "rule": "4.2.3",
+      "reason": "Academy Awards and Oscar entertainment award names"
+    },
+    {
+      "id": "race:film:02",
+      "rule": "4.2.3",
+      "reason": "Pixar studio and Toy Story/Finding Nemo movie names"
+    },
+    {
+      "id": "race:film:03",
+      "rule": "4.2.3",
+      "reason": "Rocky character and named performer"
+    },
+    {
+      "id": "race:film:04",
+      "rule": "4.2.3",
+      "reason": "Jaws movie name and fictional Amity Island setting"
+    },
+    {
+      "id": "race:film:05",
+      "rule": "4.2.3",
+      "reason": "Finding Nemo character Marlin"
+    },
+    {
+      "id": "race:film:06",
+      "rule": "4.2.3",
+      "reason": "James Bond character and 007 designation"
+    },
+    {
+      "id": "race:film:07",
+      "rule": "4.2.3",
+      "reason": "Shrek and Donkey movie characters"
+    },
+    {
+      "id": "race:film:09",
+      "rule": "4.2.3",
+      "reason": "Named director and movie titles"
+    },
+    {
+      "id": "race:film:10",
+      "rule": "4.2.3",
+      "reason": "Chaplin performer and the Tramp character"
+    },
+    {
+      "id": "race:film:18",
+      "rule": "4.2.3",
+      "reason": "Conservative removal of a cinema-industry surname question, Foley"
+    },
+    {
+      "id": "race:film:21",
+      "rule": "4.2.3",
+      "reason": "Ealing studio and The Ladykillers movie name"
+    },
+    {
+      "id": "race:film:28",
+      "rule": "4.2.3",
+      "reason": "Named director and Dollars Trilogy movie franchise"
+    },
+    {
+      "id": "race:film:30",
+      "rule": "4.2.3",
+      "reason": "Conservative removal of the Lumière cinema-industry family-name question"
+    },
+    {
+      "id": "race:music:12",
+      "rule": "4.2.3",
+      "reason": "Named recording artist Bob Marley"
+    },
+    {
+      "id": "race:music:17",
+      "rule": "4.2.3",
+      "reason": "Motown record label and named recording artists"
+    }
+  ],
+  "screenPatterns": {
+    "politicalConflictReligion": {
+      "en": "\\b(war|wars|battle|warrior|king|queen|royal|emperor|empire|leader|independen\\w*|reform\\w*|politic\\w*|religi\\w*|church|jewish|christ\\w*|temple|dynasty|policy|restoration|confedera\\w*|raided|defens\\w*|fleet|annex\\w*|president|minister|communis\\w*|militar\\w*)\\b",
+      "es": "\\b(guerra\\w*|batalla\\w*|guerrer\\w*|rey|reina|real|emperador\\w*|imperi\\w*|líder\\w*|independen\\w*|reform\\w*|polític\\w*|religi\\w*|iglesia\\w*|judí\\w*|crist\\w*|templo\\w*|dinastía\\w*|restaura\\w*|confedera\\w*|saque\\w*|defens\\w*|flota\\w*|presiden\\w*|ministr\\w*|comunis\\w*|militar\\w*)\\b",
+      "pt": "\\b(guerra\\w*|batalha\\w*|guerreir\\w*|rei|rainha|real|imperador\\w*|impéri\\w*|líder\\w*|independ\\w*|reform\\w*|polític\\w*|religi\\w*|igreja\\w*|judaic\\w*|judeu\\w*|crist\\w*|templo\\w*|dinastia\\w*|restaura\\w*|confedera\\w*|saque\\w*|defens\\w*|frota\\w*|presiden\\w*|ministr\\w*|comunis\\w*|militar\\w*)\\b",
+      "fr": "\\b(guerre\\w*|bataille\\w*|guerrier\\w*|roi|reine|royal\\w*|empereur\\w*|empire\\w*|dirigeant\\w*|indépend\\w*|réform\\w*|politi\\w*|religi\\w*|église\\w*|juif\\w*|juive\\w*|chrét\\w*|christ\\w*|temple\\w*|dynastie\\w*|restaura\\w*|confédéra\\w*|pillage\\w*|défens\\w*|flotte\\w*|présiden\\w*|ministr\\w*|communis\\w*|militair\\w*)\\b",
+      "de": "krieg\\w*|schlacht\\w*|krieger\\w*|könig\\w*|kaiser\\w*|herrsch\\w*|unabhängig\\w*|reform\\w*|politi\\w*|religi\\w*|kirch\\w*|jüdis\\w*|christ\\w*|tempel\\w*|dynasti\\w*|restaura\\w*|konfödera\\w*|plünder\\w*|verteidi\\w*|flotte\\w*|präsident\\w*|minister\\w*|kommunis\\w*|militär\\w*",
+      "ja": "戦争|戦い|戦士|王|皇|帝|指導者|独立|改革|政治|宗教|教会|ユダヤ|キリスト|寺|神|幕府|維新|略奪|艦隊|軍",
+      "ko": "전쟁|전투|전사|왕|황제|제국|지도자|독립|개혁|정치|종교|교회|유대|기독|사원|신전|왕조|정책|유신|약탈|함대|군대",
+      "hi": "युद्ध|लड़ाई|योद्धा|राजा|रानी|शाही|सम्राट|साम्राज्य|नेता|स्वतंत्रता|सुधार|राजनीति|धर्म|धार्मिक|चर्च|यहूदी|ईसा|मंदिर|राजवंश|नीति|बहाली|परिसंघ|लूट|रक्षा|बेड़े|सेना",
+      "ru": "войн\\w*|битв\\w*|сражени\\w*|воин\\w*|корол\\w*|цар\\w*|император\\w*|импери\\w*|лидер\\w*|независим\\w*|реформ\\w*|полити\\w*|религи\\w*|церк\\w*|еврей\\w*|христ\\w*|храм\\w*|династи\\w*|реставра\\w*|конфедера\\w*|граб\\w*|оборон\\w*|флот\\w*|президен\\w*|министр\\w*|коммунис\\w*|военн\\w*",
+      "tr": "savaş\\w*|muhareb\\w*|kral\\w*|imparator\\w*|lider\\w*|bağımsız\\w*|reform\\w*|politika\\w*|siyas\\w*|dini\\w*|kilise\\w*|yahudi\\w*|hrist\\w*|tapınak\\w*|hanedan\\w*|restora\\w*|konfedera\\w*|yağma\\w*|savun\\w*|donanma\\w*|başkan\\w*|bakan\\w*|komünis\\w*|asker\\w*",
+      "ar": "حرب|حروب|معركة|محارب|ملك|إمبراطور|قائد|استقلال|إصلاح|سياس|دين|كنيس|يهود|مسيح|معبد|سلالة|استعادة|اتحاد|نهب|دفاع|أسطول|رئيس|وزير|شيوع|عسكر",
+      "id": "perang|pertempuran|prajurit|raja|ratu|kerajaan|kaisar|kekaisaran|pemimpin|kemerdekaan|reformasi|politik|agama|gereja|yahudi|krist|kuil|dinasti|kebijakan|restorasi|konfederasi|menjarah|pertahanan|armada|presiden|menteri|komunis|militer",
+      "it": "\\b(guerra\\w*|battagli\\w*|guerrier\\w*|re|regina|reale|imperator\\w*|impero\\w*|leader\\w*|indipenden\\w*|riform\\w*|politi\\w*|relig\\w*|chiesa\\w*|ebraic\\w*|ebreo\\w*|crist\\w*|tempio\\w*|dinastia\\w*|restaura\\w*|confedera\\w*|sacche\\w*|difens\\w*|flotta\\w*|presiden\\w*|ministr\\w*|comunis\\w*|militar\\w*)\\b",
+      "nl": "oorlog\\w*|slag\\w*|krijger\\w*|koning\\w*|keizer\\w*|leider\\w*|onafhank\\w*|reform\\w*|hervorm\\w*|politi\\w*|religi\\w*|kerk\\w*|jood\\w*|christ\\w*|tempel\\w*|dynastie\\w*|beleid\\w*|restaura\\w*|confedera\\w*|plunder\\w*|verdedig\\w*|vloot\\w*|presiden\\w*|minister\\w*|communis\\w*|militair\\w*",
+      "pl": "wojn\\w*|bitw\\w*|wojown\\w*|król\\w*|cesarz\\w*|imper\\w*|przywód\\w*|niepodleg\\w*|reform\\w*|polity\\w*|relig\\w*|kości\\w*|żyd\\w*|chryst\\w*|chrześc\\w*|świąty\\w*|dynasti\\w*|restaura\\w*|konfeder\\w*|grabie\\w*|obron\\w*|flot\\w*|prezyden\\w*|ministr\\w*|komunis\\w*|wojsk\\w*",
+      "vi": "chiến tranh|trận chiến|chiến binh|vua|hoàng hậu|hoàng gia|hoàng đế|đế quốc|lãnh đạo|độc lập|cải cách|chính trị|tôn giáo|nhà thờ|do thái|kitô|giêsu|đền|triều đại|chính sách|duy tân|liên minh|cướp|phòng thủ|hạm đội|tổng thống|bộ trưởng|cộng sản|quân sự"
+    },
+    "otherRestrictedThemes": {
+      "en": "\\b(drug|cocaine|heroin|cannabis|casino|gambl\\w*|suicid\\w*|porn\\w*|erotic|sexual|terror\\w*|racis\\w*|kill\\w*|blood|nude|naked|alcohol|tobacco|beer|wine|smok\\w*)\\b",
+      "es": "droga|cocaína|heroína|cannabis|casino|apuesta|suicid|porn|erótic|sexual|terror|racis|matar|asesin|sangre|desnud|alcohol|tabaco|cerveza|fumar",
+      "pt": "droga|cocaína|heroína|cannabis|cassino|aposta|suicid|porn|erótic|sexual|terror|racis|matar|assassin|sangue|nudez|álcool|tabaco|cerveja|fumar",
+      "fr": "drogue|cocaïne|héroïne|cannabis|casino|pari|suicid|porn|éroti|sexuel|terror|racis|tuer|meurtr|sanglant|nudité|alcool|tabac|bière|fumer",
+      "de": "droge|kokain|heroin|cannabis|casino|glücksspiel|suizid|selbstmord|porn|eroti|sexuell|terror|rassis|töten|mörder|blutig|nackt|alkohol|tabak|rauchen",
+      "ja": "麻薬|コカイン|ヘロイン|大麻|カジノ|賭博|ギャンブル|自殺|ポルノ|エロ|性的|テロ|人種差別|殺|流血|裸|アルコール|タバコ|煙草",
+      "ko": "마약|코카인|헤로인|대마|카지노|도박|자살|포르노|에로|성적|테러|인종|살인|피투성이|나체|알코올|담배",
+      "hi": "नशीली|कोकीन|हेरोइन|गांजा|कैसीनो|जुआ|आत्महत्या|पोर्न|कामुक|यौन|आतंक|नस्लवाद|हत्या|खून|नग्न|शराब|तंबाकू",
+      "ru": "наркот|кокаин|героин|каннабис|казино|азарт|суицид|самоубий|порн|эрот|сексуал|террор|расис|убий|кровав|обнаж|алкогол|табак|курени",
+      "tr": "uyuşturucu|kokain|eroin|esrar|kumarhane|kumar|intihar|porno|eroti|cinsel|terör|ırkçı|öldür|kanlı|çıplak|alkol|tütün|sigara",
+      "ar": "مخدر|كوكايين|هيروين|قنب|كازينو|قمار|انتحار|إباح|إيروت|جنسي|إرهاب|عنصري|قتل|دموي|عاري|كحول|تبغ|تدخين",
+      "id": "narkoba|kokain|heroin|ganja|kasino|judi|bunuh diri|porno|eroti|seksual|teror|rasis|membunuh|pembunuh|berdarah|telanjang|alkohol|tembakau|merokok",
+      "it": "droga|cocaina|eroina|cannabis|casinò|azzardo|suicid|porn|eroti|sessual|terror|razzis|uccis|assass|sanguin|nudo|nudità|alcol|tabacco|fumare",
+      "nl": "drugs|cocaïne|heroïne|cannabis|casino|gokken|zelfmoord|porno|eroti|seksuel|terror|racis|doden|moorden|bloedig|naakt|alcohol|tabak|roken",
+      "pl": "narkot|kokain|heroin|konopi|kasyno|hazard|samobój|porn|erot|seksual|terror|rasis|zabij|morder|krwaw|nagie|alkohol|tytoń|palenie",
+      "vi": "ma túy|cocaine|heroin|cần sa|sòng bạc|cờ bạc|tự tử|khiêu dâm|tình dục|khủng bố|phân biệt chủng tộc|giết|đẫm máu|khỏa thân|rượu|thuốc lá"
+    }
+  },
+  "localeFindings": [
+    {
+      "locale": "en",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "pt",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        },
+        {
+          "family": "otherRestrictedThemes",
+          "canonicalId": "race:film:04",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:mixed:25",
+          "outcome": "retained",
+          "contextReview": "French flotte means float here, not a naval fleet."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        },
+        {
+          "family": "otherRestrictedThemes",
+          "canonicalId": "race:film:13",
+          "outcome": "retained",
+          "contextReview": "French apparition overlaps a screened substring; it means a film cameo."
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:05",
+          "outcome": "retained",
+          "contextReview": "Japanese neuron term contains a character also used for deity; here it is anatomy."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:15",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:25",
+          "outcome": "retained",
+          "contextReview": "Japanese nerve-fibre term contains a character also used for deity; here it is anatomy."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:29",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "ko",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "hi",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:17",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "ru",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:23",
+          "outcome": "retained",
+          "contextReview": "Russian instrument terminology has a substring overlap with the screened religious word."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:26",
+          "outcome": "retained",
+          "contextReview": "Kingdom is a taxonomic rank in every matched translation."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "tr",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "ar",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:06",
+          "outcome": "retained",
+          "contextReview": "Arabic city spelling overlaps a screened substring; the question concerns music history."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:mixed:08",
+          "outcome": "retained",
+          "contextReview": "Arabic ownership word overlaps a screened substring; the answer is a secret."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:18",
+          "outcome": "retained",
+          "contextReview": "Arabic city spelling overlaps a screened substring; the question is neutral geography."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:24",
+          "outcome": "retained",
+          "contextReview": "Arabic main-theme wording overlaps a screened substring; it is musical form."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:26",
+          "outcome": "retained",
+          "contextReview": "Kingdom is a taxonomic rank in every matched translation."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:30",
+          "outcome": "excluded"
+        },
+        {
+          "family": "otherRestrictedThemes",
+          "canonicalId": "race:film:21",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "id",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:mixed:19",
+          "outcome": "retained",
+          "contextReview": "Indonesian postage stamp answer perangko contains perang, but does not refer to war."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:26",
+          "outcome": "retained",
+          "contextReview": "Kingdom is a taxonomic rank in every matched translation."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:27",
+          "outcome": "retained",
+          "contextReview": "Indonesian radiation wording overlaps a screened substring; it is astronomy."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "it",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:film:29",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "nl",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:28",
+          "outcome": "retained",
+          "contextReview": "Dutch percussion terminology overlaps a screened substring; it concerns musical instruments."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        },
+        {
+          "family": "otherRestrictedThemes",
+          "canonicalId": "race:science:20",
+          "outcome": "retained",
+          "contextReview": "Dutch broken wording overlaps a smoking term; it describes tectonic plates."
+        }
+      ]
+    },
+    {
+      "locale": "pl",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:04",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:geography:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:13",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:16",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:18",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:mixed:22",
+          "outcome": "retained",
+          "contextReview": "Polish bones wording overlaps a screened substring; it is an everyday glove riddle."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:24",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:science:26",
+          "outcome": "retained",
+          "contextReview": "Kingdom is a taxonomic rank in every matched translation."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:29",
+          "outcome": "retained",
+          "contextReview": "Neutral ancient kingdom geography and coinage; no named ruler, policy, religion or conflict."
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "recordsScreened": 180,
+      "matches": [
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:01",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:05",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:06",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:07",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:08",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:10",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:12",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:19",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:20",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:25",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:26",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:music:27",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:28",
+          "outcome": "excluded"
+        },
+        {
+          "family": "politicalConflictReligion",
+          "canonicalId": "race:history:30",
+          "outcome": "excluded"
+        }
+      ]
+    }
+  ],
+  "rightsReview": {
+    "rule": "4.2.3",
+    "method": "Read the canonical English categories for named entertainment works, characters, studios, awards, artists and labels; read all 672 localized records of the 42 surviving film/music terminology riddles. Removed every named film/work/character/studio/award/performer/record-label question in all locales. Conservatively removed Foley surname and Lumière family-name questions too. Neutral scientific eponyms, geographic names and historical archaeology are not entertainment-property references.",
+    "retainedFilmTerminologyIds": [
+      "race:film:11",
+      "race:film:12",
+      "race:film:13",
+      "race:film:14",
+      "race:film:15",
+      "race:film:16",
+      "race:film:17",
+      "race:film:19",
+      "race:film:20",
+      "race:film:22",
+      "race:film:23",
+      "race:film:24",
+      "race:film:25",
+      "race:film:26",
+      "race:film:27"
+    ],
+    "retainedMusicTerminologyIds": [
+      "race:music:01",
+      "race:music:02",
+      "race:music:03",
+      "race:music:04",
+      "race:music:05",
+      "race:music:06",
+      "race:music:07",
+      "race:music:08",
+      "race:music:09",
+      "race:music:10",
+      "race:music:11",
+      "race:music:13",
+      "race:music:14",
+      "race:music:15",
+      "race:music:16",
+      "race:music:18",
+      "race:music:19",
+      "race:music:20",
+      "race:music:21",
+      "race:music:22",
+      "race:music:23",
+      "race:music:24",
+      "race:music:25",
+      "race:music:26",
+      "race:music:28",
+      "race:music:29",
+      "race:music:30"
+    ],
+    "retainedEntertainmentLocaleRecordsRead": 672,
+    "excludedRightsIds": [
+      "race:film:08",
+      "race:film:29",
+      "race:film:01",
+      "race:film:02",
+      "race:film:03",
+      "race:film:04",
+      "race:film:05",
+      "race:film:06",
+      "race:film:07",
+      "race:film:09",
+      "race:film:10",
+      "race:film:18",
+      "race:film:21",
+      "race:film:28",
+      "race:film:30",
+      "race:music:12",
+      "race:music:17"
+    ],
+    "providerAcceptance": false
+  }
+}
