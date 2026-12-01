@@ -51,3 +51,12 @@ The owner lifted the Firebase freeze and approved deployment. The backend union 
 - **TTL policies:** all four required `expiresAt` policies are `ACTIVE`.
 - **Smoke checks:** the standalone web game and the Jest listing return HTTP 200; public HTTP endpoints reject unauthenticated GETs as expected. Signed-in web/Jest play, purchases and races have not yet been exercised end to end after this deploy.
 - **Rollback:** redeploy the affected endpoints by name from `deploy/web` at `0340e79b2`.
+
+## CrazyGames configuration — 1 December 2026, about 21:25 UTC
+
+- Production Functions environment now sets `CRAZYGAMES_GAME_ID=190927` (verified from User Token claims), `CRAZYGAMES_GAME_ORIGINS=https://riddle-quest-edo.game-files.crazygames.com` (observed draft iframe origin) and `CRAZYGAMES_FIREBASE_APP_ID` to the public web app the `deploy/crazygames` client is built with.
+- The ten CrazyGames endpoints were redeployed by name (11 regional instances); the deploy completed and no errors were logged afterwards. An unauthenticated call to `getCrazyGamesClientConfiguration` is rejected as expected.
+- Still disabled: `CRAZYGAMES_COMMERCE_ENABLED` (Store not activated; Xsolla webhook undeployed) and `CRAZYGAMES_REWARDED_CONTINUE_ENABLED` (rewarded ads are Facebook-only).
+- Next: set `VITE_CRAZYGAMES_GAME_ID=190927` on `deploy/crazygames`, build the authenticated release, and verify a hosted QA-preview sign-in before any upload.
+- Any later deployment of these endpoints must carry the same three variables, or they will fail closed again.
+- GamePix stays disabled (`GAMEPIX_HOSTED_ENABLED` unset) until the approved Player's exact origin is observed.
