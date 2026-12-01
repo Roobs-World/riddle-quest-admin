@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T02:58:13Z",
+  "target": "playgama",
+  "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
+  "source": {
+    "branch": "deploy/playgama",
+    "commit": "32247db88cb91a20062d8ebb69d92de947708813",
+    "change": "Full game plus naturalBreak capability: Playgama Bridge interstitial at the result screen's Next"
+  },
+  "package": {
+    "bytes": 8572086,
+    "files": 422,
+    "sha256": "6166705397e0e593efdda3bc1d3ed5165e1d0939a41a7e8825b48a617abaa616",
+    "artifactAudit": "passed"
+  },
+  "qa": {
+    "archiveId": "cmx439sec1456ie0hhnq6j704",
+    "observed": [
+      "level_completed {world:classic}",
+      "Next -> interstitial loading/opened",
+      "Game paused, Audio disabled",
+      "interstitial closed",
+      "gameplay_started, Game playing, Audio enabled",
+      "next riddle loaded",
+      "save persisted across reloads"
+    ],
+    "screenshot": "playgama-full-game-interstitial-2026-12-01.png"
+  },
+  "sandboxPublish": {
+    "approvedBy": "owner ('do everything')",
+    "formSavedArchiveId": "cmx43kn7f14l0ie0huplzy4jp",
+    "sameZipSha256": true,
+    "publishResponse": {
+      "http": 200,
+      "outcome": "PENDING"
+    },
+    "apiRevision": {
+      "id": "cmx43n3q9121chi0hyvmxb93s",
+      "archiveId": "cmx43kn7f14l0ie0huplzy4jp",
+      "publishedAt": "2026-12-01T02:50:08.678Z"
+    },
+    "publicHtmlAt": "2026-12-01T02:57:29Z",
+    "publicHtmlArchive": "cmx35cd9w58dxn70he953nn3x (patch cmx35gdg1521vn50h6roy7b3k)",
+    "note": "Provider API reports the new revision; the public page had not switched yet when observed."
+  },
+  "testsRun": false
+}

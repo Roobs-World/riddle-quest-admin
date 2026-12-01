@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T02:34:17Z",
+  "updatedAt": "2026-12-01T02:58:13Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1685,8 +1685,8 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "4903fde3e6ce9c212cb16466a5a78d618a040bfa",
-        "observedOn": "2026-11-30T03:46:50.964453+00:00",
+        "commit": "8eac4611f6bba3ad7143aa1b182ba432f564dad4",
+        "observedOn": "2026-12-01T02:58:13Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/crazygames"
       },
       "portalUrl": "https://developer.crazygames.com/",
@@ -1715,7 +1715,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Clean source ff5605b55a3c2421f1df2e3da0a34d4c560d5813 passed production build, shared types, 16-locale/content checks and exact 395-file artifact audit (6,132,680 runtime bytes). Backend build/lint/cycle/layout/artifact/capacity checks passed. Setup-only ZIP SHA-256 80bb2031d689bde73e8d3f621c71941dc646e6819b7034ec555f14e7002db547 is sealed to obtain the portal game ID; it is not an online release candidate or hosted acceptance. Normal release packaging rejects the still-missing real game ID. Provider startup observation after the Data setting correction reached the guest menu; no gameplay, two-player or paid checkout test is claimed. The later opaque-ID validation fix passed frontend/backend checks but is not in the uploaded setup artifact; it needs a new configured release receipt."
+        "note": "deploy/crazygames 8eac461 gives guests, and signed-in players while the identity backend is unconfigured, the shared full game (solar system, all screens) on CrazyGames Data Module saves with SDK loading/gameplay signals, platform audio and the midgame break. Build and artifact audit passed; locally under the SDK's local environment the full game rendered. Release packaging still stops on the missing real game ID (VITE_CRAZYGAMES_GAME_ID)."
       },
       "submission": {
         "status": "not-submitted",
@@ -2113,8 +2113,8 @@
       "branch": {
         "name": "deploy/gamejolt",
         "status": "pushed",
-        "commit": "a9140c88f11b23a363636742057f5e7adf396900",
-        "observedOn": "2026-11-30T04:49:49Z",
+        "commit": "24a4be3ec5f39635916f00a6c2e4544e458bd778",
+        "observedOn": "2026-12-01T02:58:13Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamejolt"
       },
       "portalUrl": "https://gamejolt.com/dashboard/games/add",
@@ -2143,7 +2143,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Source a9140c88f11b23a363636742057f5e7adf396900; immutable guest-preview ZIP d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1, 3,652,267 bytes, 393 files. Canonical achievement-object projection corrected; public game ID 1124209 recorded. Build/type/lint/backend/artifact checks passed. Online admission correctly rejects missing configuration."
+        "note": "Source a9140c88f11b23a363636742057f5e7adf396900; immutable guest-preview ZIP d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1, 3,652,267 bytes, 393 files. Canonical achievement-object projection corrected; public game ID 1124209 recorded. Build/type/lint/backend/artifact checks passed. Online admission correctly rejects missing configuration. Update 1 Dec: deploy/gamejolt 24a4be3 gives guests the shared full game (solar system, all screens) on the guest save; build and artifact audit passed and it rendered locally. Online release still needs the private key, IDs and backend deployment."
       },
       "submission": {
         "status": "not-submitted",
@@ -4941,8 +4941,8 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "0149315379c349da9732da9fb415e1fa4bd396d7",
-        "observedOn": "2026-12-01T02:34:17Z",
+        "commit": "32247db88cb91a20062d8ebb69d92de947708813",
+        "observedOn": "2026-12-01T02:58:13Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
@@ -4971,22 +4971,22 @@
       },
       "build": {
         "status": "verified",
-        "note": "Full-game candidate: deploy/playgama 0149315 merges the deploy/web full game (solar system and all screens) onto Playgama Bridge storage, lifecycle, audio and sign-in. Hash-verified ZIP 99aae649… (8,571,951 bytes, 422 files) passed the artifact audit and was uploaded for QA as archive cmx42zxxz13nfie0hefy89wsb; in the QA Tool it initialized Bridge 2.4.4, read storage, signalled game_ready and gameplay_started and rendered the full game in 632 ms. It is not yet in the sandbox. Natural-break interstitials are not wired into the full game. The sandbox still serves session-repair archive cmx35cd9w58dxn70he953nn3x."
+        "note": "Full-game build deploy/playgama 32247db: shared full game (solar system, all screens) on Bridge storage/lifecycle/audio/sign-in, with the Bridge interstitial at the result screen's Next. Audited ZIP 61667053… (8,572,086 bytes, 422 files). In the QA Tool a won round sent level_completed; Next opened the interstitial with game paused and audio off; closing it resumed play and loaded the next riddle; saves persisted across reloads."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Playgama's public sandbox now embeds the QA-passed session-repair archive cmx35cd9w58dxn70he953nn3x with patch cmx35gdg1521vn50h6roy7b3k (observed 11:09 UTC). Who published that change is not recorded locally. Catalog submission remains unavailable (MODERATION_UNAVAILABLE); human certification and catalog moderation have not occurred."
+        "note": "Owner-approved sandbox update: the same ZIP was saved to the game form as archive cmx43kn7f14l0ie0huplzy4jp and published (HTTP 200, outcome PENDING). The provider API reports sandbox revision cmx43n3q9121chi0hyvmxb93s on that archive at 02:50 UTC, but at 02:57 UTC the public page still embedded session-repair archive cmx35cd9w58dxn70he953nn3x. Catalog moderation and human certification have not occurred."
       },
       "live": {
         "status": "verified-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
         "note": "Public sandbox serves session-repair archive cmx35cd9w58dxn70he953nn3x (patch cmx35gdg1521vn50h6roy7b3k). On 30 November 11:36 UTC a desktop Chrome session accepted the host consent, completed the tutorial and reached the first Classic riddle without the earlier session error. Sandbox only: catalog moderation and human certification have not occurred."
       },
-      "nextAction": "With owner approval, use 'Update in Sandbox' for full-game archive cmx42zxxz13nfie0hefy89wsb and verify the public sandbox reaches the first riddle; decide whether to restore natural-break interstitials. Then complete human certification and native account/save/audio/device acceptance, and submit for catalog moderation once available (currently MODERATION_UNAVAILABLE).",
+      "nextAction": "Confirm the public sandbox switches to full-game archive cmx43kn7f14l0ie0huplzy4jp and reaches the first riddle. Then complete human certification and native account/save/device acceptance, and submit for catalog moderation once available. The sandbox listing expires 31 December unless targets are met.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-01T02:34:17Z",
-        "note": "Owner-approved QA upload of the full-game archive; QA Tool start-up observed. Sandbox unchanged; no tests or browser harnesses run."
+        "date": "2026-12-01T02:58:13Z",
+        "note": "QA Tool round with interstitial; sandbox publish accepted and provider API revision observed; public page not yet switched."
       },
       "evidence": [
         {
@@ -5106,6 +5106,10 @@
         {
           "label": "Full-game QA upload (1 Dec)",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-full-game-qa-2026-12-01.json"
+        },
+        {
+          "label": "Full-game sandbox update (1 Dec)",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-sandbox-update-2026-12-01.json"
         }
       ],
       "website": {
