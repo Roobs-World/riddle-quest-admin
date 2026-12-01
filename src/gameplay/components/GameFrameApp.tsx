@@ -85,6 +85,7 @@ export function GameFrameApp({
   raceLocalePolicy = "english-only",
   onPresenceStateChange,
   onGameplayActivityChange,
+  onBeforeResultDismiss,
 }: {
   /** Target-owned multiplayer presentation; provider modules stay outside shared imports. */
   raceSurface?: ComponentType<RaceTo10GameProps>;
@@ -141,6 +142,7 @@ export function GameFrameApp({
   /** Stores on presence state change. */
   onPresenceStateChange?: (state: ActivePresenceState) => void;
   onGameplayActivityChange?: (playing: boolean) => void;
+  onBeforeResultDismiss?: () => Promise<void>;
 } = {}) {
   /** Provides [state, dispatch] behavior. */
   const [state, dispatch] = useReducer(gameSessionReducer, undefined, createInitialGameSession);
@@ -190,6 +192,14 @@ export function GameFrameApp({
   /** Provides state ref behavior. */
   const stateRef = useRef(state);
   stateRef.current = state;
+  const resultDismissLock = useRef(false);
+  const [resultDismissPending, setResultDismissPending] = useState(false);
+  const resultDismissOwner = useRef<object | null>(null);
+  useEffect(() => {
+    const owner = {};
+    resultDismissOwner.current = owner;
+    return () => { if (resultDismissOwner.current === owner) resultDismissOwner.current = null; };
+  }, []);
   /** Current target continuation hook supplies modal pending state and its guarded action. */
   const recovery = useAttemptRecovery({capability: isFacebookWebTarget ? attemptRecovery : undefined, state, dispatch});
 
@@ -338,6 +348,36 @@ export function GameFrameApp({
 
   useGameSessionPersistence({state, stateRef, restoredGame, dispatch, onSaveGame});
 
+  const advanceResult = () => {
+    const current = stateRef.current;
+    if (resultDismissLock.current || !current.lastOutcome || current.lastOutcome.kind !== "win" ||
+      current.guessPending || current.pendingCoinSpend || recovery.isPending() || isCompletionAdvancePending(current)) return;
+    const outcomeKey = completionPresentationKey(current.lastOutcome);
+    const user = current.user;
+    const owner = resultDismissOwner.current;
+    const advance = () => {
+      const latest = stateRef.current;
+      if (!owner || resultDismissOwner.current !== owner || latest.user?.uid !== user?.uid ||
+        latest.user?.accountGeneration !== user?.accountGeneration || !latest.lastOutcome ||
+        completionPresentationKey(latest.lastOutcome) !== outcomeKey || latest.guessPending ||
+        latest.pendingCoinSpend || recovery.isPending() || isCompletionAdvancePending(latest)) return;
+      dispatch({type: "closeModal"});
+      window.dispatchEvent(new CustomEvent("riddle-quest:victory-dismissed", {detail: {outcomeKey}}));
+      requestRiddle();
+    };
+    if (!onBeforeResultDismiss) { advance(); return; }
+    resultDismissLock.current = true;
+    setResultDismissPending(true);
+    void (async () => {
+      try { await onBeforeResultDismiss(); } catch { /* An unavailable optional break cannot prevent progression. */ }
+      finally {
+        advance();
+        resultDismissLock.current = false;
+        if (resultDismissOwner.current === owner) setResultDismissPending(false);
+      }
+    })();
+  };
+
   /** Hosted answer edits wait for the synchronous journal; utility navigation stays available. */
   const answerInputReady = !onSaveGame || inputReady;
 
@@ -366,7 +406,7 @@ export function GameFrameApp({
     <main
       ref={shellRef}
       className={state.paused ? "game-app paused" : "game-app"}
-      inert={interactionBlocked && online !== false ? true : undefined}
+      inert={(interactionBlocked && online !== false) || resultDismissPending ? true : undefined}
       data-analytics-screen={raceOpen ? "multiplayer" : state.modal ? `modal_${state.modal}` : `game_${state.gameMode}`}
     >
       {solarReady && <DecorativeSolarSystem enabled={!reducedMotion} paused={state.paused || raceOpen} />}
@@ -474,18 +514,8 @@ export function GameFrameApp({
           recovery={<GameSurfaceRecovery
             onClose={() => {if (!recovery.isPending() && !stateRef.current.pendingCoinSpend) dispatch(stateRef.current.modal === "continue" ? {type: "declineContinue"} : {type: "closeModal"});}}
             closeBlocked={state.lastOutcome?.kind === "win" || (state.modal === "continue" && (state.guessPending || recovery.pending || Boolean(state.pendingCoinSpend)))}
-            onNext={state.lastOutcome?.kind === "win" ? () => {
-              /** Explicit Next releases the normal victory-load guard before asking authority. */
-              const current = stateRef.current;
-              if (!current.lastOutcome || current.guessPending || current.pendingCoinSpend || recovery.isPending() ||
-                isCompletionAdvancePending(current)) return;
-              dispatch({type: "closeModal"});
-              if (current.lastOutcome.kind === "win") window.dispatchEvent(new CustomEvent("riddle-quest:victory-dismissed", {
-                detail: {outcomeKey: completionPresentationKey(current.lastOutcome)},
-              }));
-              requestRiddle();
-            } : undefined}
-            nextBlocked={state.guessPending || isCompletionAdvancePending(state)}
+            onNext={state.lastOutcome?.kind === "win" ? advanceResult : undefined}
+            nextBlocked={resultDismissPending || state.guessPending || isCompletionAdvancePending(state)}
             continuation={state.modal === "continue" ? {
               economyAvailable,
               onDecline: () => {if (!recovery.isPending() && !stateRef.current.guessPending && !stateRef.current.pendingCoinSpend) dispatch({type: "declineContinue"});},
@@ -512,7 +542,7 @@ export function GameFrameApp({
         >
           <Suspense fallback={<SpinningWheelLoader overlay className="game-modal-loading" />}>
             <GameModalView
-              interactionBlocked={interactionBlocked || !online}
+              interactionBlocked={interactionBlocked || !online || resultDismissPending}
               state={state}
               onCoinBalancePreview={setAnimatedCoinBalance}
               onCompletionMilestonesPresented={outcomeKey => dispatch({type: "completionMilestonesPresented", outcomeKey})}
@@ -522,6 +552,7 @@ export function GameFrameApp({
               continuationPending={recovery.pending || !coinActionsReady}
               onPurchase={requestPurchase}
               onNext={requestRiddle}
+              onAdvanceVictory={onBeforeResultDismiss ? advanceResult : undefined}
               onOpenModal={(modal) => dispatch({type: "openModal", modal})}
               onToggleMute={() => dispatch({type: "toggleMute"})}
               commerceAvailable={commerceAvailable}

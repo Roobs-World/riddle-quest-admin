@@ -59,6 +59,7 @@ export function PlayHostApp({
   onAuthoritativeGuessWin,
   onAuthoritativeComplete,
   onResultScreen,
+  onBeforeResultDismiss,
   onGameplayActivityChange,
   onAuthoritativeRaceResult,
   onAccountDeleted,
@@ -88,6 +89,9 @@ export function PlayHostApp({
   ) => void | Promise<void>;
   /** Runs only after an authoritative single-player or multiplayer result is available. */
   onResultScreen?: () => void | Promise<void>;
+  /** Host break awaited before the player leaves a result (for example an interstitial). */
+  onBeforeResultDismiss?: () => Promise<void>;
+  /** Reports when the player is actively playing a riddle. */
   onGameplayActivityChange?: (playing: boolean) => void;
   /** Runs after the server returns one authoritative multiplayer outcome. */
   onAuthoritativeRaceResult?: (result: RaceOutcome) => void | Promise<void>;
@@ -425,6 +429,7 @@ export function PlayHostApp({
       <div className="play-game-shell">
         {notice && <div className="play-alert game-shell-alert">{getHostNoticeMessage(notice)}</div>}
         <GameFrameApp
+          onBeforeResultDismiss={onBeforeResultDismiss}
           onGameplayActivityChange={onGameplayActivityChange}
           raceSurface={raceSurface}
           raceOwnerId={authSnapshot.user?.uid}
