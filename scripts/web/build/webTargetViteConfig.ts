@@ -399,7 +399,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   gamedistribution: Object.freeze({
     id: "gamedistribution",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/gamedistribution/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: gameDistributionHtmlEntry,
     htmlOutputs: Object.freeze([{source: gameDistributionHtmlEntry, fileName: "index.html"}] as const),
