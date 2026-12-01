@@ -367,7 +367,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   netflix: Object.freeze({
     id: "netflix",
-    shopEntry: sharedShopModalPage,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/netflix/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: netflixHtmlEntry,
     htmlOutputs: Object.freeze([{source: netflixHtmlEntry, fileName: "index.html"}] as const),
