@@ -58,6 +58,8 @@ export type LocalHostServicesOptions = {
 export type LocalCompletionCommitted = Readonly<{
   kind: YouTubeResult["kind"];
   mode: YouTubeGameMode;
+  /** Achievements first unlocked by this round. */
+  unlockedAchievementIds: readonly string[];
   totalWins: number;
   highestClassicLevel: number;
   bestDailyStreak: number;
@@ -214,6 +216,7 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
       options.onCompletionCommitted?.({
         kind: result.kind,
         mode,
+        unlockedAchievementIds: result.newlyUnlockedAchievementIds,
         totalWins: save.progression.totalWins,
         highestClassicLevel: save.progression.highestClassicLevel,
         bestDailyStreak: save.progression.bestDailyStreak,
