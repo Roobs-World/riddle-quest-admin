@@ -1,5 +1,5 @@
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
-import type {LocalGameCompletion} from "../../../../src/gameplay/components/local/LocalGameApp";
+import type {LocalCompletionCommitted as LocalGameCompletion} from "../../../../src/app/services/localHostServices";
 import {readPlaygamaIdentity, verifyPlaygamaIdentity, type PlaygamaBridge} from "./playgamaSdk";
 
 const readyBridges = new WeakSet<PlaygamaBridge>();

@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "POPULAIR",
     "BADGE_BEST_VALUE": "BESTE AANBIEDING",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Dit abonnement kan niet worden opgezegd.",
-    "PACK_BUYING_POWER": "Tot {hints} hints of {continues} extra pogingen."
+    "PACK_BUYING_POWER": "Tot {hints} hints of {continues} extra pogingen.",
+    "TAX_AT_CHECKOUT": "Belasting wordt bij het afrekenen berekend.",
+    "REVERSAL_ADJUSTMENT": "{gross} munten: {debt} vereffenen eerdere teruggedraaide aankopen; {net} zijn beschikbaar."
   }
 }

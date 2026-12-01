@@ -13,6 +13,8 @@ export type ShopModalPageProps = {
   products: readonly ProductSummary[];
   /** Stores on purchase. */
   onPurchase: (productId: string) => void;
+  /** Some providers disclose tax and canonical balance adjustments on consumable packs. */
+  showConsumableDescriptions?: boolean;
 };
 
 /** Localizes game-owned product badges. */
@@ -62,7 +64,7 @@ function SubscriptionBenefits() {
 }
 
 /** Renders products supplied by the current platform purchase catalog. */
-export function ShopModalPage({balance, products, onPurchase}: ShopModalPageProps) {
+export function ShopModalPage({balance, products, onPurchase, showConsumableDescriptions = false}: ShopModalPageProps) {
   /** Copy changes invalidate compiler caches while preserving local page state. */
   const tr = useTranslator();
   /** Provider refresh state controls the shop's loading presentation. */
@@ -127,7 +129,7 @@ export function ShopModalPage({balance, products, onPurchase}: ShopModalPageProp
                 {product.coins.toLocaleString()} {tr("CoinShop.COINS_SUFFIX")}
               </span>
             )}
-            {(product.productType === "subscription" || product.productType === "durable") && product.description ? (
+            {(showConsumableDescriptions || product.productType === "subscription" || product.productType === "durable") && product.description ? (
               <small className="shop-product-description">{product.description}</small>
             ) : null}
             {product.productType === "subscription" ? <SubscriptionBenefits /> : null}

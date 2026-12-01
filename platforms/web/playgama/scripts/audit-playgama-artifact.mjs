@@ -46,6 +46,10 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
   }
   const runtime = textFiles.filter(({file}) => path.basename(file) !== "third-party-licenses.txt")
     .map(({source}) => source).join("\n");
+  // The shared game frame's same-origin message channel is not a launch restriction; every other parent/top/host read still fails.
+  const frameScan = runtime
+    .replaceAll(/window\.parent===window|window\.parent\.postMessage\(\{\.\.\.[a-z]+,sentAt:Date\.now\(\)\},window\.location\.origin\)/gu, "")
+    .replaceAll(/[a-z]+\.origin===window\.location\.origin&&[a-z]+\.source===window\.parent/gu, "");
   const configuration = parsePlaygamaConfig(JSON.parse(await readFile(new URL("../playgama.config.json", import.meta.url), "utf8")));
   const encoded = JSON.stringify(configuration).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
   if (!html.includes(`name="playgama-config" content="${encoded}"`)) throw new Error("Playgama artifact config is not bound to source");
@@ -67,18 +71,27 @@ export async function auditPlaygamaArtifact(rootDirectory = canonicalOutput) {
     ["Firebase", /firebaseio\.com|googleapis\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
     ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
     ["direct network API", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["commerce or non-native ads", /\b(?:purchaseAsync|checkout|IAP|showInterstitialAd|showRewardedAd|showRewarded|AdMob|adsbygoogle|gdsdk)\b/iu],
+    // Shared copy mentions checkout in prose; real-money checkout is detected by its provider hosts.
+    ["commerce or non-native ads", /\b(?:purchaseAsync|IAP|showInterstitialAd|showRewardedAd|showRewarded|AdMob|adsbygoogle|gdsdk)\b|js\.stripe\.com|checkout\.stripe\.com|pay\.jest\.com/iu],
     ["Kongregate", /cdn1\.kongregate\.com|\bkongregateAPI\b/u],
     ["private credentials", /\b(?:PLAYGAMA_API_KEY|PLAYGAMA_PASSWORD|game_auth_token|getGameAuthToken)\b/u],
     ["forced Bridge adapter", /\bforciblySetPlatformId\b/u],
     ["browser push", /\b(?:showNotification|PushManager|PushSubscription|pushManager)\b/u],
     ["URL or frame launch restriction", /playgama-approved-host-required|\bgameOrigins\b|\bwindow\.(?:top|parent)\b|\blocation\.(?:origin|host|hostname)\b/u],
   ]) {
-    if (pattern.test(runtime)) throw new Error(`${label} found in Playgama artifact`);
+    if (pattern.test(label === "URL or frame launch restriction" ? frameScan : runtime)) throw new Error(`${label} found in Playgama artifact`);
   }
+  // Comment and schema identifiers inside three.js and JSON-schema code; never fetched.
+  const referenceOnlyHosts = new Set(["belcour.github.io", "blog.selfshadow.com", "byteblacksmith.com", "casual-effects.com",
+    "cdn2.unrealengine.com", "filmicworlds.com", "github.com", "google.github.io", "graphicrants.blogspot.com",
+    "graphics.stanford.edu", "iolite-engine.com", "jcgt.org", "json-schema.org", "mmikk.github.io", "modelviewer.dev",
+    "seblagarde.files.wordpress.com", "twitter.com", "www.cs.utah.edu", "www.itu.int", "www.jcgt.org", "www.shadertoy.com",
+    "www.thetenthplanet.de"]);
   for (const match of runtime.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
+    // Template-literal fragments such as "http://[${host}]" are code, not addresses.
+    if (match[0].includes("${")) continue;
     const url = new URL(match[0]);
-    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname)) {
+    if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev"].includes(url.hostname) && !referenceOnlyHosts.has(url.hostname)) {
       throw new Error(`Unreviewed URL in Playgama runtime: ${url.origin}`);
     }
   }

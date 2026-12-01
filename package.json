@@ -5,6 +5,7 @@
   "scripts": {
     "audit:facebook-artifact": "node platforms/web/facebook/scripts/audit-facebook-artifact.mjs",
     "audit:kongregate-artifact": "node platforms/web/kongregate/scripts/audit-kongregate-artifact.mjs",
+    "audit:itch-artifact": "node platforms/web/itch/scripts/audit-itch-artifact.mjs",
     "audit:jest-artifact": "node platforms/web/jest/scripts/audit-jest-artifact.mjs",
     "audit:netflix-artifact": "node scripts/web/audit-standalone-artifact.mjs netflix",
     "audit:reddit-artifact": "node platforms/web/reddit/scripts/audit-reddit-artifact.mjs",
@@ -15,6 +16,7 @@
     "build:facebook": "pnpm check:target-boundaries && pnpm check:facebook-commerce-activation && pnpm check:locales && pnpm check:licenses && NODE_ENV=production tsc -b && FACEBOOK_BUILD=1 NODE_ENV=production vite build --mode facebook && pnpm audit:facebook-artifact",
     "build:gamesnacks": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && GAMESNACKS_BUILD=1 NODE_ENV=production vite build --mode gamesnacks && node platforms/web/gamesnacks/scripts/package-gamesnacks.mjs",
     "build:kongregate": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && KONGREGATE_BUILD=1 NODE_ENV=production vite build --mode kongregate && pnpm audit:kongregate-artifact",
+    "build:itch": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && ITCH_BUILD=1 NODE_ENV=production vite build --mode itch && pnpm audit:itch-artifact",
     "build:jest": "pnpm check:target-boundaries && pnpm check:locales && pnpm check:licenses && pnpm check:jest-console && NODE_ENV=production tsc -b && JEST_BUILD=1 VITE_JEST_RUNTIME=1 NODE_ENV=production vite build --mode jest && pnpm audit:jest-artifact",
     "build:jest-facebook": "pnpm prepare:functions && pnpm build:jest && pnpm build:facebook",
     "build:netflix": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && NETFLIX_BUILD=1 NODE_ENV=production vite build --mode netflix && pnpm audit:netflix-artifact",
@@ -133,7 +135,10 @@
     "youtube:preflight": "pnpm release:youtube",
     "build:playgama": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && PLAYGAMA_BUILD=1 NODE_ENV=production vite build --mode playgama && pnpm audit:playgama-artifact",
     "audit:playgama-artifact": "node platforms/web/playgama/scripts/audit-playgama-artifact.mjs",
-    "check:playgama-config": "node platforms/web/playgama/scripts/check-playgama-config.mjs"
+    "check:playgama-config": "node platforms/web/playgama/scripts/check-playgama-config.mjs",
+    "build:standalone-web": "node platforms/web/web/scripts/build-web.mjs",
+    "audit:web-artifact": "node platforms/web/web/scripts/audit-web-artifact.mjs",
+    "release:web": "node scripts/release/run-platform-release.mjs web"
   },
   "engines": {
     "node": ">=24.17.0"

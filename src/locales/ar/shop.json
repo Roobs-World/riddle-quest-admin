@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "شائع",
     "BADGE_BEST_VALUE": "أفضل قيمة",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "إلغاء هذا الاشتراك غير متاح.",
-    "PACK_BUYING_POWER": "حتى {hints} تلميحًا أو {continues} محاولة إضافية."
+    "PACK_BUYING_POWER": "حتى {hints} تلميحًا أو {continues} محاولة إضافية.",
+    "TAX_AT_CHECKOUT": "تُحسب الضرائب عند الدفع.",
+    "REVERSAL_ADJUSTMENT": "من أصل {gross} عملة، تسدد {debt} مشتريات سابقة مستردة؛ وتتوفر {net} للاستخدام."
   }
 }

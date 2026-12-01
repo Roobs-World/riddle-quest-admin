@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "POPULER",
     "BADGE_BEST_VALUE": "PALING HEMAT",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Pembatalan tidak tersedia untuk langganan ini.",
-    "PACK_BUYING_POWER": "Hingga {hints} petunjuk atau {continues} percobaan tambahan."
+    "PACK_BUYING_POWER": "Hingga {hints} petunjuk atau {continues} percobaan tambahan.",
+    "TAX_AT_CHECKOUT": "Pajak dihitung saat pembayaran.",
+    "REVERSAL_ADJUSTMENT": "Dari {gross} koin, {debt} melunasi pembelian terdahulu yang dibatalkan; {net} dapat digunakan."
   }
 }

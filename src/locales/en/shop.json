@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "POPULAR",
     "BADGE_BEST_VALUE": "BEST VALUE",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Cancellation is unavailable for this subscription.",
-    "PACK_BUYING_POWER": "Up to {hints} hints or {continues} extra attempts."
+    "PACK_BUYING_POWER": "Up to {hints} hints or {continues} extra attempts.",
+    "TAX_AT_CHECKOUT": "Tax is calculated at checkout.",
+    "REVERSAL_ADJUSTMENT": "{gross} coins: {debt} settle previous reversed purchases; {net} are available to use."
   }
 }

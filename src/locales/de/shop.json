@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "BELIEBT",
     "BADGE_BEST_VALUE": "BESTES ANGEBOT",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Dieses Abonnement kann nicht gekündigt werden.",
-    "PACK_BUYING_POWER": "Bis zu {hints} Hinweise oder {continues} zusätzliche Versuche."
+    "PACK_BUYING_POWER": "Bis zu {hints} Hinweise oder {continues} zusätzliche Versuche.",
+    "TAX_AT_CHECKOUT": "Steuern werden an der Kasse berechnet.",
+    "REVERSAL_ADJUSTMENT": "{gross} Münzen: {debt} gleichen frühere Rückbuchungen aus; {net} sind verfügbar."
   }
 }

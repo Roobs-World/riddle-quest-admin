@@ -439,7 +439,7 @@ export function PlayHostApp({
           initialRaceInbox={initialRaceInbox}
           initialRaceLobby={initialRaceLobby}
           initialRaceTournamentLocale={platformCapabilities?.tournaments ? initialRaceTournamentLocale : undefined}
-          raceFeatureEnabled={raceBuildEnabled}
+          raceFeatureEnabled={raceBuildEnabled && Boolean(authority.race)}
           prefetchedRaceCategories={prefetchedRaceCategories}
           nativeSocial={platformCapabilities?.nativeSocial}
           matchmaking={platformCapabilities?.matchmaking}
@@ -448,6 +448,7 @@ export function PlayHostApp({
           tournaments={platformCapabilities?.tournaments}
           contextBoard={platformCapabilities?.contextBoard}
           attemptRecovery={platformCapabilities?.attemptRecovery}
+          multiplayerSignIn={platformCapabilities?.multiplayerSignIn}
           raceLocalePolicy={raceLocalePolicy}
           onPresenceStateChange={onPresenceStateChange}
         />

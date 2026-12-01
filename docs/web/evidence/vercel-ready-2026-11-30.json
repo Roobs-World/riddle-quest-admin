@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-30T01:37:17.109Z",
+  "provider": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"deployment\": {\n      \"id\": \"dpl_B8b6YjZpTKiyik4SjN5x7RMKdsHF\",\n      \"name\": \"riddle-quest-web\",\n      \"url\": \"riddle-quest-kycegoh04-craig-beswethericks-projects-d44935d2.vercel.app\",\n      \"type\": \"LAMBDAS\",\n      \"state\": \"READY\",\n      \"createdAt\": 1796002599465,\n      \"creator\": {\n        \"uid\": \"W7AyIprHQTtsXA1jce122q25\",\n        \"username\": \"grindheadgames-8804\"\n      },\n      \"project\": {\n        \"id\": \"prj_ZggaCuw9CC8oVmhpUdHVm1YVsjvu\",\n        \"name\": \"riddle-quest-web\",\n        \"framework\": null\n      },\n      \"meta\": {\n        \"githubCommitRef\": \"deploy/web\",\n        \"githubCommitSha\": \"0a64e94000a612fabade1222b3f23e1102dc78f9\",\n        \"githubCommitMessage\": \"Unknown\",\n        \"githubRepo\": \"riddle-quest-admin\",\n        \"githubOrg\": \"Roobs-World\"\n      },\n      \"alias\": [\n        \"riddle-quest-web.vercel.app\"\n      ],\n      \"target\": \"production\",\n      \"regions\": [\n        \"iad1\"\n      ],\n      \"buildingAt\": 1796002600372,\n      \"ready\": 1796002602332,\n      \"readyState\": \"READY\",\n      \"aliasError\": null\n    }\n  }\n}"
+      }
+    ]
+  }
+}

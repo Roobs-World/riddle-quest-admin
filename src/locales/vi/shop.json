@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "PHỔ BIẾN",
     "BADGE_BEST_VALUE": "GIÁ TRỊ TỐT NHẤT",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "Không thể hủy gói đăng ký này.",
-    "PACK_BUYING_POWER": "Tối đa {hints} gợi ý hoặc {continues} lượt thử thêm."
+    "PACK_BUYING_POWER": "Tối đa {hints} gợi ý hoặc {continues} lượt thử thêm.",
+    "TAX_AT_CHECKOUT": "Thuế được tính khi thanh toán.",
+    "REVERSAL_ADJUSTMENT": "Trong {gross} xu, {debt} bù các giao dịch đã hoàn tiền trước đây; {net} xu có thể sử dụng."
   }
 }

@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "POPULAR",
     "BADGE_BEST_VALUE": "MEJOR OFERTA",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "No se puede cancelar esta suscripción.",
-    "PACK_BUYING_POWER": "Hasta {hints} pistas o {continues} intentos adicionales."
+    "PACK_BUYING_POWER": "Hasta {hints} pistas o {continues} intentos adicionales.",
+    "TAX_AT_CHECKOUT": "Los impuestos se calculan al pagar.",
+    "REVERSAL_ADJUSTMENT": "{gross} monedas: {debt} cubren compras revertidas anteriores; puedes usar {net}."
   }
 }

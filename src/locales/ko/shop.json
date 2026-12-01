@@ -24,6 +24,8 @@
     "BADGE_POPULAR": "인기",
     "BADGE_BEST_VALUE": "최고의 혜택",
     "SUBSCRIPTION_CANCEL_UNAVAILABLE_NOTICE": "이 구독은 취소할 수 없습니다.",
-    "PACK_BUYING_POWER": "최대 힌트 {hints}회 또는 추가 시도 {continues}회."
+    "PACK_BUYING_POWER": "최대 힌트 {hints}회 또는 추가 시도 {continues}회.",
+    "TAX_AT_CHECKOUT": "세금은 결제 시 계산됩니다.",
+    "REVERSAL_ADJUSTMENT": "{gross}코인 중 {debt}코인은 이전 취소 구매 정산에 사용되며 {net}코인을 사용할 수 있습니다."
   }
 }

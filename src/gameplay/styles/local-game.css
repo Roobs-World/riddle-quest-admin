@@ -367,6 +367,13 @@ dd {
   margin-bottom: 1rem;
   padding-inline: 0.8rem;
 }
+.yt-run-navigation {
+  width: min(100%, 48rem);
+  margin: 0 auto 0.75rem;
+}
+.yt-run-navigation .yt-back {
+  margin-bottom: 0;
+}
 .yt-result-icon {
   font-size: clamp(3rem, 14vmin, 6rem);
 }
@@ -529,6 +536,12 @@ dd {
   }
   .yt-status {
     font-size: 0.85rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .yt-keyboard {
+    display: none;
   }
 }
 

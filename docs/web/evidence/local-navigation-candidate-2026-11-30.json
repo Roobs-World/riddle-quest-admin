@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "target": "web",
+  "sourceCommit": "cddf5a60f67eba2f582a1ee2dcc41be92cc82f7c",
+  "artifact": "build-web.zip",
+  "sha256": "fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8",
+  "archiveBytes": 3657759,
+  "runtimeBytes": 5964491,
+  "runtimeFiles": 395,
+  "receiptSha256": "fb1b3af8207b5138df31859d030d6fa1b2ccdf84d3e5e0c44156a185d35ff805",
+  "immutableReceipt": "platforms/web/web/build/.web-release-receipts/candidate-fb1b3af8207b5138df31859d030d6fa1b2ccdf84d3e5e0c44156a185d35ff805.json",
+  "immutableArchive": "platforms/web/web/build/.web-release-receipts/artifact-fc9d6d7e8dda4e2163ab4045862f2fc89aefb8e26cc57b99e740a12c53cd13d8.zip",
+  "scope": "View-only Back/Resume for guest local gameplay; active run blocks new modes; coarse-pointer optional shortcut grid suppression. Save schema, economy and backend unchanged.",
+  "reloadBehavior": "Intentional: menu shows Resume for a saved active run rather than automatically entering it.",
+  "review": "Root independent read-only review passed before exact-source packaging.",
+  "validation": {
+    "types": true,
+    "content": true,
+    "artifact": true,
+    "zipEntriesAndBytes": true,
+    "hostedPreview": false
+  },
+  "onlineConfiguration": {
+    "schemaVersion": 1,
+    "identity": "disabled",
+    "multiplayer": "disabled",
+    "commerce": "server-catalog-gated",
+    "configurationSha256": "2c32215bf96d0d50fc22073245719bd7352827b90594b9c8ebdcf737a7cb49fe"
+  },
+  "adConfiguration": {
+    "schemaVersion": 1,
+    "target": "web",
+    "configurationSha256": "7e98abe4c84ad17cac507d292c74a3c25843f7d5ce87cfa0e9d0cab59245e883",
+    "ads": "disabled"
+  },
+  "hostedAcceptance": {
+    "verified": false,
+    "required": "After root deployment, verify Back/Resume and retained draft against existing Daily 2026-11-30 with 365 coins, disabled new mode starts, keyboard fit, rotation and lifecycle."
+  },
+  "releaseBoundary": "Google/Firebase identity, multiplayer rollout and Stripe server configuration/hosted verification are independent activation gates. Public static-host deployment and exact hosted-build verification remain outstanding. Google H5 advertising is separately approval and consent gated."
+}

@@ -1,0 +1,158 @@
+{
+  "attemptedAt": "2026-11-30T01:36:38.804Z",
+  "request": {
+    "teamId": "team_Q3bXo2jPBKdjs3tuoKLtqUe2",
+    "skipAutoDetectionConfirmation": "1",
+    "requestBody": {
+      "name": "riddle-quest-web",
+      "project": "prj_ZggaCuw9CC8oVmhpUdHVm1YVsjvu",
+      "target": "production",
+      "files": [
+        {
+          "file": "assets/core-game-CbKm5SL-.js",
+          "sha": "8cfaaaeeedb0850f5d4c6e3c4149129a329c677c",
+          "size": 2265
+        },
+        {
+          "file": "assets/index-Ba_50JAH.css",
+          "sha": "7772329b82a8aa74d2f4a4c0b54e36096cdd0848",
+          "size": 8836
+        },
+        {
+          "file": "assets/index-BrpDq7Bq.js",
+          "sha": "96d62db52bfb3b5c9aa13c82184127661ea20d6a",
+          "size": 204377
+        },
+        {
+          "file": "assets/playable-pack-ar-DGSjyr2O.js",
+          "sha": "40fbee289bec485ca41273db67e115270ce0e0b9",
+          "size": 102128
+        },
+        {
+          "file": "assets/playable-pack-de-BYXXmiJI.js",
+          "sha": "1556ebc9a251ea62fcf7d6df45556a0f97467cbb",
+          "size": 92152
+        },
+        {
+          "file": "assets/playable-pack-en-BHDwPIQm.js",
+          "sha": "0a3b10fd4432e5e968656fcf82b8a48326db8e6e",
+          "size": 87860
+        },
+        {
+          "file": "assets/playable-pack-es-Dkvj61Et.js",
+          "sha": "423fe8d1433517869ec55e21d078cac9b79b48e3",
+          "size": 91654
+        },
+        {
+          "file": "assets/playable-pack-fr-BJzRn7L_.js",
+          "sha": "606015d5caceed231f8a532aaea8f334555bb1fa",
+          "size": 93560
+        },
+        {
+          "file": "assets/playable-pack-hi-s5N9vDnl.js",
+          "sha": "edef9029e55b6455fecf60e30a53523599cd41fc",
+          "size": 134492
+        },
+        {
+          "file": "assets/playable-pack-id-DQkGtg-Z.js",
+          "sha": "aab0cc3255987660e6be83f75d33ba3a214c43e6",
+          "size": 91212
+        },
+        {
+          "file": "assets/playable-pack-it-KhtC0yFQ.js",
+          "sha": "cdb0a2b9b8b2b8895da8a7473583629138b023b5",
+          "size": 91352
+        },
+        {
+          "file": "assets/playable-pack-ja-C853564v.js",
+          "sha": "7b028152a6701e5c20309e77ca22d2627912f6a4",
+          "size": 94664
+        },
+        {
+          "file": "assets/playable-pack-ko-CNqwYLtx.js",
+          "sha": "68b9a6fd506a7f098c0e499bedd283c672e3923b",
+          "size": 97362
+        },
+        {
+          "file": "assets/playable-pack-nl-ClnMj6BI.js",
+          "sha": "dc401a8ab7174d280deeceafc381acd708b7f227",
+          "size": 90548
+        },
+        {
+          "file": "assets/playable-pack-pl-Cxoy883k.js",
+          "sha": "2aa6bb0b2461d0215fab70f6b8448095738f6c5e",
+          "size": 92708
+        },
+        {
+          "file": "assets/playable-pack-pt-ukYd5TNk.js",
+          "sha": "10c3645ac1f0294a4e3a1dfaca559caf19500524",
+          "size": 90154
+        },
+        {
+          "file": "assets/playable-pack-ru-DsOpLx2o.js",
+          "sha": "d99fc7ff1600585dd598fd048038257f92be3bea",
+          "size": 114092
+        },
+        {
+          "file": "assets/playable-pack-tr-cc3-pqnH.js",
+          "sha": "35d229e2b47311a5a5344ed3f5f5a0e70566af8c",
+          "size": 92540
+        },
+        {
+          "file": "assets/playable-pack-vi-BupXVSim.js",
+          "sha": "c92805d2d5b25fb983f82137bdcdc4ddb14881fb",
+          "size": 96788
+        },
+        {
+          "file": "assets/rolldown-runtime-B8xr6ykz.js",
+          "sha": "38ca9ca6daba238c0d62837beb354ae01352f83c",
+          "size": 182
+        },
+        {
+          "file": "assets/vendor-react-CHjv26nY.js",
+          "sha": "4af67c696aded7b2afbee075d93a638add17e75b",
+          "size": 218870
+        },
+        {
+          "file": "index.html",
+          "sha": "06fc91cd5dd49e861fa6533de8bd93f4e8d3b717",
+          "size": 1048
+        },
+        {
+          "file": "third-party-licenses.txt",
+          "sha": "c7a778f2c72f33ab27cfa0063a8d4a091d2c4d9d",
+          "size": 1797
+        },
+        {
+          "file": "web-platform-manifest.json",
+          "sha": "3195ac6e17244c1740b9ef4dcc1dc36d1e21dae8",
+          "size": 158
+        },
+        {
+          "file": "youtube-content-manifest.json",
+          "sha": "3af6d23ad5755cfd90543aa37b160ba012285a1d",
+          "size": 473
+        }
+      ],
+      "projectSettings": {
+        "framework": null,
+        "buildCommand": "",
+        "installCommand": "",
+        "outputDirectory": ".",
+        "nodeVersion": "24.x"
+      },
+      "gitMetadata": {
+        "commitSha": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+        "commitRef": "deploy/web",
+        "dirty": false,
+        "remoteUrl": "https://github.com/Roobs-World/riddle-quest-admin.git"
+      },
+      "meta": {
+        "candidateSha256": "a09867ab9a23043611fe163da3421c29075241fba319f22475037be00eb86ea4",
+        "archiveSha256": "2e334c79e543231d82768a11f05d468ee5ba4687247fc0296ceccc3e8c9b5265",
+        "sourceCommit": "0a64e94000a612fabade1222b3f23e1102dc78f9",
+        "googleAds": "disabled"
+      }
+    }
+  }
+}

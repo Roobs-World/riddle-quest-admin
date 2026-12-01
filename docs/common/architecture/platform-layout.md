@@ -1,5 +1,7 @@
 # Platform source ownership
 
+This standalone web checkout uses the user-authorized `deploy/web` exception in AGENTS.md.
+
 Use `main` for every platform, shared source folder, release, Jest upload and monitoring repair. A platform's folder identifies its code owner. This keeps shared-controller changes and their web/native callers in one reviewable source revision. Confirm the current branch is `main`, then commit and push completed units to `origin/main` as work progresses. Separate platform, deployment and worker branches are no longer maintained.
 
 User-authorized exception: this Playgama release is maintained on `deploy/playgama` under the scoped AGENTS.md rule. Its native interstitials remain inside the Playgama target; other targets and backend deployment are unchanged.
@@ -18,9 +20,10 @@ User-authorized exception: this Playgama release is maintained on `deploy/playga
 | GameSnacks | `platforms/web/gamesnacks` | Self-contained target entry and GameSnacks adapter |
 | Kongregate | `platforms/web/kongregate` | Native identity/login and statistics SDK, account-scoped local saves and dedicated upload package |
 | Playgama | `platforms/web/playgama` | Official Bridge initialization, host lifecycle/audio, player-scoped storage and native round-boundary interstitials |
+| Standalone web | `platforms/web/web` | Guest Classic/Daily plus configuration-gated Google identity, canonical hosted multiplayer and server-verified Stripe; Google H5 retains its independent approval/consent gate |
 | 40 Neutral Handoff destinations | `platforms/web/<target>/release.json` | Destination-specific review metadata; API integration remains a deployment prerequisite |
 
-Each of the 49 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
+Each of the 50 web destinations owns its release definition in `release.json`. `scripts/release/release-targets.json` is the ordered list of destination names; `release-registry.mjs` loads the definitions. Neutral Handoff destinations do not gain invented SDK adapters or copies of the game.
 
 Platform-only source, tests, HTML, SDK code, views, native bridges, provider server integration and release scripts belong beneath the corresponding root. Browser source uses `src`. Firebase-side provider code uses `server`. Reddit's Devvit `src/server` is a separate trusted runtime from its Firebase-side `server` directory.
 

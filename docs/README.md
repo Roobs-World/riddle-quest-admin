@@ -17,6 +17,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | YouTube Playables | [YouTube documentation](youtube/README.md) |
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
+| Standalone web | [Release](web/release.md), [account and Stripe operations](web/web-online-operations.md), [ledger invariants](web/stripe-ledger-invariants.md) |
 | GameSnacks | [Build and handoff guide](gamesnacks/README.md) |
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).
@@ -52,3 +53,5 @@ Playgama has a [dedicated Bridge release guide](playgama/playgama-release.md), c
 Its [curated-content review](playgama/content-review-2026-11-30.md) and [audio asset provenance](playgama/audio-assets.md) record the target-specific content and licensed recordings used for the QA candidate.
 The [corrected QA-candidate review](playgama/qa-candidate-review-2026-11-30.md) separates addressed source issues from pending provider and device acceptance.
 The [QA upload report](playgama/qa-upload-2026-11-30.md) binds the replacement archive to successful automatic processing and Bridge detection while recording the remaining certification, covers and publication gates.
+
+- [Standalone web release and optional Google H5 ads](web/release.md)
