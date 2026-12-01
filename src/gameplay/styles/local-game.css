@@ -114,6 +114,22 @@ button:disabled {
   margin-inline-end: auto;
 }
 
+.yt-art-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: middle;
+}
+
+.yt-coin-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.yt-coin-balance .yt-art-icon { width: 1.6rem; height: 1.6rem; }
+
 .yt-panel,
 .yt-menu,
 .yt-puzzle {
@@ -176,6 +192,8 @@ button:disabled {
 .yt-progress-button {
   width: 100%;
 }
+.yt-progress-button + .yt-progress-button,
+.yt-settings .yt-progress-button { margin-top: 0.65rem; }
 
 .yt-primary {
   border-color: #ffe17b;
@@ -358,14 +376,9 @@ dd {
   justify-content: center;
   gap: 0.55rem;
 }
-.yt-achievement-icons span {
-  display: grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 1.35rem;
+.yt-earned-badge > .yt-art-icon {
+  width: 3.5rem;
+  height: 3.5rem;
 }
 .yt-earned-badge {
   display: grid;
@@ -391,7 +404,7 @@ dd {
 }
 .yt-achievement-list article > div { flex: 1; min-width: 0; }
 .yt-achievement-list article.earned { border-color: currentColor; }
-.yt-achievement-icon { font-size: 1.75rem; }
+.yt-achievement-icon { width: 2.6rem; height: 2.6rem; }
 .yt-achievement-list h3 { margin: 0; font-size: 1rem; }
 .yt-achievement-list p { margin-block: 0.35rem; font-size: 0.9rem; }
 .yt-achievement-bar {
@@ -403,6 +416,38 @@ dd {
 }
 .yt-achievement-bar i { display: block; height: 100%; background: currentColor; }
 .yt-achievement-status { font-weight: 700; }
+
+.yt-guidance p { line-height: 1.55; }
+.yt-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+.yt-guidance-example {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.6rem;
+  border: 1px solid var(--yt-border);
+  border-radius: 0.85rem;
+  background: rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+.yt-guidance-example .yt-tile {
+  width: 3rem;
+  height: 3rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+.yt-guidance-example p {
+  min-height: 4.5em;
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.yt-guidance > .yt-primary { width: 100%; }
 
 .yt-preferences {
   display: grid;
@@ -459,6 +504,15 @@ dd {
 }
 
 @media (max-width: 420px) {
+  .yt-guidance-grid { grid-template-columns: 1fr; gap: 0.5rem; margin-block: 1rem; }
+  .yt-guidance-example {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+  .yt-guidance-example p { min-height: 0; }
   .yt-keyboard {
     width: 92%;
   }
