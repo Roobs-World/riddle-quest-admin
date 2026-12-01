@@ -1,10 +1,11 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../../../../src/app/components/SdkLocalFullGame";
 import {createNoAdsGamesPort} from "./NoAdsGamesPort";
 import "../../../../src/gameplay/styles/local-game.css";
+import "./full-game.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("noadsgames-root-missing");
 const sdk = createNoAdsGamesPort();
-createRoot(root).render(<StrictMode><YouTubePlayableApp sdk={sdk} /></StrictMode>);
+createRoot(root).render(<StrictMode><div className="sdk-full"><SdkLocalFullGame sdk={sdk} /></div></StrictMode>);

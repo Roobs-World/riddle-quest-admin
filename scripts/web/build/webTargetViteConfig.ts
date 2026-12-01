@@ -398,7 +398,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   noadsgames: Object.freeze({
     id: "noadsgames",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/noadsgames/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: noAdsGamesHtmlEntry,
     htmlOutputs: Object.freeze([{source: noAdsGamesHtmlEntry, fileName: "index.html"}] as const),
