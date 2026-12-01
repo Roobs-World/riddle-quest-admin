@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T06:14:51Z",
+  "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
+  "archive": {
+    "id": "cmx2vh4zu4nnyn50hrkvr45r9",
+    "name": "riddle-quest-27dc448c6159-20261130",
+    "extension": "zip",
+    "size": 6029592,
+    "createdAt": "2026-11-30T06:13:47.274Z",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND",
+    "errorMessage": null,
+    "inForm": true,
+    "state": {
+      "status": "PASSED",
+      "reason": null,
+      "message": null
+    },
+    "analysis": {
+      "bridgeVersion": "2.4.4",
+      "bridgeEngine": "javascript"
+    }
+  },
+  "qa": {
+    "url": "https://developer.playgama.com/qa-tool/cmx2vh4zu4nnyn50hrkvr45r9",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND"
+  },
+  "launch": {
+    "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
+    "archiveId": "cmx2vh4zu4nnyn50hrkvr45r9",
+    "current": "covers",
+    "steps": [
+      {
+        "id": "archive",
+        "state": "DONE",
+        "reason": null,
+        "blockedBy": null,
+        "required": true,
+        "nextTools": [],
+        "askDeveloper": false
+      },
+      {
+        "id": "bridge",
+        "state": "DONE",
+        "reason": null,
+        "blockedBy": null,
+        "required": true,
+        "nextTools": [],
+        "askDeveloper": false
+      },
+      {
+        "id": "covers",
+        "state": "TODO",
+        "reason": null,
+        "blockedBy": null,
+        "emptySlots": [
+          "square",
+          "portrait",
+          "landscape"
+        ],
+        "required": true,
+        "nextTools": [
+          "start_cover_upload",
+          "confirm_cover_upload"
+        ],
+        "askDeveloper": false
+      },
+      {
+        "id": "media",
+        "state": "TODO",
+        "reason": null,
+        "blockedBy": null,
+        "missingMedia": [
+          "screenshot",
+          "trailer"
+        ],
+        "required": false,
+        "nextTools": [
+          "start_media_upload",
+          "confirm_media_upload"
+        ],
+        "askDeveloper": false
+      },
+      {
+        "id": "form",
+        "state": "BLOCKED",
+        "reason": "NO_CERTIFICATION",
+        "blockedBy": null,
+        "required": false,
+        "nextTools": [
+          "get_archive_qa_tool_link"
+        ],
+        "askDeveloper": false
+      },
+      {
+        "id": "sandbox",
+        "state": "BLOCKED",
+        "reason": "FORM_INCOMPLETE",
+        "blockedBy": null,
+        "required": true,
+        "nextTools": [
+          "update_application_form"
+        ],
+        "askDeveloper": true
+      },
+      {
+        "id": "share",
+        "state": "TODO",
+        "reason": null,
+        "blockedBy": "sandbox",
+        "required": false,
+        "nextTools": [],
+        "askDeveloper": false
+      },
+      {
+        "id": "traffic",
+        "state": "BLOCKED",
+        "reason": "NO_SITE",
+        "blockedBy": "sandbox",
+        "source": "SHARE",
+        "required": true,
+        "nextTools": [],
+        "askDeveloper": true
+      }
+    ]
+  },
+  "application": {
+    "status": "DRAFT",
+    "activeArchives": [],
+    "catalogAvailable": false,
+    "publishState": null,
+    "mediaCount": 0
+  },
+  "upload": {
+    "httpStatus": 200,
+    "bytes": 6029592
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "platform": "playgama",
+    "artifact": "build-playgama.zip",
+    "sourceCommit": "27dc448c6159f1c8d77769e6d9d61b49f603d945",
+    "sha256": "02d9cc6c2e3fc6d8e2962c531225278f560807cdffe316456696e7b62db83020",
+    "archiveBytes": 6029592,
+    "entrypoint": "index.html",
+    "files": [
+      {
+        "file": "assets/action-lXmS4eS-.mp3",
+        "sha256": "7db367f716ef9fc9def34695ca55bdd6815d316864a789a3daf84e01325788cb"
+      },
+      {
+        "file": "assets/core-game-CbKm5SL-.js",
+        "sha256": "d434de20ec0904e372448e25f3f173181ce7bdbdd2848d63bb05e453fd92f6a3"
+      },
+      {
+        "file": "assets/cozy-puzzle-Bc6aBtAl.mp3",
+        "sha256": "534ce0956812e31814605b33216fabfa82ea5ef39375197573806659ab6fec21"
+      },
+      {
+        "file": "assets/index-CHQYzE5W.js",
+        "sha256": "b030a6b11c673e194e407c51d276387d0bfd0a88a62a850ecc7d6edd5785d33c"
+      },
+      {
+        "file": "assets/localGameCopy-CyZCU8AO.js",
+        "sha256": "ed64981b9dae82416483cd42ff10cfc4fc1e9a92af935cccd9f802c2c123850a"
+      },
+      {
+        "file": "assets/loss-Q8BOakt9.mp3",
+        "sha256": "b070d29f6f16c7b878b1426faa985eebc4b872a4a498f307a31683e74b37cde6"
+      },
+      {
+        "file": "assets/mountPlaygamaGame-CjPy-jQt.css",
+        "sha256": "199f815f1ab2ae9147993dae0a6354aab185970318416afe71f6dc55756ccda3"
+      },
+      {
+        "file": "assets/mountPlaygamaGame-Da1qnQ0D.js",
+        "sha256": "da6946b17d41cbbf136cad804e15425b34c0793aa8a147baf13364e3fb1fcb7d"
+      },
+      {
+        "file": "assets/playable-pack-ar-B95LnCJa.js",
+        "sha256": "060d84e993ae8ef2b3a2be949995f359cadec1d812096694a2a798c285bfe54a"
+      },
+      {
+        "file": "assets/playable-pack-de-CE4qR7oy.js",
+        "sha256": "161a326663816251526c9fae7631f9780fb7f8f81dfab4d722a1fbcedf3e9fbc"
+      },
+      {
+        "file": "assets/playable-pack-en-Dhxk50gm.js",
+        "sha256": "baa81e0f1b70597117ca59f2d2bd7a22c1bd3563c24596fe262a02447c048e72"
+      },
+      {
+        "file": "assets/playable-pack-es-aPc2-kIc.js",
+        "sha256": "42a98e7603b17813900300e8c1a9d4b66c94a01b20f24136038ee3337a8ad3a2"
+      },
+      {
+        "file": "assets/playable-pack-fr-DmBccVq0.js",
+        "sha256": "e20d03d1bb751ebbb983b3d89052f87402d1201dedbeffac952f2fa3c109b654"
+      },
+      {
+        "file": "assets/playable-pack-hi-DfAFhtnk.js",
+        "sha256": "6e345d0433b36c106266d05a6b1a00e7d339bbdb5fc8b6e38af4dd9522a42ddc"
+      },
+      {
+        "file": "assets/playable-pack-id-U2-Hinae.js",
+        "sha256": "632fb15c1abfff73c00359709529bb62f6efb4f20fe8fea3120d3f8de70696af"
+      },
+      {
+        "file": "assets/playable-pack-it-WVXUz8yG.js",
+        "sha256": "843b0ab568d93ad899d1e4869a04b3be4ba75701530b95a77e143fac31418c68"
+      },
+      {
+        "file": "assets/playable-pack-ja-Cga8StyT.js",
+        "sha256": "0d8fd6171e4db0a9a75ea00c14df5859d6f0db5586f692c1de816f3e81c96b18"
+      },
+      {
+        "file": "assets/playable-pack-ko-DFSbv15u.js",
+        "sha256": "325d04822dd5956e2cc5b22021a37eae3b958d19863ba778ea5ea88509216f1e"
+      },
+      {
+        "file": "assets/playable-pack-nl-MuZCfZSK.js",
+        "sha256": "f1a46dc87b6e9904db2a9ece5f7103455f6364d670dff3f2193b834ca4f6e994"
+      },
+      {
+        "file": "assets/playable-pack-pl-CkxYwVVc.js",
+        "sha256": "42f6e933b729d9aff4927b07c153b53bc767836918e1091e41da6d78d0a483f2"
+      },
+      {
+        "file": "assets/playable-pack-pt-DlKB5kLh.js",
+        "sha256": "9f57013b5dc302aff726ae3462cac95e7c2cc5b6af2cb4363ee7583e183edce9"
+      },
+      {
+        "file": "assets/playable-pack-ru-BOx4FUvy.js",
+        "sha256": "be3fe171b39951b928abada403f0594d2a451b54638b564a468c320b063d6d2f"
+      },
+      {
+        "file": "assets/playable-pack-tr-DeQb8su1.js",
+        "sha256": "5ea7302d9ff14341a4d6dcaa7b80d6c7d731b30ab3ba1822c75e578726db1f8f"
+      },
+      {
+        "file": "assets/playable-pack-vi-B8yri1V3.js",
+        "sha256": "8a3cd924ffaa8ee66ec45ab12b88b0239f4aac6ea2809dc8b29c044ee002cdff"
+      },
+      {
+        "file": "assets/playgama-CqwOrJM2.js",
+        "sha256": "6b416137075061c6c29ddce6aa60ecfae8f693bee8898d6b5b3054362773f178"
+      },
+      {
+        "file": "assets/playgamaStartupError-JzV7VBUP.js",
+        "sha256": "a2394c6e3c0d118d03e6c37120975dd38c03d6fb5dfd0c620d02c11ac1a9761e"
+      },
+      {
+        "file": "assets/rolldown-runtime-B8xr6ykz.js",
+        "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+      },
+      {
+        "file": "assets/vendor-react-DNoNM7Lu.js",
+        "sha256": "c7cca154a260e154d5f3c81a5cefa4a2f0b728a6f1b25ce224dc9eaaed053e6b"
+      },
+      {
+        "file": "assets/win-DpckqDgK.mp3",
+        "sha256": "074a20aa67bf1b7d7d0eac8c282e2521f857c0e4dc5b6248da75e9c4277e667d"
+      },
+      {
+        "file": "index.html",
+        "sha256": "0ca50c798ef5e336abde1ac124b04bb91f57229d833b743a9e51c4e32fcece64"
+      },
+      {
+        "file": "playgama-bridge-config.json",
+        "sha256": "db5cabf6523e4b3165e9e5eec062897c28eecbdf53a897f60b19ffc0c93c7c3e"
+      },
+      {
+        "file": "third-party-licenses.txt",
+        "sha256": "535ba3f24cec4624daaacbc46bc7ecf152b2c99e300a13dd8a38c8df9b5717ad"
+      },
+      {
+        "file": "youtube-content-manifest.json",
+        "sha256": "9a6a236c7ab354756107a90237296c1a1af49e64d25087777895b28efad67922"
+      }
+    ],
+    "runtimeBytes": 6901361,
+    "sdkUrl": "https://bridge.playgama.com/v2/stable/playgama-bridge.js",
+    "contentSha256": "065382afc6c6602ab004805141432598ff2b9b4dae78146232cf5fb9a8c99ba9",
+    "contentReview": {
+      "contentVersion": "playgama-content-v1-77a775b92a5d007a",
+      "contentSha256": "065382afc6c6602ab004805141432598ff2b9b4dae78146232cf5fb9a8c99ba9",
+      "sourceSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+      "excludedRiddleCount": 40,
+      "retainedRiddleCount": 140,
+      "auditedLocaleCount": 16
+    },
+    "dependencyEvidenceSha256": "579bc2c001feb2f8b9b948affd5254e064f49a32ab4378f29199f0a469f77458",
+    "configuration": {
+      "projectId": "cmx2tw0o14lwxn50hu3s20hif",
+      "channel": "playgama"
+    },
+    "bridgeMinimumVersion": "2.4.4",
+    "validation": {
+      "types": true,
+      "content": true,
+      "artifact": true,
+      "hostedPreview": false
+    },
+    "releaseBoundary": "Private portal upload, native Bridge/lifecycle/storage/ad verification, and Playgama review/publication remain outstanding."
+  },
+  "publicPublication": false,
+  "moderationSubmitted": false,
+  "nativeRuntimeVerified": false,
+  "testsRun": false,
+  "browserHarnessRun": false
+}
