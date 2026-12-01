@@ -88,3 +88,9 @@ The draft UUID is not yet verified as the User JWT's game ID. Keep Progress Save
 set to the SDK Data Module: selecting the mutually exclusive backend progress
 radio disables Data and prevents guest/recovery loading. The corrected preview
 loads the guest menu; online authority and purchases remain unverified.
+
+## Verified game ID — 1 December 2026
+
+With owner approval, a CrazyGames player session (Google sign-in) opened the draft's QA preview and read only the decoded claims of an SDK User Token; the token itself was neither stored nor printed. The verified `gameId` claim is `190927` (claims: `userId`, `gameId`, `username`, `profilePictureUrl`, `iat`, `exp`). This is distinct from the draft UUID `ca04d0bb-1715-402c-b830-be2222501929`.
+
+`VITE_CRAZYGAMES_GAME_ID` is deliberately left unset. Setting it routes signed-in players to the hosted game, and the deployed shared backend (from `deploy/web`) has none of this branch's CrazyGames session, race, presence or deletion support. Online activation therefore waits for a consolidated backend that serves web, Jest, CrazyGames and Game Jolt together, followed by `CRAZYGAMES_GAME_ID=190927`, the origins, Firebase app ID and UID secret configuration and a deliberate deployment.
