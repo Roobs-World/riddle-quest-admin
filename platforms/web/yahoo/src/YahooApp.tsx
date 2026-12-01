@@ -1,8 +1,8 @@
 import {useState} from "react";
-import {YouTubePlayableApp} from "../../../../src/gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../../../../src/app/components/SdkLocalFullGame";
 import {createStandaloneSdkPort} from "../../../../src/app/standalone/standaloneSdk";
 
 export function YahooApp() {
   const [sdk] = useState(createStandaloneSdkPort);
-  return <YouTubePlayableApp sdk={sdk} />;
+  return <div className="sdk-full"><SdkLocalFullGame sdk={sdk} /></div>;
 }

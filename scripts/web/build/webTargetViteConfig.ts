@@ -375,7 +375,7 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
   }),
   yahoo: Object.freeze({
     id: "yahoo",
-    shopEntry: youtubeForbiddenShopEntry,
+    shopEntry: fileURLToPath(new URL("../../../platforms/web/yahoo/src/NoShop.tsx", import.meta.url)),
     publicDirectory: false,
     input: yahooHtmlEntry,
     htmlOutputs: Object.freeze([{source: yahooHtmlEntry, fileName: "index.html"}] as const),
