@@ -30,21 +30,9 @@ export function readPlaygamaIdentity(bridge: PlaygamaBridge): PlaygamaIdentity {
   return {id, name, guest, key: bridge.platform.id === "qa_tool" ? `qa_tool:${key}` : key};
 }
 
-/** QA owns simulated identity through Bridge; native sessions also verify the platform SDK identity. */
+/** Bridge owns the player identity for both native and QA sessions. */
 export async function verifyPlaygamaIdentity(bridge: PlaygamaBridge, expected: PlaygamaIdentity): Promise<void> {
   if (readPlaygamaIdentity(bridge).key !== expected.key) throw new Error("playgama-account-changed");
-  // The official QA adapter exposes player state through Bridge and has no native userService.
-  if (bridge.platform.id === "qa_tool") return;
-  const sdk = bridge.platform.sdk as {userService?: {getUser?: () => Promise<unknown>}} | null;
-  if (typeof sdk?.userService?.getUser !== "function") {
-    if (expected.guest && !bridge.player.isAuthorizationSupported) return;
-    throw new Error("playgama-native-identity-unavailable");
-  }
-  const result = await sdk.userService.getUser();
-  if (!result || typeof result !== "object") throw new Error("playgama-native-identity-invalid");
-  const user = result as {isAuthorized?: unknown; id?: unknown};
-  if (typeof user.isAuthorized !== "boolean" || user.isAuthorized === expected.guest ||
-    ((!expected.guest || user.id) && expected.id !== null && user.id !== expected.id)) throw new Error("playgama-account-changed");
 }
 
 let initialized: Promise<PlaygamaBridge> | undefined;
@@ -61,7 +49,9 @@ export function initializePlaygama(config: PlaygamaConfig): Promise<PlaygamaBrid
       void bridge.initialize({configFilePath: "./playgama-bridge-config.json", ...playgamaBridgeConfig()}).then(() => {
         if (finished) return;
         const version = bridge.version.split(".").map(Number);
-        if ((bridge.platform.id !== config.channel && bridge.platform.id !== "qa_tool") || !bridge.isInitialized || version[0] !== 2 ||
+        const expectedChannel = bridge.platform.id === config.channel || bridge.platform.id === "qa_tool" ||
+          (config.channel === "playgama" && bridge.platform.id === "playgama_sandbox");
+        if (!expectedChannel || !bridge.isInitialized || version[0] !== 2 ||
           !version.every(Number.isSafeInteger) || version[1] < 4 || (version[1] === 4 && version[2] < 4) ||
           typeof bridge.platform.sendMessage !== "function" || typeof bridge.platform.on !== "function" ||
           typeof bridge.platform.off !== "function" || !["mobile", "tablet", "desktop", "tv"].includes(bridge.device?.type) || typeof bridge.storage.get !== "function" ||
