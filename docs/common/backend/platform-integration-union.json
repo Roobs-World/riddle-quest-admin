@@ -6,7 +6,7 @@
     {
       "provider": "web",
       "branch": "deploy/web",
-      "commit": "24960f1805cadd0fa6e5d9b3428cc2b2aaee3f40",
+      "commit": "0340e79b2614663e3dd4c0aaf26e4e5c809a47b9",
       "serverRoot": "platforms/web/web/server",
       "addedExports": [
         "beginWebIdentity",
