@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T15:44:21.000Z",
+  "updatedAt": "2026-12-01T16:05:07.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2556,19 +2556,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "pending",
-        "note": "One original HTML5 game pitch was sent to the submission address named in Armor Games official developer documentation. The sender mailbox confirms SENT message 1a22bdaaa08140fa. Provider receipt, licensing approval and publication are unverified."
+        "status": "not-submitted",
+        "note": "Pitch declined. Armor Games (NEX, nex@armorgames.com) replied on 1 December 2026 at 10:02 UTC to message 1a22bdaaa08140fa: \"We'll pass on this one; the gameplay seems too unengaging and casual for the experience we want for our audience.\" No build was uploaded."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "Declined by Armor Games; no listing."
       },
-      "nextAction": "Await Armor Games publishing response; confirm current non-exclusive terms, SDK and exact delivery requirements before packaging or upload. Do not send a duplicate pitch.",
+      "nextAction": "Declined by Armor Games on 1 December 2026. No further release action; do not resubmit this build.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T09:49:17.815Z",
-        "note": "Official developer guide requests playable link and AI-use disclosure. The sender mailbox confirms one Riddle Quest pitch with both; no provider acknowledgement or deployment is claimed."
+        "date": "2026-12-01T16:05:07.000Z",
+        "note": "Provider decline observed in the sender mailbox (reply 1a2310eef3bd5160)."
       },
       "evidence": [
         {
@@ -7044,19 +7044,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "pending",
-        "note": "A game-suitability enquiry was sent to the official developer-page contact with the playable itch.io link. After completing the existing registration, a separate developer-account activation response with original game, playable and portfolio links was sent to the contact shown inside the signed-in portal (sender message 1a22bee633f84c52). Neither is a game upload or editorial acceptance."
+        "status": "not-submitted",
+        "note": "Suitability enquiry declined. GameFlare (zahraj.sk@gmail.com) replied on 30 November 2026 at 11:46 UTC to message 1a22be5d62f1296f: \"Unfortunately, we are not interested in publishing this game.\" No build was uploaded and no agreement exists."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "Declined by GameFlare; no listing."
       },
-      "nextAction": "Await GameFlare partner activation and suitability response. Once active, inspect exact upload, SDK and commercial terms; prepare and verify the provider build before submitting. No revenue-share agreement or game publication is confirmed.",
+      "nextAction": "Declined by GameFlare on 30 November 2026. No further release action; do not resubmit.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T10:10:00.760Z",
-        "note": "Existing account registration completed through provider email link, authenticated partner portal observed inactive, and the requested developer/game information sent to its in-portal contact."
+        "date": "2026-12-01T16:05:07.000Z",
+        "note": "Provider decline observed in the sender mailbox (reply 1a22c47587b2eeea)."
       },
       "evidence": [
         {
