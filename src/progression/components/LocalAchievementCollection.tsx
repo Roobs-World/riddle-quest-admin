@@ -3,6 +3,7 @@ import {youtubeText} from "../../localization/copy/localGameCopy";
 import type {YouTubeLocale, YouTubeProgress} from "../../gameplay/local/types";
 import {LOCAL_ACHIEVEMENT_DEFINITIONS} from "../achievements/localAchievements";
 import {createLocalAchievementPlayer, getAchievementProgressViews, orderAchievementDefinitions} from "../achievements/achievementPresentation";
+import {LocalGameIcon, localAchievementIcon} from "../../gameplay/components/local/LocalGameIcon";
 
 const definitions = LOCAL_ACHIEVEMENT_DEFINITIONS;
 
@@ -18,7 +19,7 @@ export function LocalAchievementCollection({locale, progress}: {locale: YouTubeL
         const earned = unlocked.has(definition.id);
         const name = achievementText(locale, definition.nameKey ?? "", definition.name);
         return <article key={definition.id} className={earned ? "earned" : ""}>
-          <span className="yt-achievement-icon" aria-hidden="true">{definition.icon}</span>
+            <LocalGameIcon className="yt-achievement-icon" kind={localAchievementIcon(definition.id)} label={name} />
           <div>
             <h3>{name}</h3>
             <p>{achievementText(locale, definition.descriptionKey ?? "", definition.description)}</p>
@@ -31,7 +32,7 @@ export function LocalAchievementCollection({locale, progress}: {locale: YouTubeL
                 <i style={{width: `${requirement.ratio * 100}%`}} />
               </div>
             </div>)}
-            {earned && <small className="yt-achievement-status">✓ {achievementText(locale, "Achievements.UNLOCKED_LABEL")}</small>}
+              {earned && <small className="yt-achievement-status"><LocalGameIcon kind="check" /> {achievementText(locale, "Achievements.UNLOCKED_LABEL")}</small>}
           </div>
         </article>;
       })}
