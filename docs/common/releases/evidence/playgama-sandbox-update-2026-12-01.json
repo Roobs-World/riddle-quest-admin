@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-01T02:58:13Z",
+  "observedAt": "2026-12-01T03:22:23Z",
   "target": "playgama",
   "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
   "source": {
@@ -44,5 +44,24 @@
     "publicHtmlArchive": "cmx35cd9w58dxn70he953nn3x (patch cmx35gdg1521vn50h6roy7b3k)",
     "note": "Provider API reports the new revision; the public page had not switched yet when observed."
   },
-  "testsRun": false
+  "testsRun": false,
+  "publicSwitch": {
+    "firstSwitchAt": "2026-12-01T03:04:23Z",
+    "firstSwitchResult": "startup failed ('That action could not be completed') because the full-game branch lacked main's playgama_sandbox channel fix",
+    "fix": {
+      "commit": "6d7c3f6129276874f1944777ca213ca0a86dbf57",
+      "zipSha256": "ef7a8c226071420dd1162ffc615b19a881638806c326365d3aec03c101c4dbec",
+      "archiveId": "cmx447epb15b9ie0hw1szglzz",
+      "qaToolStart": "passed",
+      "publish": {
+        "http": 200,
+        "outcome": "PENDING"
+      }
+    },
+    "fixedLiveAt": "2026-12-01T03:19:42Z",
+    "publicFrame": "sb-3iujclsuwbft6x.games.playgama.net/cmx447epb15b9ie0hw1szglzz/__patch__/cmx44aqc215ecie0hd3yrvw23",
+    "publicResult": "anonymous headless Chrome accepted consent, rendered the full game with the solar-system canvas, first Classic riddle and tutorial",
+    "screenshot": "playgama-public-full-game-2026-12-01.png",
+    "outageMinutes": 15
+  }
 }

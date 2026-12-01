@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T02:58:13Z",
+  "updatedAt": "2026-12-01T03:22:23Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4941,8 +4941,8 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "32247db88cb91a20062d8ebb69d92de947708813",
-        "observedOn": "2026-12-01T02:58:13Z",
+        "commit": "6d7c3f6129276874f1944777ca213ca0a86dbf57",
+        "observedOn": "2026-12-01T03:22:23Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
@@ -4971,22 +4971,22 @@
       },
       "build": {
         "status": "verified",
-        "note": "Full-game build deploy/playgama 32247db: shared full game (solar system, all screens) on Bridge storage/lifecycle/audio/sign-in, with the Bridge interstitial at the result screen's Next. Audited ZIP 61667053… (8,572,086 bytes, 422 files). In the QA Tool a won round sent level_completed; Next opened the interstitial with game paused and audio off; closing it resumed play and loaded the next riddle; saves persisted across reloads."
+        "note": "Full-game build deploy/playgama 6d7c3f6: shared full game (solar system, all screens) on Bridge storage/lifecycle/audio/sign-in, with the Bridge interstitial at the result screen's Next and main's sandbox-channel startup fix. Audited ZIP ef7a8c22… (8,571,947 bytes, 422 files). The QA Tool verified a won round, interstitial pause/resume, next riddle and save persistence on the preceding build."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Owner-approved sandbox update: the same ZIP was saved to the game form as archive cmx43kn7f14l0ie0huplzy4jp and published (HTTP 200, outcome PENDING). The provider API reports sandbox revision cmx43n3q9121chi0hyvmxb93s on that archive at 02:50 UTC, but at 02:57 UTC the public page still embedded session-repair archive cmx35cd9w58dxn70he953nn3x. Catalog moderation and human certification have not occurred."
+        "note": "Owner-approved sandbox update. The first full-game archive went public at 03:04 UTC but failed to start on the sandbox channel; corrected archive cmx447epb15b9ie0hw1szglzz replaced it at 03:19 UTC (about 15 minutes' outage). Catalog moderation and human certification have not occurred."
       },
       "live": {
         "status": "verified-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "note": "Public sandbox serves session-repair archive cmx35cd9w58dxn70he953nn3x (patch cmx35gdg1521vn50h6roy7b3k). On 30 November 11:36 UTC a desktop Chrome session accepted the host consent, completed the tutorial and reached the first Classic riddle without the earlier session error. Sandbox only: catalog moderation and human certification have not occurred."
+        "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met."
       },
-      "nextAction": "Confirm the public sandbox switches to full-game archive cmx43kn7f14l0ie0huplzy4jp and reaches the first riddle. Then complete human certification and native account/save/device acceptance, and submit for catalog moderation once available. The sandbox listing expires 31 December unless targets are met.",
+      "nextAction": "Complete human certification and native account/save/device acceptance on the public sandbox, then submit for catalog moderation once available. Meet sandbox targets (100 plays, 8 min average, 0.3 ad shows per play) before the 31 December expiry.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-01T02:58:13Z",
-        "note": "QA Tool round with interstitial; sandbox publish accepted and provider API revision observed; public page not yet switched."
+        "date": "2026-12-01T03:22:23Z",
+        "note": "Public sandbox reached the first riddle on the corrected full-game archive; answer progression and ads were verified in the QA Tool, not publicly."
       },
       "evidence": [
         {
