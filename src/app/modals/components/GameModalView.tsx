@@ -42,6 +42,7 @@ export type GameModalViewProps = {
   onPurchase: (productId: string) => void;
   /** Stores on next. */
   onNext: () => void;
+  onAdvanceVictory?: () => void;
   /** Stores on open modal. */
   onOpenModal: (modal: Exclude<GameModal, null>) => void;
   /** Stores on toggle mute. */
@@ -77,6 +78,7 @@ export function GameModalView({
   interactionBlocked = false,
   onPurchase,
   onNext,
+  onAdvanceVictory,
   onOpenModal,
   onToggleMute,
   commerceAvailable = true,
@@ -286,6 +288,7 @@ export function GameModalView({
         {modal === "victory" ? <VictoryModalContent key={state.lastOutcome?.id ?? "victory"}
           state={state} onBalancePreview={onCoinBalancePreview} onAdvance={() => {
             if (isCompletionAdvancePending(state)) return;
+            if (onAdvanceVictory) { onAdvanceVictory(); return; }
             onClose();
             window.dispatchEvent(new CustomEvent("riddle-quest:victory-dismissed", {
               detail: {outcomeKey: state.lastOutcome ? completionPresentationKey(state.lastOutcome) : null},
