@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T08:10:00.000Z",
+  "updatedAt": "2026-12-02T09:30:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2725,8 +2725,8 @@
       "branch": {
         "name": "deploy/gamepix",
         "status": "pushed",
-        "commit": "d9e4b6b0cfbba1fe59b7fe5ee8c34cf97faf5614",
-        "observedOn": "2026-12-02T08:05:00Z",
+        "commit": "f1f5355c9c1a0b9a255a5c45cac3f7780654dd18",
+        "observedOn": "2026-12-02T09:25:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
@@ -2754,23 +2754,23 @@
         }
       },
       "build": {
-        "status": "candidate",
-        "note": "2 Dec 2026: the GamePix player origin https://h5.gamepix.com was observed in the draft preview. Production gamePixGateway (europe-west1) was activated for exactly that origin: all 125 endpoints redeployed with the shared environment (172 updates, no errors); the gateway answers the preflight for h5.gamepix.com, rejects unauthenticated requests (authentication-required) and refuses other origins (403). deploy/gamepix d9e4b6b0c points the client at the gateway; sealed ZIP 3,591,919 bytes / 417 files / SHA256 59f80c3c4837b5b81d154f319a10933d17025a19ae392d127ebcc210bf5ce614, uploaded to draft 1DE8SQ as version 3MuRm0D2rYqzXficxH2lSHg5QKc. In the GamePix preview the build loads and plays as a guest with local saves; signed-in play is not yet verified."
+        "status": "verified",
+        "note": "2 Dec 2026: deploy/gamepix f1f5355c9 (sealed ZIP 3,592,197 bytes / 417 files / SHA256 1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e), draft version 3MuaxeKypBmFiFdZf87sEAY2LqX. Production gamePixGateway is active for the player origin https://h5.gamepix.com. Hosted testing in the GamePix preview fixed three defects before submission: the game rendered into a zero-height container (guest and online), the Daily request was rejected by the strict server schema, and the Race to 10 flag value kept Multiplayer hidden; soundOn/soundOff are now declared. Verified with an owner-authorised GamePix (Xsolla) player: guest play with local saves, then signed-in bootstrap, saves, profile, Classic (server coins), Daily, race access and categories, and a live PvP match that matched an opponent and accepted a graded guess - every gateway request returned 200."
       },
       "submission": {
-        "status": "not-submitted",
-        "note": "Draft 1DE8SQ holds the gateway-enabled build; not submitted for review."
+        "status": "pending",
+        "note": "2 Dec 2026 ~09:22 UTC: draft 1DE8SQ (version 3MuaxeKypBmFiFdZf87sEAY2LqX) submitted for review with release notes; the developer portal shows the release in REVIEW. Shop stays disabled pending approved native/Xsolla billing."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "Owner: sign in with a GamePix/Xsolla player account on the draft preview so signed-in identity, saves, gameplay and Race to 10 can be verified against the gateway (race rollout and match policy for gamepix still need checking). Then submit draft 1DE8SQ for review. Keep the shop disabled pending approved native/Xsolla billing.",
+      "nextAction": "Await the GamePix review. Shop stays disabled pending approved native/Xsolla billing.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-02T08:05:00Z",
-        "note": "GamePix draft preview and production gateway responses observed."
+        "date": "2026-12-02T09:25:00Z",
+        "note": "GamePix developer portal shows the release in REVIEW; hosted acceptance observed in the GamePix preview and gateway logs."
       },
       "evidence": [
         {
@@ -4982,7 +4982,7 @@
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
         "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met. 2 Dec 2026: Playgama support asked whether the earlier stale-archive issue persisted; a fresh fetch confirmed the sandbox serves the latest patch, and support was told the ticket can close."
       },
-      "nextAction": "Complete human certification and native account/save/device acceptance on the public sandbox, then submit for catalog moderation once available. Meet sandbox targets (100 plays, 8 min average, 0.3 ad shows per play) before the 31 December expiry.",
+      "nextAction": "Complete human certification and native account/save/device acceptance on the public sandbox, then submit for catalog moderation once available. Meet sandbox targets (100 plays, 8 min average, 0.3 ad shows per play) before the 31 December expiry. Playgama support confirmed (2 Dec) that Submit for Review unlocks once the sandbox targets are met, and QA-tool changes do not affect the queue position.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-01T03:22:23Z",
