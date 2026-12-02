@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-30T08:29:33.372566+00:00",
+  "target": "playkovo",
+  "officialUrl": "https://developer.playkovo.com/",
+  "submissionUrl": "https://developer.playkovo.com/developer",
+  "status": "prepared-not-submitted",
+  "payload": {
+    "name": "Craig Beswetherick",
+    "studio": "Roobs World Limited",
+    "email": "craigbeswetherick@gmail.com",
+    "title": "Riddle Quest",
+    "playableUrl": "https://roobsworld.itch.io/riddle-quest",
+    "runtimeSourceCommit": "b43d3d8e1926b139240ce4c2fc4cd25ad7913a94",
+    "archiveSha256": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+    "publicRecheckEvidence": "https://github.com/Roobs-World/riddle-quest-admin/blob/4937e2cd9/docs/itch/evidence/public-recheck-2026-11-30.json",
+    "engine": "React / TypeScript / Vite HTML5",
+    "instructions": "Choose Classic or Daily. Read the riddle, type the answer and press Enter or Submit. Click or tap an answer slot to edit it; Backspace deletes letters. On phones/tablets use the native keyboard or on-screen letters. Green marks a correct letter in place; yellow marks a letter elsewhere; red has no remaining match. Earned local coins buy hints. Progress stays in this browser.",
+    "summary": "Free solo edition with 180 Classic riddles, a Daily challenge and 16 languages. No advertising, purchases or account requirement. Seeking non-exclusive publication only.",
+    "aiDisclosure": "AI-assisted coding and text/dialogue development, disclosed on the current itch.io listing."
+  },
+  "contract": "The official page accepts hosted builds, iframe links and ZIPs for manual review. Inspect the existing authenticated workspace and current submission requirements before selecting the release route.",
+  "remainingGate": "Prior account observation showed an empty developer workspace. Inspect My games again to avoid duplicates; catalog permission, terms and required media need review in the actual form.",
+  "runtimeAcceptance": "Existing itch release evidence only; no target-hosted runtime or acceptance implied."
+}

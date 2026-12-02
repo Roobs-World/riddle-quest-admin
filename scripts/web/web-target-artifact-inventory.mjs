@@ -9,6 +9,7 @@ const targetNames = Object.freeze({
   netflix: "Netflix candidate",
   yahoo: "Yahoo candidate",
   kongregate: "Kongregate",
+  playkovo: "PlayKovo",
   playgama: "Playgama",
 });
 

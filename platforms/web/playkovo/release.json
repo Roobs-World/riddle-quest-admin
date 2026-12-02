@@ -1,21 +1,26 @@
 {
   "target": "playkovo",
-  "title": "PlayKovo review",
-  "boundary": "local-manual-handoff",
+  "title": "PlayKovo",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:playkovo",
-  "summary": "Create a neutral HTML5 archive for PlayKovo manual review.",
-  "externalEffect": "None; submission review and publication remain manual.",
+  "summary": "Build the dedicated PlayKovo SDK target (full game, no ads or purchases) and package the exact clean source.",
+  "externalEffect": "None; developer-console upload, automated scan, human review and publication are separate provider steps.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "playkovo"
+      "platforms/web/playkovo/scripts/prepare-playkovo-release.mjs"
     ]
   },
-  "handoff": "Submit the hosted build or platforms/web/playkovo/build/build-playkovo-review.zip through the provider review channel.",
+  "handoff": "Upload platforms/web/playkovo/build/build-playkovo.zip in the PlayKovo developer console, verify the hosted preview, then submit for review.",
   "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
   "displayName": "PlayKovo",
-  "delivery": "neutral-html5",
-  "artifact": "build-playkovo-review.zip",
-  "releaseGate": "PlayKovo submission review and publication remain manual."
+  "delivery": "web-target",
+  "artifact": "build-playkovo.zip",
+  "releaseGate": "PlayKovo automated scan, human review and publication remain manual.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "https://developer.playkovo.com/developer/sdk/javascript",
+    "runtime": "PlayKovo HTML5 SDK 2 (init, pause/resume, audio, gameplay and loading lifecycle; no ads)",
+    "auditCommand": "pnpm audit:playkovo-artifact"
+  }
 }
