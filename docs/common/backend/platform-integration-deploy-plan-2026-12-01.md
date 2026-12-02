@@ -60,3 +60,7 @@ The owner lifted the Firebase freeze and approved deployment. The backend union 
 - Next: set `VITE_CRAZYGAMES_GAME_ID=190927` on `deploy/crazygames`, build the authenticated release, and verify a hosted QA-preview sign-in before any upload.
 - Any later deployment of these endpoints must carry the same three variables, or they will fail closed again.
 - GamePix stays disabled (`GAMEPIX_HOSTED_ENABLED` unset) until the approved Player's exact origin is observed.
+
+## Shared-function environment refresh — 2 December 2026, about 02:00 UTC
+
+The first CrazyGames QA sign-in showed `getRaceAccess` failing with HTTP 500: shared functions validate CrazyGames accounts against `CRAZYGAMES_GAME_ID`, but only the ten CrazyGames-named endpoints had been redeployed after the variables were added. All 125 endpoint names were redeployed so every function carries the same environment. Code updates succeeded for all 172 instances; four invoker-policy calls hit quota but the existing `allUsers` invoker bindings remained. Afterwards the QA preview's backend calls (identity, profile, Classic, Daily, presence, race access, matchmaking and live race updates) all returned 200. **Any future environment change must be followed by a redeploy of every endpoint, not only the provider-named ones.**
