@@ -9,6 +9,9 @@
 .crazygames-notice { margin: .5rem auto; padding: 0 1rem; max-width: 64rem; font-size: .9rem; text-align: center; }
 .crazygames-menu-footer { width: 100%; margin-top: 1.25rem; display: grid; gap: 1rem; }
 .crazygames-friends { min-width: 0; }
+.crazygames-legal { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .8rem; }
+.crazygames-legal a { color: inherit; opacity: .75; min-height: 24px; display: inline-flex; align-items: center; }
+.crazygames-legal a:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }
 .crazygames-friends button { min-height: 44px; padding: .6rem 1rem; color: inherit; border: 1px solid #937cb8; border-radius: .7rem; background: #282037; font: inherit; }
 .crazygames-friends button:focus-visible { outline: 3px solid #d1ad66; outline-offset: 3px; }
 .crazygames-host button:disabled { opacity: .5; cursor: not-allowed; }

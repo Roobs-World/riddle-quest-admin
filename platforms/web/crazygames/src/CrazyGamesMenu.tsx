@@ -56,9 +56,20 @@ function Friends({session, locale, disabled}: Omit<Props, "showBanner">) {
   </section>;
 }
 
+/** The game stores account and gameplay data, so CrazyGames requires an in-game Privacy Policy and Terms notice. */
+function LegalLinks({locale}: Pick<Props, "locale">) {
+  const copy = crazyGamesCopy[locale];
+  const base = `https://roobsworld.com/riddle-quest/${locale}`;
+  return <nav className="crazygames-legal" aria-label={`${copy.privacy} / ${copy.terms}`}>
+    <a href={`${base}/privacy-policy`} target="_blank" rel="noopener noreferrer">{copy.privacy}</a>
+    <a href={`${base}/terms-of-use`} target="_blank" rel="noopener noreferrer">{copy.terms}</a>
+  </nav>;
+}
+
 export function CrazyGamesMenu({session, locale, disabled, showBanner}: Props) {
   return <div className="crazygames-menu-footer">
     {session.friendsAvailable && <Friends session={session} locale={locale} disabled={disabled} />}
     {showBanner && <MenuBanner session={session} locale={locale} />}
+    <LegalLinks locale={locale} />
   </div>;
 }
