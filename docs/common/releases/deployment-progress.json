@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T13:25:00.000Z",
+  "updatedAt": "2026-12-02T13:45:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -361,7 +361,7 @@
       },
       "account": {
         "status": "available",
-        "note": "Authenticated Meta settings confirm business verification is complete. The app contact was changed to the connected owner mailbox and read back successfully, but Meta still reports contact_email_verified=false; no verification message was observed. This does not complete Instant Games partner approval.",
+        "note": "Authenticated Meta settings confirm business verification is complete. The app contact was changed to the connected owner mailbox and read back successfully, but Meta still reports contact_email_verified=false; no verification message was observed. This does not complete Instant Games partner approval. 2 Dec 2026 recheck: no Meta contact-email verification message in the owner mailbox; the App Review approval of 29 November (Instant Games Zero Permission Access) is unchanged.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developers.facebook.com/apps/1748953042991569/verification/",
@@ -605,7 +605,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher.",
+        "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher. 2 Dec 2026: the Playables Developer Portal, signed in as the Grindhead Games channel, reports the channel is not authorised and offers a waitlist (the Public Playables Interest Form).",
         "dashboard": {
           "status": "activation-required",
           "url": "https://www.youtube.com/playables_portal",
@@ -634,7 +634,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Confirm channel and Playables portal access, complete certification evidence, then upload and submit for review.",
+      "nextAction": "Owner: switch to a channel with Playables portal access, or complete the Public Playables Interest Form (it requires confirming rights to the game and authority to license it). Then complete certification evidence, upload and submit for review.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T13:20:00.000Z",
