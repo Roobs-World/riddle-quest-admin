@@ -94,3 +94,7 @@ loads the guest menu; online authority and purchases remain unverified.
 With owner approval, a CrazyGames player session (Google sign-in) opened the draft's QA preview and read only the decoded claims of an SDK User Token; the token itself was neither stored nor printed. The verified `gameId` claim is `190927` (claims: `userId`, `gameId`, `username`, `profilePictureUrl`, `iat`, `exp`). This is distinct from the draft UUID `ca04d0bb-1715-402c-b830-be2222501929`.
 
 `VITE_CRAZYGAMES_GAME_ID` is deliberately left unset. Setting it routes signed-in players to the hosted game, and the deployed shared backend (from `deploy/web`) has none of this branch's CrazyGames session, race, presence or deletion support. Online activation therefore waits for a consolidated backend that serves web, Jest, CrazyGames and Game Jolt together, followed by `CRAZYGAMES_GAME_ID=190927`, the origins, Firebase app ID and UID secret configuration and a deliberate deployment.
+
+## Online activation — 2 December 2026
+
+The consolidated backend (`backend/platform-integrations`) was deployed to production on 1 December 2026. Its CrazyGames identity endpoints are configured for game ID `190927`, the observed iframe origin `https://riddle-quest-edo.game-files.crazygames.com` and this build's public Firebase web app. `VITE_CRAZYGAMES_GAME_ID=190927` is now set, so signed-in players take the hosted path. Commerce and rewarded continues remain disabled on the server. Hosted QA-preview sign-in, races and account transitions still need acceptance before review submission.
