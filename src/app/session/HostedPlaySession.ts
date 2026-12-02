@@ -39,6 +39,8 @@ export type HostedPlaySession = Readonly<{
   initialRaceInbox: boolean;
   /** Opens category selection for an incoming multiplayer invitation. */
   initialRaceLobby?: boolean;
+  /** Opens a joinable private friend lobby once at launch (CrazyGames Instant Multiplayer). */
+  initialRaceFriendLobby?: boolean;
   /** Incoming tournament destination; availability remains target-owned. */
   initialRaceTournamentLocale?: RaceLocale;
   /** Stores presence enabled. */

@@ -47,6 +47,7 @@ export function PlayHostApp({
     initialRaceChallengeId,
     initialRaceInbox,
     initialRaceLobby,
+    initialRaceFriendLobby,
     initialRaceTournamentLocale,
     raceLocalePolicy,
     onPresenceStateChange,
@@ -444,6 +445,7 @@ export function PlayHostApp({
           initialRaceChallengeId={initialRaceChallengeId}
           initialRaceInbox={initialRaceInbox}
           initialRaceLobby={initialRaceLobby}
+          initialRaceFriendLobby={initialRaceFriendLobby}
           initialRaceTournamentLocale={platformCapabilities?.tournaments ? initialRaceTournamentLocale : undefined}
           raceFeatureEnabled={raceBuildEnabled && Boolean(authority.race)}
           prefetchedRaceCategories={prefetchedRaceCategories}

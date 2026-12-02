@@ -101,7 +101,7 @@ function LiveRaceInvitationEntry({challengeId, transport, locale, coins, localPl
 }
 
 /** Loads only the category catalog and starts the target's live matchmaking capability. */
-function LiveRaceIntro({locale, coins, challengeId, initialCategories = EMPTY_RACE_CATEGORIES, introNavigation, matchmaking, postToHost, onClose, onStart}: RaceTo10GameProps & {
+function LiveRaceIntro({locale, coins, challengeId, initialCategories = EMPTY_RACE_CATEGORIES, introNavigation, matchmaking, postToHost, onClose, onStart, instantFriendLobby, onInstantFriendLobbyStarted}: RaceTo10GameProps & {
   /** Opens a live seat in the selected category. */
   onStart: (selection: LiveSelection) => void;
 }) {
@@ -182,6 +182,14 @@ function LiveRaceIntro({locale, coins, challengeId, initialCategories = EMPTY_RA
   /** Category remains valid if the host refreshes its available catalog. */
   const selected = categories.find(category => category.categoryId === selection)?.categoryId ??
     categories.find(category => category.categoryId === "mixed")?.categoryId ?? categories[0]?.categoryId;
+  /** Instant Multiplayer: the party leader lands in a joinable private lobby in the default category without another click. */
+  const canChallenge = Boolean((matchmaking?.live?.shareChallenge || sharing?.shareLiveRace) && matchmaking?.live?.challenge);
+  useEffect(() => {
+    if (!instantFriendLobby || !canChallenge || loading || failed || !selected || choosing.current) return;
+    onInstantFriendLobbyStarted?.();
+    trackEvent("live_race_challenge_requested", {category_id: selected, locale});
+    onStart({categoryId: selected, locale, createChallenge: true});
+  }, [instantFriendLobby, canChallenge, loading, failed, selected, locale, onStart, onInstantFriendLobbyStarted]);
   /** An explicit native audience starts a reserved lobby in the already selected content category. */
   useEffect(() => {trackScreen("multiplayer_live_intro");}, []);
   const chooseFriends = async () => {

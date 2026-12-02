@@ -16,6 +16,10 @@ export type RaceTo10GameProps = Readonly<{
   locale: RaceLocale;
   /** Stores challenge id. */
   challengeId?: string;
+  /** Creates a private friend lobby in the default category as soon as categories are available. */
+  instantFriendLobby?: boolean;
+  /** Reports that the launch-time friend lobby request was started, so it is not repeated. */
+  onInstantFriendLobbyStarted?: () => void;
   /** Stores open inbox. */
   openInbox?: boolean;
   /** Incoming native tournament language; ignored without the target tournament capability. */

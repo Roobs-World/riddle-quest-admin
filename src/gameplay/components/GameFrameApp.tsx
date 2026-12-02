@@ -72,6 +72,7 @@ export function GameFrameApp({
   initialRaceChallengeId,
   initialRaceInbox = false,
   initialRaceLobby = false,
+  initialRaceFriendLobby = false,
   initialRaceTournamentLocale,
   raceFeatureEnabled = false,
   prefetchedRaceCategories = [],
@@ -117,6 +118,8 @@ export function GameFrameApp({
   initialRaceInbox?: boolean;
   /** Opens the multiplayer lobby for an incoming platform invitation. */
   initialRaceLobby?: boolean;
+  /** Creates a joinable private friend lobby once at launch instead of waiting on category selection. */
+  initialRaceFriendLobby?: boolean;
   /** Incoming native tournament language; never changes the selected content locale. */
   initialRaceTournamentLocale?: RaceLocale;
   /** Stores race feature enabled. */
@@ -175,6 +178,8 @@ export function GameFrameApp({
   const reducedMotion = useSyncExternalStore(subscribeToPlayerReducedMotion, isPlayerReducedMotionEnabled, () => false);
   /** Provides [animated coin balance, set animated coin balance] behavior. */
   const [animatedCoinBalance, setAnimatedCoinBalance] = useState<number | null>(null);
+  /** The launch-time friend lobby is created at most once; closing it returns to normal category selection. */
+  const [instantFriendLobbyPending, setInstantFriendLobbyPending] = useState(initialRaceFriendLobby);
   /** Overlay lifecycle, multiplayer eligibility, analytics, and presence coordination. */
   const {raceLocale, raceEnabled, raceOpen, setRaceOpen, raceChallengeId, raceInbox, raceTournamentLocale, guidanceActive, setGuidanceActive} =
     useGameSurfaceCoordination({
@@ -592,6 +597,8 @@ export function GameFrameApp({
               }}
               locale={raceLocale ?? "en"}
               challengeId={raceChallengeId}
+              instantFriendLobby={instantFriendLobbyPending && !raceChallengeId}
+              onInstantFriendLobbyStarted={() => setInstantFriendLobbyPending(false)}
               openInbox={raceInbox}
               tournamentLocale={tournaments ? raceTournamentLocale : undefined}
               initialCategories={prefetchedRaceCategories}

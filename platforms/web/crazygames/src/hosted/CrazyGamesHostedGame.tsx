@@ -156,6 +156,7 @@ export function CrazyGamesHostedGame({api, session, user, locale, onLocaleReady}
         platformProducts: products, platformPurchase: state.commerce.requestPurchase, accountDeletionServiceGate: state.gate,
         externalInteractionBlocked: native.paused, onPlayerDataChange: saveProjection,
         initialRaceChallengeId: challengeId, initialRaceLobby: api.game.isInstantMultiplayer === true,
+        initialRaceFriendLobby: api.game.isInstantMultiplayer === true && !challengeId,
         onPresenceStateChange: state.presence?.setState,
         raceAvailable: true, economyAvailable: true, raceLocalePolicy: "all"})}
         onPlayable={session.sdk.gameReady} onStartupUnavailable={session.sdk.gameReady}
