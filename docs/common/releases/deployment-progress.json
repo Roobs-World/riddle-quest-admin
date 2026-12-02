@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T07:50:00.000Z",
+  "updatedAt": "2026-12-02T08:10:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2725,8 +2725,8 @@
       "branch": {
         "name": "deploy/gamepix",
         "status": "pushed",
-        "commit": "e77df4ae19e183f1a97662694459d28e0026c544",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "d9e4b6b0cfbba1fe59b7fe5ee8c34cf97faf5614",
+        "observedOn": "2026-12-02T08:05:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
@@ -2754,23 +2754,23 @@
         }
       },
       "build": {
-        "status": "verified",
-        "note": "1 Dec 2026: branch carries the shared full game on the GamePix port for guests (signed-in online play unchanged), empty shop. The target build and its artifact audit passed locally. No upload or submission. Packaged source 51c459016203851d4f30b5e9d57278d559193e68, ZIP SHA256 2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3; 3,584,777 compressed bytes, 385 files. Build, TypeScript, 16 locales/content, backend/dependency/capacity and artifact audits passed. Browser excludes Firebase SDK, foreign provider SDKs and checkout. No hosted gameplay acceptance."
+        "status": "candidate",
+        "note": "2 Dec 2026: the GamePix player origin https://h5.gamepix.com was observed in the draft preview. Production gamePixGateway (europe-west1) was activated for exactly that origin: all 125 endpoints redeployed with the shared environment (172 updates, no errors); the gateway answers the preflight for h5.gamepix.com, rejects unauthenticated requests (authentication-required) and refuses other origins (403). deploy/gamepix d9e4b6b0c points the client at the gateway; sealed ZIP 3,591,919 bytes / 417 files / SHA256 59f80c3c4837b5b81d154f319a10933d17025a19ae392d127ebcc210bf5ce614, uploaded to draft 1DE8SQ as version 3MuRm0D2rYqzXficxH2lSHg5QKc. In the GamePix preview the build loads and plays as a guest with local saves; signed-in play is not yet verified."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Provider draft 1DE8SQ has saved Info/Editorial and accepted icon/cover. Build upload and Submit for Review remain outstanding."
+        "note": "Draft 1DE8SQ holds the gateway-enabled build; not submitted for review."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public release or hosted SDK acceptance is verified."
       },
-      "nextAction": "1 Dec 2026 21:00 UTC: the consolidated shared backend (backend/platform-integrations b2bb0bc2d) is deployed to production by explicit name; gamePixGateway is live in europe-west1 but unconfigured and fails closed (HTTP 503); its UID secret and rate-limit TTL are active. Next: configure exact hosted origins and race policy, redeploy and verify the native JWT gateway, then rebuild with its real URL. Complete native multiplayer acceptance before ZIP upload/review. Keep shop disabled pending approved native/Xsolla billing.",
+      "nextAction": "Owner: sign in with a GamePix/Xsolla player account on the draft preview so signed-in identity, saves, gameplay and Race to 10 can be verified against the gateway (race rollout and match policy for gamepix still need checking). Then submit draft 1DE8SQ for review. Keep the shop disabled pending approved native/Xsolla billing.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T04:22:00Z",
-        "note": "Root CUA observed the active account and saved Riddle Quest draft during 04:05–04:22 UTC, including both accepted artwork slots. No build upload/submission. Native identity/multiplayer implementation is in progress. Reports showed empty charts, so no zero player/revenue claim is made."
+        "date": "2026-12-02T08:05:00Z",
+        "note": "GamePix draft preview and production gateway responses observed."
       },
       "evidence": [
         {
