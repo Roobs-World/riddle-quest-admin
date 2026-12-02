@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T00:10:00.000Z",
+  "updatedAt": "2026-12-02T02:30:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1715,7 +1715,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "2 Dec 2026: deploy/crazygames cb097da8c activates verified game ID 190927 for the hosted online path. Sealed online release candidate: 422 files, 3,711,051 bytes, folder SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268; online configuration check, build and artifact audit passed. Guests keep the shared full game on Data Module saves. Not yet uploaded; hosted sign-in is unverified."
+        "note": "2 Dec 2026: deploy/crazygames cb097da8c (game ID 190927) uploaded to draft ca04d0bb-1715-402c-b830-be2222501929 as a sealed folder (422 files, 3,711,051 bytes, SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268). QA preview verified against production: CrazyGames sign-in exchange, profile, client/commerce configuration, Classic, Daily, presence and race access returned 200; a Mixed Race to 10 matched an opponent, started and accepted a correct graded guess. Known polish issue: the race shows a generated player label instead of the CrazyGames username."
       },
       "submission": {
         "status": "not-submitted",
@@ -1726,7 +1726,7 @@
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Upload the sealed folder (the portal accepts folders, not ZIPs) to draft ca04d0bb-1715-402c-b830-be2222501929, then verify QA-preview sign-in, a race and account transitions against the configured production backend before submitting for review. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
+      "nextAction": "Confirm the CrazyGames QA 'Continue' step (send the build to CrazyGames QA) and complete the Details/Submit steps for Basic launch. Fix the race display name to use the CrazyGames username. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-01T03:29:13Z",
