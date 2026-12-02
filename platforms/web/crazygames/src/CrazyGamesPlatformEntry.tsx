@@ -56,7 +56,7 @@ export function CrazyGamesPlatformEntry() {
         // Invalidate the old authority synchronously, before React commits the next account view.
         session?.retire();
         generation += 1;
-        session = createCrazyGamesSession(api, Boolean(user));
+        session = createCrazyGamesSession(api, Boolean(user), {adsEnabled: import.meta.env.VITE_CRAZYGAMES_BASIC_LAUNCH !== "1"});
         setStartup({kind: "ready", generation, api, session, user,
           accountAvailable: api.user.isUserAccountAvailable && !api.game.isOfflineMode});
       };

@@ -17,6 +17,8 @@ export function createCrazyGamesBanner(api: CrazyGamesApi, options: Options) {
       let displayed = false;
       let timer: ReturnType<typeof setTimeout> | undefined;
       const clear = () => {
+        // Clearing a placement that was never filled is still an ad call to the SDK; skip it.
+        if (!displayed) return;
         displayed = false;
         try { api.banner?.clearBanner(container.id); } catch { /* An unavailable placement never blocks the menu. */ }
       };

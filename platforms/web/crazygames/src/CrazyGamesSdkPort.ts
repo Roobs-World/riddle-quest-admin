@@ -12,7 +12,8 @@ export type CrazyGamesSessionState = Readonly<{
 }>;
 
 /** Owns one account generation. Retired sessions cannot save or grant into a new SDK account. */
-export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
+/** `adsEnabled: false` is CrazyGames Basic Launch: the build makes no ad or banner SDK calls at all. */
+export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false, {adsEnabled = true}: {adsEnabled?: boolean} = {}) {
   const sessionId = ++sessionSequence;
   let active = true;
   let loaded = false;
@@ -24,8 +25,8 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
   let authPending = false;
   let midgameDue = false;
   let adBlocked = false;
-  let adsDisabled = false;
-  let bannersDisabled = false;
+  let adsDisabled = !adsEnabled;
+  let bannersDisabled = !adsEnabled;
   let interstitialsSuppressed = false;
   let adStatus: CrazyGamesSessionState["adStatus"] = null;
   let cancelAd = () => {};
@@ -81,7 +82,7 @@ export function createCrazyGamesSession(api: CrazyGamesApi, signedIn = false) {
   window.addEventListener("pagehide", pageHide);
   window.addEventListener("pageshow", visibility);
   try { api.game.loadingStart(); } catch { /* Loading telemetry does not own gameplay. */ }
-  if (!api.game.isOfflineMode && api.ad.hasAdblock) {
+  if (adsEnabled && !api.game.isOfflineMode && api.ad.hasAdblock) {
     void Promise.resolve().then(() => api.ad.hasAdblock!()).then(blocked => {
       if (!active) return;
       adBlocked = blocked === true;
