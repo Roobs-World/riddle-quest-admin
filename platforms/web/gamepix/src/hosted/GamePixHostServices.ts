@@ -4,6 +4,9 @@ import {ClassicRiddleBufferResponseSchema, CompleteGameResponseDataSchema, GetCu
 import type {AuthSnapshot, HostServices} from "../../../../../src/platform/contracts/hostServices";
 import {tr} from "../../../../../src/localization/browser/i18n";
 import type {GamePixClient} from "./GamePixClient";
+
+/** Gateway routes are mode-specific, so the client never forwards its own mode selector. */
+const withoutGameMode = <T extends {gameMode?: unknown}>({gameMode: _mode, ...rest}: T): Omit<T, "gameMode"> => rest;
 import {
   AbandonRaceRunResponseSchema,
   ListRaceCategoriesResponseSchema,
@@ -69,7 +72,7 @@ export const createGamePixHostServices = (client: GamePixClient): HostServices =
     const day = new Date().toISOString().slice(0, 10);
     if (dailyPreload?.locale === locale && dailyPreload.day === day) return dailyPreload.promise;
     /** Request shared by concurrent callers. */
-    const promise = post("riddle.daily", {gameMode: "challenge", locale, includeEvaluation: true,
+    const promise = post("riddle.daily", {locale, includeEvaluation: true,
       includeHintRecovery: true, includeGuessRecovery: true})
       .then((value) => {
         /** Only a confirmed completion remains cached when no playable question is returned. */
@@ -196,8 +199,9 @@ export const createGamePixHostServices = (client: GamePixClient): HostServices =
         : input.gameMode === "challenge" && !input.sessionToken && !input.riddleId
           ? await preloadDaily(input.locale)
         : GetCurrentDailyChallengeResponseSchema.parse(
+            // The gateway route selects the mode; the strict Daily schema rejects a gameMode field.
             await post(input.gameMode === "classic" ? "riddle.classic" : "riddle.daily", {
-              ...input, includeEvaluation: true, includeHintRecovery: true, includeGuessRecovery: true,
+              ...withoutGameMode(input), includeEvaluation: true, includeHintRecovery: true, includeGuessRecovery: true,
               ...(input.gameMode === "classic" ? {includeClassicIndex: true} : {}),
             }),
           );
