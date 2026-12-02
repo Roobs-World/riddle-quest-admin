@@ -64,3 +64,9 @@ The owner lifted the Firebase freeze and approved deployment. The backend union 
 ## Shared-function environment refresh — 2 December 2026, about 02:00 UTC
 
 The first CrazyGames QA sign-in showed `getRaceAccess` failing with HTTP 500: shared functions validate CrazyGames accounts against `CRAZYGAMES_GAME_ID`, but only the ten CrazyGames-named endpoints had been redeployed after the variables were added. All 125 endpoint names were redeployed so every function carries the same environment. Code updates succeeded for all 172 instances; four invoker-policy calls hit quota but the existing `allUsers` invoker bindings remained. Afterwards the QA preview's backend calls (identity, profile, Classic, Daily, presence, race access, matchmaking and live race updates) all returned 200. **Any future environment change must be followed by a redeploy of every endpoint, not only the provider-named ones.**
+
+## GamePix gateway activation — 2 December 2026
+
+The GamePix player origin `https://h5.gamepix.com` was observed in the draft 1DE8SQ preview. The production environment now sets `GAMEPIX_HOSTED_ENABLED=true` and `GAMEPIX_GAME_ORIGINS=https://h5.gamepix.com`, and all 125 endpoints were redeployed by name so shared functions read the same environment (172 updates, no errors).
+
+Verified from outside: the gateway answers the preflight for `https://h5.gamepix.com` (204 with that origin allowed), returns `authentication-required` to unauthenticated requests, and returns 403 to other origins. Signed-in identity, saves, gameplay and race access through a real GamePix player session are not yet verified.
