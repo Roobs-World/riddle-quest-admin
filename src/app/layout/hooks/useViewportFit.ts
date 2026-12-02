@@ -1,7 +1,12 @@
 import {useEffect, useRef} from "react";
 import {runWhenLayoutReady} from "../layoutReady";
 
-/** Provides viewport fit. */
+/** Widest fixed gameplay column (the riddle surface); upscaling never makes the logical layout narrower. */
+const MIN_LOGICAL_WIDTH = 900;
+/** Upper bound for growing the surface on very large displays. */
+const MAX_UPSCALE = 3;
+
+/** Fits the game surface to the viewport: shrinks it when it overflows and grows it when there is spare room. */
 export function useViewportFit() {
   /** Provides shell ref behavior. */
   const shellRef = useRef<HTMLElement | null>(null);
@@ -48,6 +53,25 @@ export function useViewportFit() {
             else upper = candidate;
           }
           nextScale = Math.max(lower, 1 / 4096);
+        } else {
+          // Large screens: grow the whole surface instead of leaving a fixed-size column in empty space.
+          // The logical width never drops below the widest gameplay column, so the layout itself is unchanged.
+          /** Largest scale that keeps the logical layout at least as wide as the riddle column. */
+          const widthLimit = Math.min(MAX_UPSCALE, shell.clientWidth / MIN_LOGICAL_WIDTH);
+          if (widthLimit > 1) {
+            /** Lower fitting scale bound. */
+            let lower = 1;
+            /** Upper scale bound. */
+            let upper = widthLimit;
+            if (scaledHeight(upper) <= availableHeight) lower = upper;
+            else for (let iteration = 0; iteration < 12; iteration += 1) {
+              /** Candidate scale for the current intrinsic layout. */
+              const candidate = (lower + upper) / 2;
+              if (scaledHeight(candidate) <= availableHeight) lower = candidate;
+              else upper = candidate;
+            }
+            nextScale = lower;
+          }
         }
         /** Provides next width behavior. */
         const nextWidth = `${100 / nextScale}%`;
