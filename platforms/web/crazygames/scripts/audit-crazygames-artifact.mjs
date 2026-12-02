@@ -95,7 +95,9 @@ export async function auditCrazyGamesArtifact(rootDirectory = canonicalOutput) {
     if (path.basename(file) === "third-party-licenses.txt" || dependencyChunks.has(relative)) continue;
     for (const match of source.matchAll(/https?:\/\/[^"'`\s<>\\)]+/gu)) {
       const url = new URL(match[0]);
-      if (!fixedRuntimeUrls.has(match[0]) && !["www.w3.org", "react.dev", "images.crazygames.com"].includes(url.hostname)) {
+      // CrazyGames allows in-game Privacy Policy and Terms links; only the localized Riddle Quest legal pages are reviewed.
+      const legalPage = url.protocol === "https:" && url.hostname === "roobsworld.com" && url.pathname.startsWith("/riddle-quest/");
+      if (!fixedRuntimeUrls.has(match[0]) && !legalPage && !["www.w3.org", "react.dev", "images.crazygames.com"].includes(url.hostname)) {
         throw new Error(`Unreviewed application URL in CrazyGames runtime: ${url.origin}`);
       }
     }
