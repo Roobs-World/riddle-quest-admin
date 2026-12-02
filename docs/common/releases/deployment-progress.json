@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-01T21:30:00.000Z",
+  "updatedAt": "2026-12-02T00:10:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1685,8 +1685,8 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "3c398966638c8c675a3c8b990a72ba6dd5b46d29",
-        "observedOn": "2026-12-01T03:29:13Z",
+        "commit": "cb097da8c33c09c1b754fb7033479df89276569d",
+        "observedOn": "2026-12-02T00:00:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/crazygames"
       },
       "portalUrl": "https://developer.crazygames.com/",
@@ -1715,7 +1715,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "deploy/crazygames 8eac461 gives guests, and signed-in players while the identity backend is unconfigured, the shared full game (solar system, all screens) on CrazyGames Data Module saves with SDK loading/gameplay signals, platform audio and the midgame break. Build and artifact audit passed; locally under the SDK's local environment the full game rendered. Release packaging still stops on the missing real game ID (VITE_CRAZYGAMES_GAME_ID)."
+        "note": "2 Dec 2026: deploy/crazygames cb097da8c activates verified game ID 190927 for the hosted online path. Sealed online release candidate: 422 files, 3,711,051 bytes, folder SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268; online configuration check, build and artifact audit passed. Guests keep the shared full game on Data Module saves. Not yet uploaded; hosted sign-in is unverified."
       },
       "submission": {
         "status": "not-submitted",
@@ -1726,7 +1726,7 @@
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "1 Dec 2026: the consolidated backend is in production, and the CrazyGames identity endpoints are configured for game ID 190927 and the observed draft iframe origin (commerce and rewarded continue stay disabled). Next: set VITE_CRAZYGAMES_GAME_ID=190927, build the authenticated release and verify hosted QA-preview sign-in before upload. The Xsolla webhook stays undeployed until the real webhook secret replaces its placeholder; Store activation is still needed before paid checkout.",
+      "nextAction": "Upload the sealed folder (the portal accepts folders, not ZIPs) to draft ca04d0bb-1715-402c-b830-be2222501929, then verify QA-preview sign-in, a race and account transitions against the configured production backend before submitting for review. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-01T03:29:13Z",
