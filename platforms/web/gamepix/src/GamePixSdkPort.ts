@@ -22,6 +22,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
   let saveLoaded = false;
   let hostedLoaded = false;
   let hostPaused = false;
+  let hostMuted = false;
   let hidden = document.visibilityState !== "visible";
   let readinessPending = false;
   let readinessFailed = false;
@@ -60,13 +61,21 @@ export function createGamePixSdkPort(): GamePixSdkPort {
     if (paused === nextPaused) return;
     paused = nextPaused;
     // Shared presentation and authority listeners apply mute/input changes synchronously.
-    for (const callback of audioListeners) callback(!paused);
+    for (const callback of audioListeners) callback(!paused && !hostMuted);
     for (const callback of paused ? pauseListeners : resumeListeners) callback();
     reportGameplay();
     reportMoments();
   };
   sdk.events.on("pause", () => { hostPaused = true; syncLifecycle(); });
   sdk.events.on("resume", () => { hostPaused = false; syncLifecycle(); });
+  // The GamePix player mutes and unmutes the game by calling these game-declared functions.
+  const setHostMuted = (muted: boolean): void => {
+    if (hostMuted === muted) return;
+    hostMuted = muted;
+    for (const callback of audioListeners) callback(!paused && !hostMuted);
+  };
+  (sdk as unknown as {soundOn: () => void; soundOff: () => void}).soundOn = () => setHostMuted(false);
+  (sdk as unknown as {soundOn: () => void; soundOff: () => void}).soundOff = () => setHostMuted(true);
   document.addEventListener("visibilitychange", () => {
     hidden = document.visibilityState !== "visible";
     syncLifecycle();
@@ -131,7 +140,7 @@ export function createGamePixSdkPort(): GamePixSdkPort {
       window.localStorage.setItem(saveKey, data);
     },
     async getLanguage() { assertCurrent(); return sdk.lang() || "en"; },
-    isAudioEnabled: () => !paused,
+    isAudioEnabled: () => !paused && !hostMuted,
     onAudioEnabledChange(callback) {
       audioListeners.add(callback);
       return () => { audioListeners.delete(callback); };

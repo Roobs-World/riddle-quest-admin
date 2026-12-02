@@ -13,3 +13,10 @@
 /* Full game: guests get the shared full game below the GamePix header. */
 .gpx-full{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
 .gpx-full>.player-save-layout{flex:1 1 0;height:auto;min-height:0}
+/* Full-height column so the game (guest or online) gets the space below the GamePix header. */
+html,body,#root{height:100%;margin:0}
+#root>div{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.gpx-hosted{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.gpx-hosted>div{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.gpx-hosted .player-save-layout{flex:1 1 0;height:auto;min-height:0}
+.gpx-hosted .play-game-shell{height:100%;min-height:0}
