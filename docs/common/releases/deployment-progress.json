@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T09:45:00.000Z",
+  "updatedAt": "2026-12-02T13:25:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -54,13 +54,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://jest.com/g/riddle-q",
-        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f; anonymous visible-Chrome startup reached the Daily riddle with no page errors. Sandbox purchases, multiplayer and the Simulator checklist were not re-run for this version."
+        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f. 2 Dec 2026 ~13:20 UTC, Jest Developer Simulator on that active version: Basic Launch checklist 16/16, Fund applicants 6/6 (eligible to apply), Recommended 3/4. Observed in the Simulator: guest play and save, sandbox coin-pack purchase completed (+550 coins), registration via the platform prompt, a D1-D7 notification sequence scheduled after registration, Premium subscription offered and activated (+3,400 coins) and no longer offered once active, referral sharing with a custom image, and a friend lobby. The only open Recommended item is rescheduling notifications as progress changes; reviewer-assessed items remain for Jest staff."
       },
-      "nextAction": "Run the Jest Simulator checklist and sandbox gameplay, purchase and multiplayer acceptance on version 01a22c54-e8d4-7747-9be0-25c00d2b237f. Keep the public listing unchanged.",
+      "nextAction": "Keep the public listing unchanged. Optional (Recommended): reschedule notifications with an existing identifier as player progress changes. A live two-account Race to 10 on Jest was not re-run.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T12:21:39.000Z",
-        "note": "New deploy/jest build is active and starts publicly. Headless Chrome failed App Check (reCAPTCHA 403) while visible Chrome passed; treat automated headless checks of Jest as unreliable."
+        "date": "2026-12-02T13:20:00Z",
+        "note": "Jest Developer Simulator checklist observed on the active version."
       },
       "evidence": [
         {
@@ -9230,7 +9230,7 @@
       "live": {
         "status": "unverified",
         "url": null,
-        "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof."
+        "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof. 2 Dec 2026 13:00 UTC recheck: the site search for 'riddle' returned no Riddle Quest result and /game/riddle-quest/ and /games/riddle-quest/ return 404; still not published."
       },
       "nextAction": "Recheck the existing submission and public catalog for its assigned game page, then verify the embedded release. Do not submit a duplicate; no owner approval or account step remains for this submission.",
       "record": {
@@ -9420,7 +9420,7 @@
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified."
+        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified. 2 Dec 2026 13:00 UTC recheck: no Riddle Quest listing on the catalog home and /en/game(s)/riddle-quest return 404; still awaiting the decision on submission 549."
       },
       "nextAction": "Await the decision for submission 549, then verify its public URL and exact hosted build. Do not submit a duplicate; the one-attempt journal is retained.",
       "record": {
