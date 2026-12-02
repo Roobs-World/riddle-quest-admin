@@ -594,7 +594,7 @@ export function createWebTargetViteConfig({
     devtools: command === "serve",
     define: {
       "import.meta.env.VITE_PLATFORM_TARGET": JSON.stringify(profile.id),
-      ...(profile.id === "gamepix" ? {"import.meta.env.VITE_RACE_TO_10_ENABLED": JSON.stringify("true")} : {}),
+      ...(profile.id === "gamepix" ? {"import.meta.env.VITE_RACE_TO_10_ENABLED": JSON.stringify("1")} : {}),
       // Error-only targets do not ship tracing or SDK debug instrumentation.
       ...(["jest", "facebook"].includes(profile.id) ? {__SENTRY_DEBUG__: "false", __SENTRY_TRACING__: "false"} : {}),
     },
