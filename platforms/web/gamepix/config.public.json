@@ -1,4 +1,4 @@
 {
   "gameId": "1DE8SQ",
-  "gatewayUrl": null
+  "gatewayUrl": "https://europe-west1-riddle-quest-ec2b2.cloudfunctions.net/gamePixGateway"
 }
