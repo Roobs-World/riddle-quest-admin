@@ -127,7 +127,10 @@ export async function generateLocalizedDailyChallengeForDate(
         locale,
         [...existing.answers, ...generatedAttempts.map((item) => item.answer)],
         {
-          mode: "daily", difficulty: "medium", background: true,
+          // Medium is the Daily target, but an otherwise approved easy riddle on the final attempt is
+          // better than leaving the locale without a Daily (the reviewer often rates good Italian riddles easy).
+          mode: "daily", ...(localeAttempt < MAX_DAILY_ATTEMPTS_PER_LOCALE ? {difficulty: "medium" as const} : {}),
+          background: true,
           excludedQuestions: [...existing.questions, ...generatedAttempts.map((item) => item.question)],
           previousReview,
           onReviewRejected: (feedback) => {

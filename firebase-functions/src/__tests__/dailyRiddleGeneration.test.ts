@@ -67,6 +67,21 @@ describe("immutable localized Daily generation", () => {
     );
   });
 
+  it("requires medium until the final attempt, which also accepts an approved easy riddle", async () => {
+    mockGenerateUniqueRiddle
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(["What has hands but cannot clap?", "clock", "easy"]);
+
+    await generateLocalizedDailyChallengeForDate("2026-08-12");
+
+    expect(mockGenerateUniqueRiddle).toHaveBeenCalledTimes(3);
+    expect(mockGenerateUniqueRiddle.mock.calls[0][2]).toMatchObject({difficulty: "medium"});
+    expect(mockGenerateUniqueRiddle.mock.calls[1][2]).toMatchObject({difficulty: "medium"});
+    expect(mockGenerateUniqueRiddle.mock.calls[2][2]).not.toHaveProperty("difficulty");
+    expect(mockSet).toHaveBeenCalledWith(expect.objectContaining({answer: "clock", difficultyBand: "easy"}));
+  });
+
   it("preserves the reviewed difficulty on the canonical Daily document", async () => {
     mockGenerateUniqueRiddle.mockResolvedValue(["What has hands but cannot clap?", "clock", "medium"]);
     await generateLocalizedDailyChallengeForDate("2026-08-12");
