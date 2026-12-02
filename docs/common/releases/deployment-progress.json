@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T04:00:00.000Z",
+  "updatedAt": "2026-12-02T06:20:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1685,8 +1685,8 @@
       "branch": {
         "name": "deploy/crazygames",
         "status": "pushed",
-        "commit": "cb097da8c33c09c1b754fb7033479df89276569d",
-        "observedOn": "2026-12-02T00:00:00Z",
+        "commit": "3952b9695e15e07fb9f45f8a96aaab9cd0105f5d",
+        "observedOn": "2026-12-02T06:20:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/crazygames"
       },
       "portalUrl": "https://developer.crazygames.com/",
@@ -1715,22 +1715,22 @@
       },
       "build": {
         "status": "candidate",
-        "note": "2 Dec 2026: deploy/crazygames cb097da8c (game ID 190927) uploaded to draft ca04d0bb-1715-402c-b830-be2222501929 as a sealed folder (422 files, 3,711,051 bytes, SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268). QA preview verified against production: CrazyGames sign-in exchange, profile, client/commerce configuration, Classic, Daily, presence and race access returned 200; a Mixed Race to 10 matched an opponent, started and accepted a correct graded guess. New accounts start with the generated player name used on every platform (no provider username is stored); players can rename in Profile. Same day: CrazyGames QA flagged ads (an unfilled banner placement was cleared), so deploy/crazygames 6876a9e9d adds a Basic Launch switch that makes no ad, banner or adblock-detection SDK calls; that sealed folder (422 files) replaced the draft upload."
+        "note": "2 Dec 2026: deploy/crazygames cb097da8c (game ID 190927) uploaded to draft ca04d0bb-1715-402c-b830-be2222501929 as a sealed folder (422 files, 3,711,051 bytes, SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268). QA preview verified against production: CrazyGames sign-in exchange, profile, client/commerce configuration, Classic, Daily, presence and race access returned 200; a Mixed Race to 10 matched an opponent, started and accepted a correct graded guess. New accounts start with the generated player name used on every platform (no provider username is stored); players can rename in Profile. Same day: CrazyGames QA flagged ads (an unfilled banner placement was cleared), so deploy/crazygames 6876a9e9d adds a Basic Launch switch that makes no ad, banner or adblock-detection SDK calls; that sealed folder (422 files) replaced the draft upload. Later on 2 Dec: build 7 from deploy/crazygames 3952b9695 (422 files, 3,712,250 bytes, SHA256 deb24021e82a056a9ddc49a27c28583a5e054ea9878cf8a1925c5f302ae238f9) adds Instant Multiplayer party leaders landing in a joinable friend lobby, translated in-game Privacy Policy and Terms of Use links, a game surface that grows to fill large screens, and a compact presence/friends/legal row so the game keeps the player's height. CrazyGames QA detected Gameplay Start, Invite Link, Update multiplayer room and Room join listener, with no ad or banner calls."
       },
       "submission": {
-        "status": "not-submitted",
-        "note": "Sealed setup folder uploaded and saved as draft ca04d0bb-1715-402c-b830-be2222501929. Progress Save must use the SDK Data Module; selecting backend-associated progress disabled Data and was corrected. Preview build cbe2a801-f3aa-433b-b3be-9aa58aa4db6d now loads the guest menu and logs loadingStop. The draft UUID is not verified as the authentication gameId. No QA completion or review submission occurred."
+        "status": "pending",
+        "note": "2 Dec 2026 06:19 UTC: build c049b1d3-20a8-4e09-bcf7-16d8c15d5b9e (deploy/crazygames 3952b9695) submitted for Basic Launch review; the portal shows Waiting for review. QA checklist answered from observed evidence: friend invitation end to end and keeping friends together after a round were answered No because they were not verified with a second account. Covers and preview videos were made from existing artwork and real gameplay."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
       },
-      "nextAction": "Re-run CrazyGames QA on the Basic Launch build: confirm no ads are detected, exercise Challenge a friend so InviteLink is detected, test IsInstantMultiplayer, then complete the QA checklist and the Details/Submit steps. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
+      "nextAction": "Await the CrazyGames Basic Launch review. If asked, verify friend invitations and rematch with a second CrazyGames account. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-01T03:29:13Z",
-        "note": "Owner-approved CrazyGames player sign-in; QA preview token claims read (token not stored). 1 Dec 2026: CrazyGames identity endpoints deployed and configured in production; hosted sign-in is not yet verified."
+        "date": "2026-12-02T06:19:00Z",
+        "note": "Developer portal shows build c049b1d3 Submitted and the game Waiting for review."
       },
       "evidence": [
         {
