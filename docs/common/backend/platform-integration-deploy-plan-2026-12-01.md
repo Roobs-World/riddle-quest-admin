@@ -70,3 +70,7 @@ The first CrazyGames QA sign-in showed `getRaceAccess` failing with HTTP 500: sh
 The GamePix player origin `https://h5.gamepix.com` was observed in the draft 1DE8SQ preview. The production environment now sets `GAMEPIX_HOSTED_ENABLED=true` and `GAMEPIX_GAME_ORIGINS=https://h5.gamepix.com`, and all 125 endpoints were redeployed by name so shared functions read the same environment (172 updates, no errors).
 
 Verified from outside: the gateway answers the preflight for `https://h5.gamepix.com` (204 with that origin allowed), returns `authentication-required` to unauthenticated requests, and returns 403 to other origins. Signed-in identity, saves, gameplay and race access through a real GamePix player session are not yet verified.
+
+## Daily difficulty fallback — 2 December 2026
+
+Production logs showed 94 of 100 recent Daily quality-review rejections failed only the exact-`medium` difficulty check, and Italian repeatedly exhausted all three attempts (Sentry RIDDLE-QUEST-11). Owner-approved fix `9af9a16c1` (branch `fix/daily-final-attempt-difficulty`) keeps medium as the target but lets the final attempt accept a riddle rated easy when every content check passes. Only `dailyChallengeScheduler` was redeployed (revision `dailychallengescheduler-00061-rek`, ready). The next scheduled run is 00:00 UTC on 3 December; today's missing Italian Daily is not regenerated unless the job is run manually.
