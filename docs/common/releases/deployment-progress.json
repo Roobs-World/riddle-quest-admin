@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T06:20:00.000Z",
+  "updatedAt": "2026-12-02T07:50:00.000Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1929,7 +1929,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Saved login reached one-time email-code challenge for the existing grindheadgames account. No dashboard access yet; connected Gmail search found no current code.",
+        "note": "2 Dec 2026: Chrome's saved grindheadgames sign-in was accepted and Newgrounds sent a one-time login code to the account's grindheadgames.com mailbox, which this session cannot read. No dashboard access yet.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -1958,7 +1958,7 @@
         "url": null,
         "note": "No public Newgrounds release is verified."
       },
-      "nextAction": "Create or access the Newgrounds project, configure actual app/cloud/medal/scoreboard IDs and review the encryption setting; then package and verify its hosted preview before publication.",
+      "nextAction": "Owner: supply the one-time Newgrounds login code (sent to the grindheadgames.com mailbox) or sign in once; then create or access the Newgrounds project, configure app/cloud/medal/scoreboard IDs, package and verify its hosted preview before publication.",
       "record": {
         "basis": "release-evidence",
         "date": "2026-11-30",
@@ -3355,8 +3355,8 @@
       "branch": {
         "name": "deploy/playkovo",
         "status": "pushed",
-        "commit": "e768e92cb19f6bc4ec4501290a49ffa0c7d8f6fa",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "cf71a88c4896ab1b815ceae89a1bea7e1b8dda00",
+        "observedOn": "2026-12-02T07:45:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playkovo"
       },
       "portalUrl": "https://developer.playkovo.com/",
@@ -3367,7 +3367,7 @@
       },
       "account": {
         "status": "available",
-        "note": "An authenticated developer workspace was previously observed. The current browser session reaches the login page; the welcome email links to the existing workspace and submission rules, without an account sign-in token. Reauthenticate the existing account rather than register a duplicate.",
+        "note": "2 Dec 2026: the authenticated PlayKovo developer workspace is accessible and holds the existing Riddle Quest draft.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developer.playkovo.com/developer",
@@ -3384,23 +3384,23 @@
         }
       },
       "build": {
-        "status": "unverified",
-        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "2 Dec 2026: new dedicated PlayKovo SDK target on deploy/playkovo cf71a88c4: the full game with the official SDK as the first head script, init() with the documented 8 s offline fallback, platform pause/resume and audio, loading and gameplay reporting; no ads or purchases, local saves. Artifact audit passed; sealed ZIP 3,575,112 bytes / 412 files / SHA256 b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7. Uploaded to the existing draft, replacing the earlier external-iframe build. In PlayKovo's hosted preview the SDK reported ready and a full Classic round reached the win screen with no detected issues."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "Draft a9fb54c8 is at the final step with the build, new thumbnail and cover saved. The owner must tick the rights, ad-policy, family-safety and review confirmations (and decide on optional partner-catalog distribution) before Submit for review."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Sign in to the existing Studio workspace, integrate and verify the official PlayKovo SDK where applicable, build a current ZIP with index.html at its root and accurate 512×512 thumbnail and 16:9 cover, then submit for automated and human review. The current session is logged out; no game upload or approval is verified.",
+      "nextAction": "Owner: confirm the four required declarations on the PlayKovo submit step, choose whether to allow partner-catalog distribution (mobile distribution with PlayKovo ads stays off), then submit for review and record the outcome.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T10:07:37.906Z",
-        "note": "Official submission rules and SDK 2.0 reviewed; existing Studio welcome email and a fresh logged-out submission route checked. Historical authenticated workspace observation is retained."
+        "date": "2026-12-02T07:45:00Z",
+        "note": "Hosted PlayKovo preview of the uploaded build observed in the authenticated developer console."
       },
       "evidence": [
         {
@@ -3979,7 +3979,7 @@
       },
       "account": {
         "status": "pending",
-        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3–5 business days. No approval email observed. No duplicate registration attempted.",
+        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3–5 business days. No approval email observed. No duplicate registration attempted. 2 Dec 2026: Google sign-in through Azerion Connect returns to the login page and no approval email has arrived; the registration is still awaiting curation.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -4980,7 +4980,7 @@
       "live": {
         "status": "verified-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met."
+        "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met. 2 Dec 2026: Playgama support asked whether the earlier stale-archive issue persisted; a fresh fetch confirmed the sandbox serves the latest patch, and support was told the ticket can close."
       },
       "nextAction": "Complete human certification and native account/save/device acceptance on the public sandbox, then submit for catalog moderation once available. Meet sandbox targets (100 plays, 8 min average, 0.3 ad shows per play) before the 31 December expiry.",
       "record": {
