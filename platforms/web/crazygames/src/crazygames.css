@@ -38,3 +38,16 @@
 .crazygames-host { display: flex; flex-direction: column; height: 100dvh; box-sizing: border-box; }
 .crazygames-online-shell { flex: 1 1 0; }
 .crazygames-online-shell > .player-save-layout { flex: 1 1 0; height: auto; min-height: 0; }
+/* One slim row under the game for presence, friends and legal links, so the game keeps the player's height. */
+.crazygames-header { padding: .35rem 1rem; }
+.crazygames-header button { min-height: 36px; padding: .3rem .9rem; }
+.crazygames-online-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; }
+.crazygames-online-shell > * { grid-column: 1 / -1; }
+.crazygames-online-shell > .player-save-layout { grid-row: 1; height: auto; }
+.crazygames-online-shell > .crazygames-presence { grid-column: 1; min-height: 36px; padding: .2rem 1rem; font-size: .85rem; }
+.crazygames-online-shell > .crazygames-menu-footer { grid-column: -2 / -1; }
+.crazygames-menu-footer, .crazygames-online-shell > .crazygames-menu-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .4rem 1rem; margin: 0; padding: .2rem 1rem; }
+.crazygames-friends { position: relative; }
+.crazygames-friends > button { min-height: 36px; padding: .3rem .9rem; font-size: .85rem; }
+.crazygames-friends-panel { position: absolute; z-index: 20; right: 0; bottom: calc(100% + .4rem); width: min(20rem, 90vw); max-height: 60vh; overflow: auto; padding: .9rem; border: 1px solid #937cb8; border-radius: .7rem; background: #1b1630; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.crazygames-menu-footer > .crazygames-ad { order: -1; flex-basis: 100%; }
