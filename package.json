@@ -71,7 +71,7 @@
     "prepare:functions": "pnpm --dir firebase-functions prepare:deploy",
     "prepare:html5-handoffs": "node scripts/release/package-html5-release.mjs",
     "release:addictinggames": "node scripts/release/run-platform-release.mjs addictinggames",
-    "release:airconsole": "node scripts/release/platform-releases.mjs airconsole",
+    "release:airconsole": "node scripts/release/run-platform-release.mjs airconsole",
     "release:all": "node scripts/release/run-platform-release.mjs all",
     "release:amazon": "node scripts/release/run-platform-release.mjs amazon",
     "release:armor": "node scripts/release/run-platform-release.mjs armor",
