@@ -1,0 +1,1980 @@
+{
+  "schemaVersion": 1,
+  "target": "gamejolt",
+  "status": "prepared-not-applied",
+  "metadataObservedAt": "2026-12-04T13:08:06.274768+00:00",
+  "archivesAndImagesVerifiedAt": "2026-12-04T13:11:35.370097+00:00",
+  "providerGameId": "1124209",
+  "providerGameIdSource": "activation-preparation-2026-12-04.json",
+  "request": {
+    "method": "PATCH",
+    "endpoint": "https://cloudfunctions.googleapis.com/v2/{function.name}",
+    "updateMask": "serviceConfig.environmentVariables",
+    "addedPublicKey": "GAMEJOLT_GAME_ID",
+    "addedPublicValue": "1124209",
+    "bodyPolicy": "Fresh complete existing runtime environment map plus the one added key. No buildConfig, secrets, labels, IAM, ingress or source fields."
+  },
+  "readiness": {
+    "privatePreviewUploaded": false,
+    "exactIframeOriginObserved": false,
+    "executionHeldUntilReleaseGateClears": true,
+    "appliedInstances": 0,
+    "gameJoltNativeEndpointsDeployed": false
+  },
+  "coverage": {
+    "names": 24,
+    "regions": [
+      "europe-west1",
+      "us-central1"
+    ],
+    "instances": 48,
+    "active": 48,
+    "missingGameJoltGameId": 48,
+    "existingEnvironmentKeysPerInstance": 44,
+    "existingSecretBindingsPerInstance": 0,
+    "downloadedSourceArchives": 48,
+    "uniqueArchiveSha256": [
+      "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a"
+    ],
+    "allCloudRunRevisionsReady": true
+  },
+  "sourceReview": {
+    "stagingCommit": "513774f42ff0e6ed6c58ca5b469b72cb61be28e7",
+    "deployedSourceLabel": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+    "unchangedComparedWithStaging": [
+      "GameJolt config",
+      "GameJolt identity",
+      "sentryHandlers",
+      "raceRollout",
+      "raceCallables",
+      "raceLiveCallables",
+      "raceLiveHistory"
+    ],
+    "newerDeployedModule": "raceLiveService",
+    "newerBehaviorToPreserve": "Expired public-search recovery creates and publishes a bot fallback.",
+    "sharedReadSites": [
+      "lib/firebase-functions/src/race/access/raceRollout.js:73",
+      "lib/firebase-functions/src/race/live/raceLiveHistory.js:33",
+      "lib/firebase-functions/src/race/live/raceLiveService.js:94"
+    ],
+    "readChain": "Shared admission -> assertGameJoltRaceAccount -> gameJoltConfiguredGameId -> GAMEJOLT_GAME_ID",
+    "excluded": [
+      "requestRaceHint",
+      "confirmLiveGuessReceipt",
+      "deleteAccount",
+      "provider-bound Discord and Reddit endpoints",
+      "all other callables merely importing the common Sentry wrapper"
+    ]
+  },
+  "preconditions": [
+    "Re-fetch each Function and its current Cloud Run revision before any change.",
+    "Require ACTIVE/Ready and unchanged updateTime, revision, full environment hash, source provenance, archive hash, build configuration, image digest, secret bindings/volumes, labels, trigger and other service configuration.",
+    "Coordinate against simultaneous deployments. If any precondition differs, stop and regenerate the plan from live state.",
+    "Require the GameJolt key to remain absent; an existing value requires review rather than replacement."
+  ],
+  "postconditions": [
+    "Wait for the returned operation to finish successfully, then require ACTIVE and Cloud Run Ready.",
+    "Require exact one-key environment delta and expectedEnvironmentAfterSha256.",
+    "Require original source provenance, archive, build configuration, image digest, secret bindings/volumes, labels, trigger and other service configuration to remain unchanged.",
+    "A new service revision/update time is expected. Do not report GameJolt gameplay or provider publication from a configuration update."
+  ],
+  "rollback": [
+    "Restore only the affected instance runtime environment map using the same field mask and its private saved previous map.",
+    "Require the current environment to match the expected post-patch map and preservation fingerprints before rollback. If drift exists, reconcile instead of overwriting other work.",
+    "Never roll back source or secrets as part of this configuration change."
+  ],
+  "documentation": [
+    "https://docs.cloud.google.com/functions/docs/reference/rest/v2/projects.locations.functions/patch",
+    "https://docs.cloud.google.com/functions/docs/reference/rest/v2/projects.locations.functions#ServiceConfig",
+    "https://docs.cloud.google.com/sdk/gcloud/reference/functions/deploy"
+  ],
+  "installedCliFinding": {
+    "installation": "Google Cloud CLI snap revision 525",
+    "module": "googlecloudsdk/command_lib/functions/v2/deploy/command.py",
+    "sourceSelectionLines": "296-322",
+    "finding": "No-source v2 deployment skips source only for repoSource. Existing storageSource falls through to cwd upload. The broad deploy CLI path is not the proposed method."
+  },
+  "privacy": {
+    "privateEnvironmentValuesIncluded": false,
+    "secretManagerVersionsAccessed": false,
+    "privateRuntimeEnvironmentRead": true,
+    "fullSnapshotsAndPatchRecords": "Local private temporary directory, mode 0700; files mode 0600. Not committed."
+  },
+  "functions": [
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/abandonRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:32.455471335Z",
+      "revision": "abandonracerun-00034-net",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362103734",
+        "object": "abandonRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "abandonRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "c77a2414a05448d8f71cc6fa8a5e996745f0ad643144837b7c9171550d339bfe",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "25e2d2cf9c488f40dc49591923ca068825cbeeb58e474bf67af574399d47e8cb",
+      "sourceProvenanceSha256": "0d1343ff2860614d21dcea8e3d48cc143c374aaea4348598ee231d466ef88ece",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "b85e49b2f07ba6c9372cfd03a35c34a7364cbc0a52517631420e74f7da754e22",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "2b372a8ef846e835b14750a019d8ad145ac28944c4ae0490b8ac9d0dedf23c13",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/cancelRaceInvite",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:48.001498518Z",
+      "revision": "cancelraceinvite-00031-xiv",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198377628087",
+        "object": "cancelRaceInvite/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "cancelRaceInvite",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "a807e10a9086a716e3f3ddda9e329da7df4a0309c6ad67d0bb45f9898d24853e",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "452d1d92c78e5a191f6cdbb5f56c3033fbd6dd372e4f23ac3afff4b7afdc06ac",
+      "sourceProvenanceSha256": "a93c105dfbc41e7d07722b0ca8639ee350b7d941a9ac2f51421dfc85cae3c85c",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "59c230db4de8bf4b43d291709fac5e9f6e9b822e9eee6af8e837e1b86980afd1",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "d6375b09f132e080bbfd13d8757a7e5ccf8964e5fe992f77f1dbbe2aff485eeb",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/findRaceMatch",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:47.664646154Z",
+      "revision": "findracematch-00035-quy",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198378080140",
+        "object": "findRaceMatch/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "findRaceMatch",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "341b5fa2253d457e48a8364bed965db3b10e610bfffdd3b08fe07e049c3c07ef",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "62ac6975a78fd419d018cf38ba7c97a05f27f69ec6f226eb7341278f58aa2e94",
+      "sourceProvenanceSha256": "46a9df7989c32613b4413d727751f7032105a8d241df60a656398ee89735cabc",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "5697ebdd7bddaf16bf360e1feb82b59867b36c1b2d53ac47ba09d3a00ba6fe40",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "c1152db85d95dc441b200215f630eac5c1dbcd88819575c5a79b8efc51cb2479",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/getLiveRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:49.578665750Z",
+      "revision": "getliveracechallenge-00023-kow",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198380729718",
+        "object": "getLiveRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "getLiveRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "4e012e844440e457a1ae96c6aab120641c63e11fe04b7d0dcf9c8f28768b33bc",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "d6eb291e0a85a35b0ae828341488d6e2345471d01a773fc6f1bed4d7664f7277",
+      "sourceProvenanceSha256": "1770c1c17abb3816be624f772c5131da918934857f2807c9fa45657aa9fe35f6",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "46f2415875ef2dca79de8297b719161965f400ebd3f50eceb2139b4958cc36af",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "8c201c0ca902fdb2f9666ecaecdacca3da53ce80b88de94a35f67307bfa3bdbf",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/getRaceAccess",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:47.462352636Z",
+      "revision": "getraceaccess-00033-xew",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198377519681",
+        "object": "getRaceAccess/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceAccess",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "f3c96d5c79bf81a384edbce7d25c77e7a78bbec4b6424fe7dd250d4567658b85",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "c71c2a993e9c10ae6b72a0deca393ffd2e31714ea0b924f94d471c3039056636",
+      "sourceProvenanceSha256": "b16e31d0cc987d277c76cb3af558a3123976c899b8ef3de91ef4f07010a2e021",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "d04ed63462b61497a2753b69ff0b9a7e1405d060e9d6bbebe0d2c0edb9795d1c",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "2cdeb511961db6c1ef779f05ce04af13fbceefecc50a5050cf2f9871c6fe88bb",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/getRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:48.576438619Z",
+      "revision": "getracechallenge-00031-tiq",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198378370790",
+        "object": "getRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "1907a18f22e786fcbebc863b68f4156dacb9c613303b7b51b594926bb81e61a5",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "69d1beb3eff134dc7b4054f07c5024a991b06e3659d965a0e1d0b5a7b5c85f8b",
+      "sourceProvenanceSha256": "94be6f7bd1eaa4ddd57ed85749e9acb8419c387655f5aa85f34662bbba63fd38",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "d8172623e063bc6a5b84fc9037156a5592c63c294129971e66f4f410bc513c32",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "66d0d3f35d0d773da801f762af3f266262c222be457d1abeb9da43d6fedfb7d6",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/getRaceEntry",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:40.092273043Z",
+      "revision": "getraceentry-00034-gek",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198371108318",
+        "object": "getRaceEntry/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceEntry",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "6d59e90f1bf76c8bc956f45efb8c552446e87f9f03134e49ea0c3ac051e10b58",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "3a8fbf3ae56af5dff7f33e2dd96db73383a66b6ff665578a6a5b86d55b53e094",
+      "sourceProvenanceSha256": "881f166c7a17688daebe43fbb7296be3771a9015a46e20d6f3c85bfda6822ec0",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "51e846e2c155cc8cf33ce3897a4c96d2f85178a945bd42866342c93c8274d572",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "1e528e94d27548a72d746285a0d8ff77a5c96d49a6d70792697419f55cff4acd",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/getRaceOutcome",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:49.524363393Z",
+      "revision": "getraceoutcome-00034-kax",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198379481487",
+        "object": "getRaceOutcome/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceOutcome",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "698f86ba6105bfe479bd66845f80df0cab322f0226c0da02cac8aabe8efbbcb6",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "b127af7128c26521f90cb104c61be104967262c1adec974b473534f2b5ac8a87",
+      "sourceProvenanceSha256": "9694b5837d6e250df76c4b710000da7e5cb63dc0dca4188e26efcb96d7382f42",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "e5d8810948222a853edbea99e2db6f966038a347443bc210b4936554b0ea55bb",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "1895cf9144032a02e6a999d4a8367e5e6320bf7a974c3a3af0c60895642102dc",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/joinLiveRace",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:49.004218796Z",
+      "revision": "joinliverace-00037-naj",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198379433705",
+        "object": "joinLiveRace/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "joinLiveRace",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "83d432d08d67165c68b0ccee7feb6d4c7c7387a8b71b468f593027ecb54277ff",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "eac3f0ea170b4361d4c3d868bfb88ca91248b45b4fc5ee29e94bb901555f0cac",
+      "sourceProvenanceSha256": "ef24661d43dc17743f24ff9cb16d636eeb448479da8ed7bee65c9a297e0c918f",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "0d394a8fa5b12dd0696ccd17f3b2803cd2a90269cc59869842a1207238909aaf",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "60aa23e6aa6dbe0152242a5d7063b4b62449747204c842fcf8dcd85fd28c14ed",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/listLiveRaceChallenges",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:50.591343913Z",
+      "revision": "listliveracechallenges-00021-zot",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198380484695",
+        "object": "listLiveRaceChallenges/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "listLiveRaceChallenges",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "1a3fe1f20d6fdde52bd4d44de7e1a4563dfc6659b9bdf4bab9c20b688ab28ec9",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "8ee7ac6608e91057a76ea6dd26213243f8c63961f3475b68d6001d5bd83301ee",
+      "sourceProvenanceSha256": "9d3c1235986049aa48e0dafbae3f9c24cada95f7faf8d281b5f9ca2601ed845f",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "e2abb9ffc5852ece06d8ad2a1ec0cb881884c889140d8de09632bef55901561c",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "5a14ae333e5766386499342977ff3ed96d2dbbbe9f5cceabc24f0026076486fa",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/listLiveRaceHistory",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:52.000253589Z",
+      "revision": "listliveracehistory-00018-sux",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198380657783",
+        "object": "listLiveRaceHistory/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "listLiveRaceHistory",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "0ceb3ebf95fcc4f24042781d130619230b4db158fc9cd5955c08bccf1b6ad18e",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "da59af76f8a8834d6404abdab04f737c3921dd19b035e333c868b9b944bfc09f",
+      "sourceProvenanceSha256": "cf3722da576bf912302b82f4d25ddb50aa8e046db226820ee7452ea8c7ff4fcc",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "f7ad087a1a30409efd85a8adbae2c6c006d141e6d30123c6290c2a81aba0b017",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "ca9ebe904601f3582771a9f8f4cd3655854ef2592582a3cbb0171cc132fe56f6",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/listRaceCategories",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:31.515569411Z",
+      "revision": "listracecategories-00034-yak",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362294210",
+        "object": "listRaceCategories/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "listRaceCategories",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "3f290359e27343e55ad4cb4cb1aab077e7cf362978624ac40e95899072bbfad5",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "91fcb003b142cd7b417056ce6b4b290f2642f9d329f4d5d7d87eacc033511ae3",
+      "sourceProvenanceSha256": "f3cfea6a9c91c3306e5bcbab902619d8b397ca140b0e9aeffdfb7c2ccc7b3ae7",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "efba5d0e90cf5a7209dc4a2b631a3a953a336cd789e53d8cf0d417abde357709",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "5e8579cca29906694c53cb8760cb9b9640b3a48427acbde8da4ededb668e4a24",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/listRaceInbox",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:32.773091182Z",
+      "revision": "listraceinbox-00032-zis",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362066871",
+        "object": "listRaceInbox/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "listRaceInbox",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "084b6ca431d2cc49cf4906e9b73ab895040f2fac5ae064fe96b9adfdb95efab4",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "18319e267ba19c1ebfd40de944cd6b4e58ace2905e669da7d0cd5576f3740e0a",
+      "sourceProvenanceSha256": "2d3596075485944cfd1991d432039723ad179c0884d7ac748a7e01ed3696d61d",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "2756bbee5dd8597e174760b1caeab91773b71f7d3655d7829e4870d7582e2269",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "256cdff172d157502aa883a2869ba80c10045fcede5051b4eb065f02758bc667",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/publishRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:33.173406866Z",
+      "revision": "publishracechallenge-00033-jug",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362388953",
+        "object": "publishRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "publishRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "c986d885d48d4bd8b60abba1b4ad6642c76314ee0f8d02048b1639c945418c1e",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "9512e113bac897ec8db2ccbd3782374c38f84ae4e1e3a0ab07c78dafe836c2d0",
+      "sourceProvenanceSha256": "bbe63a6a420f30cbab3f1a73062a986ba5bbeff68fabc620f60da363a9942735",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "24fe406e8a47bc6a85a151cf37059479ccdc9924075da4f8bd24ad87331824d7",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "62ecc2be1c1f34cfd5d23efad5b70c97463eaf0c3f6c4f96da4e0c5a215abd1a",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/readyRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:32.794780925Z",
+      "revision": "readyracerun-00035-poq",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362278716",
+        "object": "readyRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "readyRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "dd3d8246d7c30f7040df61ab9762aa4915af2b7188f28fecea81a34ba5a99f3b",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "1a7f728fea7b2b39652f360c728ef2e87dfae6e651a20c3f299be59e7844b1c0",
+      "sourceProvenanceSha256": "30b01173f8af7622f4a7d833f224b4f4a4f1107f0301adf9500145b717c883a1",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "292beeb4b0c0d50d09f8aa04b09a4c4c93c8eb1d16089ea19afdf4dda3c789d3",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "529262cd62ab70f2cb37db2f23258a48bfc9ec26bc81a5ea44fc6366c7dd7fb3",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/recordRaceAnalytics",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:50.362339167Z",
+      "revision": "recordraceanalytics-00032-kit",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198380259223",
+        "object": "recordRaceAnalytics/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "recordRaceAnalytics",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "84096e3bb92038f26410943a0b4cc9f36879963953180fc1a608d56c7fa78aa8",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "8f1ce88eb246d20f114d4ab7c19fc6dd2d73a625113cb9030912f9f2b2ddf2ba",
+      "sourceProvenanceSha256": "58cb25bec5f6542cffd8d02edce4ecc147503515a16c6cf3cbb9ede11212514d",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "4cdad9cd919315477d4a99751187e74b1fa537b0bdccae6e324be9a0b4b9c639",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "ea42157957709dbfbc5078d8253d3d6ad85247630e9b9046f596858712adaadb",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/reserveRaceInvite",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:35.441244196Z",
+      "revision": "reserveraceinvite-00031-kov",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198364750029",
+        "object": "reserveRaceInvite/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "reserveRaceInvite",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "a35b5b291199280373bdcbe93bedcb867d14f42eeb9cb5d243112252c2e166a2",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "bf19e52833c6886c0a9ea3b906a381b54a6496d75583bef15f677da4f0022dba",
+      "sourceProvenanceSha256": "ce0a15a95e574bc0a8a98f0b7f047dec1f0e53b2203421a3f5ed9ba21191f8c5",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "c0c940a203788a4b4b56fc9c412994268103d826ca1d449821b0c17100cd10f3",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "456b292d436360864a6ef787d129448c019ad3bcde32ccb7cf54d16336b2350c",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/resumeRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:33.139901337Z",
+      "revision": "resumeracerun-00035-sar",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198363472049",
+        "object": "resumeRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "resumeRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "fb0206bb1b95d3c335a643cecab20e3c85583619eee724dfa57f38c4cb4f73f8",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "688e8ce04ca7fc4a0bbb6746db699fbd172d837e94898f37229f299f1a00bf6d",
+      "sourceProvenanceSha256": "3f4b957243e2a23f32c85efb4ffe549e0ac0b194bb20db888e99196481d55420",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "dd5b31bb245f759bfc67846cbec80ce709547884f749ed027e8578ed3f90775c",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "19d800b0ca2e6306e1e72a0cf626335448ab43c7feab61f9c14195283b3bd6f7",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/retireLiveRaceJoin",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:48.173773868Z",
+      "revision": "retireliveracejoin-00014-yuj",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198379860147",
+        "object": "retireLiveRaceJoin/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "retireLiveRaceJoin",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "a5f7f1dbd5ce886f641ed55a04b5a8f34c42cedd2eb50ba3845bcf70aa6deeec",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "36691ba02c9022f6da0c0a791d99678da68209bcc71f8720dae6a67917d4070f",
+      "sourceProvenanceSha256": "20329f7053e526c63c2bee6abb4e3be5c850cf291d2e4bfa05a00c04507a35da",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "d1af80ebf02308ce0c091b34b94fae45326ba42749c11e360cab520f2251877f",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "ecb877c6246dfe78dd2583464b0a06212664ff6e58f5d9c7b89c6230287b3985",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/sendLiveRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:50.594292076Z",
+      "revision": "sendliveracechallenge-00018-wiq",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198380732360",
+        "object": "sendLiveRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "sendLiveRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "3fbe775ed9e0e1ee6e9f05c928ea6c276698f13f3c4317a584fd40019dd657bb",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "663832146d70282b4806db7d2ccd78909a266e62cced1efd28a6567e046cc37e",
+      "sourceProvenanceSha256": "51db17753edffbb507952ca1ee71ed663cd1c2c1344ac0edbcebcc0e49352316",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "9bd1ed640ba5b0196058e680ea4f247fa2654d08be856291d52ceedf75daf165",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "c576b4707252a7fe174ffff459a6ddd0e288a1967edcf24a095150c1075a651d",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/skipRaceRiddle",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:32.374832077Z",
+      "revision": "skipraceriddle-00036-lur",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362240127",
+        "object": "skipRaceRiddle/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "skipRaceRiddle",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "f2dc77e70fec95c62eb5cecc2937b81161a8334c095244fe6e5c22ca1e76dc17",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "8fd7a67d42254df9a968ce9d49136873ff06e5272fd1f99a4772918a523c9c03",
+      "sourceProvenanceSha256": "5346500cb69d8b2218000f1d6a5e73f44fca6a194a1e4f27bae3955445da1fee",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "d4374601fb5d8efee7ea136a6ffb94e0b5e03655330664aea5699a4d19856f01",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "afc90c578491e038884b86daf0856a8aed8cac20ce853f0aa83e16d83ed7eb64",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/startRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:32.811423393Z",
+      "revision": "startracerun-00039-cog",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362149365",
+        "object": "startRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "startRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "8ae014d18b03a896f1b31cdd4886ff74c3044f007e3ba0f5061e52a717c7e242",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "c74c0ad8fa2122df99419c62a12e642133be4e90380df49ae6bb48249e84310e",
+      "sourceProvenanceSha256": "5e865702b806d867fd89e77a21c945446c16e4862acd2300c59acfae3d5c2004",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "6585896f22f9ce666d6418dc8c34e052f26438a72d7ece5185ade261805cfa5d",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "5c9ff4c46dce10450248b5c5dab0e76611d7f032856b7667315015f3147c5b28",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/submitRaceGuess",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:33.152013322Z",
+      "revision": "submitraceguess-00036-mom",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198362317673",
+        "object": "submitRaceGuess/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "submitRaceGuess",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "f49d71134d0391f9d562eb6f5d0e6d7d575c2cd0a090f8354e99fe28ab64e84c",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "f3634f550c078d6ae9a989b3721d7a8c82fef3709061d7b755ab7beeda9edfd9",
+      "sourceProvenanceSha256": "993f6fa35a7690adebc55fee2c0a02c5050b4015a803dd22bcb31d22c37db5ae",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "4f15f703503cb3779f72d10769604b5bea9c3edf0103ae3134d1f4a06dcd3a87",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "0c887e748d8335bf2c46caf9d56250b32e80dbf3fca1e324df6341ee464e68a7",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/europe-west1/functions/updateLiveRace",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:51.961285928Z",
+      "revision": "updateliverace-00035-bij",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-europe-west1",
+        "generation": "1796198381384599",
+        "object": "updateLiveRace/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "europe-west1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__europe--west1__spend_coins@sha256:6cf504931ffc0e0d9a60f1f337e922e8209a22660f792c923c4a38b9d639a716",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/europe-west1/builds/d5e55d1d-1fec-438c-a7e7-bea3e5840187",
+      "runtime": "nodejs22",
+      "entryPoint": "updateLiveRace",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "0959f0bcb85fd16af5b0d03ac77b252b15aa055e7326664e582a3d18baa16b9b",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "e0991faedf434086d95e4a96d92c5056da3ec719880124f862e622a406271536",
+      "sourceProvenanceSha256": "a63d409f4fa125ae3a7aa1feb7277a1e7efcb771f3294fbcfb9df244de9f744c",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "8981116e309a442c3fbe87633330468ca00a979f9a95f051b83b001bfe053c49",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "e3283103cc26e5e216567b46dc04453047c18a49e2d33f3dcfc4550b7af96947",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/abandonRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:13.313686997Z",
+      "revision": "abandonracerun-00058-hov",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220577136",
+        "object": "abandonRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "abandonRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "46c6b527c9bb5530a9f1b43683869cf48d21068fbb88d285f3e7b2fc68d28ef8",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "94e615d13a7f5e211bf1d0623754d3b3d1e74d19718266a96096c5d4c281020c",
+      "sourceProvenanceSha256": "765bb0df36ef95e3b2505db1ac45043228d9001aa9a69752cc18c8d6f9c92258",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "aac8fdcdc594c43b0620e0ff8227d67f0fca30092c00a201c7daa30cafc6d716",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "e216d5aa84f80fad338e3439e3695e2883a2c83dd6fd83b33856eb721236d42a",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/cancelRaceInvite",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:12.053447244Z",
+      "revision": "cancelraceinvite-00036-zas",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220508289",
+        "object": "cancelRaceInvite/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "cancelRaceInvite",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "c28759d8eeb602b463965dbb8392462a7200d577f25bbd637dd2a5b2c3ff9ef5",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "95b4abcd93cad9a3a8ca884811b8d86e9db4fe2a6e5ffa653a346243b7adeab5",
+      "sourceProvenanceSha256": "a28dda354ab28bacc4e41664b961ca1bcbb929efb317c7bf65a36aa8655ef3b4",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "6bbfe18d8f5b96a6bfa04106fc60282b5fb00c4900878878cb59e6c85d1dd1e1",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "f68bab94bbe7e91a4a6f559844b7a362432df7729298c95f2480055e832b0605",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/findRaceMatch",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.291009911Z",
+      "revision": "findracematch-00047-vul",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220480909",
+        "object": "findRaceMatch/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "findRaceMatch",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "a642093af5f327f78600185c9706e28d463ef4f62e355addc02b24b1668c4a3a",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "e132f97e2ab738863f86e53c6a4d83c11be6f438ebadb81107fe9fd96559e5d0",
+      "sourceProvenanceSha256": "10c4a1e090f45dfa396d6da16b38f7e560a5390c0d563245bbf98fe6122f3e79",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "47236e78b6d286a834198cf4fa060b7b0d395e4e4a23e1124bbbfa53d42bc59d",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "79aff827803d77eb6414be36e77917400d5534a305b000de73543094e783db18",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/getLiveRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:36.383321207Z",
+      "revision": "getliveracechallenge-00023-haw",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198246629702",
+        "object": "getLiveRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "getLiveRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "0f5a496a52e7d0d52fc6d5bc4e31b61c806dd55fded15e585dc5c566ad68c480",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "256ddbd3d5fb37d8ff83a97d2a706b32e7c4ebbadb6d087675bfd2eeb7c4e4c7",
+      "sourceProvenanceSha256": "86c278f380ab12cde74cf9756889e2b3658083bd5b490e7f8435e881032b248b",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "71041f26e056cc40488626b5d8e71fdf69ef1f52f8c7916f994ac339a136d072",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "fde93518d627028b88a2a61c1a9e4964dbb376d4876890aa9607cecfa025266e",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/getRaceAccess",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.431702572Z",
+      "revision": "getraceaccess-00060-yec",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220155281",
+        "object": "getRaceAccess/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceAccess",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "2d5033addaf39a25aecdade8dc1f4a3a1fc9b8c74af7feed5bdba0d892449384",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "f1a06b9d44324b8c3e5fc925984a82678bef676111d9cd344ee36d096d7059dc",
+      "sourceProvenanceSha256": "f0f1b1568b2d784bcd997781a4dc2efe498a9d9e56571444d2325f33db71a971",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "df31e5ef7edd5b1c7c53e6add87dde1dc725e65478f166f717d0a022272cf151",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "bdeb16d5e716e1a1f5f29bd6e31fe4cfaed62da57148d638439db2953a858c36",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/getRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.727392212Z",
+      "revision": "getracechallenge-00059-kap",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220488543",
+        "object": "getRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "f6d84734a9804c7875ac2a50f995c6a75dc15f02b44d173855aafa3c2091b92c",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "6f698450dd60429ec75cdea3ea8cf7b08af7e49dc941bc48a671d016ffd03d1b",
+      "sourceProvenanceSha256": "9ea6621192c0a90d22f02a2414e3b142557dcbd2283f454ca55a56f31307cf3c",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "aa3e3170abd511731e887d85d16159898b0868d2e584d1b808d8f72be60fa758",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "2fd87776121d68a574a2224d26f02353b942f3030662d7967d493c32236065ed",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/getRaceEntry",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:13.056852288Z",
+      "revision": "getraceentry-00039-yiq",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220427432",
+        "object": "getRaceEntry/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceEntry",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "f333a111b4f1ea74eafcda000cd1882c5658b14802e63bf45b74e64ebf44c8ba",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "67527c6c9192effa0f0ebe6ee7e671da6c5b215064f5adfa215a66cdefe11c91",
+      "sourceProvenanceSha256": "0ab5dda877b812b5c779058be6d3cb2ac21a3cb2c73d462b1d00da845fa81a70",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "c4e97ef1843b24bb609b868e586d7802db98eeef54ff3c0f3baaf12ff029dd7e",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "9ae2896b0f4b85abab8ed1d3866adc81f47e0433f495d71714cc4b30368b820d",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/getRaceOutcome",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:13.820628011Z",
+      "revision": "getraceoutcome-00062-fuw",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220488700",
+        "object": "getRaceOutcome/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "getRaceOutcome",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "8753ed60e796a24c12c9a6d0cf464a6baf04b0e1bbeee4fcf4abcf156d8ee4fb",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "3175ffd16b1f04e0687d04fa97ef4aaffa695820cec980e846d415e2476126ec",
+      "sourceProvenanceSha256": "9d9c7b812ae14c33f12deee79109c126c259de65d75ecbc15f83ed76d7ba2d7d",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "c2091c94857742cbcad2de548a4002409f6172b7de5c16d836157d2b84326258",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "83521ac90c3b2627375021452dcd5845c41ea62523c09f3f697549e3a0f262db",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/joinLiveRace",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:39.641204443Z",
+      "revision": "joinliverace-00037-gih",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198368444287",
+        "object": "joinLiveRace/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "joinLiveRace",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "12dac1261b69bb0d78046b372add9eedcd3e0ec5ad1ef5d99b1bcfc0fbe3ef69",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "df855c2b799019baa2b118cbfa1787e868d5b561d1579a8a7f856dbbcb58db22",
+      "sourceProvenanceSha256": "6f55b5a55f2cdf986f80bede73260591ce45f86feff435b90864e4e676bfc58d",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "09c1cc7029a79faacf6eb32347118d0243a1d114c7cb03828ba2c3c5e70009d1",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "46d65c6535e6e30bc707d9ff898baf578126ced17e9525a13d5c51719ce001a5",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/listLiveRaceChallenges",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:58:27.915313721Z",
+      "revision": "listliveracechallenges-00021-cuq",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198294924774",
+        "object": "listLiveRaceChallenges/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "listLiveRaceChallenges",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "33e60b1136adbfc6ae74ba2ea9ba6224f37730c36d7b96b4700eb5fad2afe946",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "d1fdf10812add10a767acb038853d0592abafc58197d388089dd4f40c8e94e2c",
+      "sourceProvenanceSha256": "9d756d0c9a4fdc341200aeacd317653fa9a6b93d5d00653ea218d3c4282a5c82",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "6a37add76916aa716e59fb5886bacf60e5585d20f55ef6e2e88e87e8cb1f9dfd",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "fdb9d3195d7046ea33bcec779547872098a6db868cf3331c255746e854156b53",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/listLiveRaceHistory",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:43.660699960Z",
+      "revision": "listliveracehistory-00018-sit",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198253303559",
+        "object": "listLiveRaceHistory/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "listLiveRaceHistory",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "125e59d40b014d270a2bf6b8989c16f3d4a3d88e8ce838d2b1f4c806ca81d495",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "a5021243c8b030ad7c2c24ce6abddb51bc3382d5ceaf4dccef3d0c306afc141b",
+      "sourceProvenanceSha256": "63695b381da85d2566d674642c117dbb59c5142da3720913f1b148d84998818f",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "45a56d1ac15e8e1f1e8099b4cf259f9982e48f6e52a7c25b1c0f3a4564fa3695",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "1ddfeff9a9c85d1f1626f95a1f8cb9ea97b05d8fb759356c1f3ecf2d2ab1a4bc",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/listRaceCategories",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:13.533679788Z",
+      "revision": "listracecategories-00062-mop",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220069183",
+        "object": "listRaceCategories/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "listRaceCategories",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "4a44a98f852f9285b813f403780554a6d42259a9ab961390717b24730c184659",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "fe751f26581b1587be88bc3bfa0af26ce323a33029cb7bed9af32e41ca63338c",
+      "sourceProvenanceSha256": "54ca0469793714c9624d1aabd37167e1d7527f65cbb01e579023f7780c7f8172",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "3fdb720e272efa855b4bba86c1579c3479400e5937aece921f921492d5b3592e",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "29d750f38dc7f381f1073aa3c852f625d389acd3732d78367624ec4b3d43f85c",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/listRaceInbox",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.297023386Z",
+      "revision": "listraceinbox-00060-vaz",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220496574",
+        "object": "listRaceInbox/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "listRaceInbox",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "0f9feb8537711a7e8c09c69a92c0a749e110ed4fba9c8ababcfc431115fc3852",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "35a38572935f8f6c81ac5322849078dfa69dcb9417e0aae5e119c1c3f305e901",
+      "sourceProvenanceSha256": "7943f4f6b6a73766530be9929235954f68153c1ee4992847d9cc0d1f5aeef32a",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "631b761b612cab0f3635861aa4cb81757270c9c14f15c5dfa2b05ef7d0aaa2e3",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "227a44f7bfa822e0a9fcbeae1d4cc8418f27587507194546f16bf221bec9874c",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/publishRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:14.962615640Z",
+      "revision": "publishracechallenge-00062-qin",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220682700",
+        "object": "publishRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "publishRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "83703874ac2a2987c1616f296b52c28661036dcc044932b3d5d4ed80eed55e3f",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "c70af00c89283d468fc9d936ffd3d03fb041a7e2912025efe7239f524f4ef809",
+      "sourceProvenanceSha256": "bb1838b691f7a15cc113d8497d86b326cf3514186b96bfd5ce4c379cfacebfab",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "e5b0b15c17ae29f60044fa9a8c27dc6947254a30b7f33ecb6a4165f1c152ac37",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "6d85a1431539231b5455fa68db37daee1d95f6dcab956c37ccd13959199a2adf",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/readyRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:16.414394563Z",
+      "revision": "readyracerun-00043-law",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220468713",
+        "object": "readyRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "readyRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "9d9787e15d7d070afd715b941a01a3d42fe6929d095d4591f2e4b4c92e631707",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "48753563dba87ba1289424a2a351815dc2993a678bac1bbcd8d4dedcfe30cdd9",
+      "sourceProvenanceSha256": "2f3e8986bb429745f5cdb013965e37336929bb4d2e559a4f22691c0d21f2cb0f",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "22d5cf55d488e19800cd5c47d86d2d3c367926502007817028a4d2a7c81d0f83",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "9238222bbbaa12d40675855de8c6cd8c6e193a2a98fbef4c914b9addd77db937",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/recordRaceAnalytics",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.160051221Z",
+      "revision": "recordraceanalytics-00062-haw",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220061774",
+        "object": "recordRaceAnalytics/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "recordRaceAnalytics",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "bae79ce428bf5be1a4b61b1c93b6421dda3e68ae32b5a4fcced51c77f67c4830",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "be1d24a39e1af3bbb27a9025980e61f4d606f4ca191c2dd6578c3d8881248068",
+      "sourceProvenanceSha256": "62cb3d23626169814312e66d8fa9f338789ed465171dd4ff2411481442728d1b",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "01e62e2ea925769977d913a3953cfdc15f525ac3d26763f049d6b0056d48333d",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "ede87138080f98bd44528c1e1c004f29244a55d2a7b135d1b0a0a8f2d6f6780b",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/reserveRaceInvite",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:14.207092595Z",
+      "revision": "reserveraceinvite-00043-zuh",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220480843",
+        "object": "reserveRaceInvite/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "reserveRaceInvite",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "02d0414eb0051e06f1c9144c1b5e0ecc22e4aaf8db2d66ee44b47525e0a2518f",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "83972216066b44d407a3000d2de421046a9ea900e454ccaeb2002bea3e1469cc",
+      "sourceProvenanceSha256": "88bf73bf91bf8afd597abd6bd985a777f83a90c707f05d75475a9ed9b2ea5148",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "5e166baf4c5240a3fdca1bbb09ef114c1f7b74331f93fc19b34cc5cae77cc382",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "2dfa40542054883b22df77dee848e630610d4c8072651c174960cf1573055bbe",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/resumeRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:15.013472055Z",
+      "revision": "resumeracerun-00064-yol",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220479945",
+        "object": "resumeRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "resumeRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "981b1dd9670a109b822092b71907b2fd9fef202923cfaae23fb623e296a5cbac",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "8c5543491a25e172324fb6262c9f6b5e7f8e1703834f97fe0b0c21eb1bc1a3b9",
+      "sourceProvenanceSha256": "748fd733668dc62b208571dfa95824b71e752f2e3822492e0f5de7abe00ffcd7",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "e5866c12ec274f4870463c54633dc3d9e085b10dac317db8449ffc133ff2b2fd",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "0ee64fb261bc6b5c5b8774a348d97b8ba329f8560de5ed9aa4e0bffe4fa93331",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/retireLiveRaceJoin",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:58:18.090891560Z",
+      "revision": "retireliveracejoin-00014-tuf",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198287784035",
+        "object": "retireLiveRaceJoin/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "retireLiveRaceJoin",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "db760692c568c34447f57e91146f1aa0ed9bcf9266214f2a8814112f1e2f048e",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "d461f466a62ac170de434031064f0ffca29e2f8e699a5ce080c549b780246b30",
+      "sourceProvenanceSha256": "e89a946e5339ebe482776c6179f3b4ffe0a0a007b58e5803e68a62cbc7c1139f",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "f45844970b35560ce4f8bce8d88c24a5663aa198b1c5a84eb415caf3753ae5cb",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "5e9042502a65caa2aad34a67d1264f1714644c015221eeaf07d8e121d473435e",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/sendLiveRaceChallenge",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:45.945164712Z",
+      "revision": "sendliveracechallenge-00018-dir",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198375975032",
+        "object": "sendLiveRaceChallenge/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "sendLiveRaceChallenge",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "113eb4440f0e9fd9bd9069e5f6dde8e5fefad5dbd773de06ca99dda161635295",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "c37d22842cd2f8ce0b76b3e19eff822871061709a0d04025e40a176c355daf7e",
+      "sourceProvenanceSha256": "50394fba0ee8be70f8846065288c5b07dd2642bb4fc83661e83361a69370958b",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "9e3978666fd394edbf4fb15b12714a4f501127dea09ad645f705510cad3bec8b",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "6cdf38ac469b6678924bf0f3da9d48d6869ac2c5b151cf2ef0b960c7e39e401d",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/skipRaceRiddle",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:11.825801560Z",
+      "revision": "skipraceriddle-00066-nak",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220410191",
+        "object": "skipRaceRiddle/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "skipRaceRiddle",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "3b1cef084157c18875efd7379ad1d4cc62f9bde4ef00bbe366ef14a5bc2b5b03",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "020a311bb60595c474453149dd4f435e65705cc07d48a131b28396a6a737d41f",
+      "sourceProvenanceSha256": "f3281f27bd8f9d05b67f7f5720188a3905c25b98bc86a6b7bab09408b20c7ff6",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "3913f4cef68fa168ff98c223624374adcf68bfbc6bb90bcd378d8421f6314c4c",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "6b1f161249eb120f0b4c37b08a36a03e7bf6a1a352e00841e61bdfbe6d473952",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/startRaceRun",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:12.417520851Z",
+      "revision": "startracerun-00069-mab",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220422164",
+        "object": "startRaceRun/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "startRaceRun",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "a8bae92513157296424dcc826f6cd9fda3f571f91e6df8ba7ffc2a9e64f35a5c",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "0c1602def8dd22fcc2a911f8be05a31ea296a976e29edef40fac8d838ada37e9",
+      "sourceProvenanceSha256": "13291d86749f21e2b388824b1ae3c723b2fdcacfb93737886b77c86b67659bd6",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "1d25995f283608dda78ec889e71910fc0fabf4a04b133d18fd49f8dc74cb9b1a",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "796be0e3f90a08943cef063f2e8ae8dda4183bb3ef3869f782d3398781b43ba3",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/submitRaceGuess",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:57:12.309982890Z",
+      "revision": "submitraceguess-00066-cus",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198220528146",
+        "object": "submitRaceGuess/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "submitRaceGuess",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "cd336861195c8013b235fdecbfa8370110e7621ac5a9d31ee6c752d408699ed9",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "d02fae63f0a610d0e0612fbb6aca13806e4e0655b1c3b0f7869b399280b795a0",
+      "sourceProvenanceSha256": "1577865b972538bc338b2df28e0afea73190d6c31cfece9588b727e22cfca9ba",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "5113fc1818de9947e82fc53fdae9eccabe6f312fea22d7250e9508d19d3de252",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "d9a2aba41451d9ca99675a1b1fc66eb2e2825eee1b08daea6eae3c67ec675d45",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    },
+    {
+      "name": "projects/riddle-quest-ec2b2/locations/us-central1/functions/updateLiveRace",
+      "state": "ACTIVE",
+      "updateTime": "2026-12-02T07:59:40.329697554Z",
+      "revision": "updateliverace-00035-huz",
+      "source": {
+        "bucket": "gcf-v2-sources-329028367192-us-central1",
+        "generation": "1796198369245371",
+        "object": "updateLiveRace/function-source.zip"
+      },
+      "archiveSha256": "f92b3e9aefbdef2975513f36cca9867094e4c987f8e461a9e932cc813e055b3a",
+      "imageDigest": "us-central1-docker.pkg.dev/riddle-quest-ec2b2/gcf-artifacts/riddle--quest--ec2b2__us--central1__spend_coins@sha256:8568e3ef042ea55ee823cb2925704c76a6c5fc90cde0654486138b63e34fed58",
+      "imageReferences": [],
+      "imageReady": true,
+      "build": "projects/329028367192/locations/us-central1/builds/2362853b-6993-4474-998d-60b16e793036",
+      "runtime": "nodejs22",
+      "entryPoint": "updateLiveRace",
+      "sourceHash": "7a3a4fe77bf67fc07ef8a460437868ddfadf41e6",
+      "envCount": 44,
+      "envSha256": "3597004059bda497d276cd4412380c43a7a1a0fab5bd31a8481501457d102fe9",
+      "gameJoltGameIdPresent": false,
+      "buildConfigSha256": "4378111f23f5980a812795c4b121b5fa8dc61a1ccdec51924d17d4b8597899ef",
+      "sourceProvenanceSha256": "ebe93474d43da05b56f13fa6d576e55e06cd71cc69caeb70ae4285eef3939553",
+      "secretBindings": [],
+      "secretBindingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "secretVolumesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "otherServiceConfigSha256": "44ae460e32e1cf275a68a19b7d80c8785dbaaaac1e2b54f0206d4db58b7ad959",
+      "eventTriggerSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "labelsSha256": "2d819ae7bf34609f17aa8cd6c08be3d69e56d8af834f81f985ba1c36e8119218",
+      "expectedEnvironmentAfterSha256": "2a476f343b9fbf685e0b2ce61dfd5fb13b1094bd4e9d0c896a82e676355b6465",
+      "environmentDelta": {
+        "addedKeys": [
+          "GAMEJOLT_GAME_ID"
+        ],
+        "changedExistingKeys": [],
+        "removedKeys": [],
+        "newValue": "1124209"
+      }
+    }
+  ],
+  "testsRun": false,
+  "browserHarnessesRun": false,
+  "liveChangesApplied": false
+}
