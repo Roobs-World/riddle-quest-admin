@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "platform": "yandex",
+  "recordedAt": "2026-12-04T23:58:07.186095+00:00",
+  "sourceCommit": "cb675e4332e9a9ace93cea80c8e7e91b08918455",
+  "baseCommit": "fd2aa65031a603f774feb48126b1be97f53cc2bf",
+  "branch": "deploy/yandex",
+  "status": "partial-source-integration-authority-unbound",
+  "scope": "SDK/bootstrap/lifecycle, client preference/checkpoint cache and shared full-game composition. No executable native release artifact.",
+  "files": [
+    {
+      "path": "platforms/web/yandex/release.json",
+      "bytes": 1293,
+      "sha256": "2906d79c0685c11108ad4178e5b39844b26cab9a66dff60d7e92a0cc8e20dc06"
+    },
+    {
+      "path": "platforms/web/yandex/scripts/preflight-yandex-release.mjs",
+      "bytes": 579,
+      "sha256": "46b39407e4ee51d3fcf7cd10ac24d82c3219235f83942691f2c2bde6e6c10294"
+    },
+    {
+      "path": "platforms/web/yandex/src/YandexGameEntry.tsx",
+      "bytes": 2932,
+      "sha256": "2bba180663306c10b13e853810b54edabdcafe25f052833071b8f6762d687d39"
+    },
+    {
+      "path": "platforms/web/yandex/src/YandexPlayerStorage.ts",
+      "bytes": 4859,
+      "sha256": "41e89b9e2d79d1e49e23a711bedee041756295a6d198f64b397a892f19f89c2e"
+    },
+    {
+      "path": "platforms/web/yandex/src/YandexRuntime.ts",
+      "bytes": 6659,
+      "sha256": "234120d415f2c60c84905c98410e09ae6228d620de29231680eb7395bca237d9"
+    },
+    {
+      "path": "platforms/web/yandex/src/connectYandexGame.ts",
+      "bytes": 7285,
+      "sha256": "c5ec887dde7df81068ce19279a21798004092a8e2784cb5e17db0759b331d5bf"
+    },
+    {
+      "path": "platforms/web/yandex/src/yandexAuthority.ts",
+      "bytes": 1437,
+      "sha256": "5dcaa4c5c837bbed5ed8c525c80de928ef990ad5b3380b307c2a08f419839bde"
+    },
+    {
+      "path": "platforms/web/yandex/src/yandexSdk.ts",
+      "bytes": 3579,
+      "sha256": "97b93dea0e527f3b74a20c01ae1bb55c6842790d21d53025e9817216232e7a40"
+    },
+    {
+      "path": "platforms/web/yandex/tsconfig.json",
+      "bytes": 182,
+      "sha256": "c691c3d5b893087749c44cb35bc3de2fea35c8e856869fee5194a4c73e510680"
+    }
+  ],
+  "implemented": [
+    "Console-relative SDK loader and signed-player transport shape boundary; no browser signature verification.",
+    "Real PlayHostApp readiness and single-player gameplay signals, independently gated native/document/authorization pause and immediate input/audio suspension.",
+    "Account selection/exit retires ownership; stalled startup independently cleans resources; late authority is revoked/disposed.",
+    "Provider key load-before-save, serialized immediate writes and failed flush reporting for preferences/checkpoint cache only.",
+    "Verified-connector ownership checks and pinned Firebase auth UID/creation generation; no default identity or local-only fallback."
+  ],
+  "unbound": [
+    "Actual Console app ID and verified signed-player profile schema/freshness/audience binding.",
+    "Server identity/App Check exchange and named in-memory Firebase client integration.",
+    "Native purchase catalog/proof/grant/recovery/consumption authority; checkout disabled.",
+    "Server Yandex race scopes, target-owned live transport and real race gameplay-activity wiring; races disabled.",
+    "Authoritative provider deletion/generation lifecycle; deletion disabled.",
+    "Native HTML/main entry, dedicated build and transitive artifact audit, hosted/device acceptance, moderation and public release."
+  ],
+  "checks": {
+    "targetTypeScript": {
+      "command": "node_modules/.bin/tsc -p platforms/web/yandex/tsconfig.json --noEmit",
+      "exitCode": 0
+    },
+    "platformLayout": {
+      "command": "node scripts/audit-platform-layout.mjs",
+      "exitCode": 0,
+      "scope": "Existing repository platform layout; target typecheck covers the new Yandex files."
+    },
+    "whitespace": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "releasePreflight": {
+      "command": "node scripts/release/run-platform-release.mjs yandex",
+      "exitCode": 1,
+      "expected": true,
+      "result": "Explicit gates reported before any build/archive."
+    },
+    "directNeutralPackaging": {
+      "command": "node scripts/release/package-html5-platform.mjs yandex",
+      "exitCode": 1,
+      "expected": true,
+      "result": "Yandex rejected as a neutral distribution target before build/archive."
+    }
+  },
+  "independentReview": {
+    "scope": "Six target source files and release boundary; SDK documentation, full-UI readiness, account ownership, independent pauses, storage durability and cleanup.",
+    "result": "No remaining blocking finding within this explicitly unbound source unit after corrections.",
+    "limitations": "Static review only; no provider SDK execution, game tests or native acceptance."
+  },
+  "nativeArtifact": null,
+  "backendDeployment": false,
+  "gameTestsRun": false,
+  "browserHarnessRun": false,
+  "gameUpload": false,
+  "reviewSubmission": false,
+  "ciRun": false,
+  "adsRequestedByGame": false,
+  "sources": [
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-about",
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-game-events",
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-events",
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-player",
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-environment",
+    "https://yandex.com/dev/games/doc/en/sdk/sdk-purchases",
+    "https://yandex.com/dev/games/doc/en/console/purchases"
+  ]
+}
