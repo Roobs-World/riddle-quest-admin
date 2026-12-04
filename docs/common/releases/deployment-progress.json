@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest \u00b7 Deployment progress",
-  "updatedAt": "2026-12-04T10:49:25.572190Z",
+  "updatedAt": "2026-12-04T11:14:04.038320Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -611,7 +611,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher. 2 Dec 2026: the Playables Developer Portal, signed in as the Grindhead Games channel, reports the channel is not authorised and offers a waitlist (the Public Playables Interest Form).",
+        "note": "4 Dec 2026: the intended channel still lacks Playables Developer Portal authorisation. The official interest form is saved at page 2 but was not submitted. The owner has explicitly confirmed all game/content rights and authority to license them. Actual combined monthly active users remain unknown; the required range field has no Unknown option.",
         "dashboard": {
           "status": "activation-required",
           "url": "https://www.youtube.com/playables_portal",
@@ -621,10 +621,10 @@
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:30:00Z",
+          "observedAt": "2026-12-04",
           "url": "https://www.youtube.com/playables_portal",
-          "note": "All three available signed-in channels (the personal channel and both Grindhead Games channels) receive Unauthorized in the Playables Developer Portal. No onboarded channel was found in this account switcher.",
-          "nextAction": "Obtain a Playables invitation for the intended channel, or provide access to another already onboarded channel with manager/editor permissions."
+          "note": "4 Dec 2026: the intended channel still lacks Playables Developer Portal authorisation. The official interest form is saved at page 2 but was not submitted. The owner has explicitly confirmed all game/content rights and authority to license them. Actual combined monthly active users remain unknown; the required range field has no Unknown option.",
+          "nextAction": "Establish actual combined monthly active users for a supported form range, or obtain a provider-approved way to report the unavailable figure. Reuse the saved draft and existing rights confirmation, then submit once and await channel onboarding."
         }
       },
       "build": {
@@ -633,18 +633,18 @@
       },
       "submission": {
         "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "note": "4 Dec 2026: official Public Playables Interest Form saved at page 2, not submitted. The required actual combined MAU range is unresolved. No game upload, certification submission or partner approval is established."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Owner: switch to a channel with Playables portal access, or complete the Public Playables Interest Form (it requires confirming rights to the game and authority to license it). Then complete certification evidence, upload and submit for review.",
+      "nextAction": "Establish actual combined monthly active users for a supported form range, or obtain a provider-approved way to report the unavailable figure. Reuse the saved draft and existing rights confirmation, then submit once and await channel onboarding. After access is granted, complete exact-artifact certification and provider review.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T13:20:00.000Z",
-        "note": "YouTube Studio is accessible for channel UCpfq227qnxL1hKvVaKapArg in the owner's signed-in session. Playables partner portal access and certification remain unverified."
+        "date": "2026-12-04",
+        "note": "Saved interest-form draft and channel access observed; ownership/licensing authority was explicitly confirmed by the owner. Actual combined MAU was reported unknown and was not replaced with a forecast or daily activity count."
       },
       "evidence": [
         {
@@ -682,6 +682,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/portal-status-2026-11-30T1320.json",
           "kind": "provider-observation",
           "date": "2026-11-30T13:20:00.000Z"
+        },
+        {
+          "label": "Interest-form draft and resolved rights declaration",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/youtube/interest-form-preparation-2026-12-04.md",
+          "kind": "release-evidence",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Onboarding blockers and next required steps",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/onboarding-blockers-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -4277,7 +4289,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified.",
+        "note": "4 Dec 2026: registration was inspected but not submitted; existing password-based account access remains unverified. Current official terms contain differing licensing language and a restriction on removing submitted games. Compatibility with the existing multi-platform releases needs clarification before registration, terms acceptance or upload.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -4287,10 +4299,10 @@
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:28:43.951Z",
+          "observedAt": "2026-12-04",
           "url": "https://gamemonetize.com/account/login.php",
-          "note": "Developer route leads to an unauthenticated email/password login with no saved credentials visible. Active developer account access remains unverified.",
-          "nextAction": "Sign in with the existing developer account, then verify My games and account email status."
+          "note": "4 Dec 2026: registration was inspected but not submitted; existing password-based account access remains unverified. Current official terms contain differing licensing language and a restriction on removing submitted games. Compatibility with the existing multi-platform releases needs clarification before registration, terms acceptance or upload.",
+          "nextAction": "Clarify the applicable game-publishing and removal terms with the provider before accepting terms or registering. Then reuse an existing account where available and verify access; no exclusivity has been accepted."
         }
       },
       "build": {
@@ -4299,18 +4311,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No account, game record, upload, Verify Game response or activation request is confirmed."
+        "note": "4 Dec 2026: no registration, terms acceptance, game record, upload or activation request was submitted in this continuation. Provider licensing/removal wording requires clarification for this existing multi-platform game."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No hosted SDK acceptance or public GameMonetize release has been verified."
       },
-      "nextAction": "Create or access the developer account and game record, commit the real assigned Game ID, then package/upload the exact SDK build and complete Verify Game, activation and publication.",
+      "nextAction": "Clarify the applicable game-publishing and removal terms with the provider before accepting terms or registering. Then reuse an existing account where available and verify access; no exclusivity has been accepted. Only after that clarification, obtain the real Game ID and complete the SDK package and provider review.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T03:10:23+00:00",
-        "note": "Dedicated SDK source and exact clean-source candidate built and reviewed; provider configuration and hosted acceptance remain separate."
+        "basis": "provider-observation",
+        "date": "2026-12-04",
+        "note": "Registration route inspected; official terms dated 27 February 2025 read on 4 December 2026. Differing clauses are recorded for clarification, without a definitive interpretation of their legal scope or an assertion that exclusivity was agreed."
       },
       "evidence": [
         {
@@ -4342,6 +4354,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:28:43.951Z"
+        },
+        {
+          "label": "Onboarding blockers and next required steps",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/onboarding-blockers-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Current official terms requiring scope clarification",
+          "url": "https://gamemonetize.com/termofuse.php",
+          "kind": "official-source",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -8919,20 +8943,20 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed.",
+        "note": "4 Dec 2026: Google sign-in using the owner-designated registration identity reached account creation because no linked Greenhouse account was found. Required birth-date validation blocked creation; the owner step is pending. No account, approved developer membership, upload, subscription or spend was confirmed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": "2026-11-30T04:36:53Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed."
+          "observedAt": "2026-12-04",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/onboarding-blockers-2026-12-04.json",
+          "note": "Creator access was not reached. Google sign-in led to a required account-creation field; the developer dashboard remains unverified."
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:36:53Z",
-          "url": "https://dev.ghg.gg/",
-          "note": "Greenhouse creator login has empty username/password fields and offers Google SSO. Google account selection is available but does not identify a previously-used Greenhouse account; no credential or approved developer membership is established. No new account or onboarding was completed.",
-          "nextAction": "Confirm the existing Greenhouse creator identity and use its credentials or owner-confirmed Google sign-in, then inspect developer approval before upload."
+          "observedAt": "2026-12-04",
+          "url": "https://auth.greenhousegames.io/",
+          "note": "4 Dec 2026: Google sign-in using the owner-designated registration identity reached account creation because no linked Greenhouse account was found. Required birth-date validation blocked creation; the owner step is pending. No account, approved developer membership, upload, subscription or spend was confirmed.",
+          "nextAction": "Complete the required birth-date step with the owner, then confirm successful account creation and creator access before proceeding with API review and any game upload."
         }
       },
       "build": {
@@ -8948,11 +8972,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Greenhouse educational positioning, CSP/offline adaptation, creator onboarding, upload, review and publication remain manual.",
+      "nextAction": "Complete the required birth-date step with the owner, then confirm successful account creation and creator access before proceeding with API review and any game upload. Greenhouse content positioning and CSP/offline requirements still need review.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-12-04",
+        "note": "Official developer and authentication routes inspected; required account creation remains incomplete. No private account field value is included in this record."
       },
       "evidence": [
         {
@@ -8984,6 +9008,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:36:53Z"
+        },
+        {
+          "label": "Onboarding blockers and next required steps",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/onboarding-blockers-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {

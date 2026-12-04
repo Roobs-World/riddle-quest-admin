@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T11:14:04.038320Z",
+  "observedOn": "2026-12-04",
+  "basis": "Root coordinator browser observations and owner responses; official GameMonetize terms independently read through the web tool. Exact per-click times were not recorded.",
+  "scope": "Clarification of onboarding blockers only. Account, API, build, submission, publication and verification status enums are unchanged.",
+  "targets": {
+    "youtube": {
+      "officialPortal": "https://www.youtube.com/playables_portal",
+      "interestForm": "https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODDDUbVINCRJQ/viewform?pli=1",
+      "draftState": "Saved at page 2; not submitted",
+      "rightsConfirmation": "Owner explicitly confirmed all game/content rights and authority to license them on 4 December. This requirement is resolved.",
+      "remainingField": "Actual combined monthly active users are unknown; required ranges offer no Unknown option. Do not infer MAU from forecasts, request counts or daily series.",
+      "channelAuthorisation": "Unavailable",
+      "handoff": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/youtube/interest-form-preparation-2026-12-04.md",
+      "nextAction": "Establish actual combined monthly active users for a supported form range, or obtain a provider-approved way to report the unavailable figure. Reuse the saved draft and existing rights confirmation, then submit once and await channel onboarding."
+    },
+    "greenhouse": {
+      "officialRoutes": [
+        "https://dev.ghg.gg/",
+        "https://auth.greenhousegames.io/"
+      ],
+      "observedFlow": "Google sign-in reached account creation; no account linked to the selected registration identity was found. A required birth-date field prevented completion.",
+      "accountCreated": false,
+      "developerAccessVerified": false,
+      "gameUploaded": false,
+      "subscriptionStarted": false,
+      "moneySpent": false,
+      "nextAction": "Complete the required birth-date step with the owner, then confirm successful account creation and creator access before proceeding with API review and any game upload."
+    },
+    "gamemonetize": {
+      "officialTerms": "https://gamemonetize.com/termofuse.php",
+      "termsLastUpdated": "2025-02-27",
+      "termsReadOn": "2026-12-04",
+      "summary": "The general submission clause describes a nonexclusive perpetual licence. A later game-publishing clause says submitted games cannot be removed and uses exclusivity wording. Their applicability to this game needs provider clarification before acceptance; this record does not decide their legal scope.",
+      "registrationSubmitted": false,
+      "termsAccepted": false,
+      "gameUploaded": false,
+      "passwordAccess": "Unverified",
+      "exclusivityAgreed": false,
+      "nextAction": "Clarify the applicable game-publishing and removal terms with the provider before accepting terms or registering. Then reuse an existing account where available and verify access; no exclusivity has been accepted."
+    }
+  },
+  "privacy": "No contact addresses, birth-date value, credentials, tax/bank information or private owner funding facts are included. No private funding file was read or copied.",
+  "checks": {
+    "gameTestsRun": false,
+    "browserTestHarnessRun": false,
+    "gameBuildRun": false,
+    "publicReleaseAdded": false
+  }
+}
