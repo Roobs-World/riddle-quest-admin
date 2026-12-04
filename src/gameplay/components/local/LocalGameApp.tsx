@@ -1,11 +1,14 @@
+import {RemoteButton, RemoteTextInput, RemoteControlsContext} from "../../remote/RemoteControls";
+import {splitGraphemes} from "../../input/graphemes";
 import {LocalAchievementCollection} from "../../../progression/components/LocalAchievementCollection";
-import {useEffect, useRef, useState, type ReactNode} from "react";
+import {useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {YOUTUBE_CLASSIC_SKIP_COST, YOUTUBE_CONTINUE_COST, YOUTUBE_HINT_COST} from "../../../progression/economy/localEconomy";
 import {youtubeDirection, youtubeText, type YouTubeCopyKey} from "../../../localization/copy/localGameCopy";
 import {canShowLatinShortcut, normalizeLatinShortcutKey} from "../../input/localInput";
 import type {YouTubeLocale, YouTubeSdkPort, YouTubeResult, YouTubeProgress} from "../../../platform/contracts/localGamePolicy";
 import {YouTubeNativeAnswerInput} from "./LocalAnswerInput";
-import {AchievementIcon, SaveBanner, StatusHeader} from "./LocalGameViews";
+import {AchievementIcon, LocalGameGuidance, SaveBanner, StatusHeader} from "./LocalGameViews";
+import {LocalGameIcon} from "./LocalGameIcon";
 import {useYouTubePlayableBoot, type YouTubeRuntime} from "../../hooks/browser/useLocalGameBoot";
 import {useYouTubeReadySession} from "../../hooks/browser/useLocalReadySession";
 /** Fixed Latin shortcut letters do not need splitting again for each answer or save projection. */
@@ -13,6 +16,7 @@ const LATIN_SHORTCUT_KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM".split("");
 /** A saved round's non-sensitive progress, suitable for optional host statistics. */
 export type LocalGameCompletion = Readonly<{
   kind: YouTubeResult["kind"];
+  mode?: YouTubeResult["mode"];
   totalWins: YouTubeProgress["totalWins"];
   highestClassicLevel: YouTubeProgress["highestClassicLevel"];
   bestDailyStreak: YouTubeProgress["bestDailyStreak"];
@@ -21,19 +25,31 @@ export type LocalGameCompletion = Readonly<{
 export type LocalGameAppProps = {
   /** Local storage and lifecycle adapter. */
   sdk: YouTubeSdkPort;
+  /** A host's device classification controls the optional touch letter grid. */
+  inputDevice?: "desktop" | "touch";
+  /** A host may enable the interactive tutorial without changing the save contract. */
+  enableInteractiveGuidance?: boolean;
   /** A host may add its own settings without exposing provider code to this view. */
   renderSettings?: (context: {locale: YouTubeLocale; disabled: boolean}) => ReactNode;
   /** Reports the resolved content language to an optional host. */
   onLocaleReady?: (locale: YouTubeLocale) => void;
   /** Reports a newly completed round only after its exact save has succeeded. */
   onCompletionCommitted?: (completion: LocalGameCompletion) => void;
+  /** Optional host break when the player dismisses a saved round result. */
+  onNaturalBreak?: () => Promise<void>;
+  /** Reports whether an active round currently accepts gameplay. */
+  onGameplayStateChange?: (active: boolean) => void;
 };
 /** Provides you tube playable app behavior. */
 export function YouTubePlayableApp({
   sdk,
+  inputDevice,
+  enableInteractiveGuidance = false,
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  onNaturalBreak,
+  onGameplayStateChange,
 }: LocalGameAppProps) {
   /** Provides the complete YouTube boot controller. */
   const {state: boot, platformPaused, retry, setResetConfirmation, resetSave} = useYouTubePlayableBoot(sdk);
@@ -51,9 +67,9 @@ export function YouTubePlayableApp({
       <main className="yt-shell yt-center" data-youtube-playable-root lang="en" inert={platformPaused}>
         <h1>{youtubeText("en", "title")}</h1>
         <p role="alert">{youtubeText("en", "loadFailed")}</p>
-        <button className="yt-primary" onClick={retry}>
+        <RemoteButton className="yt-primary" onClick={retry}>
           {youtubeText("en", "retry")}
-        </button>
+        </RemoteButton>
       </main>
     );
   }
@@ -62,9 +78,9 @@ export function YouTubePlayableApp({
       <main className="yt-shell yt-center" data-youtube-playable-root lang="en" inert={platformPaused}>
         <h1>{youtubeText("en", "title")}</h1>
         <p role="alert">{youtubeText("en", "saveFailed")}</p>
-        <button className="yt-primary" onClick={retry}>
+        <RemoteButton className="yt-primary" onClick={retry}>
           {youtubeText("en", "retry")}
-        </button>
+        </RemoteButton>
       </main>
     );
   }
@@ -81,9 +97,9 @@ export function YouTubePlayableApp({
       >
         <h1>{youtubeText(locale, "title")}</h1>
         <p role="alert">{youtubeText(locale, "saveFailed")}</p>
-        <button className="yt-primary" onClick={retry}>
+        <RemoteButton className="yt-primary" onClick={retry}>
           {youtubeText(locale, "retry")}
-        </button>
+        </RemoteButton>
       </main>
     );
   }
@@ -100,9 +116,9 @@ export function YouTubePlayableApp({
       >
         <h1>{youtubeText(locale, "title")}</h1>
         <p role="alert">{youtubeText(locale, "saveFailed")}</p>
-        <button className="yt-primary" onClick={retry}>
+        <RemoteButton className="yt-primary" onClick={retry}>
           {youtubeText(locale, "retry")}
-        </button>
+        </RemoteButton>
       </main>
     );
   }
@@ -130,37 +146,44 @@ export function YouTubePlayableApp({
         </p>
         {boot.confirming ? (
           <div className="yt-actions">
-            <button className="yt-danger" onClick={resetSave}>
+            <RemoteButton className="yt-danger" onClick={resetSave}>
               {youtubeText(locale, "resetSave")}
-            </button>
-            <button onClick={() => setResetConfirmation(false)}>{youtubeText(locale, "cancel")}</button>
+            </RemoteButton>
+            <RemoteButton onClick={() => setResetConfirmation(false)}>{youtubeText(locale, "cancel")}</RemoteButton>
           </div>
         ) : (
-          <button className="yt-danger" onClick={() => setResetConfirmation(true)}>
+          <RemoteButton className="yt-danger" onClick={() => setResetConfirmation(true)}>
             {youtubeText(locale, "resetSave")}
-          </button>
+          </RemoteButton>
         )}
       </main>
     );
   }
-  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} renderSettings={renderSettings}
-    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} />;
+  return <ReadyYouTubeApp runtime={boot.runtime} sdk={sdk} inputDevice={inputDevice}
+    enableInteractiveGuidance={enableInteractiveGuidance} renderSettings={renderSettings}
+    onLocaleReady={onLocaleReady} onCompletionCommitted={onCompletionCommitted} onNaturalBreak={onNaturalBreak} onGameplayStateChange={onGameplayStateChange} />;
 }
 /** Provides ready you tube app behavior. */
 function ReadyYouTubeApp({
   runtime,
   sdk,
+  inputDevice,
+  enableInteractiveGuidance,
   renderSettings,
   onLocaleReady,
   onCompletionCommitted,
+  onNaturalBreak,
+  onGameplayStateChange,
 }: LocalGameAppProps & {
   /** Stores runtime. */
   runtime: YouTubeRuntime;
 }) {
   /** Provides {locale, content, authority} behavior. */
   const {locale, content, authority} = runtime;
+  const remoteControls = useContext(RemoteControlsContext);
+  const remoteAlphabet = useMemo(() => [...new Set([...content.riddles.values()].reduce<string[]>((letters, riddle) => letters.concat(splitGraphemes(riddle.answer.toLocaleUpperCase(locale), locale)), []))].filter(letter => /\p{L}|\p{N}/u.test(letter)).sort(), [content, locale]);
   /** Provides [screen, set screen] behavior. */
-  const [screen, setScreen] = useState<"menu" | "progress" | "settings">("menu");
+  const [screen, setScreen] = useState<"menu" | "progress" | "settings" | "guidance">("menu");
   /** Provides input ref behavior. */
   const inputRef = useRef<HTMLInputElement>(null);
   /** Ready-session lifecycle and authority projection. */
@@ -176,19 +199,45 @@ function ReadyYouTubeApp({
   /** Provides progression behavior. */
   const progression = snapshot.save.progression;
   const reportedResult = useRef<YouTubeResult | null>(null);
+  const gameplayActive = Boolean(snapshot.activeRiddle && !snapshot.lastResult && !snapshot.save.activeGame?.awaitingContinue && !snapshot.paused && !snapshot.saveBlocked);
+  useEffect(() => { onGameplayStateChange?.(gameplayActive); }, [gameplayActive, onGameplayStateChange]);
+  useEffect(() => () => { onGameplayStateChange?.(false); }, [onGameplayStateChange]);
+  const [hostBreakPending, setHostBreakPending] = useState(false);
+  const hostBreak = useRef({active: true, pending: false});
+  useLayoutEffect(() => {
+    const lifetime = {active: true, pending: false};
+    hostBreak.current = lifetime;
+    return () => { lifetime.active = false; };
+  }, []);
+  const atNaturalBreak = (action: () => void): void => {
+    if (!onNaturalBreak) { action(); return; }
+    const lifetime = hostBreak.current;
+    if (!lifetime.active || lifetime.pending) return;
+    lifetime.pending = true;
+    setHostBreakPending(true);
+    // Call synchronously so the host retains the initiating player gesture.
+    let request: Promise<void>;
+    try { request = onNaturalBreak(); } catch { request = Promise.resolve(); }
+    void request.catch(() => { sdk.logWarning(); }).then(() => {
+      if (!lifetime.active) return;
+      lifetime.pending = false;
+      setHostBreakPending(false);
+      action();
+    });
+  };
   useEffect(() => {
     const result = snapshot.lastResult;
     if (!result || result === reportedResult.current || snapshot.busy || snapshot.paused ||
       snapshot.saveBlocked || snapshot.pendingSaveRevision !== null) return;
     reportedResult.current = result;
     try {
-      onCompletionCommitted?.({kind: result.kind, totalWins: progression.totalWins,
+      onCompletionCommitted?.({kind: result.kind, mode: result.mode, totalWins: progression.totalWins,
         highestClassicLevel: progression.highestClassicLevel, bestDailyStreak: progression.bestDailyStreak});
     } catch { /* Optional host statistics cannot roll back an already saved round. */ }
   }, [snapshot, progression, onCompletionCommitted]);
   useEffect(() => {onLocaleReady?.(locale);}, [locale, onLocaleReady]);
   /** Provides material disabled behavior. */
-  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked;
+  const materialDisabled = snapshot.busy || snapshot.paused || snapshot.saveBlocked || hostBreakPending;
   /** Ephemeral drafts remain editable while the previous result saves. */
   const inputDisabled = snapshot.paused || snapshot.saveBlocked;
   /** Each committed edit uses the latest authority draft rather than the last rendered projection. */
@@ -213,7 +262,7 @@ function ReadyYouTubeApp({
         {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
         <section className="yt-panel yt-result" aria-live="polite">
           <div className="yt-result-icon" aria-hidden="true">
-            {result.kind === "win" ? "✨" : result.kind === "skip" ? "⏭" : "🌙"}
+            <LocalGameIcon kind={result.kind === "win" ? "trophy" : result.kind === "skip" ? "skip" : "moon"} />
           </div>
           <h1>{text(result.kind === "win" ? "victory" : result.kind === "skip" ? "skipped" : "loss")}</h1>
           <dl className="yt-result-stats">
@@ -240,9 +289,9 @@ function ReadyYouTubeApp({
               </div>
             </div>
           )}
-          <button className="yt-primary" disabled={materialDisabled} onClick={() => authority.clearResult()}>
+          <RemoteButton className="yt-primary" disabled={materialDisabled} onClick={() => atNaturalBreak(() => authority.clearResult())}>
             {text("continueToMenu")}
-          </button>
+          </RemoteButton>
         </section>
       </main>
     );
@@ -283,7 +332,7 @@ function ReadyYouTubeApp({
             ))}
             <div className="yt-guess-row current">
               {displayLetters.map((letter, index) => (
-                <button
+                <RemoteButton
                   className={`yt-tile ${snapshot.activeSlotIndex === index ? "active" : ""} ${active.hintRevealedIndices.includes(index) ? "hinted" : ""}`}
                   aria-label={`${text("inputLabel")}: ${index + 1}${letter ? `: ${letter}` : ""}`}
                   disabled={inputDisabled || active.awaitingContinue || active.hintRevealedIndices.includes(index)}
@@ -294,11 +343,11 @@ function ReadyYouTubeApp({
                   key={index}
                 >
                   {letter}
-                </button>
+                </RemoteButton>
               ))}
             </div>
           </div>
-          <YouTubeNativeAnswerInput
+          {remoteControls ? <RemoteTextInput label={text("inputLabel")} locale={locale} disabled={inputDisabled || active.awaitingContinue} alphabet={remoteAlphabet} onText={applyText} /> : <YouTubeNativeAnswerInput
             ref={inputRef}
             disabled={inputDisabled || active.awaitingContinue}
             locale={locale}
@@ -308,11 +357,12 @@ function ReadyYouTubeApp({
             onSubmit={() => {
               if (!materialDisabled) void run(() => authority.submitGuess());
             }}
-          />
-          {latinShortcut && (
+          />}
+          {remoteControls && <RemoteButton disabled={inputDisabled || active.awaitingContinue} aria-label={text("backspace")} onClick={backspace}>{text("backspace")}</RemoteButton>}
+          {latinShortcut && inputDevice !== "desktop" && (
             <div className="yt-keyboard" aria-hidden="true">
               {LATIN_SHORTCUT_KEYS.map((letter) => (
-                <button
+                <RemoteButton
                   tabIndex={-1}
                   disabled={inputDisabled || active.awaitingContinue}
                   onClick={() => {
@@ -322,19 +372,19 @@ function ReadyYouTubeApp({
                   key={letter}
                 >
                   {letter}
-                </button>
+                </RemoteButton>
               ))}
-              <button tabIndex={-1} disabled={inputDisabled || active.awaitingContinue} onClick={() => {
+              <RemoteButton tabIndex={-1} disabled={inputDisabled || active.awaitingContinue} onClick={() => {
                 backspace();
                 focusAnswerInput();
               }}>
-                ⌫
-              </button>
+                <LocalGameIcon kind="backspace" />
+              </RemoteButton>
             </div>
           )}
           {active.awaitingContinue ? (
             <div className="yt-continue-panel">
-              <button
+              <RemoteButton
                 className="yt-primary"
                 disabled={materialDisabled || progression.coins < YOUTUBE_CONTINUE_COST}
                 onClick={() => {
@@ -342,19 +392,19 @@ function ReadyYouTubeApp({
                 }}
               >
                 {text("buyContinue")} · {YOUTUBE_CONTINUE_COST} {text("coins")}
-              </button>
-              <button
+              </RemoteButton>
+              <RemoteButton
                 disabled={materialDisabled}
                 onClick={() => {
                   void run(() => authority.finishWithoutContinue());
                 }}
               >
                 {text("finishRun")}
-              </button>
+              </RemoteButton>
             </div>
           ) : (
             <div className="yt-actions">
-              <button
+              <RemoteButton
                 className="yt-primary"
                 disabled={materialDisabled || displayLetters.some((letter) => !letter)}
                 onClick={() => {
@@ -363,8 +413,8 @@ function ReadyYouTubeApp({
                 }}
               >
                 {text("submit")}
-              </button>
-              <button
+              </RemoteButton>
+              <RemoteButton
                 disabled={materialDisabled || progression.coins < YOUTUBE_HINT_COST}
                 onClick={() => {
                   focusAnswerInput();
@@ -372,22 +422,39 @@ function ReadyYouTubeApp({
                 }}
               >
                 {text("hint")} · {YOUTUBE_HINT_COST}
-              </button>
+              </RemoteButton>
               {active.mode === "classic" && (
-                <button
+                <RemoteButton
                   disabled={materialDisabled || progression.coins < YOUTUBE_CLASSIC_SKIP_COST}
                   onClick={() => {
                     void run(() => authority.skipClassic());
                   }}
                 >
                   {text("skip")} · {YOUTUBE_CLASSIC_SKIP_COST}
-                </button>
+                </RemoteButton>
               )}
             </div>
           )}
         </section>
       </main>
     );
+  }
+
+  if (enableInteractiveGuidance && (screen === "guidance" ||
+    (screen === "menu" && !snapshot.save.preferences.guidanceComplete))) {
+    return <main className="yt-shell" data-youtube-playable-root lang={locale}
+      dir={youtubeDirection(locale)} inert={snapshot.paused}>
+      <StatusHeader snapshot={snapshot} locale={locale} />
+      {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
+      {notice && <p className="yt-notice" role="alert">{text(notice)}</p>}
+      <LocalGameGuidance locale={locale} inputDevice={remoteControls ? "touch" : inputDevice} disabled={materialDisabled}
+        onComplete={() => {
+          void run(async () => {
+            await authority.completeGuidance();
+            setScreen("menu");
+          });
+        }} />
+    </main>;
   }
 
   if (screen === "settings" && renderSettings) {
@@ -402,11 +469,13 @@ function ReadyYouTubeApp({
         <StatusHeader snapshot={snapshot} locale={locale} />
         {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
         <section className="yt-panel yt-settings">
-          <button className="yt-back" disabled={materialDisabled} onClick={() => setScreen("menu")}>
+          <RemoteButton className="yt-back" disabled={materialDisabled} onClick={() => setScreen("menu")}>
             ← {text("back")}
-          </button>
+          </RemoteButton>
           <h1>{text("settings")}</h1>
           {renderSettings({locale, disabled: materialDisabled})}
+          {enableInteractiveGuidance && <RemoteButton className="yt-progress-button" disabled={materialDisabled}
+            onClick={() => setScreen("guidance")}>{text("howToPlay")}</RemoteButton>}
         </section>
       </main>
     );
@@ -429,9 +498,9 @@ function ReadyYouTubeApp({
         <StatusHeader snapshot={snapshot} locale={locale} />
         {snapshot.saveBlocked && <SaveBanner text={text} retry={() => run(() => authority.retryPendingSave())} />}
         <section className="yt-panel">
-          <button className="yt-back" disabled={materialDisabled} onClick={() => setScreen("menu")}>
+          <RemoteButton className="yt-back" disabled={materialDisabled} onClick={() => setScreen("menu")}>
             ← {text("back")}
-          </button>
+          </RemoteButton>
           <h1>{text("progress")}</h1>
           <dl className="yt-progress-grid">
             <div>
@@ -472,7 +541,7 @@ function ReadyYouTubeApp({
           <LocalAchievementCollection locale={locale} progress={progression} />
           <fieldset className="yt-preferences" disabled={materialDisabled}>
             <legend>{text("progress")}</legend>
-            <label>
+            {remoteControls ? <RemoteButton disabled={materialDisabled} aria-pressed={snapshot.save.preferences.reducedMotion} onClick={() => {void run(() => authority.setReducedMotion(!snapshot.save.preferences.reducedMotion));}}>{text("reducedMotion")}</RemoteButton> : <label>
               <input
                 type="checkbox"
                 checked={snapshot.save.preferences.reducedMotion}
@@ -481,7 +550,7 @@ function ReadyYouTubeApp({
                 }}
               />
               {text("reducedMotion")}
-            </label>
+            </label>}
           </fieldset>
         </section>
       </main>
@@ -504,22 +573,22 @@ function ReadyYouTubeApp({
       {snapshot.recoveryNotice && (
         <div className="yt-banner" role="status">
           <span>{text("recovered")}</span>
-          <button onClick={() => authority.dismissRecoveryNotice()}>{text("dismiss")}</button>
+          <RemoteButton onClick={() => authority.dismissRecoveryNotice()}>{text("dismiss")}</RemoteButton>
         </div>
       )}
-      {!snapshot.save.preferences.guidanceComplete && (
+      {!enableInteractiveGuidance && !snapshot.save.preferences.guidanceComplete && (
         <div className="yt-banner" role="status">
           <span>
             {text("chooseMode")}: {text("classic")} · {text("daily")}
           </span>
-          <button
+          <RemoteButton
             disabled={materialDisabled}
             onClick={() => {
               void run(() => authority.completeGuidance());
             }}
           >
             {text("dismiss")}
-          </button>
+          </RemoteButton>
         </div>
       )}
       {notice && (
@@ -533,39 +602,41 @@ function ReadyYouTubeApp({
           <h1>{text("chooseMode")}</h1>
         </div>
         <div className="yt-mode-grid">
-          <button
+          <RemoteButton
             className="yt-mode-card"
             disabled={materialDisabled || classicComplete}
             onClick={() => {
               void run(() => authority.start("classic"));
             }}
           >
-            <span aria-hidden="true">🪐</span>
+            <span aria-hidden="true"><LocalGameIcon kind="classic" /></span>
             <strong>{text("classic")}</strong>
             <small>
               {classicComplete
                 ? text("classicComplete")
                 : `${progression.classicIndex + 1}/${content.classicOrder.length}`}
             </small>
-          </button>
-          <button
+          </RemoteButton>
+          <RemoteButton
             className="yt-mode-card"
             disabled={materialDisabled || dailyComplete}
             onClick={() => {
               void run(() => authority.start("daily"));
             }}
           >
-            <span aria-hidden="true">☀️</span>
+            <span aria-hidden="true"><LocalGameIcon kind="daily" /></span>
             <strong>{text("daily")}</strong>
             <small>{dailyComplete ? text("dailyComplete") : today}</small>
-          </button>
+          </RemoteButton>
         </div>
-        <button className="yt-progress-button" disabled={materialDisabled} onClick={() => setScreen("progress")}>
+        <RemoteButton className="yt-progress-button" disabled={materialDisabled} onClick={() => setScreen("progress")}>
           {text("progress")}
-        </button>
-        {renderSettings && <button className="yt-progress-button" disabled={materialDisabled} onClick={() => setScreen("settings")}>
+        </RemoteButton>
+        {renderSettings && <RemoteButton className="yt-progress-button" disabled={materialDisabled} onClick={() => setScreen("settings")}>
           {text("settings")}
-        </button>}
+        </RemoteButton>}
+        {enableInteractiveGuidance && <RemoteButton className="yt-progress-button" disabled={materialDisabled}
+          onClick={() => setScreen("guidance")}>{text("howToPlay")}</RemoteButton>}
       </section>
     </main>
   );

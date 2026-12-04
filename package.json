@@ -71,7 +71,7 @@
     "prepare:functions": "pnpm --dir firebase-functions prepare:deploy",
     "prepare:html5-handoffs": "node scripts/release/package-html5-release.mjs",
     "release:addictinggames": "node scripts/release/run-platform-release.mjs addictinggames",
-    "release:airconsole": "node scripts/release/run-platform-release.mjs airconsole",
+    "release:airconsole": "node scripts/release/platform-releases.mjs airconsole",
     "release:all": "node scripts/release/run-platform-release.mjs all",
     "release:amazon": "node scripts/release/run-platform-release.mjs amazon",
     "release:armor": "node scripts/release/run-platform-release.mjs armor",
@@ -130,7 +130,9 @@
     "verify:production:jest": "pnpm verify:production",
     "youtube:evidence": "pnpm evidence:youtube",
     "youtube:package": "pnpm package:youtube",
-    "youtube:preflight": "pnpm release:youtube"
+    "youtube:preflight": "pnpm release:youtube",
+    "build:airconsole": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && tsc -p platforms/web/airconsole/tsconfig.json --noEmit && NODE_ENV=production vite build --config platforms/web/airconsole/vite.config.ts --mode airconsole && pnpm audit:airconsole-artifact",
+    "audit:airconsole-artifact": "node platforms/web/airconsole/scripts/audit-airconsole-artifact.mjs"
   },
   "engines": {
     "node": ">=24.17.0"

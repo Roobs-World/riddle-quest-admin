@@ -15,7 +15,7 @@ export function getWebBuildPaths(target) {
 }
 /** Canonical build facts consumed by Vite, dependency enforcement and release evidence. */
 export const webBuildFacts = Object.freeze(Object.fromEntries(
-  ["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].map(target => [target,
+  ["jest", "facebook", "reddit", "youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "airconsole"].map(target => [target,
     Object.freeze({...getWebBuildPaths(target), runtimePackages: Object.freeze([...sharedRuntimePackages, ...(providerRuntimePackages[target] ?? [])])})]),
 ));
 // Canonical release facts consumed by commands, CI, packaging and release evidence.

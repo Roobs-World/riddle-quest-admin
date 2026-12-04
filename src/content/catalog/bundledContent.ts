@@ -189,7 +189,7 @@ export function parseYouTubeContentDocument(value: unknown, locale: YouTubeLocal
   /** Provides raw pack behavior. */
   const rawPack = value.packs[locale];
   /** Provides required ids behavior. */
-  const requiredIds = new Set([...value.classicOrder, ...dailySegments.flatMap(({canonicalIds}) => canonicalIds)]);
+  const requiredIds = new Set([...value.classicOrder, ...dailySegments.reduce<string[]>((ids, {canonicalIds}) => ids.concat(canonicalIds), [])]);
   /** Provides riddles behavior. */
   const riddles = new Map<string, YouTubeRiddle>();
   for (const id of requiredIds) {

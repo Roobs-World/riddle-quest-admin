@@ -50,6 +50,8 @@ const netflixHtmlEntry = fileURLToPath(new URL("../../../platforms/web/netflix/i
 const yahooHtmlEntry = fileURLToPath(new URL("../../../platforms/web/yahoo/index.html", import.meta.url));
 /** Provides GameSnacks html entry behavior. */
 const gameSnacksHtmlEntry = fileURLToPath(new URL("../../../platforms/web/gamesnacks/index.html", import.meta.url));
+const airconsoleScreenEntry = fileURLToPath(new URL("../../../platforms/web/airconsole/screen.html", import.meta.url));
+const airconsoleControllerEntry = fileURLToPath(new URL("../../../platforms/web/airconsole/controller.html", import.meta.url));
 const kongregateHtmlEntry = fileURLToPath(new URL("../../../platforms/web/kongregate/index.html", import.meta.url));
 /** Provides youtube release content behavior. */
 const youtubeReleaseContent = fileURLToPath(
@@ -67,7 +69,7 @@ const youtubeLocales = [
 ] as const;
 
 /** Supported compile-time Web Targets, each with its own artifact boundary. */
-export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate";
+export type WebTarget = "jest" | "facebook" | "reddit" | "youtube" | "netflix" | "yahoo" | "gamesnacks" | "kongregate" | "airconsole";
 
 /** Provides canonical build output directories behavior. */
 const canonicalBuildOutputDirectories = Object.freeze(Object.fromEntries(
@@ -395,6 +397,13 @@ const targetProfiles: Readonly<Record<WebTarget, WebTargetProfile>> = Object.fre
       youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "gamesnacks"),
     ],
   }),
+  airconsole: Object.freeze({
+    id: "airconsole", shopEntry: youtubeForbiddenShopEntry, publicDirectory: false,
+    input: Object.freeze({screen: airconsoleScreenEntry, controller: airconsoleControllerEntry}),
+    htmlOutputs: Object.freeze([{source: airconsoleScreenEntry, fileName: "screen.html"}, {source: airconsoleControllerEntry, fileName: "controller.html"}] as const),
+    disableModulePreloadPolyfill: true,
+    createArtifactPlugins: ({allowYouTubeFixture, youtubeContent}: WebTargetPluginContext) => [youtubeArtifactPlugin(youtubeContent, allowYouTubeFixture, "airconsole")],
+  }),
   kongregate: Object.freeze({
     id: "kongregate",
     shopEntry: youtubeForbiddenShopEntry,
@@ -500,7 +509,7 @@ export function createWebTargetViteConfig({
   const youtubeContent = allowYouTubeFixture ? youtubeFixtureContent : youtubeReleaseContent;
   /** Provides upload sentry source maps behavior. */
   const uploadSentrySourceMaps = environment.SENTRY_UPLOAD_SOURCEMAPS === "1";
-  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) && uploadSentrySourceMaps) {
+  if (["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "airconsole"].includes(profile.id) && uploadSentrySourceMaps) {
     throw new Error("Sentry source-map upload is forbidden for self-contained artifacts");
   }
 
@@ -515,6 +524,7 @@ export function createWebTargetViteConfig({
     netflix: environment.NETFLIX_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.netflix,
     yahoo: environment.YAHOO_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.yahoo,
     gamesnacks: environment.GAMESNACKS_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.gamesnacks,
+    airconsole: canonicalBuildOutputDirectories.airconsole,
     kongregate: environment.KONGREGATE_BUILD_OUT_DIR?.trim() || canonicalBuildOutputDirectories.kongregate,
   };
   /** Provides selected build out dir behavior. */
@@ -545,7 +555,7 @@ export function createWebTargetViteConfig({
     react(),
     babel({presets: [reactCompilerPreset()]}),
     ...profile.createArtifactPlugins({allowYouTubeFixture, youtubeContent}),
-    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
+    ...(["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "airconsole"].includes(profile.id) ? [playableContentPlugin(youtubeContent)] : []),
   ];
   if (uploadSentrySourceMaps) {
     plugins.push(sentryVitePlugin({
@@ -601,10 +611,11 @@ export function createWebTargetViteConfig({
       alias: {
         ...(profile.id === "jest" ? {"./localeModules": fileURLToPath(new URL("../../../platforms/web/jest/src/localeModules.ts", import.meta.url))} : {}),
         "#shop-modal-page": profile.shopEntry,
-        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate"].includes(profile.id) ? playableContentModule : youtubeContent,
+        "#youtube-content": ["youtube", "netflix", "yahoo", "gamesnacks", "kongregate", "airconsole"].includes(profile.id) ? playableContentModule : youtubeContent,
       },
     },
     build: {
+      ...(profile.id === "airconsole" ? {target: "chrome66"} : {}),
       emptyOutDir: true,
       outDir: selectedBuildOutDir,
       sourcemap: uploadSentrySourceMaps ? "hidden" : false,

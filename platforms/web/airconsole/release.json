@@ -1,21 +1,26 @@
 {
   "target": "airconsole",
-  "title": "AirConsole review",
-  "boundary": "local-manual-handoff",
+  "title": "AirConsole",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:airconsole",
-  "summary": "Create a neutral HTML5 archive for AirConsole controller, SDK and performance planning.",
-  "externalEffect": "None; game creation, controller implementation, upload, review and release remain manual.",
+  "summary": "Build the full shared Classic/Daily game for a TV screen and master phone controller with the official AirConsole SDK and Keyboard.",
+  "externalEffect": "None; provider upload, paired-device acceptance, review and publication remain separate.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "airconsole"
+      "platforms/web/airconsole/scripts/prepare-airconsole-release.mjs"
     ]
   },
-  "handoff": "Create the game ID and design the phone controller before building the isolated two-page artifact.",
-  "runbook": "docs/common/releases/research/additional-release-targets-round-5-2026-09-21.md",
+  "handoff": "Finish required console art, upload build-airconsole.zip privately to com.roobsworld.riddlequest and record the version, then complete owner-authorized native paired-controller acceptance before provider review.",
+  "runbook": "docs/airconsole/airconsole-release.md",
   "displayName": "AirConsole",
-  "delivery": "neutral-html5",
-  "artifact": "build-airconsole-review.zip",
-  "releaseGate": "AirConsole game creation, controller design, SDK integration, upload, review and approval remain manual."
+  "delivery": "web-target",
+  "artifact": "build-airconsole.zip",
+  "releaseGate": "Provider upload, paired-device acceptance, required distribution choices, review and public release remain outstanding. Ads remain disabled pending owner decision.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "https://airconsole.github.io/airconsole-api/",
+    "runtime": "AirConsole1.11.0 screen/controller messaging, native master and UID ownership, cloud persistence and lifecycle; official Keyboard commit286dd190 on controller; no ad requests or purchases.",
+    "auditCommand": "pnpm audit:airconsole-artifact"
+  }
 }
