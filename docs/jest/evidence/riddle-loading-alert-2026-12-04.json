@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-04",
+  "timezone": "Europe/London",
+  "method": "Read-only Sentry and exact hosted-asset triage by the monitoring researcher, followed by a direct GitHub API read of the worker claim branch and commit. No reproduction, repair, test, upload or worker run was triggered.",
+  "issue": {
+    "label": "RIDDLE-QUEST-4V",
+    "url": "https://roobs-world-limited.sentry.io/issues/165870803/",
+    "status": "unresolved",
+    "reportedPriority": "high",
+    "eventCount": 2,
+    "firstSeen": "2026-12-04T20:47:14Z",
+    "lastSeen": "2026-12-04T20:47:34Z",
+    "handled": true,
+    "operation": "play_host/loadRiddle",
+    "runtime": "jest-html5",
+    "release": "riddle-quest@1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7"
+  },
+  "source": {
+    "commit": "d2ca060812b0fb0a6c10d2f7c507f58f39563226",
+    "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/d2ca060812b0fb0a6c10d2f7c507f58f39563226/src/gameplay/contracts/riddleResponse.ts#L12",
+    "symbol": "mapRiddleResponse",
+    "hostedAsset": "browserHostServices-lSU9_YMo.js",
+    "frame": "1:1951",
+    "mapping": "The exact deployed frame rejects a response when response.error exists or the first challenge question is absent. The public Jest iframe still references the reported release."
+  },
+  "worker": {
+    "repository": "https://github.com/Grindhead/riddle-quest",
+    "claimBranch": "codex/sentry-165870803-a36ddee2e289-20261204",
+    "claimCommit": "9ab0429476af1083eb1fdc6540ba4102de0982ad",
+    "claimUrl": "https://github.com/Grindhead/riddle-quest/commit/9ab0429476af1083eb1fdc6540ba4102de0982ad",
+    "claimedAt": "2026-12-04T21:00:20Z",
+    "changedFiles": 0,
+    "pullRequestsForClaimBranch": 0,
+    "note": "The existing monitoring worker has claimed this issue. The observed commit is a claim, not a repair; no completed fix or repair PR was established. Monitoring repair authority remains on main in its existing repository."
+  },
+  "assessment": "A handled riddle-load rejection is recorded, but the redacted response does not establish the underlying cause, affected game mode or broader player impact. It is not evidence of a general crash, outage or a blocker for unrelated platform releases. No fix or resolution is claimed.",
+  "nextAction": "Continue the existing worker investigation without creating a duplicate repair. Obtain a safe cause and affected-scope diagnosis, then apply the existing main/deployed-version/deployment-authority requirements before any repair release.",
+  "privacy": "No raw error response, private email identifier, user identifier, signed CDN URL, token or authentication material is retained."
+}

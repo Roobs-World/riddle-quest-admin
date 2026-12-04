@@ -17,6 +17,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | YouTube Playables | [YouTube documentation](youtube/README.md) |
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
+| Yandex Games | [Partial native source integration and remaining release gates](yandex/source-checkpoint-2026-12-04.md) |
 | GameSnacks | [Build and handoff guide](gamesnacks/README.md), [early-access interest and remaining gates](gamesnacks/early-access-interest-2026-12-04.md) |
 | PlayKovo | [Approved public launch and artifact evidence](playkovo/public-release-2026-12-04.md) |
 | GameDistribution | [Approved account, private draft and sealed candidate](gamedistribution/account-draft-candidate-2026-12-04.md) |

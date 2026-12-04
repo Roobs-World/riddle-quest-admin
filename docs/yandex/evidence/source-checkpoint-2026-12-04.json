@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "platform": "yandex",
+  "observedAt": "2026-12-04T23:58:26Z",
+  "method": "Completed target-owned source-unit report, exact committed evidence read and read-only remote branch verification. No game tests, browser harnesses, uploads or CI were run by the release coordinator.",
+  "branch": "deploy/yandex",
+  "sourceCommit": "cb675e4332e9a9ace93cea80c8e7e91b08918455",
+  "evidenceCommit": "7e770135ce5cadea5b2f705ed09573a2dace3b8e",
+  "verifiedRemoteHead": "7e770135ce5cadea5b2f705ed09573a2dace3b8e",
+  "status": "partial-source-integration-authority-unbound",
+  "sourceReceiptUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/7e770135ce5cadea5b2f705ed09573a2dace3b8e/docs/yandex/evidence/source-integration-2026-12-04.json",
+  "handoffUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/7e770135ce5cadea5b2f705ed09573a2dace3b8e/docs/yandex/source-integration-2026-12-04.md",
+  "implemented": "Native SDK startup/lifecycle, account ownership and retirement boundaries, preference/checkpoint-cache storage and shared PlayHostApp composition. The identity connector and app ID remain null; no production entry point admits the component.",
+  "authority": "Firebase retains authoritative progression, economy and grants. Purchases, races and deletion remain disabled; no ads are requested.",
+  "checks": {
+    "targetTypeScript": "passed",
+    "platformLayout": "passed",
+    "independentStaticReview": "No remaining blocking finding within the explicitly unconfigured source unit; no provider execution or native acceptance.",
+    "releasePreflight": "Expected exit 1 before build/archive with unresolved gates.",
+    "neutralPackaging": "Expected exit 1: Yandex is rejected before build/archive."
+  },
+  "remaining": [
+    "Ordinary Console access, assigned app ID and genuine signed-player contract evidence.",
+    "Verified server identity/App Check exchange and target-owned Firebase binding.",
+    "Native purchase proof, grant/recovery/consumption authority and provider-scoped races with real activity signals.",
+    "Authoritative deletion/generation handling.",
+    "Native HTML/build, artifact boundary audit, hosted/device acceptance and moderation."
+  ],
+  "nativeArtifact": null,
+  "backendDeployment": false,
+  "gameUpload": false,
+  "reviewSubmission": false,
+  "publicRelease": false,
+  "historicalArchive": "Existing provider-neutral export remains historical review evidence only."
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T19:29:09.784272+00:00",
+  "updatedAt": "2026-12-04T23:59:15.383262+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -54,13 +54,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://jest.com/g/riddle-q",
-        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f. 2 Dec 2026 ~13:20 UTC, Jest Developer Simulator on that active version: Basic Launch checklist 16/16, Fund applicants 6/6 (eligible to apply), Recommended 3/4. Observed in the Simulator: guest play and save, sandbox coin-pack purchase completed (+550 coins), registration via the platform prompt, a D1-D7 notification sequence scheduled after registration, Premium subscription offered and activated (+3,400 coins) and no longer offered once active, referral sharing with a custom image, and a friend lobby. The only open Recommended item is rescheduling notifications as progress changes; reviewer-assessed items remain for Jest staff."
+        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f. 2 Dec 2026 ~13:20 UTC, Jest Developer Simulator on that active version: Basic Launch checklist 16/16, Fund applicants 6/6 (eligible to apply), Recommended 3/4. Observed in the Simulator: guest play and save, sandbox coin-pack purchase completed (+550 coins), registration via the platform prompt, a D1-D7 notification sequence scheduled after registration, Premium subscription offered and activated (+3,400 coins) and no longer offered once active, referral sharing with a custom image, and a friend lobby. The only open Recommended item is rescheduling notifications as progress changes; reviewer-assessed items remain for Jest staff. 4 December: two handled loadRiddle errors were reported on this same release; the existing monitoring worker has claimed the unresolved issue. Cause and broader impact remain unverified; no fix, outage or new release is claimed."
       },
-      "nextAction": "Keep the public listing unchanged. Optional (Recommended): reschedule notifications with an existing identifier as player progress changes. A live two-account Race to 10 on Jest was not re-run.",
+      "nextAction": "Follow the existing monitoring worker investigation of the two handled riddle-loading errors; establish cause and scope before a repair release. Keep the public listing unchanged. The earlier Recommended notification-rescheduling item and unrerun live two-account Race to 10 remain separate.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-02T13:20:00Z",
-        "note": "Jest Developer Simulator checklist observed on the active version."
+        "date": "2026-12-04",
+        "note": "Late read-only monitoring triage found two handled riddle-loading errors on the current hosted build and an existing worker claim without code changes or a repair PR. Earlier Simulator evidence is retained separately; no fix or broader outage is established."
       },
       "evidence": [
         {
@@ -128,6 +128,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04T10:30:36Z"
+        },
+        {
+          "label": "Riddle-loading alert and existing worker claim",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/jest/evidence/riddle-loading-alert-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -803,8 +809,8 @@
       "nextAction": "Resolve the denied shared-backend permission and the Not Ready For Review feedback before resubmitting. Preserve the Firebase backend and same-origin client architecture; verify the exact hosted candidate and obtain a new review decision after these gates are resolved.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T10:34:00Z",
-        "note": "Fresh owner-console review and domain status agree with the official Devvit API. Earlier Pending domain display was stale."
+        "date": "2026-12-04",
+        "note": "Late 4 December owner-console check: 0.0.3 remains Private with Changes requested and the 1 December Not Ready For Review feedback. No replacement upload or resubmission."
       },
       "evidence": [
         {
@@ -860,6 +866,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/evidence/deployment-recheck-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04T10:34:00Z"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -2199,8 +2211,8 @@
       "nextAction": "Upload the sealed guest preview to existing private draft 1567003 through supported file access, then record its exact iframe origin. Revalidate the prepared 48-instance public environment-key addition against fresh live state, preserving newer deployed source. Separately deploy the two reviewed new endpoints, build/upload the configured candidate and complete hosted acceptance, artwork and maturity before publication.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T13:24:00Z",
-        "note": "Existing draft still has no build; sealed guest-preview hash rechecked. Backend configuration audit is committed but unapplied; upload and activation gates remain."
+        "date": "2026-12-04",
+        "note": "Late 4 December check (23:38–23:43 UTC): the existing private release still has no build; Publish remains disabled. The sealed preview and backend preparation are unchanged."
       },
       "evidence": [
         {
@@ -2256,6 +2268,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamejolt/evidence/backend-preparation-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04T13:24:00Z"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -4137,8 +4155,8 @@
       "nextAction": "Use supported manual file selection or resolve browser workspace access to upload the sealed assigned-ID ZIP and the three ready JPEG thumbnails to existing private draft 82096. Preserve the saved listing; complete applicable agreement steps, provider SDK activation and exact hosted acceptance before requesting review.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T18:12:59.224502+00:00",
-        "note": "Approved developer access, saved private listing and sealed real-ID candidate established. Three exact-size JPEG thumbnails are ready after authorized conversion and visual review; upload, SDK activation and review remain incomplete."
+        "date": "2026-12-04",
+        "note": "Late 4 December check (23:38–23:43 UTC): draft 82096 remains SDK No with no ZIP or images currently selected. No new uploaded version or review was observed. The existing sealed candidate and prepared JPEGs are unchanged."
       },
       "evidence": [
         {
@@ -4200,6 +4218,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamedistribution/evidence/marketing-exports-2026-12-04.json",
           "kind": "release-evidence",
           "date": "2026-12-04T18:12:59.224502+00:00"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -4509,37 +4533,37 @@
       "branch": {
         "name": "deploy/yandex",
         "status": "pushed",
-        "commit": "fd2aa65031a603f774feb48126b1be97f53cc2bf",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "7e770135ce5cadea5b2f705ed09573a2dace3b8e",
+        "observedOn": "2026-12-04T23:58:26Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/yandex"
       },
       "portalUrl": "https://games.yandex.com/console/",
       "api": {
         "status": "needs-integration",
-        "note": "Current official SDK research covers readiness, lifecycle, signed identity/cloud saves, ads, leaderboards, asynchronous replay, native purchases and live-backend gates. Runtime/backend implementation has not started.",
-        "sourceUrl": "https://games.yandex.com/console/"
+        "note": "4 December: the first native source unit implements SDK startup/lifecycle, account ownership boundaries, preference/checkpoint cache and shared full-game UI composition. The app ID and verified identity connector remain unbound; purchases, races and deletion are disabled. Firebase retains authoritative progression/economy. No native artifact or hosted acceptance is claimed.",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/7e770135ce5cadea5b2f705ed09573a2dace3b8e/docs/yandex/source-integration-2026-12-04.md"
       },
       "account": {
         "status": "owner-action",
-        "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified.",
+        "note": "4 December 23:43 UTC: the stale authentication page displayed ERR_TOO_MANY_REDIRECTS; one canonical Games Console navigation ended ERR_TIMED_OUT. Developer access remains unverified. The earlier Unauthorized observation is not evidence of approval, and no credentials or security settings were changed.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": "2026-11-30T04:32:05.484Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified."
+          "observedAt": "2026-12-04T23:43:05Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "note": "4 December 23:43 UTC: the stale authentication page displayed ERR_TOO_MANY_REDIRECTS; one canonical Games Console navigation ended ERR_TIMED_OUT. Developer access remains unverified. The earlier Unauthorized observation is not evidence of approval, and no credentials or security settings were changed."
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:32:05.484Z",
+          "observedAt": "2026-12-04T23:43:05Z",
           "url": "https://games.yandex.com/console/",
-          "note": "Following a Yandex authentication flow in the concurrent browser session, the Games Console returned Unauthorized. Developer access is not verified.",
-          "nextAction": "Resolve Yandex Games console authorization/enrollment for the intended existing account."
+          "note": "4 December 23:43 UTC: the stale authentication page displayed ERR_TOO_MANY_REDIRECTS; one canonical Games Console navigation ended ERR_TIMED_OUT. Developer access remains unverified. The earlier Unauthorized observation is not evidence of approval, and no credentials or security settings were changed.",
+          "nextAction": "Restore ordinary access to the existing Yandex Games Console, then verify developer enrollment and obtain the real app configuration before binding native identity or purchases."
         }
       },
       "build": {
         "status": "unverified",
-        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
+        "note": "4 December: target TypeScript, platform-layout audit and independent static review passed for source cb675e433. Both release preflight and direct neutral packaging intentionally reject Yandex before build/archive. No native HTML/build, deployable ZIP or new artifact hash exists. Historical provider-neutral exports remain review-only; no SDK execution, game tests or browser harness ran."
       },
       "submission": {
         "status": "unverified",
@@ -4550,11 +4574,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Implement the dedicated Yandex runtime and verified identity/commerce backend; obtain real provider configuration before native packaging and hosted validation.",
+      "nextAction": "Restore Console access and obtain the real app ID/signed-player contract; implement verified identity/App Check, purchase authority, provider-scoped races and deletion, then create the native build and obtain hosted acceptance before moderation.",
       "record": {
         "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "date": "2026-12-04",
+        "note": "Completed source unit and exact evidence pushed on deploy/yandex; remote head 7e770135c verified at 23:58 UTC. Partial source integration and the separately observed Console access gate do not establish a build, submission or public release."
       },
       "evidence": [
         {
@@ -4592,6 +4616,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:32:05.484Z"
+        },
+        {
+          "label": "Current console access check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T23:43:05Z"
+        },
+        {
+          "label": "Native source unit and release gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/yandex/evidence/source-checkpoint-2026-12-04.json",
+          "kind": "repository",
+          "date": "2026-12-04T23:58:26Z"
         }
       ],
       "website": {
@@ -6041,8 +6077,8 @@
       "nextAction": "Await project 34466 initial-review decision without a duplicate request. Confirm the separate distribution offer, additional destinations and official API requirements before any further placement or integrated upload; exclude existing releases, pending applications and declined targets.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T13:24:00Z",
-        "note": "Authenticated project and persisted request observed. Account terms accepted; separate distribution offer unaccepted. No new artifact, SDK, hosting, player-data transfer or public release."
+        "date": "2026-12-04",
+        "note": "Late 4 December reloaded-dashboard check: the existing 13:21 GamePush-only initial request remains Under review, with a stated 1–3 business-day estimate. No duplicate or further placement."
       },
       "evidence": [
         {
@@ -6086,6 +6122,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamepush/initial-review-preparation-2026-12-04.md",
           "kind": "provider-observation",
           "date": "2026-12-04T13:24:00Z"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -7668,9 +7710,9 @@
       },
       "nextAction": "Finish required cover and actual 16:9 gameplay screenshot, upload the exact sealed ZIP to the existing private game and retain its provider version. Complete authorized paired-phone/cloud validation, including a first-ever UID load; resolve the pending AirConsole ad-policy exception and distribution choices before review. No native acceptance is claimed.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-12-04T18:50:42.068584+00:00",
-        "note": "Authenticated private-game observation plus dedicated sealed candidate, independently compared archive bytes and static source review. No provider upload/review/publication."
+        "basis": "provider-observation",
+        "date": "2026-12-04",
+        "note": "Late 4 December check (23:38–23:43 UTC): private metadata remains saved, with no cover/screenshot currently selected. No new uploaded version or review was observed. The sealed source candidate is unchanged."
       },
       "evidence": [
         {
@@ -7720,6 +7762,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/502440c2dfc63ad16b80c3f4afe316d440b6f1fc/docs/airconsole/airconsole-release.md",
           "kind": "repository",
           "date": "2026-12-04T18:50:42.068584+00:00"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -8484,7 +8532,7 @@
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-04",
-        "note": "Corrected official intake route is accessible. No account, integration, application submission or public listing is established."
+        "note": "Late 4 December check (23:38–23:43 UTC): the truthful intake remains on page 2 with no screenshots, still unsent. No MiniPay integration or listing is established."
       },
       "evidence": [
         {
@@ -8526,6 +8574,12 @@
         {
           "label": "Three hash-verified hosted-demo screenshots ready",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/minipay/evidence/screenshot-handoff-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
         }
@@ -10515,8 +10569,8 @@
       "nextAction": "Attach the three prepared actual itch.io gameplay screenshots using supported file selection, read back and submit the initial non-exclusive pitch once. A later compatible agreement, developer approval, exact Poki candidate upload and Inspector/device acceptance remain separate.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T19:27:36Z",
-        "note": "Prepared unsent public pitch with prior web release disclosed; no licence accepted, account verified, game uploaded or new public release."
+        "date": "2026-12-04",
+        "note": "Late 4 December check (23:38–23:43 UTC): the non-exclusive initial pitch is retained with zero of three screenshots, still unsent. No licence or account approval is inferred."
       },
       "evidence": [
         {
@@ -10559,6 +10613,12 @@
           "label": "Official non-exclusive partnership route",
           "url": "https://developers.poki.com/guide/revenue-deal-types",
           "kind": "official-source",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Late provider queue check",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-04-late.json",
+          "kind": "provider-observation",
           "date": "2026-12-04"
         }
       ],

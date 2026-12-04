@@ -3,6 +3,7 @@
 - [All-platform activation checklist](all-platform-activation-checklist.md)
 - [One-shot target release](all-target-release.md)
 - [Evidence](evidence/)
+- [Late provider queue checkpoint, 4 December 2026](release-queue-checkpoint-2026-12-04-late.md)
 - [Netflix and Yahoo candidate builds](netflix-yahoo-candidate-builds.md)
 - [Platform release quickstart](platform-release-quickstart.md)
 - [Platform release commands](release-operations.md)
