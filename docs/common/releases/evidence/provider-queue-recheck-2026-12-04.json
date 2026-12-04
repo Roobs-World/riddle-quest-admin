@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-04",
+  "timezone": "Europe/London",
+  "method": "Read-only connected-mailbox searches, selected provider-response reads and anonymous HTTPS catalog requests. No messages, forms, uploads, account changes, game tests or browser test harnesses were performed.",
+  "scope": {
+    "mailWindow": "After 2026-11-30, including inbox, archive, spam and trash; searches used provider names and sender domains, excluded outgoing messages and deployment-alert noise.",
+    "targets": [
+      "kongregate",
+      "lagged",
+      "gamedistribution",
+      "gamemonetize",
+      "playkovo",
+      "coolmath",
+      "addictinggames",
+      "htmlgames",
+      "softgames",
+      "kizi",
+      "ozogames",
+      "yalgames",
+      "slowden",
+      "noadsgames",
+      "armor",
+      "gameflare",
+      "shockwave",
+      "famobi",
+      "rando",
+      "poki",
+      "newgrounds",
+      "gamejolt"
+    ],
+    "excludedConcurrentChecks": [
+      "reddit",
+      "playgama",
+      "gamepix",
+      "crazygames"
+    ],
+    "limitations": "No matching message is not proof of provider inactivity or current dashboard state. This evidence records the latest matching messages found, not continuous monitoring. Existing pending submissions must not be duplicated. No authentication or verification links were activated."
+  },
+  "providerResponses": [
+    {
+      "target": "addictinggames",
+      "decisionAt": "2026-12-01T16:21:54Z",
+      "status": "review-queue",
+      "requestId": "405935",
+      "sourceUrl": "https://www.addictinggames.com/about/upload",
+      "providerUrl": "https://www.addictinggames.com/about/upload",
+      "note": "The existing game submission entered the review queue. No newer decision was found.",
+      "nextAction": "Await the existing review; retain the submitted archive and do not submit a duplicate.",
+      "sourceKind": "Dated provider message read in connected owner mailbox; private message identifiers omitted."
+    },
+    {
+      "target": "gamedistribution",
+      "decisionAt": "2026-11-30T04:31:02Z",
+      "status": "registration-under-review",
+      "sourceUrl": "https://gamedistribution.com/developers/",
+      "providerUrl": "https://gamedistribution.com/developers/",
+      "note": "The registration receipt gives a typical review period of 3 to 5 business days. No approval or later decision was found.",
+      "nextAction": "Recheck the existing application; game registration and packaging require approved developer access and the actual assigned game ID.",
+      "sourceKind": "Dated provider message read in connected owner mailbox; private message identifiers omitted."
+    },
+    {
+      "target": "armor",
+      "decisionAt": "2026-12-01T10:02:57Z",
+      "status": "declined",
+      "sourceUrl": "https://armorgames.com/",
+      "providerUrl": "https://armorgames.com/",
+      "note": "The publisher declined this game on audience and engagement grounds. No later reversal was found.",
+      "nextAction": "Retain the decline; do not resubmit this build.",
+      "sourceKind": "Dated provider message read in connected owner mailbox; private message identifiers omitted."
+    },
+    {
+      "target": "gameflare",
+      "decisionAt": "2026-11-30T11:46:28Z",
+      "status": "declined",
+      "sourceUrl": "https://www.gameflare.com/",
+      "providerUrl": "https://www.gameflare.com/",
+      "note": "The publisher declined the game. No later reversal was found.",
+      "nextAction": "Retain the decline; do not resubmit.",
+      "sourceKind": "Dated provider message read in connected owner mailbox; private message identifiers omitted."
+    },
+    {
+      "target": "shockwave",
+      "decisionAt": "2026-12-01T00:28:21Z",
+      "status": "external-submissions-closed",
+      "requestId": "364134",
+      "sourceUrl": "https://www.shockwave.com/",
+      "providerUrl": "https://www.shockwave.com/",
+      "note": "Provider support confirmed that external developer submissions are not being accepted. No later reopening notice was found.",
+      "nextAction": "Revisit only if the provider reopens external submissions.",
+      "sourceKind": "Dated provider message read in connected owner mailbox; private message identifiers omitted."
+    }
+  ],
+  "pendingWithoutNewMatchingResponse": [
+    "kongregate",
+    "lagged",
+    "coolmath",
+    "htmlgames",
+    "softgames",
+    "kizi",
+    "ozogames",
+    "yalgames",
+    "slowden",
+    "noadsgames"
+  ],
+  "publicCatalogChecks": [
+    {
+      "target": "slowden",
+      "observedAt": "2026-12-04T09:44:19.589072Z",
+      "sourceUrl": "https://slowden.com/api/games-live",
+      "httpStatus": 200,
+      "responseBytes": 1766215,
+      "matches": 0,
+      "searchedTerms": [
+        "riddle quest",
+        "riddle-quest",
+        "ghw1o",
+        "roobs"
+      ],
+      "note": "No matching title, historical slug or studio marker was present in the current public live-game response."
+    },
+    {
+      "target": "slowden",
+      "observedAt": "2026-12-04T09:44:20.758886Z",
+      "sourceUrl": "https://slowden.com/sitemap.xml",
+      "httpStatus": 200,
+      "urlCount": 3429,
+      "matches": 0,
+      "note": "No matching title, historical slug or studio marker was found. The historical /play/?g=riddle-quest-ghw1o URL returns a generic player shell that loads the live catalog; its HTTP 200 alone does not establish a game listing."
+    },
+    {
+      "target": "noadsgames",
+      "observedAt": "2026-12-04T09:44:21.182439Z",
+      "sourceUrl": "https://noadsgames.org/sitemap-en.xml",
+      "httpStatus": 200,
+      "urlCount": 1049,
+      "matches": 0,
+      "note": "No matching title or studio marker was found in the English sitemap."
+    },
+    {
+      "target": "noadsgames",
+      "observedOn": "2026-12-04",
+      "sourceUrl": "https://noadsgames.org/en/game/riddle-quest",
+      "httpStatus": 404,
+      "note": "This candidate listing URL was not found. The provider supplies no documented submission-status API in the retained release contract; existing submission 549 remains unresolved by these public checks."
+    }
+  ],
+  "publicVerificationLimit": "These HTTP and catalog observations do not verify gameplay or prove that no unlisted/private provider record exists. Neither SlowDen nor NoAdsGames publication was observed. Keep their existing submission records and await the provider decision without resubmitting."
+}

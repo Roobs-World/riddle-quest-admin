@@ -13,7 +13,7 @@ const states = {
   api: ["integrated", "needs-integration", "needs-review", "not-required-with-source", "partner-gated"],
   account: ["unverified", "available", "required", "owner-action", "pending"],
   build: ["unverified", "not-started", "candidate", "verified"],
-  submission: ["unverified", "not-submitted", "pending", "accepted"],
+  submission: ["unverified", "not-submitted", "pending", "accepted", "declined"],
   live: ["unverified", "not-live", "reported-live", "verified-live"],
 };
 const labels = {
@@ -23,7 +23,7 @@ const labels = {
   unverified: "Unverified", available: "Available", required: "Access required",
   "owner-action": "Owner action", pending: "Pending", "not-started": "Not started",
   candidate: "Candidate", verified: "Verified", "not-submitted": "Not submitted",
-  accepted: "Accepted", "not-live": "Not public", "reported-live": "Reported live",
+  accepted: "Accepted", declined: "Declined", "not-live": "Not public", "reported-live": "Reported live",
   "verified-live": "Verified public",
 };
 const basisLabels = {repository: "Repository planning record", "release-evidence": "Release evidence", "provider-observation": "Provider observation", "user-report": "Owner report"};

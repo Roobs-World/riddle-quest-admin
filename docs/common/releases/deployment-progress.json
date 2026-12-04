@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-02T13:45:00.000Z",
+  "updatedAt": "2026-12-04T09:50:46Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -741,8 +741,8 @@
       "branch": {
         "name": "reddit",
         "status": "pushed",
-        "commit": "9f550ba08",
-        "observedOn": "2026-11-30T08:49:05.423Z",
+        "commit": "bcdaa07c3822e3d012fcddbfc8e2679e4b3948f9",
+        "observedOn": "2026-12-04",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/reddit"
       },
       "portalUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
@@ -766,7 +766,7 @@
           "observedAt": "2026-11-30T04:30:00Z",
           "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
           "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
-          "nextAction": "Review the linked Reddit earning eligibility requirements with the account owner and resolve eligibility before enabling payment capabilities; await existing app/domain review separately."
+          "nextAction": "Review the linked Reddit earning eligibility requirements with the account owner and resolve eligibility before enabling payment capabilities. Separately resolve the denied backend exception and recheck the existing app-review request."
         }
       },
       "build": {
@@ -775,18 +775,18 @@
       },
       "submission": {
         "status": "pending",
-        "note": "Version 0.0.3 was last observed In Review for requested Public visibility on 30 November. The later CLI recheck confirmed Private visibility but could not re-read the review request."
+        "note": "Version 0.0.3 was last observed In Review for requested Public visibility on 30 November. On 4 December official Devvit CLI confirms version 0.0.3 remains Private and the normalized roobsworld.com backend fetch permission is DENIED (provider updated 30 November at 22:02:26 UTC). The separate app-review request could not be reread; its status remains the dated historical observation."
       },
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "Fresh CLI reports PRIVATE and READY. This does not establish public approval or working signed-in gameplay."
+        "note": "4 Dec 2026: version 0.0.3 remains Private. Backend fetch permission for roobsworld.com is DENIED. Public approval and working signed-in gameplay are not established."
       },
-      "nextAction": "Await Reddit’s app and backend-domain decisions, then verify signed-in gameplay and the remaining hosted acceptance journeys.",
+      "nextAction": "Inspect the existing owner-console review feedback and resolve whether Reddit permits the documented shared-backend exception. Keep the existing Firebase backend and same-origin client architecture; after permission is resolved, complete hosted acceptance and confirm the app-review decision.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T08:49:05.423Z",
-        "note": "The 08:26 UTC read-only Devvit check confirmed version 0.0.3 remains Private and the roobsworld.com fetch-domain request remains pending. The review-request endpoint was unavailable to this account, so In Review remains the earlier console observation. The previously observed gameplay connection failure is unresolved; signed-in gameplay and public availability remain unverified."
+        "date": "2026-12-04T09:43:16.426Z",
+        "note": "Fresh official Devvit CLI readback confirms Private version and denied backend permission; denial rationale was not returned."
       },
       "evidence": [
         {
@@ -830,6 +830,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/deployment-recheck-2026-11-30.md",
           "kind": "provider-observation",
           "date": "2026-11-30T08:26:00.627Z"
+        },
+        {
+          "label": "Reddit denied backend permission and private version",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/deployment-recheck-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04T09:43:16.426Z"
         }
       ],
       "website": {
@@ -837,7 +843,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "Installed privately; expanded gameplay still displayed Could not connect. Public release and playable acceptance are outstanding."
+        "note": "4 Dec 2026: version 0.0.3 remains Private. Backend fetch permission for roobsworld.com is DENIED. Public approval and working signed-in gameplay are not established."
       },
       "metrics": [
         {
@@ -1718,19 +1724,19 @@
         "note": "2 Dec 2026: deploy/crazygames cb097da8c (game ID 190927) uploaded to draft ca04d0bb-1715-402c-b830-be2222501929 as a sealed folder (422 files, 3,711,051 bytes, SHA256 9603e4c1c1b50b8f24396ce21403f9c00914992c395ce601eb37276591d40268). QA preview verified against production: CrazyGames sign-in exchange, profile, client/commerce configuration, Classic, Daily, presence and race access returned 200; a Mixed Race to 10 matched an opponent, started and accepted a correct graded guess. New accounts start with the generated player name used on every platform (no provider username is stored); players can rename in Profile. Same day: CrazyGames QA flagged ads (an unfilled banner placement was cleared), so deploy/crazygames 6876a9e9d adds a Basic Launch switch that makes no ad, banner or adblock-detection SDK calls; that sealed folder (422 files) replaced the draft upload. Later on 2 Dec: build 7 from deploy/crazygames 3952b9695 (422 files, 3,712,250 bytes, SHA256 deb24021e82a056a9ddc49a27c28583a5e054ea9878cf8a1925c5f302ae238f9) adds Instant Multiplayer party leaders landing in a joinable friend lobby, translated in-game Privacy Policy and Terms of Use links, a game surface that grows to fill large screens, and a compact presence/friends/legal row so the game keeps the player's height. CrazyGames QA detected Gameplay Start, Invite Link, Update multiplayer room and Room join listener, with no ad or banner calls."
       },
       "submission": {
-        "status": "pending",
-        "note": "2 Dec 2026 06:19 UTC: build c049b1d3-20a8-4e09-bcf7-16d8c15d5b9e (deploy/crazygames 3952b9695) submitted for Basic Launch review; the portal shows Waiting for review. QA checklist answered from observed evidence: friend invitation end to end and keeping friends together after a round were answered No because they were not verified with a second account. Covers and preview videos were made from existing artwork and real gameplay."
+        "status": "declined",
+        "note": "The submitted Basic Launch build was declined on 3 Dec 2026 at 04:36:50 UTC. Provider feedback says the overall game quality does not meet its expectations. No specific integration defect or reproducible bug was identified; this is no longer awaiting review."
       },
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
+        "note": "CrazyGames declined this submission on 3 December 2026; no public release."
       },
-      "nextAction": "Await the CrazyGames Basic Launch review. If asked, verify friend invitations and rematch with a second CrazyGames account. Commerce and rewarded continue stay disabled; the Xsolla webhook needs the real secret and Store activation first.",
+      "nextAction": "Do not resubmit the unchanged build. Retain the existing implementation and review decision; any future submission needs a substantial quality revision and a supported provider resubmission route.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-02T06:19:00Z",
-        "note": "Developer portal shows build c049b1d3 Submitted and the game Waiting for review."
+        "date": "2026-12-04",
+        "note": "Existing submission decline read from the provider message dated 3 December; no duplicate submission."
       },
       "evidence": [
         {
@@ -1798,6 +1804,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "CrazyGames decline and feedback",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-decisions-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -1805,7 +1817,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "No CrazyGames publication is claimed; Basic Launch does not serve monetized ads."
+        "note": "CrazyGames declined this submission on 3 December 2026; no public release."
       },
       "metrics": [
         {
@@ -2404,6 +2416,12 @@
           "url": "https://docs.google.com/forms/d/1Fnpoh88PSLFMLnLbg9XtRLgRwGWvIVm_36yg3dAIW7Y/viewform",
           "kind": "provider-observation",
           "date": "2026-11-30T08:49:05.423Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -2556,7 +2574,7 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "not-submitted",
+        "status": "declined",
         "note": "Pitch declined. Armor Games (NEX) replied on 1 December 2026 at 10:02 UTC to message 1a22bdaaa08140fa: \"We'll pass on this one; the gameplay seems too unengaging and casual for the experience we want for our audience.\" No build was uploaded."
       },
       "live": {
@@ -2725,14 +2743,14 @@
       "branch": {
         "name": "deploy/gamepix",
         "status": "pushed",
-        "commit": "f1f5355c9c1a0b9a255a5c45cac3f7780654dd18",
-        "observedOn": "2026-12-02T09:25:00Z",
+        "commit": "aa600cb142f980d682f6ad7c665b3fffcd67e775",
+        "observedOn": "2026-12-04",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamepix"
       },
       "portalUrl": "https://my.gamepix.com/games/riddle-quest",
       "api": {
         "status": "integrated",
-        "note": "Native SDK identity/renewal, guest storage, lifecycle/audio, ads, friends, invites, room presence and backpack have real consumers. New SDK-free HTTPS gateway supports canonical hosted Classic/Daily, recorded/live races, saves/economy and account deletion/recreation. Exact package is a guest preview with hosted code gated by a null gateway. Commerce remains disabled pending approved native/Xsolla billing.",
+        "note": "Official GamePix SDK lifecycle, audio, guest/native account saves, and signed-in production gateway are integrated in the published f1f5355c9 artifact. The provider approved SDK integration and mobile usability on 2 December. Production gateway origin is https://h5.gamepix.com. Commerce remains disabled pending approved native/Xsolla billing.",
         "sourceUrl": "https://my.gamepix.com/sdk/doc"
       },
       "account": {
@@ -2755,22 +2773,22 @@
       },
       "build": {
         "status": "verified",
-        "note": "2 Dec 2026: deploy/gamepix f1f5355c9 (sealed ZIP 3,592,197 bytes / 417 files / SHA256 1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e), draft version 3MuaxeKypBmFiFdZf87sEAY2LqX. Production gamePixGateway is active for the player origin https://h5.gamepix.com. Hosted testing in the GamePix preview fixed three defects before submission: the game rendered into a zero-height container (guest and online), the Daily request was rejected by the strict server schema, and the Race to 10 flag value kept Multiplayer hidden; soundOn/soundOff are now declared. Verified with an owner-authorised GamePix (Xsolla) player: guest play with local saves, then signed-in bootstrap, saves, profile, Classic (server coins), Daily, race access and categories, and a live PvP match that matched an opponent and accepted a graded guess - every gateway request returned 200."
+        "note": "2 Dec 2026: deploy/gamepix f1f5355c9 (sealed ZIP 3,592,197 bytes / 417 files / SHA256 1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e), draft version 3MuaxeKypBmFiFdZf87sEAY2LqX. Production gamePixGateway is active for the player origin https://h5.gamepix.com. Hosted testing in the GamePix preview fixed three defects before submission: the game rendered into a zero-height container (guest and online), the Daily request was rejected by the strict server schema, and the Race to 10 flag value kept Multiplayer hidden; soundOn/soundOff are now declared. Verified with an owner-authorised GamePix (Xsolla) player: guest play with local saves, then signed-in bootstrap, saves, profile, Classic (server coins), Daily, race access and categories, and a live PvP match that matched an opponent and accepted a graded guess - every gateway request returned 200. 4 Dec 2026: all 417 files of the publicly served version returned anonymous HTTP 200 and matched the sealed package SHA-256 manifest exactly (5,708,166 runtime bytes). No new gameplay or device certification run was performed."
       },
       "submission": {
-        "status": "pending",
-        "note": "2 Dec 2026 ~09:22 UTC: draft 1DE8SQ (version 3MuaxeKypBmFiFdZf87sEAY2LqX) submitted for review with release notes; the developer portal shows the release in REVIEW. Shop stays disabled pending approved native/Xsolla billing."
+        "status": "accepted",
+        "note": "GamePix approval received 2 Dec 2026 at 18:54:13 UTC confirms mobile usability and SDK integration approval. Provider describes an initial 7–14 days of limited-channel distribution before broader distribution. The approved public version is 3MuaxeKypBmFiFdZf87sEAY2LqX; shop remains disabled."
       },
       "live": {
-        "status": "not-live",
-        "url": null,
-        "note": "No public release or hosted SDK acceptance is verified."
+        "status": "verified-live",
+        "url": "https://www.gamepix.com/play/riddle-quest",
+        "note": "4 Dec 2026: anonymous public listing shows release/update 2 December. Play now embeds version 3MuaxeKypBmFiFdZf87sEAY2LqX; all 417 hosted runtime files match the submitted f1f5355c9 ZIP exactly. This verifies the public release and artifact identity; fresh signed-in/device gameplay was not rerun. Broader distribution remains subject to the provider rollout."
       },
-      "nextAction": "Await the GamePix review. Shop stays disabled pending approved native/Xsolla billing.",
+      "nextAction": "Preserve the approved public build and monitor the existing limited-channel rollout. Verify any later update against the exact hosted artifact; commerce stays disabled pending provider billing approval.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-02T09:25:00Z",
-        "note": "GamePix developer portal shows the release in REVIEW; hosted acceptance observed in the GamePix preview and gateway logs."
+        "date": "2026-12-04T09:46:11.203910Z",
+        "note": "Provider approval email and anonymous public listing/iframe verified; all 417 public artifact files match the submitted package."
       },
       "evidence": [
         {
@@ -2826,14 +2844,26 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamepix/docs/gamepix/native-hosted-evidence-2026-11-30.json",
           "kind": "release-evidence",
           "date": "2026-11-30T04:44:15Z"
+        },
+        {
+          "label": "GamePix approval and observed public listing",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-decisions-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Exact public GamePix artifact: 417 matching files",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamepix/docs/gamepix/evidence/public-artifact-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T09:46:11.203910Z"
         }
       ],
       "website": {
-        "status": "unverified",
-        "url": null,
-        "observedAt": null,
-        "sourceUrl": null,
-        "note": "No public release or hosted SDK acceptance is verified."
+        "status": "verified-public",
+        "url": "https://www.gamepix.com/play/riddle-quest",
+        "observedAt": "2026-12-04T09:46:11.203910Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/gamepix/docs/gamepix/evidence/public-artifact-2026-12-04.json",
+        "note": "4 Dec 2026: anonymous public listing shows release/update 2 December. Play now embeds version 3MuaxeKypBmFiFdZf87sEAY2LqX; all 417 hosted runtime files match the submitted f1f5355c9 ZIP exactly. This verifies the public release and artifact identity; fresh signed-in/device gameplay was not rerun. Broader distribution remains subject to the provider rollout."
       },
       "metrics": [
         {
@@ -2876,10 +2906,10 @@
           "id": "archiveBytes",
           "label": "Exported package bytes",
           "status": "available",
-          "value": 3584777,
+          "value": 3592197,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 51c459016203",
+            "label": "Exact exported artifact f1f5355c9c1a",
             "start": null,
             "end": null
           },
@@ -2887,17 +2917,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T04:45:36.180Z",
+          "observedAt": "2026-12-04T09:49:14.473Z",
           "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeBytes",
           "label": "Exported unpacked bytes",
           "status": "available",
-          "value": 5735646,
+          "value": 5708166,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 51c459016203",
+            "label": "Exact exported artifact f1f5355c9c1a",
             "start": null,
             "end": null
           },
@@ -2905,17 +2935,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T04:45:36.180Z",
+          "observedAt": "2026-12-04T09:49:14.473Z",
           "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeFileCount",
           "label": "Exported runtime/package files",
           "status": "available",
-          "value": 385,
+          "value": 417,
           "unit": "files",
           "period": {
-            "label": "Exact exported artifact 51c459016203",
+            "label": "Exact exported artifact f1f5355c9c1a",
             "start": null,
             "end": null
           },
@@ -2923,16 +2953,16 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T04:45:36.180Z",
+          "observedAt": "2026-12-04T09:49:14.473Z",
           "note": "native-candidate; this does not establish a public release."
         }
       ],
       "distribution": {
         "status": "exported",
         "note": "Hash-verified artifact copied; provider acceptance is separate.",
-        "latestPath": "dist/gamepix/51c459016203851d4f30b5e9d57278d559193e68/2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
+        "latestPath": "dist/gamepix/f1f5355c9c1a0b9a255a5c45cac3f7780654dd18/1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e",
         "classification": "native-candidate",
-        "exportCount": 3,
+        "exportCount": 4,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },
@@ -3034,6 +3064,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/addictinggames-build-submission-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T13:10:00.000Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -3236,6 +3272,12 @@
           "url": "https://www.zygomatic.nl/about/",
           "kind": "provider-observation",
           "date": "2026-11-30T09:55:26.762Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -3361,13 +3403,13 @@
       },
       "portalUrl": "https://developer.playkovo.com/",
       "api": {
-        "status": "needs-review",
-        "sourceUrl": "https://developer.playkovo.com/sdk",
-        "note": "Official PlayKovo SDK 2.0 documents a single hosted script, init, ad callbacks, pause/audio, gameplay/loading and storage/cloud-save APIs. The existing neutral review artifact has not been shown to implement this SDK; adapt and verify native behavior before treating it as an integrated release."
+        "status": "integrated",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playkovo/platforms/web/playkovo/release.json",
+        "note": "Dedicated PlayKovo SDK target at cf71a88c4 implements the official hosted SDK first in head, init with documented 8-second offline fallback, pause/resume, audio, loading and gameplay reporting. The exact candidate audit passed and the uploaded hosted preview completed a Classic round on 2 December. Ads and purchases are absent; saves remain local. Provider review and final submission are still outstanding."
       },
       "account": {
         "status": "available",
-        "note": "2 Dec 2026: the authenticated PlayKovo developer workspace is accessible and holds the existing Riddle Quest draft.",
+        "note": "2 Dec 2026: the authenticated PlayKovo developer workspace is accessible and holds the existing Riddle Quest draft. 4 Dec 2026: the available browser session is signed out; restore the existing account session. This does not imply the account or draft was removed.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developer.playkovo.com/developer",
@@ -3396,7 +3438,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Owner: confirm the four required declarations on the PlayKovo submit step, choose whether to allow partner-catalog distribution (mobile distribution with PlayKovo ads stays off), then submit for review and record the outcome.",
+      "nextAction": "Restore the existing signed-in PlayKovo session, then inspect and confirm the four factual declarations on the saved final step and choose optional partner-catalog distribution. Mobile distribution with PlayKovo ads stays off. Submit the existing uploaded draft once these owner requirements are satisfied.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-02T07:45:00Z",
@@ -3444,6 +3486,18 @@
           "url": "https://developer.playkovo.com/sdk",
           "kind": "official-source",
           "date": "2026-11-30T10:07:37.906Z"
+        },
+        {
+          "label": "PlayKovo session access and preserved draft",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-decisions-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Dedicated PlayKovo SDK release definition",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playkovo/platforms/web/playkovo/release.json",
+          "kind": "provider-observation",
+          "date": "2026-12-02T07:45:00Z"
         }
       ],
       "website": {
@@ -3494,10 +3548,10 @@
           "id": "archiveBytes",
           "label": "Exported package bytes",
           "status": "available",
-          "value": 1034801,
+          "value": 3575112,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 8ce3848abb79",
+            "label": "Exact exported artifact cf71a88c4896",
             "start": null,
             "end": null
           },
@@ -3505,17 +3559,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.438Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "observedAt": "2026-12-04T09:49:22.033Z",
+          "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeBytes",
           "label": "Exported unpacked bytes",
           "status": "available",
-          "value": 1997717,
+          "value": 5664542,
           "unit": "bytes",
           "period": {
-            "label": "Exact exported artifact 8ce3848abb79",
+            "label": "Exact exported artifact cf71a88c4896",
             "start": null,
             "end": null
           },
@@ -3523,17 +3577,17 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.438Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "observedAt": "2026-12-04T09:49:22.033Z",
+          "note": "native-candidate; this does not establish a public release."
         },
         {
           "id": "runtimeFileCount",
           "label": "Exported runtime/package files",
           "status": "available",
-          "value": 24,
+          "value": 412,
           "unit": "files",
           "period": {
-            "label": "Exact exported artifact 8ce3848abb79",
+            "label": "Exact exported artifact cf71a88c4896",
             "start": null,
             "end": null
           },
@@ -3541,16 +3595,16 @@
             "label": "Hash-verified distribution inventory",
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
-          "observedAt": "2026-11-30T03:50:35.438Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "observedAt": "2026-12-04T09:49:22.033Z",
+          "note": "native-candidate; this does not establish a public release."
         }
       ],
       "distribution": {
-        "status": "review-only",
-        "note": "Existing historical artifact only; no current native release claimed.",
-        "latestPath": "dist/playkovo/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
-        "classification": "historical-neutral-review",
-        "exportCount": 1,
+        "status": "exported",
+        "note": "Hash-verified artifact copied; provider acceptance is separate.",
+        "latestPath": "dist/playkovo/cf71a88c4896ab1b815ceae89a1bea7e1b8dda00/b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
+        "classification": "native-candidate",
+        "exportCount": 2,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
       }
     },
@@ -3634,6 +3688,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:27:08.692Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -3848,6 +3908,12 @@
           "url": "https://lagged.dev/support",
           "kind": "provider-observation",
           "date": "2026-11-30T09:37:36.387Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -4050,6 +4116,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:28:20.048Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -4941,8 +5013,8 @@
       "branch": {
         "name": "deploy/playgama",
         "status": "pushed",
-        "commit": "6d7c3f6129276874f1944777ca213ca0a86dbf57",
-        "observedOn": "2026-12-01T03:22:23Z",
+        "commit": "7aec8c4eb94a486fdfcc62c0e95fc4ed11493b31",
+        "observedOn": "2026-12-04",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playgama"
       },
       "portalUrl": "https://wiki.playgama.com/playgama/quick-start",
@@ -4975,18 +5047,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Owner-approved sandbox update. The first full-game archive went public at 03:04 UTC but failed to start on the sandbox channel; corrected archive cmx447epb15b9ie0hw1szglzz replaced it at 03:19 UTC (about 15 minutes' outage). Catalog moderation and human certification have not occurred."
+        "note": "Owner-approved sandbox update. The first full-game archive went public at 03:04 UTC but failed to start on the sandbox channel; corrected archive cmx447epb15b9ie0hw1szglzz replaced it at 03:19 UTC (about 15 minutes' outage). Catalog moderation and human certification have not occurred. 4 Dec 2026: current archive is PASSED and sandbox publication is unchanged; catalog eligibility remains false (MODERATION_UNAVAILABLE) and human certification is absent. Starter traffic finished 3 December. No duplicate publication or new traffic spend was attempted."
       },
       "live": {
         "status": "verified-live",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met. 2 Dec 2026: Playgama support asked whether the earlier stale-archive issue persisted; a fresh fetch confirmed the sandbox serves the latest patch, and support was told the ticket can close. 2 Dec 2026 09:40 UTC: the developer console showed the sandbox targets at 2/100 qualifying plays, 10:59 average play time (target 8:00) and 6.50 ad shows per play (target 0.30); the free one-time starter boost (~50 gameplays) was claimed. The game moves to the catalog automatically once all targets are met."
+        "note": "Public sandbox serves full-game archive cmx447epb15b9ie0hw1szglzz (patch cmx44aqc215ecie0hd3yrvw23). At 03:20 UTC an anonymous desktop Chrome accepted consent and reached the full game with the solar system, first Classic riddle and tutorial. Sandbox only; listing expires 31 December unless play targets are met. 2 Dec 2026: Playgama support asked whether the earlier stale-archive issue persisted; a fresh fetch confirmed the sandbox serves the latest patch, and support was told the ticket can close. 2 Dec 2026 09:40 UTC: the developer console showed the sandbox targets at 2/100 qualifying plays, 10:59 average play time (target 8:00) and 6.50 ad shows per play (target 0.30); the free one-time starter boost (~50 gameplays) was claimed. Meeting qualification targets unlocks the moderation step; human certification and a human moderation submission remain required. 4 Dec 2026: provider readback confirms the same archive ACTIVE/VISIBLE/PUBLISHED in the sandbox; catalog release remains unavailable. Current qualification metrics were not exposed by this read; the 2 December values are historical."
       },
-      "nextAction": "Complete human certification and native account/save/device acceptance on the public sandbox, then submit for catalog moderation once available. Meet sandbox targets (100 plays, 8 min average, 0.3 ad shows per play) before the 31 December expiry. Playgama support confirmed (2 Dec) that Submit for Review unlocks once the sandbox targets are met, and QA-tool changes do not affect the queue position.",
+      "nextAction": "Complete human certification on current archive cmx447epb15b9ie0hw1szglzz, meet qualification targets and recheck catalog eligibility. A human submits for moderation once enabled. Any share-traffic bonus requires real published-post URLs and explicit approval.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-01T03:22:23Z",
-        "note": "Public sandbox reached the first riddle on the corrected full-game archive; answer progression and ads were verified in the QA Tool, not publicly."
+        "date": "2026-12-04T09:41:55Z",
+        "note": "Official connector recheck confirms unchanged public sandbox and unavailable catalog moderation; completed starter campaign is not catalog approval."
       },
       "evidence": [
         {
@@ -5110,14 +5182,20 @@
         {
           "label": "Full-game sandbox update (1 Dec)",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-sandbox-update-2026-12-01.json"
+        },
+        {
+          "label": "Playgama current archive and catalog gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/evidence/release-continuation-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T09:41:55Z"
         }
       ],
       "website": {
         "status": "verified-public",
         "url": "https://playgama.ai/play/3iujclsuwbft6x",
-        "observedAt": "2026-11-30T11:36:37.803Z",
-        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/playgama-public-play-2026-11-30.json",
-        "note": "Public sandbox serves session-repair archive cmx35cd9w58dxn70he953nn3x (patch cmx35gdg1521vn50h6roy7b3k). On 30 November 11:36 UTC a desktop Chrome session accepted the host consent, completed the tutorial and reached the first Classic riddle without the earlier session error. Sandbox only: catalog moderation and human certification have not occurred."
+        "observedAt": "2026-12-04T09:41:55Z",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playgama/docs/playgama/evidence/release-continuation-2026-12-04.json",
+        "note": "4 Dec 2026 provider readback confirms public sandbox archive cmx447epb15b9ie0hw1szglzz remains ACTIVE/VISIBLE/PUBLISHED. Catalog moderation is unavailable and human certification remains incomplete. Sandbox availability is separate from catalog release."
       },
       "metrics": [
         {
@@ -6102,6 +6180,12 @@
           "url": "https://www.softgames.com/html5-game-publishing/",
           "kind": "provider-observation",
           "date": "2026-11-30T09:33:39.023Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -6696,6 +6780,12 @@
           "url": "https://kizi.com/developers",
           "kind": "provider-observation",
           "date": "2026-11-30T09:37:36.387Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -7044,7 +7134,7 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "not-submitted",
+        "status": "declined",
         "note": "Suitability enquiry declined. GameFlare replied on 30 November 2026 at 11:46 UTC to message 1a22be5d62f1296f: \"Unfortunately, we are not interested in publishing this game.\" No build was uploaded and no agreement exists."
       },
       "live": {
@@ -9072,6 +9162,12 @@
           "url": "https://ozogames.com/for-developers/",
           "kind": "provider-observation",
           "date": "2026-11-30T08:52:50.907Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -9230,13 +9326,13 @@
       "live": {
         "status": "unverified",
         "url": null,
-        "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof. 2 Dec 2026 13:00 UTC recheck: the site search for 'riddle' returned no Riddle Quest result and /game/riddle-quest/ and /games/riddle-quest/ return 404; still not published."
+        "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof. 2 Dec 2026 13:00 UTC recheck: the site search for 'riddle' returned no Riddle Quest result and /game/riddle-quest/ and /games/riddle-quest/ return 404; still not published. 4 Dec 2026: anonymous live catalog (1,766,215 bytes) and 3,429-URL sitemap contain no Riddle Quest match. A historical player URL returns a generic shell, not an assigned live game. No newer provider decision was found; preserve the existing submission."
       },
       "nextAction": "Recheck the existing submission and public catalog for its assigned game page, then verify the embedded release. Do not submit a duplicate; no owner approval or account step remains for this submission.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T11:09:20Z",
-        "note": "Fresh anonymous recheck: expected game pages return 404 and the 3,419-URL sitemap has no Riddle Quest entry. The acknowledged submission remains pending; no duplicate was sent."
+        "date": "2026-12-04",
+        "note": "4 Dec 2026: anonymous live catalog (1,766,215 bytes) and 3,429-URL sitemap contain no Riddle Quest match. A historical player URL returns a generic shell, not an assigned live game. No newer provider decision was found; preserve the existing submission."
       },
       "evidence": [
         {
@@ -9280,6 +9376,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
           "kind": "provider-observation",
           "date": "2026-11-30T11:09:20Z"
+        },
+        {
+          "label": "Pending-provider mailbox and public catalog recheck",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -9287,7 +9389,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof."
+        "note": "4 Dec 2026: anonymous live catalog (1,766,215 bytes) and 3,429-URL sitemap contain no Riddle Quest match. A historical player URL returns a generic shell, not an assigned live game. No newer provider decision was found; preserve the existing submission."
       },
       "metrics": [
         {
@@ -9420,13 +9522,13 @@
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified. 2 Dec 2026 13:00 UTC recheck: no Riddle Quest listing on the catalog home and /en/game(s)/riddle-quest return 404; still awaiting the decision on submission 549."
+        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified. 2 Dec 2026 13:00 UTC recheck: no Riddle Quest listing on the catalog home and /en/game(s)/riddle-quest return 404; still awaiting the decision on submission 549. 4 Dec 2026: 1,049-URL English sitemap contains no Riddle Quest match and /en/game/riddle-quest returns 404. No newer decision for submission 549 was found; no duplicate submitted."
       },
       "nextAction": "Await the decision for submission 549, then verify its public URL and exact hosted build. Do not submit a duplicate; the one-attempt journal is retained.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T11:09:20Z",
-        "note": "Fresh anonymous recheck: no public Riddle Quest page or English sitemap entry. Submission 549 remains pending review; no duplicate was sent."
+        "date": "2026-12-04",
+        "note": "4 Dec 2026: 1,049-URL English sitemap contains no Riddle Quest match and /en/game/riddle-quest returns 404. No newer decision for submission 549 was found; no duplicate submitted."
       },
       "evidence": [
         {
@@ -9470,6 +9572,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/public-recheck-2026-11-30T1109.json",
           "kind": "provider-observation",
           "date": "2026-11-30T11:09:20Z"
+        },
+        {
+          "label": "Pending-provider mailbox and public catalog recheck",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -9477,7 +9585,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "Provider explicitly says received, not approved. No public game URL or exact hosted build has been verified."
+        "note": "4 Dec 2026: 1,049-URL English sitemap contains no Riddle Quest match and /en/game/riddle-quest returns 404. No newer decision for submission 549 was found; no duplicate submitted."
       },
       "metrics": [
         {
@@ -9672,6 +9780,12 @@
           "url": "https://yalgames.com/developers/",
           "kind": "provider-observation",
           "date": "2026-11-30T09:37:36.387Z"
+        },
+        {
+          "label": "4 December mailbox recheck; no new decision",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {

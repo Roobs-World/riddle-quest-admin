@@ -327,9 +327,21 @@
           "runtimeBytes": 5735646,
           "runtimeFileCount": 385,
           "manifestSha256": "078be6c80ca140b8ed44bc5ff2c7312747dfd8b21e3f08d47c42dad3ce64e334"
+        },
+        {
+          "path": "dist/gamepix/f1f5355c9c1a0b9a255a5c45cac3f7780654dd18/1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e",
+          "sourceCommit": "f1f5355c9c1a0b9a255a5c45cac3f7780654dd18",
+          "sourceCommitTime": 1796203120,
+          "artifactIdentity": "1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e",
+          "classification": "native-candidate",
+          "exportedAt": "2026-12-04T09:49:14.473Z",
+          "archiveBytes": 3592197,
+          "runtimeBytes": 5708166,
+          "runtimeFileCount": 417,
+          "manifestSha256": "e7af4c4cc2fbbecfff1590e0a3aeda0eb4090ff5ed699e37be5d80089aa59d17"
         }
       ],
-      "latest": "dist/gamepix/51c459016203851d4f30b5e9d57278d559193e68/2832fe2f678ad10948ca567296d98ee370a0807fc6ea713f2be9af10006645e3",
+      "latest": "dist/gamepix/f1f5355c9c1a0b9a255a5c45cac3f7780654dd18/1a63106854275a450ff2f075bb9f35a2229b8d3f2cce21cf7089487e7cc8060e",
       "rejected": []
     },
     {
@@ -376,8 +388,8 @@
     },
     {
       "target": "playkovo",
-      "status": "review-only",
-      "note": "Existing historical artifact only; no current native release claimed.",
+      "status": "exported",
+      "note": "Hash-verified artifact copied; provider acceptance is separate.",
       "exports": [
         {
           "path": "dist/playkovo/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
@@ -390,9 +402,21 @@
           "runtimeBytes": 1997717,
           "runtimeFileCount": 24,
           "manifestSha256": "9927bd01f18b1ebda4d08317d3139dea5ae81ab10900bad7cf096160370926bc"
+        },
+        {
+          "path": "dist/playkovo/cf71a88c4896ab1b815ceae89a1bea7e1b8dda00/b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
+          "sourceCommit": "cf71a88c4896ab1b815ceae89a1bea7e1b8dda00",
+          "sourceCommitTime": 1796197346,
+          "artifactIdentity": "b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
+          "classification": "native-candidate",
+          "exportedAt": "2026-12-04T09:49:22.033Z",
+          "archiveBytes": 3575112,
+          "runtimeBytes": 5664542,
+          "runtimeFileCount": 412,
+          "manifestSha256": "519d888842ccb782b6a5a5c57c0cbe935460ed2eb9dad98a1c461f89e8415823"
         }
       ],
-      "latest": "dist/playkovo/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
+      "latest": "dist/playkovo/cf71a88c4896ab1b815ceae89a1bea7e1b8dda00/b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
       "rejected": []
     },
     {
