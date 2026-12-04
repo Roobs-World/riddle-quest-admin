@@ -84,32 +84,33 @@ def bullets(blocks, items): blocks.append(("bullets", items))
 b = page("Riddle Quest business plan")
 p(b, "Investor and business partner edition")
 p(b, "ROOBS WORLD LIMITED  |  4 December 2026")
-h(b, "The commercial objective")
-p(b, "Riddle Quest aims to reach £10,000 in monthly business revenue by building a repeat audience for its riddle and word game. This plan sets out a proposed route to that objective, the commercial evidence still needed and the capital required under explicit planning assumptions. The target is business revenue, not the founder’s salary or profit.")
-p(b, "The product has moved beyond pre-launch preparation. Four regular releases are publicly available: Jest, itch.io, the standalone web game and GamePix. Playgama also hosts a public qualification sandbox. The wider release tracker covers 53 destinations, including private builds, applications and declined opportunities; it does not represent 53 commercial distribution agreements. [1]")
-p(b, "The next investment case is commercial validation. Existing distribution gives the business places to learn about retention, paying behaviour and partner economics. It does not yet demonstrate repeatable demand. Jest reported zero product and subscription sales and zero developer payments at the 4 December check; revenue for other channels remains unavailable. There is no verified consolidated MAU, retention, acquisition cost or lifetime value. [2]")
-h(b, "The proposed route")
-p(b, "Prioritise the live channels, complete near-ready submissions where the owner can satisfy the remaining requirements, and improve the experience in response to measured player behaviour. Increase acquisition spending only when retained contribution supports it. Maintain platform expansion as a source of distribution, with explicit limits on the time spent on blocked or declined destinations.")
-p(b, "The illustrative target case reaches £10,000 in month 12 at 50,000 monthly active channel users, with £6,000 from purchases and £4,000 from approved advertising. These are required-scale assumptions, not a prediction of demand. The model suggests £35,000 of opening working capital for this path, subject to actual liabilities, quotes and receipts. No investment terms, funding award or valuation are assumed.")
-h(b, "The partner proposition")
-p(b, "Seek a publishing or investment partner who can help demonstrate audience quality, improve commercial execution and open accountable distribution. A staged agreement tied to 90-day evidence is more credible than financing every outstanding platform at once. The business should retain clear ownership of its IP and negotiate marketing obligations, reporting and recoupment before accepting any offer.")
+h(b, "The investment case")
+p(b, "We propose a 90-day commercial validation programme for Riddle Quest, a playable riddle and word game led by founder Craig Beswetherick. The objective is £10,000 in monthly business revenue. The immediate investment decision is whether players return and generate enough retained receipts to justify growth spending.")
+p(b, "The product is publicly available on Jest, itch.io, the standalone web and GamePix, with a separate public Playgama qualification sandbox. The 53-destination release pipeline demonstrates delivery capacity, but only these four regular public releases are verified. It does not establish audience demand or 53 publishing agreements. [1]")
+p(b, "Commercial traction is unproven. Jest reported zero product and subscription sales and developer payments at the 4 December check; other-channel revenue remains unavailable. CrazyGames declined on overall quality, and Armor Games judged the gameplay insufficiently engaging for its audience. Those decisions strengthen the case for measured product improvement before more acquisition spend. [1, 2]")
+h(b, "The proposed commitment")
+p(b, "A provisional first commitment of £17,500 would cover the target case’s £15,125 net cash requirement for January–March 2027 and a £2,375 cushion. A further £17,500 would be considered only against the day-90 evidence and a revised cash forecast. These are proposed terms for discussion, not secured finance or an agreed owner funding ask. Opening cash, current costs and liabilities must first be reconciled.")
+p(b, "The annual illustration assumes the full £35,000 is available from January. It reaches £10,000 monthly net receipts in December at 50,000 active channel users: £6,000 from purchases and £4,000 from approved advertising. The audience, conversion and ad yield are unverified assumptions. Removing ad receipts raises peak cash needs to £39,150 before a buffer, so £35,000 is adequate only within the stated target conditions.")
+h(b, "What would justify expansion")
+p(b, "The first 90 days must produce reliable completion and return cohorts, reconciled transactions, usable acquisition attribution and evidence of a repeat distribution source. Early cohorts of 100–300 players can reveal usability and return problems; they cannot prove a 2% payer rate or a £10 retained monthly payer value. Investment should fund this learning and the required product work, with paid expansion conditional on observed contribution.")
+p(b, "A focused angel or strategic publishing partner is the appropriate discussion at this stage. We seek capital and practical distribution or acquisition expertise, with defined reporting and commercial obligations. A £10,000 monthly revenue milestone alone does not support a venture-scale valuation or exit claim.")
 
 b = page("The product and its audience")
 p(b, "Riddle Quest gives players a riddle before they make a word guess, then uses colour feedback to help them deduce the answer. Classic progression and a Daily Challenge support both longer play and a daily habit. Coins, hints, extra attempts and skips support the game loop; online editions add profiles, achievements, leaderboards and live Race to 10 challenges. Features and commercial services vary by platform. [1]")
-p(b, "Self-contained editions carry 180 Classic riddles and 16 locales. Jest is English-only, and its published feature description records 61 achievements. Local editions do not imply a universal account, cloud save or multiplayer service. This variation should be made clear in each store listing and partner pitch. [1]")
+p(b, "Self-contained editions carry 180 Classic riddles in 16 locales. Their Daily rotation draws from the same 180 entries, so the catalogue is finite and does not provide 365 unique daily riddles per year. Jest is English-only and records 61 achievements. Local editions do not imply universal accounts, cloud saves or multiplayer. [1, 12]")
 h(b, "Who the business should serve first")
-p(b, "The initial audience hypothesis is adults who already enjoy daily word puzzles, riddles and short browser games. The earlier funding pack proposed ages 18–45; that is a recruitment hypothesis, not an observed demographic. Recruit by puzzle interest and behaviour before narrowing the audience through unsupported assumptions about age or spending.")
+p(b, "The initial audience hypothesis is adults who already enjoy daily word puzzles, riddles and short browser games. Recruit by puzzle interest and observed behaviour; an earlier proposed age range of 18–45 has not been validated. The product needs to earn repeat use in a market with abundant free alternatives.")
 p(b, "The main player need is an enjoyable, understandable puzzle that is easy to start and gives a reason to return. The commercial buyer on a distribution platform is different: a publisher needs a dependable game, appropriate monetisation, measurable engagement and economical support. The pitch must satisfy both groups.")
 table(b, ["Alternative", "Established appeal", "Riddle Quest response"], [
     ["Wordle", "A daily word puzzle, colour feedback and social comparison.", "Show the riddle, progression and optional race experience clearly."],
     ["Ryddle", "Daily riddle, one-word answer, hints, streaks and an archive.", "Compete on execution and breadth of play; riddle-first guessing is not unique."],
     ["Other free puzzle games", "Immediate play and abundant choice at little or no cost.", "Reduce first-session friction and prove repeat visits before increasing spend."],
 ], [1.15, 2.35, 3.0])
-p(b, "Wordle and Ryddle are direct product references, not financial comparables. Neither their revenue nor their audience is assumed in this plan. Riddle Quest’s proposed advantage is the combined experience of riddle solving, progression and competition, subject to evidence that players value it. [3, 4]")
-h(b, "Product priorities")
-p(b, "Focus early work on comprehension of the first riddle, fair hint value, readable mobile controls, content quality and a clear reason to return. New content needs editorial review and a verified rights trail. Do not add monetisation pressure that harms completion or retention.")
+p(b, "These are product references, not financial comparables. The shared codebase and content catalogue are delivery assets, rather than a proven moat. Any durable advantage must come from content quality, a returning audience and permissioned community relationships that players value. [3, 4]")
+h(b, "Offers and content capacity")
+p(b, "Web packs were observed at £0.99–£19.99 on 30 November. Jest’s 26 November offer included six USD packs from $0.99 to $19.99 and $4.99 monthly Premium, with a 3,400-coin periodic grant. These dated offers need live rechecking. Measure editorial and translation hours per accepted riddle, support demand and correction backlog before promising a replenishment schedule within the £750 monthly content/support allowance. [1, 11]")
 
-b = page("Release position and commercial evidence")
+b = page("Release evidence and market feedback")
 table(b, ["Channel group", "Verified position on 4 December", "Commercial next step"], [
     ["Jest", "Public game; zero reported product and subscription sales and developer payments at the latest check.", "Measure cohorts and offer conversion; reconcile provider statements."],
     ["Web and itch.io", "Public releases. Web checkout reached live Stripe Checkout in the recorded review.", "Verify actual settlement and refunds; measure eligible purchases."],
@@ -119,27 +120,41 @@ table(b, ["Channel group", "Verified position on 4 December", "Commercial next s
 ], [1.15, 2.85, 2.5])
 p(b, "GamePix described an initial limited-channel period of 7–14 days before wider distribution. This is the provider’s stated process, not a guaranteed audience or rollout date. Its shop is disabled pending approved billing. The Playgama sandbox is separately labelled because it is not catalog approval. [1]")
 h(b, "What the evidence supports")
-p(b, "The project has built and delivered a functioning product across multiple environments. The public release and provider checks support technical delivery, not market validation. Sandbox purchases establish payment handling, grants and persistence; they do not establish willingness to pay. Tiny qualification samples and web request totals should not be presented as traction.")
+p(b, "CrazyGames declined the submitted game on 3 December because its overall quality fell below expectations. Armor Games declined on 1 December, describing the gameplay as too unengaging and casual for its audience. Neither response diagnoses a specific defect. Treat them as commercial counterevidence: observe first-session confusion, second-puzzle starts and later returns, then prioritise the changes that improve those measures. [1]")
 p(b, "Jest’s 4 December API observation reports zero sales and developer payments; this is a dated platform observation, not a company-wide financial statement. Provider activity fields have different definitions and must not be added together to manufacture an audience total. Other-channel revenue remains unverified, rather than being assumed to be zero. [2]")
 h(b, "Evidence required for investment")
-bullets(b, ["Weekly channel-level active users, first-puzzle completion and returning-user cohorts, with definitions and sample sizes.", "D1, D7 and D30 retention, acquisition source and country or device breakdown where legitimately available.", "Payers, purchase frequency, refunds, net receipts and payout reconciliation for each enabled commercial channel.", "A consistent record of acquisition spend, attributable new players and their retained contribution."])
+bullets(b, ["First-puzzle completion, second-puzzle starts and D1/D7/D30 return by channel and acquisition cohort, with sample sizes and clear definitions.", "Unique payers, purchases, refunds, net receipts and cash settlements; exclude sandbox payments from commercial results.", "Attributable new players, campaign spend and 90-day contribution. Public page requests and tiny qualification samples are not audience traction."])
 
-b = page("Distribution and audience growth")
-p(b, "Operate two connected workstreams: improve the live game and finish justified distribution opportunities. The priority order is based on commercial learning and the effort needed to unblock a destination. A growing release count is useful only when it produces players or reduces a meaningful commercial risk.")
-table(b, ["Priority", "Work", "Release or spending condition"], [
-    ["First", "Jest, standalone web, itch.io and GamePix: verify listing, return journey, reporting and supported monetisation.", "Current provider access, reconciled receipts and observable player behaviour."],
-    ["Next", "Track PlayKovo moderation and its requested partner-site distribution; progress Playgama qualification and other justified submissions.", "Owner declarations, provider approval and exact artifact verification."],
-    ["Conditional", "Reddit, Facebook and Android; other approval-gated or large integration work.", "Resolve platform permissions or account restrictions before further major effort."],
-    ["Review", "Declined or poor-fit destinations, including the CrazyGames quality decline.", "Address the stated issue or demonstrate a substantive product change before resubmission."],
-], [0.8, 3.1, 2.6])
-h(b, "Acquire players through measurable experiments")
-p(b, "Use partner discovery, platform featuring where offered, search-friendly public pages and founder-led puzzle content as the initial earned distribution routes. Invite relevant puzzle communities through their permitted channels. Give every campaign a consistent destination and source identifier. The founder should approve campaign budgets and outreach, with clear spending limits.")
-p(b, "The model’s acquisition budget rises from £0 to £3,000 per month. It does not buy the forecast audience by itself. For example, at an illustrative £1 cost per newly acquired player, £3,000 buys 3,000 new players; if only 500 return from that cohort the next month, those are separate quantities. Reaching 50,000 monthly channel users would therefore depend heavily on retained users and earned or partner distribution. Neither distribution volume nor that acquisition price is verified.")
-h(b, "Experiment gates")
-p(b, "Start with 100–300 recruited players per meaningful cohort where feasible. Record first-riddle completion and D1/D7 return before interpreting paid conversion. A practical initial improvement target is 70% first-riddle completion, 25% D1 and 10% D7 retention; these are internal decision thresholds, not industry benchmarks or achieved results. Revisit them after enough observations to understand confidence and channel differences.")
-p(b, "Cap the first paid experiment at £250. Expand only when attribution works and observed 90-day net contribution per acquired user covers acquisition cost with a proposed 30% buffer. Do not infer lifetime value from a short cohort. Pause spending when evidence is insufficient, retention falls or receipts cannot be reconciled.")
+b = page("Channel priorities and acquisition experiments")
+p(b, "Use Jest, web, itch.io and GamePix to learn from real players first. Track PlayKovo moderation and its requested partner distribution, and progress Playgama qualification. Resolve Reddit, Facebook and Android access or permission gates before assigning further major integration effort. Do not resubmit unchanged declined games.")
+p(b, "The first-quarter acquisition allowance is £750: £250 in February and £500 in March. The following proposed experiments allocate that same allowance; they add no extra spend. Craig owns approvals, attribution and results. Quotes, campaign access and consent requirements must be confirmed before money is committed.")
+table(b, ["Source and timing", "Cash cap", "Measure", "Stop or next decision"], [
+    ["Jest acquisition campaign in February", "£250", "Attributed new players; first puzzle completion; D7 return; real transactions.", "Do not start without attribution. Stop at the cap; no automatic renewal."],
+    ["One web puzzle-interest campaign in March", "£250", "Cost per activated new player; completion; D7 return and cohort receipts.", "Do not scale from clicks. Pause if completion or return is below the agreed learning gate."],
+    ["One puzzle newsletter placement in March", "£250", "Tagged visits becoming players, later returns and receipts.", "Require a quote and tagged link. Do not repeat without attributable player evidence."],
+    ["GamePix and itch.io discovery; founder puzzle posts", "£0 media", "New and returning channel users; source and referral data where available.", "Review weekly; no assumed featuring, audience volume or paid yield."],
+], [1.75, .65, 2.0, 2.1])
+h(b, "Separate learning from scaling")
+p(b, "Recruit 100–300 players per initial cohort where feasible. Proposed learning thresholds are 70% first-puzzle completion, 25% D1 return and 10% D7 return: returning one or seven days after starting. These are internal starting points, not industry benchmarks or achieved results. Report uncertainty, compare like-for-like cohorts and revise unsuitable thresholds.")
+p(b, "At an assumed 2% payer rate, 100–300 players produce only 2–6 payers. That is too little to establish payer value or stable conversion. Before substantial paid expansion, observe repeat cohorts, a materially larger real-purchase sample and settled receipts. A planning review point is at least 2,500 attributable players and 50 real payers across several weeks; even then, concentration, refunds and uncertainty must be reported.")
+p(b, "Paid budgets are conditional experiment caps. Release later budgets only when measured 90-day contribution covers acquisition cost by at least 1.3 times and the product experience remains acceptable. Advertising credits, if awarded, should be recorded separately from cash spend so the apparent acquisition cost is not distorted.")
 
-b = page("The route to 10000 pounds a month")
+b = page("Audience requirements and acquisition economics")
+p(b, "The 50,000-user target needs a distribution explanation. This table works backwards from monthly active users (MAU), summed across channels. It assumes 30% of the preceding month’s active channel users return, and uses £1 per paid new player only to illustrate volume. Neither assumption is measured, and £1 fails the contribution example below.")
+table(b, ["2027", "Target MAU", "Returning", "Paid new", "Earned new or reactivated"], [
+    ["March", "3,000", "450", "500", "2,050"],
+    ["June", "12,000", "2,400", "1,250", "8,350"],
+    ["September", "32,000", "7,500", "2,000", "22,500"],
+    ["December", "50,000", "13,500", "3,000", "33,500"],
+], [.8, 1.1, 1.1, 1.0, 2.5])
+p(b, "Each row sums to the target MAU. Returning users were active in the prior month; the final column must come from new unpaid arrivals or reactivated older users, excluding those already counted. Channel totals may include the same person on different platforms. Monthly return is not the same measure as D7 retention.")
+p(b, "In December, earned and partner routes would need to supply 33,500 additional active channel users under this illustration. No partner has committed that reach. Before adopting the growth path, require a repeatable source-by-source record and a partner distribution plan with actual delivery reports. If that evidence fails to emerge, reduce the audience forecast and spending together.")
+h(b, "Contribution sets the affordable acquisition cost")
+p(b, "The target monetisation model yields £0.20 per active channel user per month. Less the modeled £0.005 variable service allowance leaves £0.195 before fixed costs and any additional support or content cost. An illustrative cohort with 100% active in month one, 30% in month two and 15% in month three yields £0.28275 contribution per acquired player. This assumes the cohort monetises like the overall target mix, which is unverified.")
+p(b, "With the proposed 1.3-times contribution cover, that example supports a maximum acquisition cost of about £0.22 per new player. Even three full active months yield £0.585 contribution and a £0.45 ceiling. A £1 acquisition cost would not repay within 90 days under either illustration. Additional servicing costs lower the ceiling further.")
+p(b, "Measure 90-day contribution as cohort net receipts less incremental serving, content and support costs, divided by acquired players. Actual cost per acquisition is attributable campaign spend divided by activated new players. Payback occurs when cumulative cohort contribution covers that spend. Use observed cohorts to make the decision; this calculation is not a lifetime-value claim.")
+
+b = page("The route to ten thousand pounds a month")
 p(b, "For this plan, revenue means company net receipts after the platform’s share, payment costs, indirect taxes, refunds and chargebacks, before operating costs. It is neither consumer checkout value nor accounting profit. The accountant must confirm the statutory gross-versus-net recognition policy. USD platform receipts must be converted using actual settlement rates.")
 p(b, "Monthly active channel users means the sum of channel-level MAU, not unique people across the whole game. The model allocates 60% of that activity to purchase-enabled channels and 40% to approved ad-supported channels. A person may appear on more than one channel. These allocations are planning assumptions and must be replaced by observed eligible activity.")
 table(b, ["Monthly assumption", "Cautious", "Target", "Stronger"], [
@@ -151,12 +166,13 @@ table(b, ["Monthly assumption", "Cautious", "Target", "Stronger"], [
     ["Channel MAU needed for £10000", "177,305", "50,000", "26,042"],
 ], [3.2, 1.1, 1.1, 1.1])
 p(b, "In the target case, 30,000 purchase-eligible monthly users at 2% conversion produce 600 payers. At £10 retained receipts per payer, purchases contribute £6,000. A further 20,000 ad-eligible channel users at 25 impressions each produce 500,000 impressions. At £8 publisher net receipts per thousand, advertising contributes £4,000. All monetisation inputs are unproven assumptions.")
+p(b, "The £10 payer value requires a suitable basket after deductions. Measure packs, repeat purchases and subscription receipts separately before blending them. Premium’s coin grant may replace pack demand; the two offers cannot be counted as independent revenue from the same payer without actual purchases. [11]")
 h(b, "Commercial constraints")
 p(b, "Jest currently describes developer shares of 70% or 90% of net purchase revenue according to acquisition attribution; those percentages are not shares of the checkout price. It prohibits third-party ad monetisation. GamePix currently advertises a 50% net revenue share, subject to the accepted agreement. itch.io allows a configurable platform share, with payment fees separately deducted. These facts do not validate the assumed receipts per payer or ad RPM. [5–7]")
 p(b, "Advertising revenue is conditional on an approved, supported implementation and commercial terms on eligible channels. It is not a permission to add ads to restricted builds. If advertising contributes nothing, the target purchase assumptions require about 83,334 channel-active users at the same 60% purchase allocation to reach £10,000. If purchases contribute nothing, the target ad assumptions require 125,000 channel-active users at the 40% allocation.")
 
 b = page("Twelve month target cash model")
-p(b, "January to December 2027 is the proposed planning period, not an agreed deadline or a forecast of proven demand. The illustration assumes £35,000 cash is available on 1 January, no other financing, and a one-month lag between earned net receipts and collection. Opening cash and payout terms have not been established. Tables round to whole pounds; the CSV retains pence for all three scenarios.")
+p(b, "January to December 2027 is the proposed planning period, not an agreed deadline or demand forecast. The illustration assumes £35,000 available on 1 January, no further financing and a one-month payout lag. Actual opening cash and payout terms remain unverified. Tables round to whole pounds; the companion workbook and CSV retain pence.")
 table(b, ["2027", "Channel MAU", "Net receipts", "Cash collected", "Cash costs", "Closing cash"], [
     [MONTHS[i], f"{r['channel_mau']:,}", gbp(r["total_net_receipts_gbp"]), gbp(r["collected_cash_gbp"]), gbp(r["total_cash_costs_gbp"]), gbp(r["closing_cash_gbp"])]
     for i, r in enumerate(group("Target"))
@@ -166,7 +182,7 @@ p(b, "December’s £10,000 receipts less £6,500 costs yield a modeled £3,500 
 h(b, "How the spreadsheet values are calculated")
 p(b, "Purchase receipts are eligible MAU multiplied by payer conversion and retained receipts per payer. Advertising receipts are eligible MAU multiplied by impressions per user and publisher net RPM, divided by 1,000. Costs combine the fixed monthly budget, a variable service allowance, acquisition and one-off work. Closing cash equals opening cash plus the previous month’s receipts minus current cash costs. No unawarded grants, ad credits or unsigned licensing deals appear as cash.")
 
-b = page("Costs and financing")
+b = page("Operating costs and cash exposure")
 table(b, ["Proposed cost", "Planning basis", "Year one"], [
     ["Founder remuneration cash budget", "£2,000 per month including any associated employer cost; not current salary or take-home pay.", "£24,000"],
     ["Content and player support", "£750 per month for limited external help; obtain quotes and define capacity.", "£9,000"],
@@ -177,26 +193,45 @@ table(b, ["Proposed cost", "Planning basis", "Year one"], [
     ["Target case cash costs", "Proposed cash expenditure; no historical spend implied.", gbp(BASE["costs"])],
 ], [1.65, 3.65, 1.2])
 p(b, f"An illustrative £35,000 opening-capital envelope covers the target case peak cash requirement of {gbp(BASE['peak_need'])}, leaving approximately {gbp(35000-BASE['peak_need'])} at its lowest point. It is a provisional financing calculation, not the owner’s agreed investment ask. Replace opening cash, unpaid invoices, taxes, debt, payroll obligations and supplier quotes before proposing a round.")
-p(b, "The £35,000 envelope is sensitive to unproven revenue and payout assumptions. With the same target audience and costs but no advertising receipts, annual receipts fall to £28,800, year-end cash falls to -£4,150 and peak funding required rises to £39,150 before a buffer. A two-month payout delay instead of one leaves only £125 at the target case’s lowest cash point, requiring £34,875 before a buffer.")
-p(b, "Consider staged finance against 90-day evidence, with enough committed cash before costs fall due. Add proposed publishing recoupment or revenue-share terms to the model before agreeing a deal. The illustration assumes the full cash envelope is available from the start.")
+p(b, "The £35,000 envelope is sensitive to unproven revenue and payout assumptions. With the same target audience and costs but no advertising receipts, annual receipts fall to £28,800, year-end cash shows a £4,150 shortfall and peak funding required rises to £39,150 before a buffer. A two-month payout delay instead of one leaves only £125 at the target case’s lowest cash point, requiring £34,875 before a buffer.")
+p(b, "The next section sets out an alternative staged financing discussion. It does not change the forecast’s full £35,000 opening-cash assumption. Any new publisher share, recoupment or additional support obligation reduces available receipts or raises costs and must be modeled before agreement.")
 h(b, "The earlier budget needs correction")
 p(b, "The historical May pack’s nine cost lines total £27,500 including contingency, not its stated £24,500. Those estimates were neither actual expenditure nor secured funding. This plan supersedes its pre-launch positioning with a separate 12-month commercial model.")
 h(b, "Funding routes")
 p(b, "Jest Fund II lists up to US$5,000 in Explore advertising credits and a 15 December 2026 deadline. Credits are not cash income; check existing applications and terms first. A strategic publisher or small investment round may fit this stage. UK prototype grants cannot be assumed available for an already-launched game. [8, 9]")
 
-b = page("Execution and operating plan")
-table(b, ["Period", "Work and responsibility", "Evidence or decision"], [
-    ["December 2026", "Founder: reconcile access, company filings, platform receipts and infrastructure billing; finish justified pending declarations. Review Jest Fund terms before its deadline.", "Current cash and liability schedule; up-to-date release evidence; no unverified funding claim."],
-    ["Days 1 to 30", "Founder with scoped specialist help: improve first-session clarity, establish consent-aware channel reporting, recruit the first meaningful cohorts.", "Baseline completion, return and purchase data; reporting reconciles to the provider."],
-    ["Days 31 to 60", "Run bounded content, onboarding and offer experiments. Complete near-ready distribution work and collect feedback.", "Repeatable measurement; enough observations to distinguish a promising change from noise."],
-    ["Days 61 to 90", "Review retained contribution, actual costs and partner results; prepare a concise investor or publisher evidence pack.", "Decide to scale, revise the offer or reduce spending. Negotiate from evidence."],
-    ["Months 4 to 6", "Increase only the channels that meet contribution and experience gates; maintain a regular content and support cadence.", "Target case reaches £2,400 monthly receipts in June; reforecast if the path is unsupported."],
-    ["Months 7 to 12", "Expand verified distribution and acquisition with working-capital monitoring.", "Target case reaches £10,000 monthly receipts in December; demonstrate repeatability before calling it sustainable."],
-], [.95, 3.2, 2.35])
-h(b, "Operating responsibilities")
-p(b, "The founder owns product priorities, releases, partner decisions and the cash forecast. The staffing plan is founder-led; no employee count or committed contractor capacity is assumed. Use defined external assignments for content, accessibility, design or accounting, with acceptance criteria and costs agreed in advance. Avoid increasing permanent commitments before revenue supports them.")
-p(b, "The existing shared game and platform adapters reduce duplication, but each release still requires its own supported APIs and provider evidence. Monitor incidents through the existing Sentry worker and use provider reports and simple financial records for commercial reporting. This plan does not require an admin or monitoring website.")
-p(b, "Maintain server-authoritative identity, purchase grants and rewards where online services exist. Preserve provider-specific restrictions, local-only editions and supported languages. Keep human editorial review, rights documentation, user support and a clear incident owner as the game grows.")
+b = page("The first 90 days and capital decision")
+p(b, "The proposed validation programme uses the existing January–March target budget. Craig owns delivery, with scoped specialist support. Work begins only after actual cash, liabilities and supplier quotes are reconciled. The forecast expects £1,000 earned receipts in these three months, of which £400 is collected by March; those receipts are assumptions.")
+table(b, ["First quarter use", "Cash cost", "Required output"], [
+    ["Founder remuneration budget", "£6,000", "Product delivery, cohort review, partners and cash control."],
+    ["Content and player support", "£2,250", "Editorial capacity and support-demand record; rights and corrections log."],
+    ["Administration and professional support", "£600", "Current accounts, obligations and settlement records."],
+    ["Hosting and technical services", "£925", "Service continuity and measured cost per active user."],
+    ["Acquisition experiments", "£750", "Three capped campaigns with attributable player cohorts."],
+    ["Initial product and commercial work", "£5,000", "Scoped onboarding/mobile polish, accessibility and reporting work; quotes required."],
+    ["Total cash costs", "£15,525", "Less £400 modeled collections = £15,125 net cash requirement."],
+], [2.0, .8, 3.7])
+h(b, "A staged proposal for discussion")
+p(b, "An initial £17,500 commitment would leave £2,375 after the modeled first-quarter net cash requirement. The proposed second £17,500 is conditional on the review below and must be available before April commitments if the target spending path continues. Without it, revise scope and spending before cash runs short. This alternative staging is not a second forecast: the workbook’s baseline assumes all £35,000 at the start.")
+h(b, "Validation decisions")
+p(b, "Day 30: publish metric definitions, reconcile cash and platform records, and observe at least one initial 100–300-player cohort where feasible. Record first-riddle confusion, second-puzzle starts, returns and the support/content workload. Do not interpret a handful of payers as a stable conversion rate.")
+p(b, "Day 60: compare at least two consistently measured cohorts and one focused product change. Explain whether completion and return improved, with sample sizes. Run only the approved £750 of acquisition experiments and retain the source-level receipts and spend evidence.")
+p(b, "Day 90: consider further capital only with a cash forecast based on actual costs, repeated product improvement and a credible source of new players. Paid scale additionally requires mature 90-day contribution of at least 1.3 times acquisition spend. If cohorts are too young or small, extend learning at a lower budget; do not extrapolate lifetime value to pass the gate.")
+
+b = page("Founder responsibilities and the partner proposition")
+p(b, "Craig Beswetherick leads Riddle Quest’s product design, engineering and release work through ROOBS WORLD LIMITED. The operating plan is founder-led. Current headcount, external capacity, founder remuneration and ownership allocations are not established by this plan. The £2,000 monthly founder cash allowance is proposed company expenditure, not an existing salary or take-home figure.")
+p(b, "The company’s demonstrated asset is a delivered game with multiple provider builds and shared online services. Specialist work should have a defined scope, price and acceptance criteria. Content and support share a £750 monthly allowance, so editorial throughput and support demand must be measured before promising weekly content volumes or service levels.")
+h(b, "What we would ask a partner to provide")
+table(b, ["Partner contribution", "Proposed deliverable", "Evidence before further commitment"], [
+    ["Capital", "Fund the agreed first-quarter scope and timing; negotiate further capital against results.", "Cash availability, itemised use and actual-versus-budget reporting."],
+    ["Distribution", "Name channels, territories, eligible placements and a realistic delivery schedule.", "Source-level new players, returning cohorts and channel terms; no guaranteed audience assumed."],
+    ["Commercial expertise", "Help improve first-session experience, offers, campaign creative and attribution.", "Documented experiments and reconciled receipts, costs and contribution."],
+], [1.25, 2.75, 2.5])
+h(b, "What would be negotiated in return")
+p(b, "An investor would receive an agreed ownership or financing instrument after valuation and diligence. A publisher could receive a defined share of attributable receipts and limited publishing rights. No percentage, valuation, return or exclusivity is offered in this plan. Compare the effect of each proposal on cash and retained revenue before choosing a route.")
+p(b, "Publishing discussions should define the channels and territories covered, term, marketing commitments and spending cap, costs eligible for recoupment, order of deductions, reporting access and when rights revert if delivery stops. Preserve a clear IP ownership chain and avoid assigning broad rights in exchange for an unspecified promise of exposure.")
+h(b, "Operating cadence after validation")
+p(b, "Craig reviews incidents, support and cash weekly, and sends a monthly channel and cohort report to the partner. Existing platform tools and the Sentry worker support operations; no new admin website is required. Months 4–6 expand only the sources that pass the gates. Months 7–12 seek repeatable distribution and receipts, with the £10,000 goal reforecast whenever measured demand or costs diverge.")
 
 b = page("Sensitivity and the investment decision")
 table(b, ["2027 outcome", "Cautious", "Target", "Stronger"], [
@@ -210,14 +245,13 @@ table(b, ["2027 outcome", "Cautious", "Target", "Stronger"], [
 p(b, "The cautious case uses weaker audience growth and monetisation while retaining the scheduled expenditure, exposing the downside of continuing to spend without evidence. Negative closing cash is an unfunded requirement, not permission to overdraw. In practice, cut discretionary acquisition and contractor commitments, protect service continuity, and secure finance or revise scope before that point. Stronger demand may also require support and hosting beyond the modeled allowances.")
 h(b, "Principal risks and responses")
 bullets(b, ["Weak retention or conversion: prioritise first-session comprehension and repeat use; stop paid expansion until measured contribution improves.", "Platform dependence: preserve direct web distribution, export permitted reporting and review every exclusivity, termination and recoupment clause.", "Unavailable advertising or low yield: keep ad income conditional; use the purchase-only sensitivity and revise the target scale.", "Cash and operational interruptions: reconcile billing, payout lags and liabilities weekly during validation; maintain a separate liquidity buffer.", "Content, IP or compliance gaps: maintain a rights register, age-appropriate presentation, privacy records and professional accounting advice.", "Founder capacity: limit simultaneous major integrations and contract only specific work with clear deliverables."])
-h(b, "A proposed partner discussion")
-p(b, "Invite a partner to review the product, current channel evidence and the 90-day validation programme. Seek a defined contribution in distribution, acquisition expertise or capital, with measurable deliverables and access to performance data. Compare a small equity investment with a publishing advance using actual dilution, recoupment and rights terms. No valuation, equity percentage, guaranteed return or signed commitment is represented here.")
+h(b, "Evidence of a sustainable milestone")
 p(b, "Before increasing long-term commitments, require sustained £10,000 monthly receipts over at least three consecutive months, provider settlement reconciliation and positive contribution after the costs needed to serve and acquire those players. Revenue alone does not establish a profitable or durable business.")
 
 b = page("Sources and investment diligence")
 h(b, "Company and transaction readiness")
 p(b, "ROOBS WORLD LIMITED, company number 15560227, is an active UK private limited company incorporated on 13 March 2024. Companies House lists accounts to 31 March 2026 as due on 31 December 2026. The next confirmation-statement filing deadline is 26 March 2027. Active status does not establish PAYE eligibility, available cash or ownership of every asset. [10]")
-p(b, "Before sharing an investment offer, assemble current management accounts and bank balances; liabilities and tax obligations; cap table and authority to issue shares; contractor and IP assignments; asset licences; platform contracts; privacy records; and a channel-by-channel receipt reconciliation. Confirm payroll, funding eligibility and any past subsidies. Prepare a forecast using actual invoices, settlement terms and proposed partner terms.")
+p(b, "The next partner discussion needs verified opening cash, current monthly costs, liabilities, founder pay needs, ownership and IP assignments. Complete those financial and rights records before agreeing terms. The current source data proves delivery and provider decisions; it does not establish investible ownership terms, a paid audience or available working capital.")
 h(b, "Primary sources checked on 4 December 2026")
 sources = [
     ("1", "Canonical release tracker and provider evidence", "https://roobsworld.com/deployment-progress.html", "53 destinations and separately recorded public releases, submissions and blockers. Project content and release facts are also recorded in the canonical repository."),
@@ -230,10 +264,12 @@ sources = [
     ("8", "Jest Fund II", "https://about.jest.com/fund/", "Explore advertising credits and application deadline; no award is assumed."),
     ("9", "UK Games Fund Prototype Fund", "https://www.ukgamesfund.com/prototype-fund/", "Eligibility, staged project funding and restrictions on already-launched projects."),
     ("10", "Companies House company register", "https://find-and-update.company-information.service.gov.uk/company/15560227", "Legal name, active status and filing dates."),
+    ("11", "Jest Premium grant policy", "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/jest/jest-html5-operations.md", "Review live prices and platform differences before use."),
+    ("12", "Bundled content catalogue", "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/src/content/generated/youtube-content-v1.json", "180 Classic and 180 Daily IDs overlap completely; src/gameplay/local/localSoloGameRules.ts rotates Daily entries modulo catalogue length."),
 ]
 for number, title, url, note in sources:
     b.append(("source", number, title, url, note))
-p(b, "All financial scenarios are proposed planning assumptions. They are not valuations, offers of securities, historic financial statements or evidence that the target will be achieved. The accompanying CSV and generator expose the calculations so assumptions can be replaced with verified commercial data.")
+p(b, "The companion financial workbook contains Summary, Assumptions and Forecast sheets, with selectable cases and advertising/payout sensitivities. It preserves the same baseline as the CSV. Replace the clearly marked assumptions with verified receipts, costs and cohort evidence as the programme progresses.")
 
 def add_hyperlink(paragraph, text, url):
     hyperlink = OxmlElement("w:hyperlink")
@@ -275,7 +311,7 @@ def build_table(doc, headers, rows, widths):
                 para.paragraph_format.space_after=Pt(0)
                 para.paragraph_format.space_before=Pt(0)
                 para.paragraph_format.line_spacing=1.05
-                if (len(headers) >=4 and ci>0) or (headers[ci] == "Year one"):
+                if headers[ci] in {"Cash cap", "Target MAU", "Returning", "Paid new", "Earned new or reactivated", "Channel MAU", "Net receipts", "Cash collected", "Cash costs", "Closing cash", "Year one", "Cash cost", "Cautious", "Target", "Stronger"}:
                     para.alignment=WD_ALIGN_PARAGRAPH.RIGHT
                 for run in para.runs:
                     run.font.size=Pt(10 if len(headers)<6 else 9.5)
@@ -331,9 +367,16 @@ for pi, pg in enumerate(PAGES):
             para.add_run(f"[{number}] ")
             if url:add_hyperlink(para,title,url)
             else:para.add_run(title).bold=True
+            extra_source = ""
+            if number == "11":
+                catalog_title = "26 November Jest catalogue"
+                catalog_url = "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/jest/evidence/fund-hosted-2026-11-26/console-configuration.json"
+                para.add_run("; ")
+                add_hyperlink(para, catalog_title, catalog_url)
+                extra_source = f"; [{catalog_title}]({catalog_url})"
             para.add_run(". "+note)
             for run in para.runs:run.font.size=Pt(9.5)
-            md.append(f"[{number}] "+(f"[{title}]({url})" if url else title)+". "+note+"\n")
+            md.append(f"[{number}] "+(f"[{title}]({url})" if url else title)+extra_source+". "+note+"\n")
 
 with (ROOT / "business-plan-financial-model-2026-12-04.csv").open("w",newline="",encoding="utf-8") as f:
     writer=csv.DictWriter(f,fieldnames=list(ROWS[0]));writer.writeheader();writer.writerows(ROWS)

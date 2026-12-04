@@ -6,14 +6,22 @@ The current investor and partner plan targets **£10,000 in monthly business rev
 
 - [Editable business plan](business-plan-2026-12-04.docx)
 - [Business plan source](business-plan-2026-12-04.md)
+- [Editable financial workbook](business-plan-financial-model-2026-12-04.xlsx)
 - [Twelve month financial scenarios](business-plan-financial-model-2026-12-04.csv)
 - [Document and model generator](build-business-plan-2026-12-04.py)
+- [Editable workbook generator](build-business-plan-financial-model-2026-12-04.mjs)
 
 The model uses company net receipts after platform/payment deductions, indirect taxes and refunds, before operating costs. It is not a prediction of demand or an accounting revenue policy. The target case reaches £10,000 in month 12 with 50,000 monthly active channel users; these are summed channel counts, not deduplicated people. Purchases and advertising remain subject to the relevant platform contracts and supported integrations.
 
-The illustrative £35,000 opening cash balance is a provisional working-capital assumption, not an agreed investment ask or verified available cash. The model assumes a one-month payout delay and no unawarded funding. It exposes cautious, target and stronger outcomes so real evidence can replace the assumptions. Actual liabilities, invoices, staffing costs and company cash must be reconciled before fundraising.
+The illustrative £35,000 opening cash balance is a provisional working-capital assumption, not an agreed investment ask or verified available cash. The model assumes a one-month payout delay and no unawarded funding. The proposed £17,500 first-quarter validation commitment and conditional further £17,500 are an alternative financing discussion; they do not silently change the model's full opening-cash assumption. Actual liabilities, invoices, staffing costs and company cash must be reconciled before fundraising.
 
-To regenerate the DOCX, Markdown and CSV, run the generator with `python-docx` from the Codex workspace runtime. The source is deliberately dated; do not overwrite later business-plan editions. After changes, render the DOCX with the documents skill and inspect every page. The CSV contains calculated values and explicit monthly inputs; changing a cell in the CSV alone does not recalculate other values. Update the generator assumptions and regenerate, or import the logic into a finance workbook.
+The plan includes channel experiment caps, first-quarter use of funds, contribution-based acquisition decisions and the earned distribution needed to reach the target. It records the commercial declines and the finite content catalogue alongside verified releases. Early cohorts support learning; they do not prove payer conversion or a repeatable acquisition engine.
+
+The workbook has **Summary**, **Assumptions** and **Forecast** sheets. It recalculates the selected case and advertising/payout sensitivities. The baseline agrees with the CSV; inputs are planning assumptions until replaced with verified actuals. Changing a CSV cell alone does not recalculate other values.
+
+To regenerate the DOCX, Markdown and CSV, run the generator with `python-docx` from the Codex workspace runtime. The source is deliberately dated; do not overwrite later business-plan editions. After changes, render the DOCX with the documents skill and inspect every page. Update shared assumptions consistently in the document generator and workbook source when revising the plan.
+
+To regenerate the editable XLSX, run `build-business-plan-financial-model-2026-12-04.mjs` with the Codex primary runtime’s bundled Node. It resolves the spreadsheet dependencies from that runtime and writes the workbook beside the generator; `CODEX_SPREADSHEET_RUNTIME` and `RIDDLE_QUEST_WORKBOOK_OUTPUT` can override those locations. Review the generated calculation and preview evidence before distributing an updated workbook.
 
 ## Historical May 2026 funding pack
 
