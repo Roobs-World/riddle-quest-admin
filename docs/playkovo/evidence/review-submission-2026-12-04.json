@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "target": "playkovo",
+  "observedAt": "2026-12-04T10:41Z",
+  "observationPrecision": "minute; submission seconds were not recorded",
+  "basis": "Root coordinator's authenticated browser submission and readback; documentation worker read the saved management-page snapshot and independently rehashed the existing local ZIP.",
+  "application": {
+    "id": "a9fb54c8-581c-4632-8733-7e87d4698622",
+    "title": "Riddle Quest",
+    "dashboardUrl": "https://developer.playkovo.com/developer/games",
+    "managementUrl": "https://developer.playkovo.com/games/a9fb54c8-581c-4632-8733-7e87d4698622"
+  },
+  "authorization": {
+    "ownerConfirmation": "Confirm; submit to PlayKovo and partner websites",
+    "requiredDeclarations": {
+      "checkedCount": 4,
+      "scope": [
+        "rights",
+        "ad policy",
+        "family safety",
+        "review confirmation"
+      ],
+      "note": "Required declarations were selected by the root coordinator after the owner's exact confirmation."
+    },
+    "partnerWebsiteCatalog": true,
+    "mobileProgramOptions": {
+      "checkedCount": 0,
+      "uncheckedCount": 3,
+      "note": "All three optional mobile-program choices remained unchecked."
+    }
+  },
+  "artifact": {
+    "sourceCommit": "cf71a88c4896ab1b815ceae89a1bea7e1b8dda00",
+    "sha256": "b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
+    "archiveBytes": 3575112,
+    "fileCount": 412,
+    "runtimeBytes": 5664542,
+    "sdkUrl": "https://playkovo.com/sdk/playkovo-sdk.js",
+    "ads": "none",
+    "purchases": "none",
+    "sourceReceipt": "platforms/web/playkovo/build/.playkovo-release-receipts/artifact-b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7.json",
+    "localZipHashAndSizeRechecked": true,
+    "newBuild": false,
+    "newUpload": false,
+    "note": "Existing dedicated SDK artifact already uploaded to this draft; submission reused it without changing its bytes."
+  },
+  "submission": {
+    "status": "pending-review",
+    "dashboardConfirmation": "Game submitted. It is now waiting for moderation review.",
+    "dashboardCard": "Submitted",
+    "managementHeadingStatus": "Submitted",
+    "notificationStatus": "In review",
+    "notificationText": "We are reviewing your game. You will get an email as soon as there is a decision.",
+    "availableControls": [
+      "Withdraw submission",
+      "Stop review & edit"
+    ],
+    "displayedSubmissionDate": "Nov 30, 2026",
+    "displayedDateLimitation": "The UI retained the earlier draft date. The newly observed submission occurred on 4 December 2026 around 10:41 UTC; do not interpret the retained 30 November display as this submission's event time."
+  },
+  "publication": {
+    "status": "unverified",
+    "url": null,
+    "note": "A submitted application and partner-website permission do not establish moderation approval or public availability."
+  },
+  "nextAction": "Await the decision on this existing submission and inspect the provider's response. Reuse this application; do not withdraw, rebuild or submit a duplicate solely because review is pending.",
+  "checks": {
+    "testsRun": false,
+    "browserTestHarnessRun": false,
+    "newGameBuild": false,
+    "newGameUpload": false,
+    "documentationJsonParsed": true
+  },
+  "privacy": "Only game identifiers, public/provider route URLs, submission choices, sanitized status text and artifact metadata are retained. Account contact details and authentication data are omitted."
+}

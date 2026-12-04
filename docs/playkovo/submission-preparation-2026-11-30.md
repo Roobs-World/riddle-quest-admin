@@ -1,5 +1,9 @@
 # playkovo submission preparation — 30 November 2026
 
+Historical preparation record. The later dedicated PlayKovo SDK package was
+[submitted for review on 4 December 2026](review-submission-2026-12-04.md).
+That dated submission receipt supersedes the pending-preparation state below.
+
 The owner requested deployment across all tracker destinations. This target uses its dedicated `deploy/playkovo` branch; existing game/portal projects must be reused. The [prepared factual payload](submission-preparation-2026-11-30.json) is for an initial review, not evidence of target publication.
 
 ## Current provider route
