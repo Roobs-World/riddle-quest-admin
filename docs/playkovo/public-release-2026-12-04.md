@@ -1,0 +1,9 @@
+# PlayKovo public release — 4 December 2026
+
+Riddle Quest is approved and publicly available at [PlayKovo](https://playkovo.com/games/riddle-quest). The approval arrived at **17:43:04 UTC**. The authenticated management page reported **Live** at approximately **18:10 UTC**; from **18:10:38 UTC**, the signed-out public page showed the correct game title, canonical URL and Roobs World studio, and the embedded game's onboarding loaded. The [sanitized receipt](evidence/public-release-2026-12-04.json) separates these observations from the file comparison.
+
+The public runtime is bound to the existing sealed PlayKovo candidate from source `cf71a88c4896ab1b815ceae89a1bea7e1b8dda00`, ZIP SHA-256 `b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7`, 3,575,112 bytes and 412 files. At **18:12:53 UTC**, all 412 public CDN paths returned HTTP 200; **411 files matched exactly**, including every JavaScript, CSS and content asset.
+
+The [platform comparison report](https://github.com/Roobs-World/riddle-quest-admin/blob/646569d5d3c2691cb6c5401b9161fbe7b1f8b3d6/docs/playkovo/public-release-2026-12-04.md) is committed on the platform branch. The single exception is `index.html`: PlayKovo adds a visibility/audio shim and height style and serializes the HTML while retaining the original SDK tag and asset references. The hosted bundle is therefore not wholly byte-identical to the ZIP. No new game build, upload, duplicate submission or gameplay test was performed for this verification.
+
+This confirms availability on PlayKovo itself. Partner-website distribution was authorized with the original submission, but propagation to partner sites has not been observed. Optional mobile distribution remains off, and player/revenue metrics remain unavailable. Preserve the approved build and verify any future replacement against its exact hosted files.

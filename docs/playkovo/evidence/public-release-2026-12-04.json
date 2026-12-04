@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "platform": "playkovo",
+  "recordedAt": "2026-12-04T18:15:24.820475+00:00",
+  "basis": {
+    "approval": "Approval email read by the release operator.",
+    "consoleAndPublicPage": "Authenticated console and signed-out public page observed by the release operator in the browser.",
+    "artifact": "Read-only public CDN comparison reported by the platform evidence agent."
+  },
+  "approvalReceivedAt": "2026-12-04T17:43:04Z",
+  "console": {
+    "observedAt": "2026-12-04T18:10:00Z",
+    "timePrecision": "Approximate minute supplied by the release operator.",
+    "url": "https://developer.playkovo.com/games/a9fb54c8-581c-4632-8733-7e87d4698622",
+    "state": "Live",
+    "message": "Players can play this game now."
+  },
+  "publicPage": {
+    "observedAt": "2026-12-04T18:10:38Z",
+    "url": "https://playkovo.com/games/riddle-quest",
+    "signedOut": true,
+    "signedOutIndicator": "Log in link visible",
+    "canonicalMatches": true,
+    "title": "Riddle Quest",
+    "studio": "Roobs World",
+    "embeddedGame": "Actual Riddle Quest onboarding loaded.",
+    "iframeUrl": "https://playkovo-cdn.com/hosted-games/games/submissions-b79303f2-c1c6-4c12-8353-5799736a4110-riddle-quest/20261202074354644-e70241d7-7e3c-4012-915f-e954dc173da8/index.html"
+  },
+  "artifact": {
+    "checkedAt": "2026-12-04T18:12:53Z",
+    "sourceCommit": "cf71a88c4896ab1b815ceae89a1bea7e1b8dda00",
+    "archiveSha256": "b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7",
+    "archiveBytes": 3575112,
+    "files": 412,
+    "publicHttp200Files": 412,
+    "byteIdenticalFiles": 411,
+    "runtimeAssetsMatch": true,
+    "transformedFile": "index.html",
+    "localIndexSha256": "c9a3fd78e8bfe0481a126c769bcd05e15ba31cc9645950cef5a4c1f55c004aac",
+    "hostedIndexSha256": "531299c5b395c55c793ed7e415ac062b87620bc50747e279688764019e1ea949",
+    "transformation": "Provider adds a visibility/audio shim and height style and serializes the HTML. The original SDK tag and asset references remain.",
+    "wholeHostedBundleByteIdentical": false,
+    "comparisonEvidenceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/646569d5d3c2691cb6c5401b9161fbe7b1f8b3d6/docs/playkovo/evidence/public-release-2026-12-04.json",
+    "comparisonBranchCommit": "646569d5d3c2691cb6c5401b9161fbe7b1f8b3d6"
+  },
+  "distributionScope": {
+    "playkovoPublicPageVerified": true,
+    "partnerWebsiteDistributionPreviouslyAuthorized": true,
+    "partnerPropagationVerified": false,
+    "optionalMobileDistributionEnabled": false
+  },
+  "limits": {
+    "newUpload": false,
+    "duplicateSubmission": false,
+    "gameplayTestsRun": false,
+    "playerOrRevenueMetricsObserved": false,
+    "arbitraryScriptFetchOfPublicPage": "Platform agent received HTTP 403 for a Python page request; public page availability is established by the signed-out browser observation, while all CDN artifact requests returned 200."
+  },
+  "nextAction": "Preserve the approved public build. Verify any future replacement against its exact hosted files. Partner-site propagation and commercial metrics remain unobserved; optional mobile distribution remains off."
+}

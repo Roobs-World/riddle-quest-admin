@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamedistribution",
+  "recordedAt": "2026-12-04T18:12:59.224502+00:00",
+  "basis": "Existing local provenance, release-operator visual review, and independent read-only exact-byte/dimension/RGB checks.",
+  "authorization": "Owner authorized only the three technical JPEG exports after the concrete conversion request.",
+  "conversion": "Existing local Sharp performed resizing and JPEG encoding; the three generated PNG masters remained unchanged.",
+  "exports": [
+    {
+      "file": "gd-promo-512x384-v1.jpg",
+      "dimensions": [
+        512,
+        384
+      ],
+      "format": "jpeg",
+      "colourspace": "srgb",
+      "channels": 3,
+      "opaque": true,
+      "bytes": 88322,
+      "sha256": "c883012376ef1c836835e14a8f70d95311848715cafe3f9c39bb31cdbae8ec67",
+      "visualReview": {
+        "reviewedAt": "2026-12-04T18:08:32.845Z",
+        "method": "Viewed final JPEG at exact dimensions with view_image",
+        "result": "Riddle text and circular answer cells are legible, complete and unchanged in content; no clipping, stretching or added UI."
+      },
+      "technicalUploadReady": true,
+      "providerAcceptance": "Unverified; local export and visual review do not establish platform acceptance."
+    },
+    {
+      "file": "gd-promo-512x512-v1.jpg",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "jpeg",
+      "colourspace": "srgb",
+      "channels": 3,
+      "opaque": true,
+      "bytes": 116243,
+      "sha256": "fc915ab2e5f3af740d2edf154e8044345ed81cbd57a1558ab0611daca64c7f4a",
+      "visualReview": {
+        "reviewedAt": "2026-12-04T18:08:32.846Z",
+        "method": "Viewed final JPEG at exact dimensions with view_image",
+        "result": "Riddle text and circular answer cells are legible, complete and unchanged in content; no clipping, stretching or added UI."
+      },
+      "technicalUploadReady": true,
+      "providerAcceptance": "Unverified; local export and visual review do not establish platform acceptance."
+    },
+    {
+      "file": "gd-promo-200x120-v1.jpg",
+      "dimensions": [
+        200,
+        120
+      ],
+      "format": "jpeg",
+      "colourspace": "srgb",
+      "channels": 3,
+      "opaque": true,
+      "bytes": 15376,
+      "sha256": "63a9f93f8fb897fd1f6cccb23ba914a0b72c86fc9a66fba8d92f12fd85296eb0",
+      "visualReview": {
+        "reviewedAt": "2026-12-04T18:08:32.847Z",
+        "method": "Viewed final JPEG at exact dimensions with view_image",
+        "result": "Plain question-mark clue and E/C/blank/blank circular answer cells remain clear at 200\u00d7120; no logo, title, mascot, clipped content or fine unreadable copy."
+      },
+      "technicalUploadReady": true,
+      "providerAcceptance": "Unverified; local export and visual review do not establish platform acceptance."
+    }
+  ],
+  "providerStateObservedAt": "2026-12-04T18:08:00Z",
+  "providerStateTimePrecision": "Approximate minute supplied by the release operator.",
+  "providerState": {
+    "draft": true,
+    "zipUploaded": false,
+    "assetsUploaded": false,
+    "sdkActivated": false,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  },
+  "limits": "These are generated promotional thumbnails, not gameplay screenshots. Local export and visual review do not establish provider acceptance."
+}
