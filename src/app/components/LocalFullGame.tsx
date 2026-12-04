@@ -6,8 +6,9 @@ import {loadYouTubeContent, resolveYouTubeLocale, youtubeContentVersion} from ".
 import "../styles/game.css";
 
 /** The full game UI on browser-local services: no account, backend, multiplayer or purchases. */
-export function LocalFullGame({store, multiplayerSignIn, naturalBreak, onCompletionCommitted, hostProps}: {
+export function LocalFullGame({store, multiplayerSignIn, naturalBreak, onCompletionCommitted, hostProps, externalInteractionBlocked = false}: {
   store: LocalSaveStore;
+  externalInteractionBlocked?: boolean;
   multiplayerSignIn?: () => void;
   /** Host natural break (for example an interstitial) before the player's chosen next riddle. */
   naturalBreak?: () => Promise<void>;
@@ -37,5 +38,6 @@ export function LocalFullGame({store, multiplayerSignIn, naturalBreak, onComplet
     economyAvailable: true,
     raceLocalePolicy: "all",
   }), [store, multiplayerSignIn, naturalBreak]);
-  return <div className="player-save-layout"><div className="player-save-game"><PlayHostApp {...hostProps} session={session} /></div></div>;
+  const activeSession = useMemo(() => ({...session, externalInteractionBlocked}), [session, externalInteractionBlocked]);
+  return <div className="player-save-layout"><div className="player-save-game"><PlayHostApp {...hostProps} session={activeSession} /></div></div>;
 }

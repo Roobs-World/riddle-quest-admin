@@ -133,7 +133,9 @@
     "youtube:preflight": "pnpm release:youtube",
     "build:playgama": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && PLAYGAMA_BUILD=1 NODE_ENV=production vite build --mode playgama && pnpm audit:playgama-artifact",
     "audit:playgama-artifact": "node platforms/web/playgama/scripts/audit-playgama-artifact.mjs",
-    "check:playgama-config": "node platforms/web/playgama/scripts/check-playgama-config.mjs"
+    "check:playgama-config": "node platforms/web/playgama/scripts/check-playgama-config.mjs",
+    "build:zoom": "pnpm check:target-boundaries && pnpm check:youtube-content:release && pnpm check:locales && NODE_ENV=production tsc -b && NODE_ENV=production vite build --mode zoom && pnpm audit:zoom-artifact",
+    "audit:zoom-artifact": "node platforms/web/zoom/scripts/audit-zoom-artifact.mjs"
   },
   "engines": {
     "node": ">=24.17.0"
@@ -178,6 +180,7 @@
     "html2canvas-pro": "2.6.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "@zoom/appssdk": "0.16.43"
   }
 }

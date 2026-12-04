@@ -1,21 +1,26 @@
 {
   "target": "zoom",
-  "title": "Zoom App Marketplace review",
-  "boundary": "local-manual-handoff",
+  "title": "Zoom integrated development candidate",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:zoom",
-  "summary": "Create a neutral hosted-web archive for Zoom App SDK, security and Marketplace review.",
-  "externalEffect": "None; app creation, agreement acceptance, SDK integration, review and publication remain manual.",
+  "summary": "Build and seal the isolated Zoom Apps SDK candidate from a clean deploy/zoom commit.",
+  "externalEffect": "None; hosting, app configuration, native Zoom acceptance, agreements, review and publication are separate.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "zoom"
+      "platforms/web/zoom/scripts/prepare-zoom-release.mjs"
     ]
   },
-  "handoff": "Confirm non-exclusive terms and UK monetization eligibility before isolated Zoom integration.",
-  "runbook": "docs/common/releases/research/additional-release-targets-round-7-2026-09-21.md",
+  "handoff": "Use the hash-bound Zoom candidate for private app configuration and native-client acceptance before any Marketplace submission.",
+  "runbook": "docs/zoom/zoom-release.md",
   "displayName": "Zoom App Marketplace",
-  "delivery": "neutral-html5",
+  "delivery": "web-target",
   "artifact": "build-zoom-app-review.zip",
-  "releaseGate": "Zoom app creation, agreement review, SDK integration, security evidence, Marketplace review and publication remain manual."
+  "releaseGate": "Private HTTPS hosting, Zoom app configuration, native guest/lifecycle/share acceptance, Marketplace agreement, review and publication remain outstanding.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/zoom/zoom-release.md",
+    "runtime": "Zoom Apps SDK 0.16.43 (source integration; native acceptance pending)",
+    "auditCommand": "pnpm audit:zoom-artifact"
+  }
 }

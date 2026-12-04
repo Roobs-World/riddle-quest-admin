@@ -1,4 +1,4 @@
-import {useEffect, useMemo, type ComponentProps} from "react";
+import {useEffect, useLayoutEffect, useMemo, useState, type ComponentProps} from "react";
 import {LocalFullGame} from "./LocalFullGame";
 import {installPlatformAudioOverride} from "../../gameplay/audio/platformAudio";
 import type {YouTubeSdkPort} from "../../platform/contracts/localGamePolicy";
@@ -14,18 +14,20 @@ export function SdkLocalFullGame({sdk, onCompletionCommitted, naturalBreak, onGa
   sdk: YouTubeSdkPort;
 } & Pick<ComponentProps<typeof LocalFullGame>, "onCompletionCommitted" | "naturalBreak">
   & Pick<HostProps, "onGameplayActivityChange" | "onBeforeResultDismiss">) {
+  const [interactionPaused, setInteractionPaused] = useState(false);
   const store = useMemo(() => ({load: () => sdk.loadData(), save: (value: string) => sdk.saveData(value)}), [sdk]);
   useEffect(() => { sdk.firstFrameReady(); }, [sdk]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let enabled = sdk.isAudioEnabled();
     let paused = false;
     const audio = installPlatformAudioOverride(enabled);
-    const apply = () => audio.setEnabled(enabled && !paused);
+    const apply = () => { audio.setEnabled(enabled && !paused); setInteractionPaused(paused); };
     const stops = [
       sdk.onAudioEnabledChange(value => { enabled = value; apply(); }),
       sdk.onPause(() => { paused = true; apply(); }),
       sdk.onResume(() => { paused = false; apply(); }),
     ];
+    apply();
     return () => { for (const stop of stops) stop(); audio.dispose(); };
   }, [sdk]);
   const hostProps = useMemo<HostProps>(() => ({
@@ -34,5 +36,5 @@ export function SdkLocalFullGame({sdk, onCompletionCommitted, naturalBreak, onGa
     ...(onGameplayActivityChange ? {onGameplayActivityChange} : {}),
     ...(onBeforeResultDismiss ? {onBeforeResultDismiss} : {}),
   }), [sdk, onGameplayActivityChange, onBeforeResultDismiss]);
-  return <LocalFullGame store={store} onCompletionCommitted={onCompletionCommitted} naturalBreak={naturalBreak} hostProps={hostProps} />;
+  return <LocalFullGame store={store} externalInteractionBlocked={interactionPaused} onCompletionCommitted={onCompletionCommitted} naturalBreak={naturalBreak} hostProps={hostProps} />;
 }
