@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T14:20:09.138198+00:00",
+  "updatedAt": "2026-12-04T14:39:33.746097+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -8587,15 +8587,15 @@
       "branch": {
         "name": "deploy/zoom",
         "status": "pushed",
-        "commit": "2bbc3eea75b1e23bcdb0550e6d07cab174cf4209",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7",
+        "observedOn": "2026-12-04T14:39:33.746097+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/zoom"
       },
       "portalUrl": "https://developers.zoom.us/docs/zoom-apps/create/",
       "api": {
-        "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
-        "sourceUrl": "https://developers.zoom.us/docs/zoom-apps/create/"
+        "status": "integrated",
+        "note": "Dedicated Zoom Apps SDK 0.16.43 source integration serves the full Classic/Daily game in 16 locales, with device-local saves, player-triggered sharing and visibility/context lifecycle handling. The sealed candidate passed static API and artifact audits; native Zoom acceptance remains unverified. No ads, purchases, analytics or multiplayer.",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/docs/zoom/zoom-release.md"
       },
       "account": {
         "status": "available",
@@ -8611,13 +8611,13 @@
           "status": "verified",
           "observedAt": "2026-12-04T14:13:00Z",
           "url": "https://marketplace.zoom.us/develop/applications/S6FgQuAgTPOubPGuWfYdcw/information",
-          "note": "Developer access and private app record verified. This establishes neither SDK integration nor Marketplace approval.",
-          "nextAction": "Reuse the existing private app; prepare its dedicated integration and review requirements before activation or submission."
+          "note": "Developer access and the private app record are verified. The sealed source-integrated candidate is recorded separately; hosted and native acceptance remain unverified.",
+          "nextAction": "Reuse the existing draft. Resolve the hosting account/team access mismatch before dedicated hosting, then configure real endpoints and complete native/security acceptance."
         }
       },
       "build": {
-        "status": "unverified",
-        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Sealed source 2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7; ZIP SHA-256 8a066ef9c3a15e068c1d792c696900b7d296b195ca9673d58c7b6a130bd6e111, 3,591,878 bytes, 412 files (5,740,185 unpacked bytes). SDK 0.16.43; full Classic/Daily and 16 locales. Build, content, locale, TypeScript, boundary, dependency/artifact and extracted-hash checks passed; independent source/package review reported no remaining candidate blocker. No tests, hosting or native Zoom acceptance occurred."
       },
       "submission": {
         "status": "not-submitted",
@@ -8628,11 +8628,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Reuse private app S6FgQuAgTPOubPGuWfYdcw. Implement the dedicated Zoom runtime and applicable API consumers, then configure real endpoints and minimal scopes. Complete security evidence and separate Marketplace agreement review before activation or submission.",
+      "nextAction": "Resolve the connected hosting account/team access mismatch: project listing returned 403 and team authorization returned 404, with no consent link. Then host the exact sealed candidate on an authorized dedicated HTTPS origin, configure the existing private Zoom app, and verify host security and native-client behavior. Separate Marketplace agreement and review remain required; no alternate credentials were used to create hosting.",
       "record": {
-        "basis": "provider-observation",
-        "date": "2026-12-04T14:13:00Z",
-        "note": "Private app metadata verified. Normal API terms accepted; separate Marketplace agreement unaccepted. No integrated build or public release."
+        "basis": "release-evidence",
+        "date": "2026-12-04T14:39:33.746097+00:00",
+        "note": "Source-integrated Zoom candidate sealed and static artifact evidence verified. Hosting access mismatch requires owner resolution; no new host, native acceptance, review submission or public release."
       },
       "evidence": [
         {
@@ -8670,6 +8670,24 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/zoom/evidence/developer-draft-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04T14:13:00Z"
+        },
+        {
+          "label": "Sealed SDK candidate and remaining hosting/review gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/zoom/evidence/sealed-candidate-2026-12-04.json",
+          "kind": "release-evidence",
+          "date": "2026-12-04T14:39:33.746097+00:00"
+        },
+        {
+          "label": "Exact integrated Zoom release contract",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/platforms/web/zoom/release.json",
+          "kind": "repository",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Exact Zoom runtime and acceptance guide",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/docs/zoom/zoom-release.md",
+          "kind": "repository",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -8773,7 +8791,7 @@
       ],
       "distribution": {
         "status": "review-only",
-        "note": "Existing historical artifact only; no current native release claimed.",
+        "note": "The export inventory still contains the historical neutral artifact. The newly sealed Zoom SDK candidate is recorded in Build; it has not been exported into this inventory or hosted.",
         "latestPath": "dist/zoom/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
         "classification": "historical-neutral-review",
         "exportCount": 1,

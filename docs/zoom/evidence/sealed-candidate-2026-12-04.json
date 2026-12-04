@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "platform": "zoom",
+  "recordedAt": "2026-12-04T14:39:33.746097+00:00",
+  "basis": {
+    "artifact": "Local sealed archive and manifest inspection; remote deploy/zoom revision verified.",
+    "checks": "Manifest-recorded build audits and release-operator report of independent source/package review.",
+    "hosting": "Release-operator observations of the connected Vercel app; no alternate-credential hosting attempted."
+  },
+  "source": {
+    "branch": "deploy/zoom",
+    "commit": "2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7",
+    "releaseDefinitionUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/platforms/web/zoom/release.json",
+    "releaseGuideUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/docs/zoom/zoom-release.md"
+  },
+  "artifact": {
+    "name": "build-zoom-app-review.zip",
+    "sourcePath": "platforms/web/zoom/build/build-zoom-app-review.zip",
+    "manifestPath": "platforms/web/zoom/build/build-zoom-app-review.zip.manifest.json",
+    "sha256": "8a066ef9c3a15e068c1d792c696900b7d296b195ca9673d58c7b6a130bd6e111",
+    "archiveBytes": 3591878,
+    "runtimeBytes": 5740185,
+    "files": 412,
+    "manifestSha256": "6d1d26a6a31096f7ed14770c5a2bae9e3f3814356b0f9a42ce8cb01e05cde8f2",
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "dependencyEvidenceSha256": "a2e68b649e35b5e3025f2bda1394bfef91b33405022f96c9eea01e4022d0b4e9",
+    "consumerSourceSha256": "1d5c47f95f906f6aaa001cdc44e74208af32cb343674769a4db88a10209840e4"
+  },
+  "integration": {
+    "sdk": "@zoom/appssdk",
+    "version": "0.16.43",
+    "capabilities": [
+      "shareApp",
+      "onAppVisibilityChange",
+      "onRunningContextChange",
+      "onMyUserContextChange"
+    ],
+    "gameplay": [
+      "Classic",
+      "Daily",
+      "local progression",
+      "earned coins",
+      "achievements"
+    ],
+    "locales": 16,
+    "save": "Device-local storage; no Zoom identity or cloud save.",
+    "sharing": "Player-triggered shareApp; no automatic sharing.",
+    "lifecycle": "Native visibility/context handling with DOM fallback; pause and audio mute.",
+    "excluded": [
+      "ads",
+      "purchases",
+      "analytics",
+      "multiplayer",
+      "other provider SDKs"
+    ]
+  },
+  "validation": {
+    "types": true,
+    "content": true,
+    "locales": true,
+    "boundaries": true,
+    "artifact": true,
+    "testsRun": false,
+    "hostedPreview": false,
+    "nativeZoomAcceptance": false,
+    "archiveMatchesManifest": true,
+    "zipInventoryCountMatchesManifest": true,
+    "extractedFileHashesPassedPerReleaseOperator": true,
+    "independentSourcePackageReviewReported": "No remaining candidate source/package blocker; native and hosted gates remain."
+  },
+  "privateApp": {
+    "id": "S6FgQuAgTPOubPGuWfYdcw",
+    "state": "Development / Draft",
+    "homeUrlConfigured": false,
+    "redirectConfigured": false,
+    "scopesOrProductsConfigured": false
+  },
+  "hostingGate": {
+    "state": "owner-action",
+    "reason": "Connected-account/team access mismatch.",
+    "observedOn": "2026-12-04",
+    "observations": [
+      "Connected list_projects returned HTTP 403 for the intended team.",
+      "authorize_team_access returned HTTP 404 Team not found for both the established team ID and confirmed slug.",
+      "The connector lists a different team; the known project linkage identifies the intended existing team."
+    ],
+    "consentLinkProduced": false,
+    "zoomHostingAttemptedWithAlternateCredentials": false,
+    "newZoomHostingCreated": false,
+    "resolution": "Owner must resolve the connected account/team access before creating the dedicated Zoom host. The separately authorized portfolio tracker workflow is not a workaround for Zoom hosting."
+  },
+  "remainingGates": [
+    "Resolve hosting account/team access and obtain authorized dedicated HTTPS hosting.",
+    "Configure the private app with actual endpoints and applicable least-privilege capabilities.",
+    "Verify host security headers and exact artifact delivery.",
+    "Observe authorized/Guest Mode launch, lifecycle, sharing, storage recovery and supported devices in real Zoom clients.",
+    "Review the separate Marketplace agreement and complete security/functional/listing requirements.",
+    "Submit for review, obtain approval and separately verify public availability."
+  ],
+  "releaseStatus": {
+    "candidateOnly": true,
+    "testsRun": false,
+    "nativeAcceptance": false,
+    "hostedAcceptance": false,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  }
+}

@@ -22,7 +22,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | World App Mini Apps | [Developer setup and persisted metadata](world/evidence/developer-setup-2026-12-04.json), [integration gaps](world/integration-gap-2026-12-04.md) |
 | Game Jolt | [Private draft and unapplied backend audit](gamejolt/evidence/backend-preparation-2026-12-04.json) |
 | MiniPay | [Current intake route](minipay/intake-route-2026-12-04.md), [prepared screenshots](minipay/screenshot-handoff-2026-12-04.md), [unsent intake draft](minipay/intake-draft-2026-12-04.md) |
-| Zoom | [Private developer draft](zoom/evidence/developer-draft-2026-12-04.json) |
+| Zoom | [Private developer draft](zoom/evidence/developer-draft-2026-12-04.json), [sealed SDK candidate and release gates](zoom/evidence/sealed-candidate-2026-12-04.json) |
 | Y8 | [Account confirmation and profile gate](y8/evidence/account-onboarding-2026-12-04.json) |
 | Miro | [Existing account and developer-terms decision](miro/evidence/developer-terms-gate-2026-12-04.json) |
 
