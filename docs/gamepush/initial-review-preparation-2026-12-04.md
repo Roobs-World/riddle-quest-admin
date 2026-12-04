@@ -14,7 +14,7 @@ The request uses the existing public [itch.io release](https://roobsworld.itch.i
 
 The saved request comment retained this scope:
 
-> Riddle Quest is a browser riddle game by ROOBS WORLD LIMITED. Its self-contained edition includes 180 riddles across 16 locales, with a Daily rotation drawn from that catalogue. Playable review: https://roobsworld.itch.io/riddle-quest. Please assess additional distribution opportunities only. We already have direct releases and pending applications elsewhere, and some destinations have declined the game. Please confirm the proposed destination list with us before any placement, excluding those existing releases, applications and declines. This is an initial review request; a GamePush-integrated build and distribution agreement have not been supplied or accepted.
+> Riddle Quest by ROOBS WORLD LIMITED: a free browser riddle game with 180 riddles, 16 locales and a Daily rotation of that catalogue. The linked self-contained itch.io edition has no purchases. Please assess additional distribution opportunities only. We already have direct releases and pending applications elsewhere, plus some declined submissions. Current status: https://roobsworld.com/deployment-progress.html . Exclude existing releases, pending applications and declined destinations; confirm any additional destination list with us before placement. This is an initial review request using the existing public playable. A GamePush-integrated build and the separate distribution agreement have not been supplied or accepted.
 
 ## Account terms and player data
 
