@@ -31,10 +31,73 @@
     "status": "DENIED"
   },
   "publishRequest": {
-    "currentReadback": "unavailable",
-    "reason": "The current browser session could not inspect the authenticated owner console. The previously employee-restricted CLI endpoint was not retried.",
-    "lastObservedStatus": "In Review",
-    "lastObservation": "docs/reddit/evidence/reddit-public-review-0.0.3-2026-11-30.md"
+    "currentReadback": "owner-console-verified",
+    "initialReadback": {
+      "currentReadback": "unavailable",
+      "reason": "The current browser session could not inspect the authenticated owner console. The previously employee-restricted CLI endpoint was not retried.",
+      "lastObservedStatus": "In Review",
+      "lastObservation": "docs/reddit/evidence/reddit-public-review-0.0.3-2026-11-30.md"
+    },
+    "observedAt": "2026-12-04T10:34:00Z",
+    "timestampPrecision": "minute",
+    "url": "https://developers.reddit.com/apps/riddle-quest/review-status",
+    "version": "0.0.3",
+    "pipelineStatus": "Changes requested",
+    "historyStatus": "Rejected",
+    "requestedVisibility": "Public",
+    "actualVisibility": "Private",
+    "submittedOn": "2026-11-30",
+    "feedbackOn": "2026-12-01",
+    "feedbackCategory": "Not Ready For Review",
+    "feedbackSummary": "The reviewer says the app was submitted before it was ready and suggests using the local development command before submitting another version. The feedback does not establish the exact technical cause.",
+    "publicApiVersion": "0.15.4",
+    "availableDevvitUpdate": "0.15.6",
+    "snapshotSha256": "3d192e40d58029a3a8b02658736ae95a6def42c8df56380caf248a73388fdc48"
   },
-  "scope": "Read-only provider state. No new upload, submission or publication. Exact runtime acceptance remains historical, and signed-in gameplay and public availability remain unverified."
+  "scope": "Read-only provider state and authenticated owner-console inspection. No new upload, submission, publication or provider message. Exact runtime acceptance remains historical; signed-in gameplay and public availability remain unverified.",
+  "followUpApiReadback": {
+    "observedAt": "2026-12-04T10:33:46.370Z",
+    "source": "Pinned official Devvit CLI 0.15.4 GetBySlug",
+    "statusEnum": {
+      "PENDING": 0,
+      "APPROVED": 1,
+      "DENIED": 2
+    },
+    "enumModule": "@devvit/protos/types/devvit/dev_portal/fetch_domain_request/fetch_domain_request.js",
+    "enumSourceSha256": "2c5ec6cf88c4d9bdfec9630d0290d3d6d7b25f21d3c8ce4377998517ada0c70b",
+    "fetchDomains": [
+      {
+        "domain": "roobsworld.com",
+        "rawStatus": 2,
+        "label": "DENIED",
+        "updatedAt": "2026-11-30T22:02:26.035Z"
+      },
+      {
+        "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+        "rawStatus": 2,
+        "label": "DENIED",
+        "updatedAt": "2026-08-21T19:53:24.204Z"
+      }
+    ]
+  },
+  "developerSettingsReadback": {
+    "observedAt": "2026-12-04T10:34:00Z",
+    "timestampPrecision": "minute",
+    "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
+    "method": "Authenticated owner browser after ignore-cache reload, observed by root release coordinator",
+    "fetchDomains": [
+      {
+        "domain": "roobsworld.com",
+        "statusLabel": "Rejected",
+        "relativeAge": "3 days ago"
+      },
+      {
+        "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+        "statusLabel": "Rejected",
+        "relativeAge": "3 months ago"
+      }
+    ],
+    "paymentsVerification": "Not eligible",
+    "reconciliation": "The previously open page showed Pending. After reload, Rejected agrees with official FetchDomainRequestStatus.DENIED (2); there is no current UI/API disagreement."
+  }
 }

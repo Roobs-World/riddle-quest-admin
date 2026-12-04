@@ -22,10 +22,13 @@ The [4 December provider recheck](deployment-recheck-2026-12-04.md) confirms
 `roobsworld.com` is **DENIED**, updated by Reddit on 30 November at
 22:02:26.035 UTC. This is the normalized request for configured
 `www.roobsworld.com`, and supersedes the pending-domain observations below.
-Stable `0.0.3` remains private. The separate app-review decision could not be
-freshly read; **In Review** remains the earlier owner-console observation.
+Stable `0.0.3` remains private. The refreshed owner console around 10:34 UTC on
+4 December shows **Changes requested**, with **Private / Rejected** in version
+history and **Not Ready For Review** feedback dated 1 December. Developer
+Settings now also shows **Rejected**, agreeing with the official API after
+the previously open page was reloaded.
 
-Inspect the existing owner-console feedback and resolve whether Reddit will
+Address the owner-console readiness feedback and resolve whether Reddit will
 permit the documented shared-backend exception before another release attempt.
 Preserve Firebase authority and the configured network boundary. An unchanged
 upload cannot resolve denied permission. No further version or duplicate review
