@@ -121,6 +121,7 @@
         "src/commerce/styles/**",
         "src/content/browser/**",
         "src/content/generated/**",
+        "src/gameplay/audio/**",
         "src/gameplay/browser/**",
         "src/gameplay/components/**",
         "src/gameplay/contracts/__tests__/riddleResponse.test.ts",

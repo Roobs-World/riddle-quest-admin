@@ -10,6 +10,7 @@ const targetNames = Object.freeze({
   yahoo: "Yahoo candidate",
   kongregate: "Kongregate",
   airconsole: "AirConsole",
+  playgama: "Playgama",
 });
 
 const inspectableTextExtension = /\.(?:css|html?|js|mjs|cjs|json|svg|xml|txt|webmanifest)$/iu;

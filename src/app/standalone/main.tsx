@@ -1,8 +1,9 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
-import {YouTubePlayableApp} from "../../gameplay/components/local/LocalGameApp";
+import {SdkLocalFullGame} from "../components/SdkLocalFullGame";
 import {createStandaloneSdkPort} from "./standaloneSdk";
 import "../../gameplay/styles/local-game.css";
+import "./standalone.css";
 /** Provides target behavior. */
 const target = import.meta.env.VITE_PLATFORM_TARGET;
 if (target !== "netflix" && target !== "yahoo") throw new Error("standalone-target-invalid");
@@ -10,8 +11,11 @@ if (target !== "netflix" && target !== "yahoo") throw new Error("standalone-targ
 const root = document.getElementById("root");
 if (!root) throw new Error(`${target}-root-missing`);
 
+/** Provider-neutral hosts get the full game on the browser-local save. */
+const sdk = createStandaloneSdkPort();
+
 createRoot(root).render(
   <StrictMode>
-    <YouTubePlayableApp sdk={createStandaloneSdkPort()} />
+    <div className="standalone-full"><SdkLocalFullGame sdk={sdk} /></div>
   </StrictMode>,
 );
