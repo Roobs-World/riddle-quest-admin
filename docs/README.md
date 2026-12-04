@@ -18,6 +18,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
 | GameSnacks | [Build and handoff guide](gamesnacks/README.md), [early-access interest and remaining gates](gamesnacks/early-access-interest-2026-12-04.md) |
+| GameDistribution | [Approved account, private draft and sealed candidate](gamedistribution/account-draft-candidate-2026-12-04.md) |
 | GamePush | [Initial review request and distribution boundary](gamepush/initial-review-preparation-2026-12-04.md) |
 | World App Mini Apps | [Developer setup and persisted metadata](world/evidence/developer-setup-2026-12-04.json), [integration gaps](world/integration-gap-2026-12-04.md) |
 | Game Jolt | [Private draft and unapplied backend audit](gamejolt/evidence/backend-preparation-2026-12-04.json) |

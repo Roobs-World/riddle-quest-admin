@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T15:17:04.960399+00:00",
+  "updatedAt": "2026-12-04T15:37:15.312214+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4081,52 +4081,52 @@
       "branch": {
         "name": "deploy/gamedistribution",
         "status": "pushed",
-        "commit": "a73c7c28b2024fd5ba7a17c3b401defb88e42c59",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "0b912b0c8a2ac568ed692581037e05adb0f59cc6",
+        "observedOn": "2026-12-04T15:32:58.485097+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamedistribution"
       },
       "portalUrl": "https://gamedistribution.com/developers/",
       "api": {
         "status": "integrated",
-        "note": "Official SDK loader, readiness events, pause/mute/resume and player-triggered interstitial breaks are implemented in a dedicated target. Current local classic/daily modes remain; no full online-game parity or reward grants are claimed.",
+        "note": "Official SDK source implements readiness, pause/mute/resume and player-triggered natural-break interstitials in the full local Classic/Daily game. The real assigned public game ID is embedded in the sealed candidate. The provider still reports SDK No; hosted activation is not verified.",
         "sourceUrl": "https://gamedistribution.com/developers/"
       },
       "account": {
-        "status": "pending",
-        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3–5 business days. No approval email observed. No duplicate registration attempted. 2 Dec 2026: Google sign-in through Azerion Connect returns to the login page and no approval email has arrived; the registration is still awaiting curation.",
+        "status": "available",
+        "note": "Developer registration approved on 4 December at 15:06:52 UTC. Authenticated access was observed at about 15:21 UTC, and one private Riddle Quest game record was created after the panel showed no existing games. Account approval does not approve the game.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": "2026-11-30T04:28:20.048Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA."
+          "status": "verified-active",
+          "url": "https://developer.gamedistribution.com/games/82096/edit",
+          "observedAt": "2026-12-04T15:35:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamedistribution/evidence/account-draft-candidate-2026-12-04.json",
+          "note": "Authenticated private game record 82096. Listing save succeeded and provider marks game details COMPLETE. Draft still shows SDK No and disabled activation; no ZIP or assets uploaded."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:28:20.048Z",
-          "url": "https://gamedistribution.com/dev-panel/",
-          "note": "Developer panel shows Login / Register and the registration form, not an authenticated developer dashboard. Registration requires studio details, terms and CAPTCHA.",
-          "nextAction": "Sign in to the existing GameDistribution account if present; otherwise complete owner-confirmed developer enrollment."
+          "status": "verified",
+          "observedAt": "2026-12-04T15:21:00Z",
+          "url": "https://developer.gamedistribution.com/games/82096/edit",
+          "note": "Existing developer registration approved; authenticated access and creation of private game record 82096 confirmed. This verification covers developer access, not game review or publication.",
+          "nextAction": "Reuse the approved account and existing saved private draft; do not register or create another copy. Complete remaining asset, upload and SDK gates."
         }
       },
       "build": {
         "status": "candidate",
-        "note": "1 Dec 2026: branch carries the shared full game on the GameDistribution SDK with its natural break before the next riddle, empty shop. The target build and its artifact audit passed locally. No upload or submission. Type/content/locale/source/dependency/artifact checks passed: 24 files, 1,990,081 bytes. Real gameId is absent; packaging correctly refuses before ZIP/receipt creation."
+        "note": "Sealed full local-game source 0b912b0c8a2ac568ed692581037e05adb0f59cc6; assigned SDK game ID aca208d21b9d416dba4ad1e41af078c0. ZIP SHA-256 349bcf723f6fa46d1f4e57475739e2f6a5c2fde941bba0a20e8350aef8030a04, 3,571,928 bytes / 412 files. Build/content/locale/type/boundary/artifact audits and extracted-file hashes passed; independent source/package review reported no blocker. No tests, hosted acceptance or SDK activation. The distribution inventory still describes the separate historical neutral export."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No account/game record ID, immutable release ZIP or upload is confirmed."
+        "note": "Private game record 82096 remains Draft. Listing save and readback confirmed at about 15:35 UTC; the provider marks game details COMPLETE. The supported ZIP upload attempt was rejected by browser workspace access, so no game or assets were uploaded. Three art masters await exact JPEG exports. SDK No and activation disabled; no review request or public release."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No GameDistribution upload or public release has been made."
       },
-      "nextAction": "Await curation approval for the existing developer registration, then register the game, obtain its real game ID, rebuild/package, upload and verify hosted SDK activation and review.",
+      "nextAction": "Use supported manual file selection or resolve browser workspace access to upload the sealed assigned-ID ZIP to existing private draft 82096. Obtain the pending image-conversion decision, finish exact required JPEG exports and upload those assets. Preserve the saved listing; complete applicable agreement steps, provider SDK activation and exact hosted acceptance before requesting review.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T08:49:05.423Z",
-        "note": "Registration acknowledgement email confirms existing GameDistribution application under curation; approval, game record and hosted release remain outstanding."
+        "date": "2026-12-04T15:37:15.312214+00:00",
+        "note": "Approved developer access, saved private listing and sealed real-ID candidate established. Details checklist COMPLETE; browser file access blocked the upload. Three art masters are not yet compliant JPEG exports; SDK activation and review remain incomplete."
       },
       "evidence": [
         {
@@ -4169,6 +4169,18 @@
           "label": "4 December mailbox recheck; no new decision",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
           "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Approved account, private draft and sealed assigned-ID candidate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamedistribution/evidence/account-draft-candidate-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T15:32:58.485097+00:00"
+        },
+        {
+          "label": "Assigned-ID SDK release guide",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/0b912b0c8a2ac568ed692581037e05adb0f59cc6/docs/gamedistribution/gamedistribution-release.md",
+          "kind": "repository",
           "date": "2026-12-04"
         }
       ],

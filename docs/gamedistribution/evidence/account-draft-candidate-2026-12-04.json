@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamedistribution",
+  "recordedAt": "2026-12-04T15:37:15.312214+00:00",
+  "basis": {
+    "account": "Approval email and authenticated portal observations supplied by the release operator.",
+    "candidate": "Local manifest/archive/staging-copy checks and exact remote branch verification; build audits and independent source/package review reported by the release operator."
+  },
+  "account": {
+    "approvalReceivedAt": "2026-12-04T15:06:52Z",
+    "state": "Developer registration approved; permitted to submit games.",
+    "dashboardObservedAt": "2026-12-04T15:21:00Z",
+    "dashboardTimePrecision": "Approximate minute reported by the release operator.",
+    "authenticated": true,
+    "existingGameCountBeforeCreation": 0,
+    "initialSubmissionLimit": "Two games per week; this is an account intake limit, not evidence of any submitted game.",
+    "portalUrl": "https://developer.gamedistribution.com/",
+    "qualityGuidelinesUrl": "https://gamedistribution.com/developers/quality-guidelines/"
+  },
+  "game": {
+    "recordId": "82096",
+    "publicSdkGameId": "aca208d21b9d416dba4ad1e41af078c0",
+    "dashboardUrl": "https://developer.gamedistribution.com/games/82096/edit",
+    "status": "Draft",
+    "sdkStatus": "No",
+    "activationEnabled": false,
+    "persistedListing": {
+      "name": "Riddle Quest",
+      "width": 800,
+      "height": 600,
+      "devices": "Desktop Only",
+      "technology": "JavaScript",
+      "category": "Puzzle",
+      "tags": [
+        "logic"
+      ],
+      "audienceGenders": [
+        "Male",
+        "Female"
+      ],
+      "audienceAges": [
+        "Teens",
+        "Young Adults",
+        "Adults",
+        "Seniors"
+      ],
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "tr",
+        "vi"
+      ],
+      "noBloodDeclared": true,
+      "httpsReadyDeclared": true,
+      "childFriendlySelected": false,
+      "rewardedAdsEnabled": false,
+      "description": "Riddle Quest is a clue-led word puzzle adventure with Classic stages and a Daily challenge. Solve riddles, use helpful hints, earn coins and unlock achievements as you progress.",
+      "instructionsSaved": true,
+      "featureLinesSaved": 4
+    },
+    "listingSavedObservedAt": "2026-12-04T15:35:00Z",
+    "listingSavedTimePrecision": "Approximate minute supplied by the release operator.",
+    "listingSaveConfirmed": true,
+    "detailsChecklist": "COMPLETE",
+    "previewUrl": "https://revision.gamedistribution.com/aca208d21b9d416dba4ad1e41af078c0/",
+    "previewStatus": "Provider-supplied HTTPS preview URL after HTTPS Ready was saved; no uploaded artifact or hosted acceptance.",
+    "otherChecklistItemsComplete": false
+  },
+  "candidate": {
+    "sourceCommit": "0b912b0c8a2ac568ed692581037e05adb0f59cc6",
+    "branch": "deploy/gamedistribution",
+    "artifact": "build-gamedistribution.zip",
+    "sha256": "349bcf723f6fa46d1f4e57475739e2f6a5c2fde941bba0a20e8350aef8030a04",
+    "archiveBytes": 3571928,
+    "runtimeBytes": 5654731,
+    "files": 412,
+    "manifestSha256": "5f9635b4e1ef8834e4b69dddd2663f335b982d5d013ebe32341c5eb473301149",
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "dependencyEvidenceSha256": "54cf3dfa8a9835ef97609a22dc9941f6cc6b38aead1860ee21ea5e29347255ad",
+    "sdkUrl": "https://html5.api.gamedistribution.com/main.min.js",
+    "gameId": "aca208d21b9d416dba4ad1e41af078c0",
+    "sdkCapabilities": [
+      "readiness",
+      "ad-pause-resume",
+      "interstitial-breaks"
+    ],
+    "gameplay": "Full shared local Classic/Daily presentation, 180 Classic riddles, 16 locales, browser-local progression and achievements; no online account/multiplayer or purchases.",
+    "validation": {
+      "types": true,
+      "content": true,
+      "locales": true,
+      "boundaries": true,
+      "artifact": true,
+      "testsRun": false,
+      "hostedPreview": false,
+      "sdkActivated": false
+    },
+    "archiveAndAllFileHashesMatchManifest": true,
+    "localUploadStagingCopyMatches": true,
+    "independentSourcePackageReviewReported": true
+  },
+  "marketing": {
+    "newGeneratedThumbnailMasters": 3,
+    "exactRequiredJpegsReady": false,
+    "exportState": "Three generated art masters exist, with local prompts/provenance. Required exact JPEG exports remain pending an explicit owner answer authorizing local conversion; masters are not upload-ready.",
+    "uploaded": false,
+    "localConversionAuthorized": false
+  },
+  "operationalGate": {
+    "browser": "Listing access recovered through ordinary browser keyboard interaction after normal mouse input timed out.",
+    "fileUpload": "One supported browser upload attempt was rejected because the staged ZIP path was outside the configured workspace roots. No ZIP was uploaded.",
+    "listingSaved": true
+  },
+  "limits": {
+    "zipUploaded": false,
+    "assetsUploaded": false,
+    "sdkActivated": false,
+    "hostedAcceptance": false,
+    "reviewSubmitted": false,
+    "publicRelease": false,
+    "testsRun": false
+  },
+  "nextAction": "Use supported manual file selection or resolve browser workspace access to upload the sealed assigned-ID ZIP to existing private draft 82096. Obtain the pending image-conversion decision, finish exact required JPEG exports and upload those assets. Preserve the saved listing; complete applicable agreement steps, provider SDK activation and exact hosted acceptance before requesting review."
+}
