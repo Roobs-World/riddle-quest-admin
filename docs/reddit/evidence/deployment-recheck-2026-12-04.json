@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T09:43:16.426Z",
+  "provider": "Reddit Devvit official CLI clients",
+  "cliVersion": "0.15.4",
+  "appId": "a32c1ac0-5a9b-4b75-aeaa-ba7443faecb3",
+  "version": {
+    "id": "faae11c5-10e8-4c50-ab64-645751158f29",
+    "version": "0.0.3",
+    "visibility": 1,
+    "visibilityLabel": "PRIVATE",
+    "buildStatus": 1,
+    "uploadedAt": "2026-11-30T00:16:55.398Z"
+  },
+  "versionsCount": 34,
+  "fetchDomains": [
+    {
+      "domain": "roobsworld.com",
+      "status": "DENIED",
+      "updatedAt": "2026-11-30T22:02:26.035Z"
+    },
+    {
+      "domain": "us-central1-riddle-quest-ec2b2.cloudfunctions.net",
+      "status": "DENIED",
+      "updatedAt": "2026-08-21T19:53:24.204Z"
+    }
+  ],
+  "configuredFetchDomain": {
+    "domain": "www.roobsworld.com",
+    "requestedDomain": "roobsworld.com",
+    "status": "DENIED"
+  },
+  "publishRequest": {
+    "currentReadback": "unavailable",
+    "reason": "The current browser session could not inspect the authenticated owner console. The previously employee-restricted CLI endpoint was not retried.",
+    "lastObservedStatus": "In Review",
+    "lastObservation": "docs/reddit/evidence/reddit-public-review-0.0.3-2026-11-30.md"
+  },
+  "scope": "Read-only provider state. No new upload, submission or publication. Exact runtime acceptance remains historical, and signed-in gameplay and public availability remain unverified."
+}

@@ -12,9 +12,24 @@ playtest, and the sandbox Firebase deployment, run the resumable guarded wizard:
 It requires confirmation before external mutations and never writes either Reddit
 Firebase secret to an environment file or repository. Historical wizard steps do not replace the current immutable candidate transport below; this checkout preserves the existing Firebase backend and configuration.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 
 ## Release state
+
+### Backend-domain exception denied
+
+The [4 December provider recheck](deployment-recheck-2026-12-04.md) confirms
+`roobsworld.com` is **DENIED**, updated by Reddit on 30 November at
+22:02:26.035 UTC. This is the normalized request for configured
+`www.roobsworld.com`, and supersedes the pending-domain observations below.
+Stable `0.0.3` remains private. The separate app-review decision could not be
+freshly read; **In Review** remains the earlier owner-console observation.
+
+Inspect the existing owner-console feedback and resolve whether Reddit will
+permit the documented shared-backend exception before another release attempt.
+Preserve Firebase authority and the configured network boundary. An unchanged
+upload cannot resolve denied permission. No further version or duplicate review
+request was submitted during this recheck.
 
 ### Public review versus live acceptance
 
