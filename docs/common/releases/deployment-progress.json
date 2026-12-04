@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T18:15:24.820475+00:00",
+  "updatedAt": "2026-12-04T18:50:42.068584+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -7619,52 +7619,52 @@
       "branch": {
         "name": "deploy/airconsole",
         "status": "pushed",
-        "commit": "c7e37555c2cce218b9b453deda75643971de1d8d",
-        "observedOn": "2026-12-01T15:44:21.000Z",
+        "commit": "502440c2dfc63ad16b80c3f4afe316d440b6f1fc",
+        "observedOn": "2026-12-04T18:50:42.068584+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/airconsole"
       },
       "portalUrl": "https://developers.airconsole.com/",
       "api": {
-        "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
-        "sourceUrl": "https://developers.airconsole.com/"
+        "status": "integrated",
+        "note": "Dedicated AirConsole 1.11.0 screen/controller messaging, master UID cloud save and lifecycle consumers plus the pinned official Keyboard are present in the sealed candidate. Static source/package checks passed; native and hosted acceptance remain unverified. Ad requests are disabled pending owner decision.",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/199da2d2a2a286b4e32e16596d76247c2714fc1d/platforms/web/airconsole/release.json"
       },
       "account": {
-        "status": "owner-action",
-        "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked.",
+        "status": "available",
+        "note": "4 Dec 18:14:56 UTC: restored Google email-only sign-in and saved private game com.roobsworld.riddlequest; console readback confirms title, studio, website and 1–1 player metadata. No new agreement acceptance was presented or performed in this session.",
         "dashboard": {
-          "status": "activation-required",
-          "url": "https://www.airconsole.com/developers",
-          "observedAt": "2026-11-30T04:32:41.233Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked."
+          "status": "verified-active",
+          "url": "https://www.airconsole.com/developers?id=com.roobsworld.riddlequest",
+          "observedAt": "2026-12-04T18:14:56Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/airconsole/evidence/private-game-2026-12-04.json",
+          "note": "Authenticated private game record saved and returned in Your Games; no game/art upload."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:32:41.233Z",
-          "url": "https://www.airconsole.com/developers",
-          "note": "Google email-only sign-in succeeded and Developers Console displays Logout and Your Games. Starting development is gated on the Developer Distribution Agreement and Developer Content Policy, both unchecked.",
-          "nextAction": "Review and accept the provider agreements before creating the game; authenticated access itself is confirmed."
+          "status": "verified",
+          "observedAt": "2026-12-04T18:14:56Z",
+          "url": "https://www.airconsole.com/developers?id=com.roobsworld.riddlequest",
+          "note": "4 Dec 18:14:56 UTC: restored Google email-only sign-in and saved private game com.roobsworld.riddlequest; console readback confirms title, studio, website and 1–1 player metadata. No new agreement acceptance was presented or performed in this session.",
+          "nextAction": "Reuse the existing private record. Required artwork, exact ZIP upload, native acceptance and distribution/ad choices remain separate gates."
         }
       },
       "build": {
-        "status": "unverified",
-        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "Sealed dedicated TV/phone candidate from 199da2d2a2a2: AirConsole SDK 1.11.0, pinned official Keyboard, full shared Classic/Daily game and 16 locales; 28 files, 1,048,849 bytes, SHA-256 61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0. Build/static audits and independent extracted hash comparison passed; source review complete. No tests, provider upload, paired-phone or cloud acceptance."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "Private game metadata exists. No artwork or game ZIP uploaded, provider version recorded or review request submitted."
       },
       "live": {
-        "status": "unverified",
+        "status": "not-live",
         "url": null,
-        "note": "Public availability has not been verified."
+        "note": "Private developer record and local candidate only; no public availability verified."
       },
-      "nextAction": "AirConsole game creation, controller design, SDK integration, upload, review and approval remain manual.",
+      "nextAction": "Finish required cover and actual 16:9 gameplay screenshot, upload the exact sealed ZIP to the existing private game and retain its provider version. Complete authorized paired-phone/cloud validation, including a first-ever UID load; resolve the pending AirConsole ad-policy exception and distribution choices before review. No native acceptance is claimed.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "release-evidence",
+        "date": "2026-12-04T18:50:42.068584+00:00",
+        "note": "Authenticated private-game observation plus dedicated sealed candidate, independently compared archive bytes and static source review. No provider upload/review/publication."
       },
       "evidence": [
         {
@@ -7696,6 +7696,24 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:32:41.233Z"
+        },
+        {
+          "label": "Private developer game readback",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/airconsole/evidence/private-game-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T18:14:56Z"
+        },
+        {
+          "label": "Sealed SDK candidate and independent package verification",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/airconsole/evidence/sealed-candidate-2026-12-04.json",
+          "kind": "release-evidence",
+          "date": "2026-12-04T18:50:42.068584+00:00"
+        },
+        {
+          "label": "Dedicated release guide and native validation gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/502440c2dfc63ad16b80c3f4afe316d440b6f1fc/docs/airconsole/airconsole-release.md",
+          "kind": "repository",
+          "date": "2026-12-04T18:50:42.068584+00:00"
         }
       ],
       "website": {
@@ -7703,7 +7721,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "Public availability has not been verified."
+        "note": "Private console URL is not a public game listing; public availability has not been verified."
       },
       "metrics": [
         {
@@ -7758,7 +7776,7 @@
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
           "observedAt": "2026-11-30T03:50:36.326Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "note": "Historical neutral export only; not the current dedicated candidate. Current package values are in the sealed candidate receipt; no provider upload implied."
         },
         {
           "id": "runtimeBytes",
@@ -7776,7 +7794,7 @@
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
           "observedAt": "2026-11-30T03:50:36.326Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "note": "Historical neutral export only; not the current dedicated candidate. Current package values are in the sealed candidate receipt; no provider upload implied."
         },
         {
           "id": "runtimeFileCount",
@@ -7794,12 +7812,12 @@
             "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
           },
           "observedAt": "2026-11-30T03:50:36.326Z",
-          "note": "historical-neutral-review; this does not establish a public release."
+          "note": "Historical neutral export only; not the current dedicated candidate. Current package values are in the sealed candidate receipt; no provider upload implied."
         }
       ],
       "distribution": {
         "status": "review-only",
-        "note": "Existing historical artifact only; no current native release claimed.",
+        "note": "Historical neutral inventory retained for provenance; it does not describe the new dedicated sealed candidate. See the candidate receipt for current local package hashes; no current provider upload or public release.",
         "latestPath": "dist/airconsole/8ce3848abb797eaab6512972295503fa4bb2140f/aa68518ff83c71da2942f21e423220c80f4bc3009e59832b377fae0b4b042018",
         "classification": "historical-neutral-review",
         "exportCount": 1,

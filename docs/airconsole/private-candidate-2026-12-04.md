@@ -1,0 +1,13 @@
+# AirConsole private record and sealed candidate — 4 December 2026
+
+The existing [private AirConsole game](https://www.airconsole.com/developers?id=com.roobsworld.riddlequest) now has a dedicated TV-screen and phone-controller candidate. **No game or artwork has been uploaded, no review submitted, and no public release verified.**
+
+At 18:14:56 UTC, the release operator saved and read back Riddle Quest, Roobs World Limited, its website and provisional 1–1 player metadata. Google email-only sign-in restored access. No agreement acceptance occurred in this session; the former unchecked-agreement observation does not establish the current historical agreement state. See the [sanitized account receipt](evidence/private-game-2026-12-04.json).
+
+The sealed ZIP is `build-airconsole.zip`, 1,048,849 bytes and 28 files, from source `199da2d2a2a286b4e32e16596d76247c2714fc1d`. Its SHA-256 is `61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0`. The entrypoints are `screen.html` and `controller.html`. The [candidate receipt](evidence/sealed-candidate-2026-12-04.json) pins its manifest, source and [platform release evidence](https://github.com/Roobs-World/riddle-quest-admin/blob/502440c2dfc63ad16b80c3f4afe316d440b6f1fc/docs/airconsole/evidence/sealed-candidate-2026-12-04.json). Every extracted file independently matched the manifest.
+
+AirConsole SDK 1.11.0 and the pinned official Keyboard serve the shared Classic/Daily game in 16 locales, with earned progression, hints, continues and achievements. The sole admitted master phone invokes the TV game's typed callbacks. Cloud saving is bound to that controller's UID and requires a successful load before writes. The candidate has no purchases, ad requests, analytics, Firebase or other provider SDKs.
+
+Build/type/content/locale/boundary/artifact checks passed as recorded by the release tooling. Independent static review covered guidance and menus, editing and keyboard lifecycle, hints/continues/results, progress scrolling, settings, reset/retry and fatal recovery with no concrete blocker. No game tests, browser harness, paired-device check or hosted acceptance was performed.
+
+The next steps are required art (including an actual 16:9 game screenshot), exact ZIP upload and provider-version readback, followed by authorized paired-phone and cloud validation. The official first-ever UID response is not established: missing/null data deliberately fails closed rather than inventing an empty save. Actual supported-device and older-browser compatibility remain unverified. The owner decision on an AirConsole-specific advertising exception is still pending; required distribution choices and provider review remain separate gates. A prepared square cover has not been uploaded.

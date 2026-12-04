@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "platform": "airconsole",
+  "observedAt": "2026-12-04T18:14:56Z",
+  "basis": "Release operator's authenticated browser observation and saved private-game readback; no browser or native execution was repeated by the publication operator.",
+  "account": {
+    "authenticated": true,
+    "route": "Restored Google email-only sign-in",
+    "agreementsPresentedThisSession": false,
+    "agreementAcceptancePerformedThisSession": false,
+    "historicalDistributionAgreementAcceptance": "unverified"
+  },
+  "game": {
+    "id": "com.roobsworld.riddlequest",
+    "title": "Riddle Quest",
+    "company": "Roobs World Limited",
+    "website": "https://roobsworld.com",
+    "consoleUrl": "https://www.airconsole.com/developers?id=com.roobsworld.riddlequest",
+    "state": "private-game-record-created",
+    "minimumPlayers": 1,
+    "maximumPlayers": 1,
+    "persistedReadback": "Saved Create Game action returned the record in Your Games.",
+    "category": "Cooperative Games (provisional provider category; the candidate admits one player)"
+  },
+  "marketing": {
+    "cover": "A local square JPEG is prepared; it has not been uploaded.",
+    "actualGameplayScreenshot16x9Prepared": false,
+    "artUploaded": false
+  },
+  "releaseStatus": {
+    "gameZipUploaded": false,
+    "providerVersionRecorded": false,
+    "pairedPhoneAcceptance": false,
+    "nativeSdkAcceptance": false,
+    "firstPlayerCloudLoadVerified": false,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  },
+  "remainingDecision": "AirConsole-specific advertising exception remains pending; ad requests remain disabled under the repository's Facebook-only policy. Provider distribution and review requirements still need resolution."
+}

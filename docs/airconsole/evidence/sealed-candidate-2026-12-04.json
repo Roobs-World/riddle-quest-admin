@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "platform": "airconsole",
+  "recordedAt": "2026-12-04T18:50:42.068584+00:00",
+  "basis": {
+    "artifact": "Publication operator independently compared the ZIP and all 28 extracted file hashes to its manifest. Build audits are recorded by the platform release manifest.",
+    "review": "Independent static phone UI review; separate cloud/SDK reviews reported by the platform team. No native execution or tests.",
+    "provider": "Release operator authenticated browser readback; see private-game receipt."
+  },
+  "source": {
+    "branch": "deploy/airconsole",
+    "commit": "199da2d2a2a286b4e32e16596d76247c2714fc1d",
+    "evidenceCommit": "502440c2dfc63ad16b80c3f4afe316d440b6f1fc",
+    "releaseDefinitionUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/199da2d2a2a286b4e32e16596d76247c2714fc1d/platforms/web/airconsole/release.json",
+    "releaseGuideUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/502440c2dfc63ad16b80c3f4afe316d440b6f1fc/docs/airconsole/airconsole-release.md",
+    "platformEvidenceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/502440c2dfc63ad16b80c3f4afe316d440b6f1fc/docs/airconsole/evidence/sealed-candidate-2026-12-04.json",
+    "remoteRevisionVerified": true,
+    "historyPreservation": "Existing deploy/airconsole history merged without force; candidate rebuilt and resealed. Earlier local package superseded without upload."
+  },
+  "artifact": {
+    "name": "build-airconsole.zip",
+    "sourcePath": "platforms/web/airconsole/build/build-airconsole.zip",
+    "manifestPath": "platforms/web/airconsole/build/build-airconsole.zip.manifest.json",
+    "sha256": "61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0",
+    "archiveBytes": 1048849,
+    "runtimeBytes": 2040580,
+    "files": 28,
+    "entrypoints": [
+      "screen.html",
+      "controller.html"
+    ],
+    "manifestSha256": "b14a25c3b1ae66ae05f3581a864929826286305935ac725c42fbebb556abc3ab",
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "dependencyEvidenceSha256": "ffe3dac9d18daa6aed5324e5d1a46b9f31b7c29ecf775f14287d1d750aff0c87"
+  },
+  "integration": {
+    "sdk": "AirConsole",
+    "version": "1.11.0",
+    "keyboardCommit": "286dd190c2550975cf4fc68141a8153b5cbe4032",
+    "gameplay": "Shared Classic/Daily game, earned local economy, hints, continues, achievements and 16 bundled locales; TV screen and sole admitted master phone controller.",
+    "controls": "Typed committed callbacks; disabled/hidden/inert controls and stale sender/nonce/epoch/revision commands rejected. Keyboard batches clear after insertion and view/owner changes.",
+    "save": "Master controller UID cloud storage adapter; writes gated on successful load and serialized acknowledgements. First-ever UID response remains unverified. No silent local storage fallback.",
+    "lifecycle": "Independent screen/controller visibility, platform pause, ad-pause and missing-heartbeat gates. Fatal transport state permits only authenticated master reload.",
+    "excluded": [
+      "ad requests",
+      "purchases",
+      "Firebase",
+      "analytics",
+      "other provider SDKs",
+      "online multiplayer"
+    ]
+  },
+  "validation": {
+    "types": true,
+    "content": true,
+    "locales": true,
+    "boundaries": true,
+    "artifact": true,
+    "testsRun": false,
+    "hostedPreview": false,
+    "nativeAirConsoleAcceptance": false,
+    "archiveMatchesManifest": true,
+    "allExtractedFileHashesMatch": true,
+    "independentPhoneUiReview": "No concrete blocker found in static review of requested control and recovery paths.",
+    "nativeBrowserCompatibility": false,
+    "firstPlayerCloudLoad": false,
+    "reviewLimitation": "Static source and package checks do not establish hosted or paired-device acceptance."
+  },
+  "provider": {
+    "id": "com.roobsworld.riddlequest",
+    "consoleUrl": "https://www.airconsole.com/developers?id=com.roobsworld.riddlequest",
+    "recordState": "private metadata record",
+    "recordObservedAt": "2026-12-04T18:14:56Z",
+    "buildUploaded": false,
+    "artUploaded": false,
+    "providerVersion": null,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  },
+  "ownerDecision": {
+    "advertisingException": "pending",
+    "adRequestsEnabled": false,
+    "newDistributionAgreementAcceptedThisSession": false
+  },
+  "remainingGates": [
+    "Prepare an actual 16:9 game screenshot and upload the required art and exact sealed ZIP to the existing private game; retain processing/version evidence.",
+    "Observe native paired-phone gameplay, language, reconnect/master changes, pause/resume, cloud save/load/failure and first-ever player UID loading when execution checks are authorized.",
+    "Resolve the owner decision on AirConsole advertising and applicable distribution requirements; ad requests remain disabled.",
+    "Complete provider review and approval, then independently verify a public listing and hosted artifact."
+  ]
+}
