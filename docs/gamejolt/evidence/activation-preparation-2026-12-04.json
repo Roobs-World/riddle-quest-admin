@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "target": "gamejolt",
+  "observedAt": "2026-12-04T10:48:07.339135+00:00",
+  "purpose": "Activation preparation; no backend deployment, package upload or publication",
+  "sourceCommit": "24a4be3ec5f39635916f00a6c2e4544e458bd778",
+  "backendSourceCommit": "513774f42ff0e6ed6c58ca5b469b72cb61be28e7",
+  "backendProviderSourceComparison": {
+    "files": 12,
+    "byteMismatches": 0,
+    "scope": "platforms/web/gamejolt/server"
+  },
+  "provider": {
+    "gameId": "1124209",
+    "dashboardUrl": "https://gamejolt.com/dashboard/games/1124209/design",
+    "scoreTable": {
+      "id": "1138654",
+      "name": "Main",
+      "sort": "descending",
+      "source": "Coordinator authenticated dashboard observation, 4 December 2026"
+    },
+    "trophyMapping": {
+      "first_win": "318377",
+      "daily_completed": "318378"
+    },
+    "observedIframeOrigin": null,
+    "packageId": "1158300",
+    "packageVisibility": "private",
+    "releaseId": "1567003",
+    "releaseVersion": "0.1.0",
+    "releaseStatus": "draft",
+    "bothTrophiesVisible": true,
+    "archiveUploaded": false,
+    "uploadBlocker": "Browser file access denied by configured workspace boundary; no bypass attempted"
+  },
+  "firebase": {
+    "projectId": "riddle-quest-ec2b2",
+    "privateKeySecret": {
+      "name": "GAMEJOLT_PRIVATE_KEY",
+      "version": "2",
+      "state": "ENABLED",
+      "createdAt": "2026-12-04T10:39:52.447847Z",
+      "providerKeyRotated": false,
+      "valueRecorded": false,
+      "implicitRedeployDisabled": true,
+      "stalePlaceholderLabelsRemoved": true,
+      "exactCloudValueComparedBeforeLocalRemoval": true,
+      "temporaryPlaintextFilesRemoved": true
+    },
+    "uidSecret": {
+      "name": "GAMEJOLT_UID_SECRET",
+      "version": "1",
+      "state": "ENABLED",
+      "changed": false
+    },
+    "gameJoltEndpointInstances": 0,
+    "dedicatedGameJoltAppFound": true,
+    "gameJoltIdentityRateLimitTtlFound": true,
+    "checks": [
+      "Secret metadata and enabled version metadata only; no secret values recorded",
+      "Cloud Functions v2 inventory for exchangeGameJoltIdentity and gameJoltNative",
+      "Firebase active web app inventory",
+      "Firestore TTL inventory filtered to gameJoltIdentityRateLimits"
+    ],
+    "gameJoltWebApp": {
+      "appId": "1:329028367192:web:b5cf3b1a055b212eb7eb2d",
+      "displayName": "Riddle Quest Game Jolt",
+      "state": "ACTIVE",
+      "createdInThisPreparation": true
+    },
+    "gameJoltIdentityRateLimitTtlState": "ACTIVE",
+    "publicConfigurationValidated": true,
+    "functionsRegion": "us-central1",
+    "existingRuntimeAccountSelfTokenCreatorRoleVerified": true,
+    "publicConfigurationFile": "platforms/web/gamejolt/.env.gamejolt"
+  },
+  "remaining": [
+    "Enable authorized browser file access and upload the sealed guest preview",
+    "Observe exact package iframe origin",
+    "Set exact origin in the staged backend environment",
+    "Reconcile missing public Game Jolt game ID on current shared multiplayer endpoint configurations without replacing newer deployed source",
+    "Deploy only the two new named endpoints from reviewed clean consolidated source after readiness review",
+    "Package configured online candidate and observe provider-hosted APIs before publication"
+  ],
+  "functionsDeployed": false,
+  "packageUploaded": false,
+  "published": false,
+  "testsRun": false,
+  "backendStaging": {
+    "path": "/tmp/rq-gamejolt-backend-20261204",
+    "sourceTreeClean": true,
+    "nodeRuntime": "22.23.2",
+    "compiledFileCount": 717,
+    "compiledInventorySha256": "93cd318601ba00e168902062e3454eef7a200f34f53752718bb2197aead3b5bf",
+    "unionAudit": {
+      "baselineExports": 103,
+      "additions": 31,
+      "passed": true
+    },
+    "buildPassed": true,
+    "deployEnvironmentValidated": true,
+    "inheritedEnvironmentKeyCount": 40,
+    "missingEnvironment": [
+      "GAMEJOLT_GAME_ORIGINS"
+    ],
+    "deployScope": [
+      "functions:exchangeGameJoltIdentity",
+      "functions:gameJoltNative"
+    ],
+    "deployed": false,
+    "environmentPath": "/tmp/rq-gamejolt-backend-20261204/firebase-functions/.env.riddle-quest-ec2b2",
+    "environmentSha256": "530bbbf482355a313313b0cf55470c6b53b71b4fb1cb835ad10da3621f4d6810",
+    "sharedRaceConfigurationGate": {
+      "observedEndpoint": "getRaceAccess",
+      "regions": [
+        "us-central1",
+        "europe-west1"
+      ],
+      "missingPublicEnvironmentKey": "GAMEJOLT_GAME_ID",
+      "requiredValue": "1124209",
+      "risk": "Game Jolt race admission fails closed in reviewed source without this public game ID",
+      "action": "Reconcile exact current shared endpoint source, then use a separately reviewed named configuration-only update; preserve deployed code and remaining configuration"
+    }
+  }
+}

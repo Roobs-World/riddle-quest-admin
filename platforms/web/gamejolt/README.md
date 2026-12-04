@@ -37,9 +37,9 @@ Native score API 1.2 has no idempotency parameter. An ambiguous submitted write 
 
 ## Configuration and activation
 
-The authenticated dashboard draft created by the coordinator is game **1124209**, Early Access Riddle Quest, with path `riddle-quest`. Its public ID is committed in `.env.gamejolt`. No private key or backend URL is present. Missing remaining public configuration leaves sign-in hidden and guest play available. The draft design page is `https://gamejolt.com/dashboard/games/1124209/design`; creating this record does not establish package upload or publication.
+The authenticated dashboard draft created by the coordinator is game **1124209**, Early Access Riddle Quest, with path `riddle-quest`. Its public ID and dedicated Firebase SDK configuration are committed in `.env.gamejolt`; private signing keys remain server-only. The configured backend origin is a deployment target, not evidence that the endpoints exist. The draft design page is `https://gamejolt.com/dashboard/games/1124209/design`; creating this record does not establish package upload or publication.
 
-Public values belong in `platforms/web/gamejolt/.env.gamejolt.local`: `VITE_GAMEJOLT_GAME_ID`, `VITE_GAMEJOLT_BACKEND_URL` (exact deployed HTTPS Functions region/project origin), `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_FUNCTIONS_REGION`, and `VITE_RACE_TO_10_ENABLED=1`. Never prefix a private key with `VITE_`.
+Public values are committed in `platforms/web/gamejolt/.env.gamejolt`; use an ignored `.env.gamejolt.local` only for explicit local overrides: `VITE_GAMEJOLT_GAME_ID`, `VITE_GAMEJOLT_BACKEND_URL` (exact deployed HTTPS Functions region/project origin), `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_FUNCTIONS_REGION`, and `VITE_RACE_TO_10_ENABLED=1`. Never prefix a private key with `VITE_`.
 
 Retain the committed `VITE_GAMEJOLT_GAME_ID=1124209`; set the server's `GAMEJOLT_GAME_ID=1124209` with the matching private key. From this game record, the remaining native fields are its private Game API key, an actual numeric score-table ID (higher total points rank first), and actual numeric trophy IDs for chosen canonical achievements. Canonical rules are in `firebase-functions/src/gameplay/achievements.ts` plus shared `src/progression/achievements/achievementMilestones.ts`; unsupported purchase achievements must remain unmapped. Do not invent native IDs or mark native scores/trophies verified before a hosted run.
 
@@ -50,6 +50,76 @@ Deploy the staged Firebase graph, including `exchangeGameJoltIdentity`, `gameJol
 The coordinator must capture the exact browser-package iframe origin before allowing it in CORS; the dashboard origin is not evidence of the game-frame origin. A guest preview can establish that hosting context while sign-in stays disabled. Provision Firebase custom-auth/App Check signing permissions, configure the secrets/environment above, reconcile the staged exports with other deployed providers, and deploy the reviewed backend without removing unrelated functions. Then rebuild a configured candidate and observe identity, native awards and multiplayer on the exact hosted package. No backend or provider writes occur in local packaging.
 
 ## Build and release
+
+### Activation preparation, 4 December 2026
+
+The existing game record remains `1124209`. Its existing **Main** score table is
+`1138654`, ordered highest score first; use it as `GAMEJOLT_SCORE_TABLE_ID`.
+The coordinator created native trophies for these two existing canonical
+achievements. Use their actual provider IDs in `GAMEJOLT_TROPHY_MAP_JSON`:
+
+| Canonical ID | Native ID | Native name | Description |
+| --- | --- | --- | --- |
+| `first_win` | `318377` | First Win | Win your first riddle |
+| `daily_completed` | `318378` | Daily Challenger | Complete a daily challenge |
+
+The mapping is `{"first_win":"318377","daily_completed":"318378"}`.
+
+No minimum trophy count is enforced by the packager. These two mappings exercise
+the supported award integration without inventing provider IDs or promising all
+61 achievements. Purchase achievements remain unmapped.
+
+The existing game signing key was stored as enabled Secret Manager version `2`
+on 4 December at 10:39:52 UTC; `GAMEJOLT_UID_SECRET` version `1` was preserved.
+No function was deployed by this preparation. The provider key must be passed as
+the raw secret value, not a JSON envelope. Use a protected data file and
+`functions:secrets:set GAMEJOLT_PRIVATE_KEY --data-file <protected-file> --format string
+--non-interactive --project riddle-quest-ec2b2`; the non-interactive option prevents
+an implicit redeployment when an existing function uses the secret.
+
+Read-only checks found neither Game Jolt endpoint deployed. A dedicated
+**Riddle Quest Game Jolt** Firebase web app was then created with app ID
+`1:329028367192:web:b5cf3b1a055b212eb7eb2d`; its public SDK configuration is in the
+committed `.env.gamejolt`, with the exact `us-central1` Functions origin and
+Race to 10 enabled. The configuration validator passed. No analytics measurement
+ID was added. A narrow TTL update for
+`gameJoltIdentityRateLimits.expiresAt` reached `ACTIVE`. Its source
+declaration preserves the field's existing default indexes. Exact iframe origin,
+provider-hosted verification remain required; a
+successful configuration check is not hosted acceptance.
+
+Use reviewed consolidated backend source rather than this frontend branch for
+deployment. The clean union commit
+`513774f42ff0e6ed6c58ca5b469b72cb61be28e7` contains the same twelve Game Jolt server
+files as this branch. An isolated clean snapshot at
+`/tmp/rq-gamejolt-backend-20261204` passed the Node 22 build and union preservation
+audit. It inherits nonreserved environment configuration from the deployed
+`exchangeWebIdentity` endpoint and adds only Game Jolt configuration; its
+environment file remains ignored and protected. Preserve unrelated edits in the
+existing backend worktree. Once configuration and prerequisite checks are
+complete, the narrow deployment scope is
+`--only functions:exchangeGameJoltIdentity,functions:gameJoltNative`; it targets
+both declared regions and must not become an unrestricted Functions deployment.
+
+The existing shared multiplayer endpoints also need their public
+`GAMEJOLT_GAME_ID` configuration reviewed. In particular, the deployed
+`getRaceAccess` instances did not contain it at the read-only check, while the
+reviewed source requires it through `assertGameJoltRaceAccount`. The two new
+endpoints alone therefore do not establish complete online activation. Reconcile
+the exact current shared endpoint sources and apply any required configuration
+as a separate, named operation preserving current code and all other environment
+values; do not redeploy newer shared endpoints from this older union snapshot.
+
+The coordinator created private primary package `1158300` and draft release
+`1567003` (version `0.1.0`). Both trophies are visible. No archive was uploaded:
+browser file access was denied by the configured workspace boundary. The next
+step is the authorized provider upload once file access is available, then capture
+the actual iframe origin. The existing sealed guest preview may establish that
+origin; replace it with the configured candidate before online publication. No
+configured production ZIP was built in this preparation.
+
+Sanitized observations are recorded in
+[`docs/gamejolt/evidence/activation-preparation-2026-12-04.json`](../../../docs/gamejolt/evidence/activation-preparation-2026-12-04.json).
 
 ```sh
 pnpm build:gamejolt
