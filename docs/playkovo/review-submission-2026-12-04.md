@@ -1,5 +1,7 @@
 # PlayKovo review submission — 4 December 2026
 
+Historical submission record: the application was subsequently approved and [verified publicly available later on 4 December](public-release-2026-12-04.md).
+
 Riddle Quest was submitted to PlayKovo for review at approximately **10:41 UTC on 4 December 2026**. The existing application `a9fb54c8-581c-4632-8733-7e87d4698622` was reused after the owner confirmed: “Confirm; submit to PlayKovo and partner websites”. The four required declarations and partner-website catalog option were selected; all three optional mobile-program options remained unchecked.
 
 The [dashboard](https://developer.playkovo.com/developer/games) confirmed: “Game submitted. It is now waiting for moderation review.” The [management page](https://developer.playkovo.com/games/a9fb54c8-581c-4632-8733-7e87d4698622) shows **Submitted** and **In review**, with an email decision pending. Its available controls are **Withdraw submission** and **Stop review & edit**. The page still displays **Nov 30, 2026** from the earlier draft; that is not the date of this observed submission.
