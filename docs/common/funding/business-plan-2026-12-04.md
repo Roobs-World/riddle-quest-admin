@@ -54,7 +54,7 @@ Focus early work on comprehension of the first riddle, fair hint value, readable
 | Web and itch.io | Public releases. Web checkout reached live Stripe Checkout in the recorded review. | Verify actual settlement and refunds; measure eligible purchases. |
 | GamePix | Public listing and hosted artifact verified. Provider approved it on 2 December. | Observe the initial limited rollout and obtain actual traffic and earnings. |
 | Playgama | Public qualification sandbox; catalog submission remains unavailable. | Finish the required qualification through the provider’s process. |
-| Remaining destinations | Pending, private, unverified, not submitted or declined; status differs by provider. | Resolve specific gates and maintain evidence; do not count approvals early. |
+| Remaining destinations | PlayKovo was submitted on 4 December and awaits moderation. Other destinations are pending, private, unverified, not submitted or declined. | Resolve specific gates and maintain evidence; do not count approvals early. |
 
 GamePix described an initial limited-channel period of 7–14 days before wider distribution. This is the provider’s stated process, not a guaranteed audience or rollout date. Its shop is disabled pending approved billing. The Playgama sandbox is separately labelled because it is not catalog approval. [1]
 
@@ -78,7 +78,7 @@ Operate two connected workstreams: improve the live game and finish justified di
 | Priority | Work | Release or spending condition |
 | --- | --- | --- |
 | First | Jest, standalone web, itch.io and GamePix: verify listing, return journey, reporting and supported monetisation. | Current provider access, reconciled receipts and observable player behaviour. |
-| Next | Complete near-ready applications such as PlayKovo; progress Playgama qualification and existing reviews. | Owner declarations, provider approval and exact artifact verification. |
+| Next | Track PlayKovo moderation and its requested partner-site distribution; progress Playgama qualification and other justified submissions. | Owner declarations, provider approval and exact artifact verification. |
 | Conditional | Reddit, Facebook and Android; other approval-gated or large integration work. | Resolve platform permissions or account restrictions before further major effort. |
 | Review | Declined or poor-fit destinations, including the CrazyGames quality decline. | Address the stated issue or demonstrate a substantive product change before resubmission. |
 
