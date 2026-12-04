@@ -1,0 +1,45 @@
+{
+  "scope": "Read-only official public HTTP resources. No private dashboard, game test, browser harness or submission action.",
+  "observations": [
+    {
+      "target": "slowden",
+      "sourceUrl": "https://slowden.com/api/games-live",
+      "observedAt": "2026-12-04T14:08:18.612322+00:00",
+      "httpStatus": 200,
+      "responseBytes": 1778866,
+      "responseSha256": "429dbafa5885e83e0397540b4e37ef16edfeab580b194f31e4f67193c8a38f6a",
+      "matchingTerms": []
+    },
+    {
+      "target": "slowden",
+      "sourceUrl": "https://slowden.com/sitemap.xml",
+      "observedAt": "2026-12-04T14:08:20.679780+00:00",
+      "httpStatus": 200,
+      "responseBytes": 1400650,
+      "responseSha256": "b36ff5397e259cb5e90882dd9ec3260adccb238ee10105fd3a7259ace0215ff3",
+      "matchingTerms": []
+    },
+    {
+      "target": "noadsgames",
+      "sourceUrl": "https://noadsgames.org/sitemap-en.xml",
+      "observedAt": "2026-12-04T14:08:21.872750+00:00",
+      "httpStatus": 200,
+      "responseBytes": 180665,
+      "responseSha256": "d12cad714f270b81d05e4b5f682b60cf4fe1c3327f57f1cd6c8aff3ba14d928e",
+      "matchingTerms": []
+    },
+    {
+      "target": "noadsgames",
+      "sourceUrl": "https://noadsgames.org/en/game/riddle-quest",
+      "observedAt": "2026-12-04T14:08:22.072276+00:00",
+      "httpStatus": 404
+    }
+  ],
+  "limit": "Public catalog/listing observations do not resolve an unlisted or private submission. No matching public release was observed; retain existing submissions without duplicates.",
+  "searchedTerms": [
+    "riddle quest",
+    "riddle-quest",
+    "ghw1o",
+    "roobs"
+  ]
+}

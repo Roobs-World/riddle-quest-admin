@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T14:06:25Z",
+  "scope": "Read-only authenticated provider API; no upload, publication, moderation submission, traffic campaign, game test or browser harness.",
+  "tools": [
+    "get_launch_steps",
+    "get_submission_state",
+    "get_qualification_state",
+    "get_archive_status",
+    "get_archive_qa_tool_link"
+  ],
+  "applicationId": "cmx2tw0o14lwxn50hu3s20hif",
+  "archive": {
+    "id": "cmx447epb15b9ie0hw1szglzz",
+    "name": "riddle-quest-playgama-6d7c3f612-sandbox-fix",
+    "extension": "zip",
+    "size": 8571947,
+    "createdAt": "2026-12-01T03:05:56.015Z",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND",
+    "errorMessage": null,
+    "inForm": true,
+    "state": {
+      "status": "PASSED",
+      "reason": null,
+      "message": null
+    },
+    "analysis": {
+      "bridgeVersion": "2.4.4",
+      "bridgeEngine": "javascript"
+    }
+  },
+  "qualification": {
+    "site": {
+      "siteId": "3iujclsuwbft6x",
+      "url": "https://playgama.ai/play/3iujclsuwbft6x",
+      "status": "ACTIVE",
+      "discoveryStatus": "VISIBLE",
+      "publishedAt": "2026-12-01T03:08:32.400Z",
+      "revision": {
+        "id": "cmx44ard815eiie0h247kvbls",
+        "archiveId": "cmx447epb15b9ie0hw1szglzz",
+        "title": "Riddle Quest",
+        "createdAt": "2026-12-01T03:08:32.396Z"
+      },
+      "takenDownBy": null
+    },
+    "publish": {
+      "allowed": true,
+      "reason": null,
+      "message": null,
+      "changeStatus": "UNCHANGED",
+      "archiveChanged": false
+    }
+  },
+  "submission": {
+    "reason": "MODERATION_UNAVAILABLE",
+    "failedAttempts": 0,
+    "lockedUntil": null,
+    "lockDaysLeft": null,
+    "extendedCertResetAvailable": true,
+    "bannedUntil": null,
+    "banReason": null,
+    "allowed": false,
+    "message": "This game cannot be submitted to moderation. Publish it to the sandbox instead",
+    "catalogAvailable": false,
+    "changeStatus": "UNKNOWN",
+    "canDiscardChanges": false,
+    "lastVersionAt": null,
+    "status": "DRAFT",
+    "isUpdate": false,
+    "certificationPassedLevel": null,
+    "lastComment": null,
+    "updatePlatforms": [
+      "PLAYGAMA"
+    ],
+    "autoReviewPlatforms": []
+  },
+  "certification": {
+    "url": "https://developer.playgama.com/qa-tool/cmx447epb15b9ie0hw1szglzz?mode=certification",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND"
+  },
+  "comparison": "The same archive remains PASSED and live in qualification. Catalog eligibility remains false and human certification is absent, unchanged from the morning receipt.",
+  "nextActions": [
+    "A human completes certification for the exact current archive using the returned certification URL.",
+    "Reach the provider's console qualification targets and recheck catalog eligibility; moderation remains unavailable.",
+    "Do not reupload or republish the unchanged sandbox. Extra share traffic needs real public post URLs and separate explicit approval."
+  ],
+  "limitations": [
+    "The launch path marks required API-movable steps done; that is not catalog eligibility or completed certification.",
+    "Current qualifying-play and duration metrics were not returned by these reads."
+  ]
+}

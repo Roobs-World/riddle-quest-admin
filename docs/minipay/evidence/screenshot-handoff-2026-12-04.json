@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T14:08:00.000879+00:00",
+  "scope": "Read-only file inventory, hashes, image metadata and visual inspection; no new captures, image edits, game tests, build, upload or application submission.",
+  "intakeUrl": "https://developer.minipay.to/mini-app-listing",
+  "requirementSource": "docs/minipay/intake-route-2026-12-04.md",
+  "requiredCount": {
+    "min": 3,
+    "max": 8
+  },
+  "maximumBytesPerFile": 500000,
+  "acceptedExtensions": [
+    "png",
+    "jpg"
+  ],
+  "screenshotSourceBranch": "itch-release",
+  "screenshotSourceCommit": "f81e9935c9b4147202e59ddd849f60a9e81a9cf8",
+  "editionPlayableUrl": "https://roobsworld.itch.io/riddle-quest",
+  "editionBuildSource": "b43d3d8e1926b139240ce4c2fc4cd25ad7913a94",
+  "editionArchiveSha256": "cb2d58f3dabfa3d7612d8afceafd596b0d95cb52a923875e82d5bfbe8597d9a8",
+  "provenanceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/release-evidence-2026-11-30.md",
+  "files": [
+    {
+      "purpose": "classic",
+      "sourcePath": "docs/itch/evidence/hosted-classic-2026-11-30.jpg",
+      "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-classic-2026-11-30.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 760,
+      "bytes": 54752,
+      "sha256": "34b2b86e84bbcf7b8103f991630008b3278f7107245fd631af2a4c4d66341c19",
+      "within500000Bytes": true,
+      "visualInspection": "Actual hosted local-save itch.io edition; no personal information visible. Itch branding retained."
+    },
+    {
+      "purpose": "daily",
+      "sourcePath": "docs/itch/evidence/hosted-daily-2026-11-30.jpg",
+      "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-daily-2026-11-30.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 760,
+      "bytes": 56270,
+      "sha256": "ecd263636a5743e63765b22f189cc89fde46d66ac697c281a8c134f7958d2175",
+      "within500000Bytes": true,
+      "visualInspection": "Actual hosted local-save itch.io edition; no personal information visible. Itch branding retained."
+    },
+    {
+      "purpose": "win",
+      "sourcePath": "docs/itch/evidence/hosted-win-2026-11-30.jpg",
+      "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-win-2026-11-30.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 760,
+      "bytes": 39810,
+      "sha256": "b2d213954eb8b210c499d2e13a6a1384da12518ebb5cdcccd2cb70d2027a458b",
+      "within500000Bytes": true,
+      "visualInspection": "Actual hosted local-save itch.io edition; no personal information visible. Itch branding retained."
+    }
+  ],
+  "limitations": [
+    "These assets depict the submitted-demo candidate only: the public local-save itch.io edition, not an integrated MiniPay game.",
+    "No wallet auto-connection, Celo compatibility, synced save, smart-contract audit or MiniPay approval is demonstrated.",
+    "Successful supported file attachment remains required; no intake fields were filled or sent."
+  ]
+}

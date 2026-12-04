@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T14:06:25Z",
+  "scope": "Read-only authenticated provider API; no build, upload, activation, listing change, test or browser harness.",
+  "tools": [
+    "list_teams",
+    "list_games",
+    "get_game_details",
+    "list_game_versions"
+  ],
+  "game": {
+    "id": "019faa68-f3ec-755d-9ab5-c887fb426801",
+    "slug": "riddle-q",
+    "archivedAt": null,
+    "isPublished": true,
+    "launchedAt": "2026-11-30T01:12:24.097Z"
+  },
+  "activeVersion": [
+    {
+      "id": "01a22c54-e8d4-7747-9be0-25c00d2b237f",
+      "version": "1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7",
+      "isActive": true,
+      "fileSizeBytes": 4236650,
+      "activatedAt": "2026-11-30T12:01:37.647Z",
+      "hostingMode": "bundled",
+      "buildStatus": "ready",
+      "buildProcessingError": null
+    }
+  ],
+  "inReviewRevisionPresent": false,
+  "comparison": "Published game and active ready version are unchanged from the 4 December 10:30:36 UTC receipt.",
+  "limitations": [
+    "No new gameplay or public-page observation.",
+    "Fund application state is not exposed by the used API tools.",
+    "No MAU, commercial metrics, payout, tax or personal account data is inferred or included."
+  ]
+}
