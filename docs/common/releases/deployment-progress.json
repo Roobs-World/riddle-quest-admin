@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest \u00b7 Deployment progress",
-  "updatedAt": "2026-12-04T10:44:30.048327Z",
+  "updatedAt": "2026-12-04T10:49:25.572190Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2137,52 +2137,52 @@
       "branch": {
         "name": "deploy/gamejolt",
         "status": "pushed",
-        "commit": "24a4be3ec5f39635916f00a6c2e4544e458bd778",
-        "observedOn": "2026-12-01T02:58:13Z",
+        "commit": "fa499de98bc4c1e2b7fc9ba86264988d37cc2bcd",
+        "observedOn": "2026-12-04T10:48:07.339135+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/gamejolt"
       },
       "portalUrl": "https://gamejolt.com/dashboard/games/add",
       "api": {
         "status": "integrated",
-        "note": "Native Game API 1.2 and signed server integration are implemented with full hosted live/recorded multiplayer. Guest local progression remains separate. The consolidated backend was deployed on 1 Dec 2026, but the Game Jolt identity and native API endpoints stay undeployed until the real Game API private key replaces its placeholder secret; no paid checkout is exposed.",
+        "note": "Native Game API 1.2 and signed server integration are implemented. On 4 December the existing private key was stored securely, a dedicated Firebase web app configured, rate-limit TTL activated, and real score/trophy IDs recorded. The two Game Jolt endpoints remain undeployed; shared race services also need the public Game Jolt ID without replacing their newer deployed code. No paid checkout is exposed.",
         "sourceUrl": "https://gamejolt.com/dashboard/games/add"
       },
       "account": {
         "status": "available",
-        "note": "Existing developer session verified; created and saved Riddle Quest Early Access draft, game ID 1124209. Details and description are saved; thumbnail, package, maturity and publication remain pending.",
+        "note": "Existing signed-in project 1124209 verified. Main score table 1138654 and visible First Win/Daily Challenger trophies 318377/318378 configured. Private package 1158300 and draft release 1567003 created; game remains unlisted and has no uploaded build.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://gamejolt.com/dashboard/games/1124209/design",
-          "observedAt": "2026-11-30T04:43:26Z",
+          "url": "https://gamejolt.com/dashboard/games/1124209/packages/1158300/releases/1567003/edit",
+          "observedAt": "2026-12-04T10:48:07.339135+00:00",
           "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamejolt-draft-2026-11-30.json",
-          "note": "Authenticated game-specific developer draft; access does not establish public release or payment approval."
+          "note": "Existing authenticated private package and draft release; no uploaded build or public release."
         },
         "verification": {
           "status": "verified",
-          "observedAt": "2026-11-30T04:43:26Z",
+          "observedAt": "2026-12-04T10:48:07.339135+00:00",
           "url": "https://gamejolt.com/dashboard/games/1124209/design",
-          "note": "Existing authenticated developer account created draft1124209 and saved its description. No email, payout or partner verification is inferred.",
-          "nextAction": "Reuse this exact draft to complete assets, native API configuration and the game package."
+          "note": "Existing developer account remains signed in. Browser control works, but the upload tool denies access to configured workspace files.",
+          "nextAction": "Enable authorized browser file access or manually upload the prepared guest preview to the existing private draft, leaving Publish Release untouched."
         }
       },
       "build": {
         "status": "verified",
-        "note": "Source a9140c88f11b23a363636742057f5e7adf396900; immutable guest-preview ZIP d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1, 3,652,267 bytes, 393 files. Canonical achievement-object projection corrected; public game ID 1124209 recorded. Build/type/lint/backend/artifact checks passed. Online admission correctly rejects missing configuration. Update 1 Dec: deploy/gamejolt 24a4be3 gives guests the shared full game (solar system, all screens) on the guest save; build and artifact audit passed and it rendered locally. Online release still needs the private key, IDs and backend deployment."
+        "note": "Source a9140c88f11b23a363636742057f5e7adf396900; immutable guest-preview ZIP d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1, 3,652,267 bytes, 393 files. Canonical achievement-object projection corrected; public game ID 1124209 recorded. Build/type/lint/backend/artifact checks passed. Online admission correctly rejects missing configuration. Update 1 Dec: deploy/gamejolt 24a4be3 gives guests the shared full game (solar system, all screens) on the guest save; build and artifact audit passed and it rendered locally. Online release still needs the private key, IDs and backend deployment. 4 Dec: dedicated Firebase configuration and real provider IDs are now recorded. A clean consolidated backend staging build passed preservation audits; no backend deployment or configured online ZIP is claimed. The existing guest-preview ZIP remains only for discovering the exact provider iframe origin."
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Private Early Access draft1124209 created; details and description saved. No game package uploaded and Publish is disabled pending the remaining listing steps."
+        "note": "Game 1124209 is unlisted; private package 1158300 and draft release 1567003 (0.1.0) exist. Browser file access prevented upload of the sealed guest preview. No release was published and no game review submission was made."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Owner: set the real GAMEJOLT_PRIVATE_KEY (firebase functions:secrets:set). Then configure score table, trophy IDs and origins for draft 1124209, deploy exchangeGameJoltIdentity and gameJoltNative by name and rebuild/verify hosted APIs. Complete thumbnail, maturity and package before publication.",
+      "nextAction": "Upload the sealed guest preview to existing private draft 1567003 after browser file access is restored, then record its exact iframe origin. Preserve the newer shared multiplayer code while adding required Game Jolt configuration; deploy only the two reviewed new endpoints, build/upload the configured candidate and complete hosted acceptance, artwork and maturity before publication.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-11-30T04:43:26Z",
-        "note": "Game creation and Description Saved confirmed in the authenticated Game Jolt UI. This establishes a draft and account access only."
+        "date": "2026-12-04T10:48:07.339135+00:00",
+        "note": "Provider configuration and Firebase preparation verified; secret value omitted. Browser upload and multiplayer activation gates remain explicit."
       },
       "evidence": [
         {
@@ -2226,6 +2226,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/gamejolt-draft-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:43:26Z"
+        },
+        {
+          "label": "Real provider configuration and activation prerequisites",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/fa499de98bc4c1e2b7fc9ba86264988d37cc2bcd/docs/gamejolt/evidence/activation-preparation-2026-12-04.json",
+          "kind": "release-evidence",
+          "date": "2026-12-04T10:48:07.339135+00:00"
         }
       ],
       "website": {
