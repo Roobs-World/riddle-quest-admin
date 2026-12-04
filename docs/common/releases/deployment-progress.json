@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T18:50:42.068584+00:00",
+  "updatedAt": "2026-12-04T19:29:09.784272+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -6425,7 +6425,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted.",
+        "note": "Existing account access remains unverified. Official-source review identifies an agreement decision before registration; no new account or terms acceptance occurred.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -6435,10 +6435,10 @@
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:36:53Z",
-          "url": "https://dash.wgplayground.com/",
-          "note": "Cancelling the Sign Up panel exposes the existing-account login. Email and password are empty, with no Google or other SSO option. No credentials were saved and no registration was submitted.",
-          "nextAction": "Sign in with the existing WGPlayground email/password; if no account exists, complete owner-confirmed registration and terms before dashboard verification."
+          "observedAt": "2026-12-04T19:29:09.784272+00:00",
+          "url": "https://www.wgplayground.com/terms-and-conditions",
+          "note": "Read-only official-source review identifies registration contract obligations, annual renewal and notice requirements. This is not a fresh dashboard observation; current acceptance-screen terms must be rechecked.",
+          "nextAction": "Owner reviews the actual agreement before any registration or acceptance; reuse an existing account if present, then verify access and the supported SDK contract."
         }
       },
       "build": {
@@ -6454,11 +6454,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "WGPlayground agreement review, account setup, SDK integration, upload and publication remain manual.",
+      "nextAction": "Resolve the registration agreement with the owner, including renewal/notice and delivery obligations; game withdrawal is distinct from ending the account agreement. Then verify account access and supported SDK requirements before integration, upload or review.",
       "record": {
         "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "date": "2026-12-04T19:29:09.784272+00:00",
+        "note": "Registration-agreement gate researched from official indexed terms; existing build, submission, dashboard and live states remain unverified."
       },
       "evidence": [
         {
@@ -6490,6 +6490,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:36:53Z"
+        },
+        {
+          "label": "Registration agreement decision and source limitations",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/wgplayground/registration-agreement-gate-2026-12-04.md",
+          "kind": "official-source",
+          "date": "2026-12-04T19:29:09.784272+00:00"
         }
       ],
       "website": {
@@ -10477,7 +10483,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route.",
+        "note": "Initial public pitch text prepared and read back on 4 December; three required screenshots are not attached. Developer account access remains unverified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -10486,11 +10492,11 @@
           "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:32:05.484Z",
-          "url": "https://app.poki.dev/signin",
-          "note": "Poki sign-in returned: 'Hmm, we cannot seem to find that email.' Magic links are available only to existing Poki for Developers accounts; the portal points to the game-sharing application route.",
-          "nextAction": "Confirm whether an approved Poki developer account exists under another login; otherwise follow the initial application route and await approval."
+          "status": "not-required",
+          "observedAt": "2026-12-04T19:27:36Z",
+          "url": "https://developers.poki.com/guide/share",
+          "note": "No account verification is required for the observed initial public pitch route. The filled text discloses existing web release and requests non-exclusive distribution only. This does not verify a developer account.",
+          "nextAction": "Select the three existing gameplay screenshots, read back the full pitch and submit once; record the provider response and any later onboarding requirements."
         }
       },
       "build": {
@@ -10499,18 +10505,18 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "No current provider upload, Inspector acceptance or review request has been verified."
+        "note": "Prepared initial public pitch only: text retained, zero of three required screenshots selected, Submit not clicked and no receipt. No native build upload, Inspector acceptance or review request verified."
       },
       "live": {
         "status": "not-live",
         "url": null,
         "note": "No public Poki release has been verified."
       },
-      "nextAction": "Confirm developer access and a compatible non-exclusive agreement, supply factual listing details and three gameplay screenshots, then upload this exact candidate for Inspector/device acceptance and provider review. Obtain credentials before implementing authoritative online account services.",
+      "nextAction": "Attach the three prepared actual itch.io gameplay screenshots using supported file selection, read back and submit the initial non-exclusive pitch once. A later compatible agreement, developer approval, exact Poki candidate upload and Inspector/device acceptance remain separate.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T03:17:26+00:00",
-        "note": "Dedicated native SDK candidate built, reviewed, packaged and pushed; no account, provider upload or publication action was performed."
+        "basis": "provider-observation",
+        "date": "2026-12-04T19:27:36Z",
+        "note": "Prepared unsent public pitch with prior web release disclosed; no licence accepted, account verified, game uploaded or new public release."
       },
       "evidence": [
         {
@@ -10542,6 +10548,18 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:32:05.484Z"
+        },
+        {
+          "label": "Prepared initial pitch and screenshot handoff",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/poki/initial-pitch-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04T19:27:36Z"
+        },
+        {
+          "label": "Official non-exclusive partnership route",
+          "url": "https://developers.poki.com/guide/revenue-deal-types",
+          "kind": "official-source",
+          "date": "2026-12-04"
         }
       ],
       "website": {

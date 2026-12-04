@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-04T19:29:09.784272+00:00",
+  "platform": "wgplayground",
+  "scope": "Read-only official-source agreement review; no fresh authenticated dashboard observation.",
+  "sources": [
+    {
+      "url": "https://www.wgplayground.com/terms-and-conditions",
+      "basis": "Official page content retrieved through the search index; direct retrieval was unavailable."
+    },
+    {
+      "url": "https://www.wgplayground.com/developers",
+      "basis": "Official developer FAQ reviewed by the coordinator researcher."
+    }
+  ],
+  "findings": {
+    "registrationAcceptance": "Registration accepts the agreement; the developer initial period is one year.",
+    "renewal": "Developer section8.1 describes automatic annual renewal and written termination notice excluding email at least three months before expiry.",
+    "deliveryObligations": "Developer section3 requires platform parity and SDK integration, with short support/critical-fix deadlines and possible revenue-share deductions.",
+    "scopeDistinction": "The developer FAQ permits game withdrawal; removing a game is distinct from terminating the account agreement.",
+    "license": "The developer licence is non-exclusive."
+  },
+  "actionBoundary": {
+    "ownerAgreementDecisionRequired": true,
+    "newAccountCreated": false,
+    "termsAccepted": false,
+    "gameUploaded": false,
+    "submissionOrPublicRelease": false
+  },
+  "nextAction": "Review the actual registration agreement with the owner before creating an account or accepting terms; reuse an existing account if present. Recheck the current terms at the point of acceptance, then verify access and obtain the supported SDK contract."
+}

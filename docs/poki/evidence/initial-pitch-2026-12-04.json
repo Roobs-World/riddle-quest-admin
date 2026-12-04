@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-04T19:29:09.784272+00:00",
+  "observedAt": "2026-12-04T19:27:36Z",
+  "platform": "poki",
+  "scope": "Initial public pitch prepared in the provider form; not submitted.",
+  "route": "https://developers.poki.com/guide/share",
+  "providerObservation": {
+    "basis": "Coordinator browser readback",
+    "textFieldsRetained": true,
+    "requiredScreenshotCount": 3,
+    "selectedScreenshotCount": 0,
+    "submitClicked": false,
+    "submissionReceipt": false,
+    "accountVerified": false,
+    "sdkAcceptanceVerified": false,
+    "guidelinesReadAcknowledged": true,
+    "licenceOrExclusivityAccepted": false
+  },
+  "pitchFacts": {
+    "studio": "Roobs World Limited",
+    "location": "United Kingdom",
+    "team": "Solo developer",
+    "technology": "Custom React/TypeScript HTML5 game with AI-assisted development",
+    "playableUrl": "https://roobsworld.itch.io/riddle-quest",
+    "alreadyReleasedOnWeb": true,
+    "licensingCondition": "Non-exclusive only; existing web releases are disclosed."
+  },
+  "screenshots": {
+    "edition": "Existing public itch.io local-save edition, not the native Poki candidate",
+    "provenanceReceipt": "docs/minipay/evidence/screenshot-handoff-2026-12-04.json",
+    "files": [
+      {
+        "purpose": "classic",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-classic-2026-11-30.jpg",
+        "bytes": 54752,
+        "sha256": "34b2b86e84bbcf7b8103f991630008b3278f7107245fd631af2a4c4d66341c19",
+        "width": 1000,
+        "height": 760
+      },
+      {
+        "purpose": "daily",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-daily-2026-11-30.jpg",
+        "bytes": 56270,
+        "sha256": "ecd263636a5743e63765b22f189cc89fde46d66ac697c281a8c134f7958d2175",
+        "width": 1000,
+        "height": 760
+      },
+      {
+        "purpose": "win",
+        "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f81e9935c9b4147202e59ddd849f60a9e81a9cf8/docs/itch/evidence/hosted-win-2026-11-30.jpg",
+        "bytes": 39810,
+        "sha256": "b2d213954eb8b210c499d2e13a6a1384da12518ebb5cdcccd2cb70d2027a458b",
+        "width": 1000,
+        "height": 760
+      }
+    ],
+    "stagedBytesRechecked": true,
+    "newCaptureOrEdit": false,
+    "attachedToPoki": false
+  },
+  "uploadBoundary": "The existing Chrome configured-workspace file-access restriction requires supported manual file selection. No new automated upload attempt or workaround was made.",
+  "officialDealRoute": {
+    "url": "https://developers.poki.com/guide/revenue-deal-types",
+    "checkedOn": "2026-12-04",
+    "summary": "Poki describes a non-exclusive one-time flat licence fee option for games already live elsewhere, with no revenue share. Availability is discretionary and any actual agreement remains separate."
+  },
+  "nextAction": "Select the three existing gameplay screenshots in the prepared public form, read back the complete pitch and submit once. Record the actual response before reporting submission. Any later agreement, developer access, native artifact upload, Inspector/device acceptance and release remain separate.",
+  "notClaimed": [
+    "Submitted pitch",
+    "Approved developer account",
+    "Signed distribution agreement",
+    "Native Poki hosted acceptance",
+    "Public Poki release"
+  ]
+}
