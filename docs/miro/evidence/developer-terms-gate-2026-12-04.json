@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "platform": "miro",
+  "observedOn": "2026-12-04",
+  "basis": "Authenticated browser and displayed developer-terms observations supplied by the release operator.",
+  "publicNavigationUrl": "https://miro.com/app/settings/user-profile/apps",
+  "observedSurface": "Existing signed-in account, team-admin profile and apps settings; team-specific URL identifier omitted from public evidence.",
+  "account": {
+    "signedIn": true,
+    "teamAdminAppsSettingsAccessible": true,
+    "developerTeamCreationDialogReached": true
+  },
+  "developerTerms": {
+    "url": "https://miro.com/legal/developer-terms-of-use/",
+    "section": "2.2",
+    "observation": "The presented app licence is described as perpetual and irrevocable, permits transfer and sublicensing, and survives termination.",
+    "decision": "Owner decision requested and pending; dialog canceled without accepting the developer terms.",
+    "accepted": false
+  },
+  "limits": {
+    "developerTeamCreated": false,
+    "developerAppCreated": false,
+    "gameContentProvided": false,
+    "sdkIntegrated": false,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  },
+  "nextAction": "Obtain the owner decision on the presented Developer Terms before creating the developer team or app. If accepted, implement the dedicated Miro collaboration flow and supported APIs; Marketplace eligibility and review remain separate."
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "platform": "zoom",
+  "observedAt": "2026-12-04T14:13:00Z",
+  "timePrecision": "Minute precision from release operator observation.",
+  "basis": "Authenticated browser observation supplied by the release operator.",
+  "dashboardUrl": "https://marketplace.zoom.us/user/build",
+  "appUrl": "https://marketplace.zoom.us/develop/applications/S6FgQuAgTPOubPGuWfYdcw/information",
+  "app": {
+    "id": "S6FgQuAgTPOubPGuWfYdcw",
+    "name": "Riddle Quest",
+    "type": "General app",
+    "management": "User Managed",
+    "environment": "Development",
+    "status": "Draft"
+  },
+  "agreements": {
+    "apiTerms": {
+      "url": "https://zoom.us/docs/en-us/zoom_api_license_and_tou.html",
+      "displayedDate": "2021-04-27",
+      "acceptedForNormalAccountUse": true
+    },
+    "separateMarketplaceDeveloperAgreementAccepted": false
+  },
+  "limits": {
+    "homeUrlConfigured": false,
+    "redirectUrlConfigured": false,
+    "scopesSelected": false,
+    "productsOrFeaturesSelected": false,
+    "sdkIntegrated": false,
+    "gameAssetsProvided": false,
+    "activated": false,
+    "reviewSubmitted": false,
+    "monetizationEnabled": false,
+    "paidPlanEnabled": false,
+    "publicRelease": false
+  },
+  "nextAction": "Reuse this private app. Prepare the dedicated Zoom runtime and applicable API consumers, confirmed endpoints and minimal scopes, then complete security evidence and agreement review before activation or Marketplace submission."
+}

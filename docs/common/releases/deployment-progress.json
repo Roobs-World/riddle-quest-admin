@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T13:25:00Z",
+  "updatedAt": "2026-12-04T14:20:09.138198+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -4883,20 +4883,20 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session.",
+        "note": "Account registration and email confirmation succeeded. Developer login then required profile fields; birth month/year and gender remain blank and block progression. Developer/studio access is not yet verified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": "2026-11-30T04:29:42.105Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session."
+          "observedAt": "2026-12-04",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/y8/evidence/account-onboarding-2026-12-04.json",
+          "note": "Verified account sign-in reached the required profile-consent screen, not the developer dashboard."
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:29:42.105Z",
+          "observedAt": "2026-12-04",
           "url": "https://developer.y8.com/",
-          "note": "Developer upload route redirects to public portal; Login opens the Y8 email/password form with no authenticated studio session.",
-          "nextAction": "Sign in to the existing Y8 account and confirm developer/studio access before any upload."
+          "note": "Email is confirmed. The developer consent/profile flow rejects missing birth-date and gender fields; an owner step remains. No studio or game record was created.",
+          "nextAction": "Complete the required profile fields accurately, then verify developer access. Reuse the confirmed account; do not register again."
         }
       },
       "build": {
@@ -4904,19 +4904,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "Account email verified only; no developer dashboard, studio, game, upload or review submission established."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Y8 account setup, studio review, SDK approval, upload and publication remain manual.",
+      "nextAction": "Complete the required owner profile fields, then verify developer access and create the studio/game records. Obtain real SDK identifiers, implement the isolated Y8 target, and prepare hosted review; no duplicate registration is needed.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-12-04",
+        "note": "Account confirmation succeeded; required profile validation blocks developer access. Personal values and authentication details omitted."
       },
       "evidence": [
         {
@@ -4948,6 +4948,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:29:42.105Z"
+        },
+        {
+          "label": "Verified email and remaining developer-profile gate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/y8/evidence/account-onboarding-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {
@@ -8398,7 +8404,7 @@
           "observedAt": "2026-12-04",
           "url": "https://developer.minipay.to/mini-app-listing",
           "note": "Official guidance links the accessible Mini App listing form. Intake allows current MiniPay support to be answered No; required screenshots still need supported file upload. No form was filled or sent.",
-          "nextAction": "Prepare truthful intake fields and 3–8 PNG/JPG screenshots of at most 500 KB each, then use supported file upload. Account access and listing approval remain separate."
+          "nextAction": "Use the three prepared hosted-demo screenshots and truthful intake fields once supported file upload is available. Account access and listing approval remain separate."
         }
       },
       "build": {
@@ -8414,7 +8420,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Prepare the official Mini App listing intake and 3–8 screenshots of at most 500 KB each; supported browser file upload is still needed. State current missing integration accurately. Wallet/Celo requirements, production evidence and listing approval remain separate; no form has been submitted.",
+      "nextAction": "Three existing hosted-demo JPEG screenshots are verified under 500 KB each and ready. Attach them through supported browser file upload and complete truthful intake fields, stating that MiniPay integration is absent. Wallet/Celo requirements and listing approval remain separate; no form has been submitted.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-04",
@@ -8454,6 +8460,12 @@
         {
           "label": "Corrected official intake route and required screenshots",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/minipay/intake-route-2026-12-04.md",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Three hash-verified hosted-demo screenshots ready",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/minipay/evidence/screenshot-handoff-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
         }
@@ -8587,20 +8599,20 @@
       },
       "account": {
         "status": "available",
-        "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted.",
+        "note": "Private Riddle Quest General App S6FgQuAgTPOubPGuWfYdcw created and verified as User Managed, Development, Draft. Normal API terms accepted; the separate Marketplace Developer Agreement remains unaccepted.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://marketplace.zoom.us/user/build",
-          "observedAt": "2026-11-30T04:36:53Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted."
+          "url": "https://marketplace.zoom.us/develop/applications/S6FgQuAgTPOubPGuWfYdcw/information",
+          "observedAt": "2026-12-04T14:13:00Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/zoom/evidence/developer-draft-2026-12-04.json",
+          "note": "Authenticated existing app shows Riddle Quest, User Managed, Development and Draft. No game endpoint, scopes, features or assets are configured."
         },
         "verification": {
           "status": "verified",
-          "observedAt": "2026-11-30T04:36:53Z",
-          "url": "https://marketplace.zoom.us/user/build",
-          "note": "Signed in through the previously-used Google identity. The authenticated Developer > Created apps dashboard is accessible and shows Your created apps will appear here. No app was created, no extra scopes were requested and no release was submitted.",
-          "nextAction": "Create/configure the authorized Zoom app on its target branch and verify the integration before Marketplace review."
+          "observedAt": "2026-12-04T14:13:00Z",
+          "url": "https://marketplace.zoom.us/develop/applications/S6FgQuAgTPOubPGuWfYdcw/information",
+          "note": "Developer access and private app record verified. This establishes neither SDK integration nor Marketplace approval.",
+          "nextAction": "Reuse the existing private app; prepare its dedicated integration and review requirements before activation or submission."
         }
       },
       "build": {
@@ -8608,19 +8620,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "Private Development draft only. No activation, Marketplace submission, game assets or monetization."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Zoom app creation, agreement review, SDK integration, security evidence, Marketplace review and publication remain manual.",
+      "nextAction": "Reuse private app S6FgQuAgTPOubPGuWfYdcw. Implement the dedicated Zoom runtime and applicable API consumers, then configure real endpoints and minimal scopes. Complete security evidence and separate Marketplace agreement review before activation or submission.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-12-04T14:13:00Z",
+        "note": "Private app metadata verified. Normal API terms accepted; separate Marketplace agreement unaccepted. No integrated build or public release."
       },
       "evidence": [
         {
@@ -8652,6 +8664,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:36:53Z"
+        },
+        {
+          "label": "Private Zoom draft and unconfigured release steps",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/zoom/evidence/developer-draft-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T14:13:00Z"
         }
       ],
       "website": {
@@ -8782,21 +8800,21 @@
         "sourceUrl": "https://developers.miro.com/docs/publish-your-app"
       },
       "account": {
-        "status": "owner-action",
-        "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
+        "status": "available",
+        "note": "Existing signed-in account and team-admin apps settings are accessible. Developer-team creation was reached and canceled without accepting the presented Developer Terms; the owner decision is pending.",
         "dashboard": {
-          "status": "unverified",
-          "url": null,
-          "observedAt": "2026-11-30T04:36:53Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete."
+          "status": "verified-active",
+          "url": "https://miro.com/app/settings/user-profile/apps",
+          "observedAt": "2026-12-04",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/miro/evidence/developer-terms-gate-2026-12-04.json",
+          "note": "Account/team-admin apps settings observed; the public link is the generic settings entry. No developer team or app was created."
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:36:53Z",
-          "url": "https://miro.com/app/settings/user-profile/apps",
-          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
-          "nextAction": "Confirm the existing Miro team or complete owner-approved team onboarding, then verify developer-app management; do not infer Marketplace eligibility from sign-in."
+          "observedAt": "2026-12-04",
+          "url": "https://miro.com/legal/developer-terms-of-use/",
+          "note": "Account access works. The presented Developer Terms section 2.2 includes an app licence that survives termination; the owner decision is pending and the terms were not accepted.",
+          "nextAction": "Resolve the owner decision on Developer Terms before creating the developer team or app; account sign-in does not need to be repeated."
         }
       },
       "build": {
@@ -8804,19 +8822,19 @@
         "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "No developer team, developer app, game content or Marketplace review submission was created."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Miro app creation, collaborative-flow design, SDK integration, beta adoption, Marketplace review and publication remain manual.",
+      "nextAction": "Resolve the owner decision on the presented Developer Terms before developer-team or app creation. If accepted, implement a dedicated Miro collaboration flow and supported APIs, then establish beta-adoption evidence and Marketplace eligibility before review.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "provider-observation",
+        "date": "2026-12-04",
+        "note": "Existing account/team-admin access confirmed. Developer-team creation canceled at unaccepted terms; no game content or public release."
       },
       "evidence": [
         {
@@ -8848,6 +8866,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:36:53Z"
+        },
+        {
+          "label": "Existing account access and unaccepted developer terms",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/miro/evidence/developer-terms-gate-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04"
         }
       ],
       "website": {

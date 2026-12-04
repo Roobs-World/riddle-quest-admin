@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "platform": "y8",
+  "observedOn": "2026-12-04",
+  "registrationAt": "2026-12-04T14:16:00Z",
+  "timePrecision": "Registration minute supplied by the release operator; subsequent confirmation and profile validation observed in the same session without a separate exact timestamp.",
+  "basis": "Authenticated browser observation supplied by the release operator.",
+  "accountEntryUrl": "https://account.y8.com/login",
+  "developerEntryUrl": "https://developer.y8.com/",
+  "account": {
+    "registered": true,
+    "emailConfirmed": true,
+    "signedInConfirmationObserved": true,
+    "confirmationMessage": "Your account was successfully confirmed. You are now signed in."
+  },
+  "developerOnboarding": {
+    "profileConsentScreenReached": true,
+    "firstNameProvided": true,
+    "genderProvided": false,
+    "birthMonthAndYearProvided": false,
+    "validation": [
+      "Date of birth can’t be blank",
+      "Gender can’t be blank"
+    ],
+    "developerDashboardVerified": false,
+    "ownerActionPending": true
+  },
+  "limits": {
+    "studioCreated": false,
+    "gameCreated": false,
+    "sdkIntegrated": false,
+    "buildUploaded": false,
+    "reviewSubmitted": false,
+    "publicRelease": false
+  },
+  "nextAction": "Complete the required owner profile fields accurately, then verify developer access before studio setup and game creation. Do not create another account or repeat email confirmation."
+}
