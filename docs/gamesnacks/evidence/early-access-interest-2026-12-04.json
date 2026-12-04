@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamesnacks",
+  "observedAt": "2026-12-04T15:15:50Z",
+  "timePrecision": "Approximate time supplied by the release operator.",
+  "basis": "Authenticated browser submission and confirmation observed by the release operator.",
+  "milestone": "Early-access interest recorded; no game submission.",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfzXjtlrTwtOLwHNBkDrwvGVWWTRgMv2IQoA8dlQe3aAHy_OQ/viewform",
+  "confirmation": {
+    "url": "https://docs.google.com/forms/u/0/d/e/1FAIpQLSfzXjtlrTwtOLwHNBkDrwvGVWWTRgMv2IQoA8dlQe3aAHy_OQ/formResponse",
+    "message": "Your response has been recorded.",
+    "receiptId": null,
+    "editLink": null
+  },
+  "submittedFacts": {
+    "company": "ROOBS WORLD LIMITED",
+    "contact": "Owner identity and standing registration address supplied; contact details omitted from this public record.",
+    "gameUrl": "https://roobsworld.itch.io/riddle-quest",
+    "goal": "Monetize and distribute the game on Google and third-party partner apps/sites only.",
+    "region": "EMEA",
+    "existingAdSenseAccount": true,
+    "monthlyPlayers": "Recently launched; reliable monthly player figures are not yet available. We do not yet have a full month of measured player data.",
+    "marketingEmailConsent": false,
+    "cloudProjectNumber": null
+  },
+  "duplicateCheck": {
+    "basis": "Release operator checked the focused mailbox search and canonical tracker before submitting.",
+    "knownPriorInterestSubmissionFound": false,
+    "limit": "No known duplicate; this does not prove that no earlier application exists elsewhere."
+  },
+  "account": {
+    "consoleUrl": "https://adsense.google.com/adsense/gamesnacks/developer",
+    "observation": "Direct developer route redirected to the existing AdSense home without a GameSnacks menu.",
+    "gameSnacksDeveloperAccessVerified": false
+  },
+  "agreements": {
+    "standardGoogleFormTermsAcknowledged": true,
+    "gameSnacksDistributionAgreementAccepted": false
+  },
+  "existingArtifact": {
+    "sourceCommit": "3b7ea91ccf62402a109b08f3ae08cdd378e3e86c",
+    "sha256": "734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9",
+    "archiveBytes": 1817787,
+    "files": 28,
+    "unchanged": true,
+    "archiveAndFileHashesRechecked": true
+  },
+  "captureGate": {
+    "officialSdkUrl": "https://developers.google.com/gamesnacks/developer/sdk",
+    "officialPreviewGuideUrl": "https://support.google.com/adsense/answer/13423012?hl=en",
+    "observation": "The official SDK is injected into GameSnacks-hosted games. The documented preview route requires Developer Console access and an uploaded game. The exact local artifact deliberately shows an unavailable screen without that SDK.",
+    "localServerStopped": true,
+    "mockOrTestHarnessUsed": false,
+    "newScreenshotsProduced": false
+  },
+  "limits": {
+    "newGameUpload": false,
+    "buildSubmitted": false,
+    "hostedAcceptance": false,
+    "nativeAcceptance": false,
+    "marketingAssetsCompleted": false,
+    "partnerApproval": false,
+    "publicRelease": false,
+    "testsRun": false
+  },
+  "nextAction": "Await the early-access response and verified GameSnacks console access. Resolve the separate distribution agreement before any new-game upload, replace provisional marketing assets using actual Canvas gameplay captures, and verify the exact candidate through the supported provider preview before review/publication."
+}

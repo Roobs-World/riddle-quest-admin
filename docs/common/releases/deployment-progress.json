@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T14:39:33.746097+00:00",
+  "updatedAt": "2026-12-04T15:17:04.960399+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -1310,21 +1310,21 @@
         "sourceUrl": "https://developers.google.com/gamesnacks/developer/sdk"
       },
       "account": {
-        "status": "unverified",
-        "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check.",
+        "status": "pending",
+        "note": "4 Dec 2026: official early-access interest response recorded once. The direct developer-console route still redirects to the existing AdSense home without a GameSnacks menu; partner access and the separate distribution agreement remain unverified.",
         "dashboard": {
           "status": "unverified",
           "url": null,
-          "observedAt": "2026-11-30T04:30:00Z",
-          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check."
+          "observedAt": "2026-12-04T15:15:50Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamesnacks/evidence/early-access-interest-2026-12-04.json",
+          "note": "Direct GameSnacks developer-console route redirected to existing AdSense home without a GameSnacks menu. GameSnacks developer access remains unverified."
         },
         "verification": {
-          "status": "unverified",
-          "observedAt": "2026-11-30T04:30:00Z",
-          "url": "https://developers.google.com/gamesnacks/developer/release-notes",
-          "note": "Current official documentation requires the relevant distribution agreement before licensed-game approval. No authenticated GameSnacks developer-console access or invitation has been established in this check.",
-          "nextAction": "Provide or obtain the existing GameSnacks developer-console invitation and confirm the game's distribution agreement, then verify that account directly."
+          "status": "provider-pending",
+          "observedAt": "2026-12-04T15:15:50Z",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfzXjtlrTwtOLwHNBkDrwvGVWWTRgMv2IQoA8dlQe3aAHy_OQ/viewform",
+          "note": "Official early-access interest form confirmed that the response was recorded. This establishes interest intake only; no GameSnacks developer invitation or partner approval was observed.",
+          "nextAction": "Await the existing interest response and verify console access; do not send a duplicate request. Review the separate GameSnacks distribution agreement before any game upload."
         }
       },
       "build": {
@@ -1332,19 +1332,19 @@
         "note": "Clean Canvas source 3b7ea91ccf62402a109b08f3ae08cdd378e3e86c; ZIP 734bb1802c4abaa027d6056e5fb0de6843cc87c64a5a3f91b0241e9d6fba92c9, 1,817,787 bytes / 28 files. Exact build/content/locale/isolation/ZIP checks passed. Provisional marketing remains noncompliant."
       },
       "submission": {
-        "status": "unverified",
-        "note": "No current provider submission was verified in this rollout."
+        "status": "not-submitted",
+        "note": "Early-access interest recorded on 4 December at approximately 15:15:50 UTC, with the existing itch.io playable link and an explicit statement that reliable monthly-player data is not yet available. No game build, certification or review submission was made; the provider supplied no receipt ID or edit link."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Replace provisional marketing assets, complete licensing and observe the exact Canvas build in the provider across supported devices before submission.",
+      "nextAction": "Await the early-access response and verified GameSnacks console access. Resolve the separate distribution agreement before any new-game upload, replace provisional marketing assets using actual Canvas gameplay captures, and verify the exact candidate through the supported provider preview before review/publication.",
       "record": {
-        "basis": "release-evidence",
-        "date": "2026-11-30T03:55:21.162816+00:00",
-        "note": "Canvas implementation resolves the former DOM-rendering blocker in source; no hosted acceptance or publication is claimed."
+        "basis": "provider-observation",
+        "date": "2026-12-04T15:15:50Z",
+        "note": "Early-access interest recorded only. The existing Canvas candidate and provisional assets are unchanged; no game upload, provider acceptance or public release is claimed."
       },
       "evidence": [
         {
@@ -1388,6 +1388,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:30:00Z"
+        },
+        {
+          "label": "Early-access interest confirmation and remaining gates",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/gamesnacks/evidence/early-access-interest-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T15:15:50Z"
         }
       ],
       "website": {
