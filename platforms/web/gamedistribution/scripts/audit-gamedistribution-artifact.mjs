@@ -86,6 +86,9 @@ export async function auditGameDistributionArtifact(rootDirectory = canonicalOut
       throw new Error(`GameDistribution emitted graph is missing its native consumer: ${required}`);
     }
   }
+  for (const required of ["src/app/components/LocalFullGame.tsx", "src/app/components/SdkLocalFullGame.tsx", "src/app/services/localHostServices.ts"]) {
+    if (!dependencies.modules.includes(required)) throw new Error(`GameDistribution full-game consumer missing: ${required}`);
+  }
   const expected = dependencies.files.map(({file}) => file).sort();
   if (new Set(expected).size !== expected.length || JSON.stringify(expected) !== JSON.stringify(relativeFiles)) {
     throw new Error("GameDistribution artifact file inventory changed after dependency inspection");

@@ -1,9 +1,11 @@
 # GameDistribution release
 
-Updated 30 November 2026. The owner requested a dedicated `deploy/gamedistribution`
+Updated 4 December 2026. The owner requested a dedicated `deploy/gamedistribution`
 branch using GameDistribution's official APIs. This branch now contains an actual
-SDK build, replacing the earlier copied neutral review archive. It is not uploaded,
-activated or public. New registration uses the owner's requested email recorded in
+SDK build, replacing the earlier copied neutral review archive. The developer account
+is approved and private game record `82096` exists. This source unit prepares its
+first real-ID upload; SDK activation, review submission and publication are not
+claimed here. New registration uses the owner's requested email recorded in
 the release tracker; do not create a duplicate account.
 
 ## API integration
@@ -11,13 +13,12 @@ the release tracker; do not create a duplicate account.
 The game loads the official SDK once from
 `https://html5.api.gamedistribution.com/main.min.js`, after setting `GD_OPTIONS` and
 before game interaction. It handles `SDK_READY`, `SDK_ERROR`, `SDK_GAME_PAUSE`,
-`SDK_GAME_START` and ad errors. `gdsdk.showAd()` is called directly from a player's
-classic/daily start or completed-result button, never automatically on a timer or
-in the middle of a round. The SDK controls actual ad delivery and frequency.
+`SDK_GAME_START` and ad errors. `gdsdk.showAd()` is called from the player's completed win-result Next action
+before the next riddle, never automatically on a timer or in the middle of a round. The SDK controls actual ad delivery and frequency.
 
 A shared optional natural-break callback suspends the selected transition until
 the host settles it; double clicks are coalesced and retired React sessions cannot
-resume old transitions. The SDK port synchronously pauses game authority and mutes
+resume old transitions. The SDK port pauses game interaction and mutes
 its audio during a request/ad, resumes only when appropriate, and also preserves
 browser-hidden pauses. A blocked or unavailable advertising SDK leaves the game
 playable with no reward or ad-delivery claim. A request without an ad-start event
@@ -28,8 +29,8 @@ cloud save through this documented SDK. This target retains the existing
 self-contained classic/daily experience, 180 classic riddles in 16 languages,
 local progression, achievements and target-scoped browser saves. It does not add
 Firebase, shared account economy, online races or cross-device saves. This is the
-same mode scope as the previous neutral GameDistribution candidate, not parity
-with every online Riddle Quest mode. Its local coins are not paid currency.
+full shared local-game presentation with Classic and Daily, without the online
+Riddle Quest modes. Its local coins are not paid currency.
 
 The game itself performs no analytics, personalised targeting or additional
 third-party service calls. The SDK owns its consent/advertising implementation.
@@ -40,14 +41,13 @@ are applied without autoplaying previously paused media.
 
 ## Assigned game ID
 
-`platforms/web/gamedistribution/config.json` deliberately contains `gameId: null`.
-Obtain the real game ID from the authenticated GameDistribution developer portal,
-set it in this tracked public configuration and commit it before packaging. The
-ID is a public game identifier, not an API credential; never put server secrets in
-this file. The build embeds it as a meta value in the exact audited HTML. It is
+The authenticated developer portal's Upload tab supplied the exact SDK Game ID
+`aca208d21b9d416dba4ad1e41af078c0` for private game record `82096` on 4 December 2026.
+It is recorded in `platforms/web/gamedistribution/config.json`. This is a public
+game identifier, not an API credential; never put server secrets in this file. The build embeds it as a meta value in the exact audited HTML. It is
 not fetched at runtime or supplied through an unbound environment override.
 
-With the ID absent, `pnpm build:gamedistribution` builds and audits an integration
+If the ID is absent, `pnpm build:gamedistribution` builds and audits an integration
 candidate that displays the existing generic startup failure rather than loading
 an unregistered SDK. It cannot be packaged as a release: the release command
 fails explicitly before building or creating an immutable receipt. No sample,
@@ -64,7 +64,7 @@ pnpm release:gamedistribution
 The release command accepts only `deploy/gamedistribution`, requires the same
 clean commit throughout packaging, validates the assigned ID, builds, audits the
 exact emitted graph and bytes, creates an immutable ZIP and receipt, and checks
-that ZIP entries match the audited runtime. The project uses a conservative
+that ZIP entries and every extracted file hash match the audited runtime. The project uses a conservative
 50 MB package budget; this is an internal limit, not a claim about the provider's
 current maximum. Output lives in `platforms/web/gamedistribution/build/`:
 
@@ -80,7 +80,7 @@ non-runtime files and unreviewed runtime URLs. The only additional network loade
 in this game's own code is the official SDK. SDK-fetched advertising resources
 are owned by the provider and are not copied into this archive.
 
-After the account and game record exist, accept the actual commercial agreement,
+With the approved account and private game record in place, complete any actual commercial agreement,
 upload the exact ZIP, observe the private hosted game, activate its SDK using the
 provider's preview procedure, and request review. Record assigned ID, artifact
 hash, uploaded build URL, SDK activation, browser/device checks and publication
@@ -88,14 +88,39 @@ separately. A local build or an SDK marker is not proof of advertising, review
 approval or public availability. Do not substitute paid live ad impressions for
 provider-supported integration validation.
 
-## Validation on 30 November
+## Validation and handoff on 4 December
 
-The dedicated build passed platform-layout/source-boundary checks, content audit,
-all-locale validation, TypeScript compilation, Vite compilation and its exact
-artifact/dependency audit. The candidate contains 24 runtime files / approximately
-1.90 MiB. No tests, browser harness, hosted acceptance or upload ran. The real
-provider ID is still missing, so no release ZIP was produced. The source change
-also retains default behavior for hosts that omit the optional natural-break hook.
+The real-ID full-game build passed platform-layout/source-boundary checks, the
+16-locale release-content audit, all-locale validation, TypeScript compilation,
+Vite compilation and the exact artifact/dependency audit: 412 runtime files,
+approximately 5.39 MiB. The release manifest binds the clean source commit,
+configured game ID, archive digest and file hashes. No unit tests, browser
+harnesses, hosted acceptance or SDK activation ran in this source/build unit.
+The earlier 24-file/1.90 MiB engineering candidate predates the full-game upgrade
+and must not be uploaded as the current release.
+
+The shared full-game SDK host now carries pause into the existing input gate
+while retaining session/authority identity. Failed save reads and invalid data
+cannot silently reset progress. Target startup validates the save before gameplay
+and provides the existing translated load-failure/retry screen; the successfully
+read snapshot is retained for that session. Failed writes leave both the prior
+cached save and committed completion state intact. Existing achievement callback
+fields are preserved. These narrow corrections do not upload other platforms.
+
+The SDK loader is HTTPS (`https://html5.api.gamedistribution.com/main.min.js`).
+The portal's current supplied preview address is
+`http://revision.gamedistribution.com/aca208d21b9d416dba4ad1e41af078c0/`; its preview
+transport and SDK activation are provider/portal acceptance matters, not proof
+from the source's HTTPS loader. The portal states a 500 MB ZIP limit and requires
+`index.html` at the archive root; the packager retains its stricter internal
+50 MB budget. Upload only the new sealed ZIP and observe the exact artifact in
+the provider iframe before recording SDK verification, ad delivery or publication.
+
+The game fills its host frame. The private listing starts at 800×600 / Desktop
+Only; mobile optimization and mobile device acceptance have not been verified.
+All 16 bundled locales are available: ar, de, en, es, fr, hi, id, it, ja, ko, nl,
+pl, pt, ru, tr and vi. Saves remain browser-local, with no cross-window or
+cross-device synchronization promise.
 
 ## Official contract sources
 

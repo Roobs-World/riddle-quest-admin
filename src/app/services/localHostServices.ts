@@ -95,6 +95,7 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
   const contentByLocale = new Map<YouTubeLocale, Promise<YouTubeContent>>();
   const subscribers = new Set<(snapshot: AuthSnapshot) => void>();
   let saveState: YouTubeSaveV1 | null = null;
+  let pendingRead: Promise<YouTubeSaveV1> | null = null;
   let locale: YouTubeLocale = options.resolveLocale(typeof navigator === "undefined" ? "en" : navigator.language);
   let username = options.playerName ?? "Player";
   let avatarUrl: string | undefined;
@@ -114,16 +115,21 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
 
   const readSave = async (): Promise<YouTubeSaveV1> => {
     if (saveState) return saveState;
-    const raw = await options.store.load().catch(() => "");
-    const parsed = parseYouTubeSave(raw, options.contentVersion);
-    saveState = parsed.kind === "empty" || parsed.kind === "valid" ? parsed.save : createEmptyYouTubeSave(options.contentVersion);
-    return saveState;
+    if (!pendingRead) {
+      pendingRead = options.store.load().then(raw => {
+        const parsed = parseYouTubeSave(raw, options.contentVersion);
+        if (parsed.kind !== "empty" && parsed.kind !== "valid") throw new Error("local-save-unreadable");
+        saveState = parsed.save;
+        return saveState;
+      }).finally(() => { pendingRead = null; });
+    }
+    return pendingRead;
   };
 
   const writeSave = async (next: YouTubeSaveV1) => {
     next.revision += 1;
-    saveState = next;
     await options.store.save(serializeYouTubeSave(next));
+    saveState = next;
     emit();
   };
 
@@ -305,12 +311,10 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
         const mode = active.mode;
         if (isCorrect) {
           finished = completeYouTubeGame(next, active.mode, true, attempts, active.dailyDate, riddle.difficultyBand);
-          settled.set(riddleId, completionFrom(finished, next, priorLevel));
           gameOver = true;
         } else if (attempts >= maximum) {
           if (active.hasUsedContinue) {
             finished = completeYouTubeGame(next, active.mode, false, attempts, active.dailyDate);
-            settled.set(riddleId, completionFrom(finished, next, priorLevel));
             gameOver = true;
           } else {
             active.awaitingContinue = true;
@@ -318,7 +322,10 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
           }
         }
         await writeSave(next);
-        if (finished) committed(finished, mode, next);
+        if (finished) {
+          settled.set(riddleId, completionFrom(finished, next, priorLevel));
+          committed(finished, mode, next);
+        }
         return {
           feedback: letters.map((letter, index) => ({letter, status: statuses[index] ?? "red"})),
           attempts,
@@ -443,10 +450,8 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
     deleteAccount() {
       return mutate(async () => {
         const fresh = createEmptyYouTubeSave(options.contentVersion);
-        saveState = fresh;
+        await writeSave(fresh);
         settled.clear();
-        await options.store.save(serializeYouTubeSave(fresh));
-        emit();
       });
     },
     listRaceCategories: unavailable,

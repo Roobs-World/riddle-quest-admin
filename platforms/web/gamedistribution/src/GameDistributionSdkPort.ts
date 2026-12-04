@@ -5,6 +5,8 @@ import {gameDistributionRuntime} from "./gameDistributionSdk";
 export function createGameDistributionSession() {
   const runtime = gameDistributionRuntime();
   let active = true;
+  let loaded = false;
+  let savedData = "";
   const resumeWaiters = new Set<() => void>();
   const assertActive = () => { if (!active) throw new Error("gamedistribution-session-retired"); };
   const subscribe = (callback: () => void) => runtime.subscribe(() => { if (active) callback(); });
@@ -12,8 +14,20 @@ export function createGameDistributionSession() {
     inPlayablesEnvironment: true,
     firstFrameReady() {},
     gameReady() {},
-    async loadData() { assertActive(); return localStorage.getItem("riddle-quest:gamedistribution:save:v1") ?? ""; },
-    async saveData(data) { assertActive(); localStorage.setItem("riddle-quest:gamedistribution:save:v1", data); },
+    async loadData() {
+      assertActive();
+      if (!loaded) {
+        savedData = localStorage.getItem("riddle-quest:gamedistribution:save:v1") ?? "";
+        loaded = true;
+      }
+      return savedData;
+    },
+    async saveData(data) {
+      assertActive();
+      localStorage.setItem("riddle-quest:gamedistribution:save:v1", data);
+      savedData = data;
+      loaded = true;
+    },
     async getLanguage() { return navigator.language || "en"; },
     isAudioEnabled: () => active && !runtime.paused(),
     onAudioEnabledChange(callback) { return subscribe(() => callback(!runtime.paused())); },

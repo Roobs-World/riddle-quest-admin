@@ -17,7 +17,7 @@ if (typeof configuration.gameId !== "string" || !/^[a-f0-9]{32}$/u.test(configur
 }
 const sourceCommit = git(["rev-parse", "HEAD"]);
 const assertCleanSource = () => {
-  if (git(["rev-parse", "HEAD"]) !== sourceCommit || git(["status", "--porcelain", "--untracked-files=normal"])) {
+  if (git(["branch", "--show-current"]) !== "deploy/gamedistribution" || git(["rev-parse", "HEAD"]) !== sourceCommit || git(["status", "--porcelain", "--untracked-files=normal"])) {
     throw new Error("GameDistribution release requires the same clean source commit throughout packaging");
   }
 };
@@ -38,6 +38,10 @@ try {
   if (JSON.stringify(entries) !== JSON.stringify(report.files.map(({file}) => file).sort())) {
     throw new Error("GameDistribution ZIP does not match the audited runtime inventory");
   }
+  for (const row of report.files) {
+    const bytes = execFileSync("unzip", ["-p", temporaryArchive, row.file], {maxBuffer: 32 * 1024 * 1024});
+    if (digest(bytes) !== row.sha256) throw new Error(`GameDistribution ZIP bytes differ from audit: ${row.file}`);
+  }
   const archive = await readFile(temporaryArchive);
   if (archive.byteLength >= 50_000_000) throw new Error("GameDistribution ZIP exceeds the project 50 MB package budget");
   const sha256 = digest(archive);
@@ -53,7 +57,7 @@ try {
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
     gameId: report.gameId,
     sdkCapabilities: ["readiness", "ad-pause-resume", "interstitial-breaks"],
-    validation: {types: true, content: true, artifact: true, hostedPreview: false},
+    validation: {types: true, content: true, locales: true, boundaries: true, artifact: true, testsRun: false, hostedPreview: false, sdkActivated: false},
     releaseBoundary: "Private portal upload, agreement acceptance, hosted SDK activation and GameDistribution review/publication remain outstanding.",
   };
   const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
