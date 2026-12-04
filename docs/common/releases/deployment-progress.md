@@ -115,7 +115,7 @@ official `portalUrl`, a branch record and five separate release-stage records.
 | `api.status` | `integrated`, `needs-integration`, `needs-review`, `not-required-with-source`, `partner-gated` | Source integration is separate from exact-artifact and hosted verification. A no-mandatory-SDK decision needs current official evidence. |
 | `account.status` | `unverified`, `available`, `required`, `owner-action`, `pending` | Unknown access, usable account, needed access, a concrete owner step, or a submitted account application awaiting the provider. |
 | `build.status` | `unverified`, `not-started`, `candidate`, `verified` | Unknown artifact state, work not begun, a recorded candidate, or a hash-bound verified artifact. Notes state the verification scope. |
-| `submission.status` | `unverified`, `not-submitted`, `pending`, `accepted`, `declined` | The game submission state. A declined submission retains its review history. Account approval alone does not make a game submission accepted. |
+| `submission.status` | `unverified`, `not-submitted`, `pending`, `changes-requested`, `accepted`, `declined` | The game submission state. Changes requested means the provider returned work to the developer before resubmission; declined retains the review history. Account approval alone does not make a game submission accepted. |
 | `live.status` | `unverified`, `not-live`, `reported-live`, `verified-live` | Unknown public state, known incomplete publication, an owner report, or evidence of actual public availability. |
 
 Every stage includes a plain-language `note`. Every row also needs:

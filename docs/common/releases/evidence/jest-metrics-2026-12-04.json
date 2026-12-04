@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T10:30:36Z",
+  "scope": "Authenticated read-only Jest MCP observations for the existing RoobsWorld team and Riddle-Q game. No upload, build, submission, game test, Simulator session, announcement or advertising spend.",
+  "application": {
+    "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+    "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+    "slug": "riddle-q",
+    "publicUrl": "https://jest.com/g/riddle-q",
+    "isPublished": true,
+    "launchedAt": "2026-11-30T01:12:24.097Z",
+    "publishedRevision": {
+      "id": "01a22c54-ff6b-760a-90be-585878abba4d",
+      "status": "approved",
+      "approvedAt": "2026-11-30T12:01:37.644Z",
+      "activeVersionId": "01a22c54-e8d4-7747-9be0-25c00d2b237f"
+    },
+    "inReviewRevision": null,
+    "latestRejection": null,
+    "activeVersion": {
+      "id": "01a22c54-e8d4-7747-9be0-25c00d2b237f",
+      "version": "1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7",
+      "isActive": true,
+      "description": null,
+      "shareNotesWithPlayers": false,
+      "fileSizeBytes": 4236650,
+      "activatedAt": "2026-11-30T12:01:37.647Z",
+      "deactivatedAt": null,
+      "createdAt": "2026-11-30T12:01:31.860Z",
+      "previewUrl": "/g/riddle-q?versionId=01a22c54-e8d4-7747-9be0-25c00d2b237f",
+      "hostingMode": "bundled",
+      "selfHostedUrl": null,
+      "buildStatus": "ready",
+      "buildProcessingError": null,
+      "sdkCompatibility": {
+        "engine": null,
+        "detectedVersion": null,
+        "latestVersion": null,
+        "breakingChangeVersion": null,
+        "status": "not_applicable",
+        "message": "No engine SDK version was detected for this build.",
+        "changelogUrl": null
+      }
+    }
+  },
+  "sourceCalls": [
+    {
+      "tool": "mcp__jest__get_game_details",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+        "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801"
+      }
+    },
+    {
+      "tool": "mcp__jest__list_game_versions",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+        "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+        "limit": 5
+      }
+    },
+    {
+      "tool": "mcp__jest__get_game_analytics",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+        "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+        "chart": "dau_summary"
+      }
+    },
+    {
+      "tool": "mcp__jest__get_game_analytics",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+        "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801",
+        "chart": "new_users"
+      }
+    },
+    {
+      "tool": "mcp__jest__get_transaction_stats",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d",
+        "gameId": "019faa68-f3ec-755d-9ab5-c887fb426801"
+      }
+    },
+    {
+      "tool": "mcp__jest__get_team_earnings",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d"
+      }
+    },
+    {
+      "tool": "mcp__jest__get_ad_account",
+      "parameters": {
+        "teamId": "019faa67-d2a6-7169-aa29-a4411a3a3c3d"
+      }
+    }
+  ],
+  "analytics": {
+    "dauSummary": {
+      "chart": "dau_summary",
+      "data": {
+        "date": [
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-07",
+          "2026-11-08",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "dau": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          11,
+          0,
+          0,
+          2,
+          4,
+          3,
+          2,
+          0
+        ],
+        "registeredDau": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          1,
+          1,
+          6,
+          10,
+          18,
+          16,
+          4,
+          0
+        ]
+      }
+    },
+    "newUsers": {
+      "chart": "new_users",
+      "data": {
+        "date": [
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-07",
+          "2026-11-08",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04"
+        ],
+        "newRegisteredUsers": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          9,
+          16,
+          12,
+          3,
+          0
+        ]
+      }
+    },
+    "lastCompletedProviderDate": "2026-12-03",
+    "lastCompletedProviderDateValues": {
+      "dau": 2,
+      "registeredDau": 4,
+      "newRegisteredUsers": 3
+    },
+    "definitions": {
+      "dau": "Unmodified provider field dau from chart dau_summary. This is a daily series; it is retained separately from registeredDau because the tool does not establish an additive relationship.",
+      "registeredDau": "Unmodified provider field registeredDau from chart dau_summary; daily registered activity, not a period-level unique-user count.",
+      "newRegisteredUsers": "Unmodified provider field newRegisteredUsers from chart new_users, for the corresponding provider calendar date."
+    },
+    "limitations": [
+      "2026-12-04 is a partial reporting day at observation time; its zero values do not represent a completed day.",
+      "The tool does not disclose reporting timezone, data freshness SLA, sandbox/owner exclusions or acquisition-source attribution for these series.",
+      "Do not add dau to registeredDau, sum daily activity into unique users, or infer MAU, payer conversion or retention from these charts."
+    ]
+  },
+  "transactions": {
+    "values": {
+      "productSales7d": 0,
+      "productSales30d": 0,
+      "productSalesAllTime": 0,
+      "productSalesTransactions7d": 0,
+      "productSalesTransactions30d": 0,
+      "productSalesTransactionsAllTime": 0,
+      "subscriptionPayments7d": 0,
+      "subscriptionPayments30d": 0,
+      "subscriptionPaymentsAllTime": 0,
+      "subscriptionPaymentsTransactions7d": 0,
+      "subscriptionPaymentsTransactions30d": 0,
+      "subscriptionPaymentsTransactionsAllTime": 0
+    },
+    "definitions": {
+      "productSales": "Provider amount aggregate for product sales; not the number of purchases.",
+      "productSalesTransactions": "Provider count of product-sale transactions.",
+      "subscriptionPayments": "Provider amount aggregate for subscription payments; not a count of subscribers.",
+      "subscriptionPaymentsTransactions": "Provider count of subscription-payment transactions.",
+      "periods": "Suffixes 7d, 30d and AllTime are provider-defined windows; exact start/end bounds were not supplied."
+    },
+    "limitations": [
+      "All returned amount aggregates and transaction counts are zero.",
+      "No currency/unit metadata or sandbox-inclusion definition accompanied this response; preserve raw values rather than convert them or treat historical Simulator/sandbox purchases as paid revenue."
+    ]
+  },
+  "earnings": {
+    "values": {
+      "currentMonth": {
+        "periodMonth": "2026-12",
+        "earnings": {
+          "grossRevenue": 0,
+          "netRevenue": 0,
+          "platformFee": 0,
+          "acquisitionFeesPaidOut": 0,
+          "developerRevenueShare": 0,
+          "acquisitionFeesEarned": 0,
+          "developerPayments": 0
+        },
+        "acquisitions": {
+          "newUsersByGame": 0,
+          "newUsersByStudioAd": 0,
+          "activeAttributedUsers": 0
+        }
+      },
+      "lastMonth": {
+        "periodMonth": "2026-11",
+        "earnings": {
+          "grossRevenue": 0,
+          "netRevenue": 0,
+          "platformFee": 0,
+          "acquisitionFeesPaidOut": 0,
+          "developerRevenueShare": 0,
+          "acquisitionFeesEarned": 0,
+          "developerPayments": 0
+        },
+        "acquisitions": {
+          "newUsersByGame": 0,
+          "newUsersByStudioAd": 0,
+          "activeAttributedUsers": 0
+        }
+      },
+      "total": {
+        "earnings": {
+          "grossRevenue": 0,
+          "netRevenue": 0,
+          "platformFee": 0,
+          "acquisitionFeesPaidOut": 0,
+          "developerRevenueShare": 0,
+          "acquisitionFeesEarned": 0,
+          "developerPayments": 0
+        },
+        "acquisitions": {
+          "newUsersByGame": 0,
+          "newUsersByStudioAd": 0,
+          "activeAttributedUsers": 0
+        }
+      },
+      "activeSubscriptions": 0,
+      "activeSubscribers": 0,
+      "earningsByGame": []
+    },
+    "scope": "Team-wide RoobsWorld totals; earningsByGame is empty, so this observation is not a per-game revenue allocation.",
+    "definitions": {
+      "grossRevenue": "What users paid in the team's apps, per official earnings documentation.",
+      "netRevenue": "Gross revenue after payment fees.",
+      "developerRevenueShare": "Provider earnings field for the publishing share of net revenue.",
+      "developerPayments": "Provider field retained verbatim; raw value zero in every period. No bank transfer is inferred.",
+      "periods": "currentMonth.periodMonth=2026-12 is month to date; lastMonth.periodMonth=2026-11; total is provider all time."
+    },
+    "limitations": [
+      "All reported team earnings fields, activeSubscriptions and activeSubscribers are zero; earningsByGame is empty.",
+      "No currency/unit metadata accompanied this API response. These raw zero amounts establish no current reported earnings, without requiring a currency conversion.",
+      "This result does not establish revenue or payment status on any other platform."
+    ]
+  },
+  "advertising": {
+    "status": "enabled",
+    "balance": 0,
+    "lifetimeGrants": 0,
+    "lifetimeSpend": 0,
+    "unit": "integer USD cents, per tool documentation",
+    "interpretation": "No balance, credits granted or advertising spend recorded at observation time; account status alone is not a funded acquisition campaign."
+  },
+  "fund": {
+    "status": "not-exposed-by-available-api",
+    "note": "The game-details and team-details reads expose no Fund application or decision fields. Existing publication approval is separate from Fund acceptance. The browser Fund view was not inspected in this subtask."
+  },
+  "officialDocumentation": [
+    {
+      "url": "https://docs.jest.com/dev-console/earnings",
+      "retrievedWith": "mcp__jest__read_doc",
+      "path": "dev-console/earnings"
+    },
+    {
+      "url": "https://docs.jest.com/content-review-and-moderation",
+      "retrievedWith": "mcp__jest__read_doc",
+      "path": "content-review-and-moderation",
+      "note": "Fund decisions can remain pending after app approval/publication; applying does not establish acceptance."
+    }
+  ],
+  "privacy": "Email addresses, account contact details, payout destinations, tax/bank information, credentials and signed URLs are omitted."
+}

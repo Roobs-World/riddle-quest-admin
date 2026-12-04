@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-04T09:50:46Z",
+  "title": "Riddle Quest \u00b7 Deployment progress",
+  "updatedAt": "2026-12-04T10:44:30.048327Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -122,6 +122,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
           "kind": "provider-observation",
           "date": "2026-11-30T12:21:39.000Z"
+        },
+        {
+          "label": "Current active release and December analytics",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T10:30:36Z"
         }
       ],
       "website": {
@@ -139,34 +145,34 @@
           "value": null,
           "unit": "currency unverified",
           "period": {
-            "label": "No reporting period observed",
+            "label": "Provider all time and December month to date",
             "start": null,
             "end": null
           },
           "source": {
-            "label": "No revenue/currency observation",
-            "url": null
+            "label": "Jest team earnings and game transaction aggregates",
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": null,
-          "note": "Transaction counts are not revenue and no currency is inferred."
+          "observedAt": "2026-12-04T10:30:36Z",
+          "note": "Game sales aggregates and all reported RoobsWorld team earnings fields are zero. Currency metadata and per-game earnings allocation were not supplied, so no currency value is invented; this says nothing about other platforms."
         },
         {
           "id": "dau",
           "label": "Daily active users",
           "status": "available",
-          "value": 0,
+          "value": 2,
           "unit": "users",
           "period": {
-            "label": "Provider reporting date 2026-11-29",
+            "label": "Provider reporting date 2026-12-03",
             "start": null,
             "end": null
           },
           "source": {
             "label": "Jest analytics: dau_summary",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
-          "note": "Provider field: dau. Original provider series. This predates the observed public launch; daily values are not summed into unique users."
+          "observedAt": "2026-12-04T10:30:36Z",
+          "note": "Provider field: dau. Separate provider series with different definitions; do not add these values or infer consolidated MAU. 4 December is incomplete."
         },
         {
           "id": "registeredDau",
@@ -175,38 +181,38 @@
           "value": 4,
           "unit": "users",
           "period": {
-            "label": "Provider reporting date 2026-11-29",
+            "label": "Provider reporting date 2026-12-03",
             "start": null,
             "end": null
           },
           "source": {
             "label": "Jest analytics: dau_summary",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
-          "note": "Provider field: registeredDau. Original provider series. This predates the observed public launch; daily values are not summed into unique users."
+          "observedAt": "2026-12-04T10:30:36Z",
+          "note": "Provider field: registeredDau. Separate provider series with different definitions; do not add these values or infer consolidated MAU. 4 December is incomplete."
         },
         {
           "id": "newRegisteredUsers",
           "label": "New registered users",
           "status": "available",
-          "value": 4,
+          "value": 3,
           "unit": "users",
           "period": {
-            "label": "Provider reporting date 2026-11-29",
+            "label": "Provider reporting date 2026-12-03",
             "start": null,
             "end": null
           },
           "source": {
             "label": "Jest analytics: new_users",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
-          "note": "Provider field: newRegisteredUsers. Original provider series. This predates the observed public launch; daily values are not summed into unique users."
+          "observedAt": "2026-12-04T10:30:36Z",
+          "note": "Provider field: newRegisteredUsers. Separate provider series with different definitions; do not add these values or infer consolidated MAU. 4 December is incomplete."
         },
         {
           "id": "productSalesTransactions7d",
-          "label": "Product purchases — 7 days",
+          "label": "Product purchases \u2014 7 days",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -217,14 +223,14 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: productSalesTransactions7d. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "productSalesTransactions30d",
-          "label": "Product purchases — 30 days",
+          "label": "Product purchases \u2014 30 days",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -235,14 +241,14 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: productSalesTransactions30d. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "productSalesTransactionsAllTime",
-          "label": "Product purchases — all time",
+          "label": "Product purchases \u2014 all time",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -253,14 +259,14 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: productSalesTransactionsAllTime. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "subscriptionPaymentsTransactions7d",
-          "label": "Subscription payments — 7 days",
+          "label": "Subscription payments \u2014 7 days",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -271,14 +277,14 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: subscriptionPaymentsTransactions7d. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "subscriptionPaymentsTransactions30d",
-          "label": "Subscription payments — 30 days",
+          "label": "Subscription payments \u2014 30 days",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -289,14 +295,14 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: subscriptionPaymentsTransactions30d. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "subscriptionPaymentsTransactionsAllTime",
-          "label": "Subscription payments — all time",
+          "label": "Subscription payments \u2014 all time",
           "status": "available",
           "value": 0,
           "unit": "transactions",
@@ -307,27 +313,27 @@
           },
           "source": {
             "label": "Jest transactions observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:33:50Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: subscriptionPaymentsTransactionsAllTime. Transaction count only; no revenue or currency is inferred."
         },
         {
           "id": "providerFileSizeBytes",
           "label": "Provider-reported build fileSizeBytes",
           "status": "available",
-          "value": 4240595,
+          "value": 4236650,
           "unit": "bytes",
           "period": {
-            "label": "Active version 01a21b74-dc62-77e0-8f8b-52c37bda0f85",
+            "label": "Active version 01a22c54-e8d4-7747-9be0-25c00d2b237f",
             "start": null,
             "end": null
           },
           "source": {
             "label": "Authenticated Jest active-version observation",
-            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-active-version-2026-11-30.json"
+            "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/jest-metrics-2026-12-04.json"
           },
-          "observedAt": "2026-11-30T03:57:15Z",
+          "observedAt": "2026-12-04T10:30:36Z",
           "note": "Provider field: fileSizeBytes. This differs from the gated local ZIP size; compression basis is unverified."
         }
       ],
@@ -741,8 +747,8 @@
       "branch": {
         "name": "reddit",
         "status": "pushed",
-        "commit": "bcdaa07c3822e3d012fcddbfc8e2679e4b3948f9",
-        "observedOn": "2026-12-04",
+        "commit": "cd00fe216fac40a546244ae03f3d5a3f9ec09a31",
+        "observedOn": "2026-12-04T10:34:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/reddit"
       },
       "portalUrl": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
@@ -753,7 +759,7 @@
       },
       "account": {
         "status": "owner-action",
-        "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
+        "note": "Owner console access restored on 4 December. Both backend-domain requests are Rejected and payments verification is Not eligible; app review separately requests changes.",
         "dashboard": {
           "status": "verified-active",
           "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
@@ -763,10 +769,10 @@
         },
         "verification": {
           "status": "owner-action",
-          "observedAt": "2026-11-30T04:30:00Z",
+          "observedAt": "2026-12-04T10:34:00Z",
           "url": "https://developers.reddit.com/apps/riddle-quest/developer-settings",
-          "note": "Authenticated existing app settings are accessible. The Payments verification section says Not eligible: the account cannot be verified for payment capabilities. This is separate from app and backend-domain review.",
-          "nextAction": "Review the linked Reddit earning eligibility requirements with the account owner and resolve eligibility before enabling payment capabilities. Separately resolve the denied backend exception and recheck the existing app-review request."
+          "note": "Owner console access restored on 4 December. Both backend-domain requests are Rejected and payments verification is Not eligible; app review separately requests changes.",
+          "nextAction": "Resolve the documented shared-backend exception with Reddit before release; do not bypass the denied domains."
         }
       },
       "build": {
@@ -774,19 +780,19 @@
         "note": "Version 0.0.3 server and all 430 hosted client files matched the candidate in both communities."
       },
       "submission": {
-        "status": "pending",
-        "note": "Version 0.0.3 was last observed In Review for requested Public visibility on 30 November. On 4 December official Devvit CLI confirms version 0.0.3 remains Private and the normalized roobsworld.com backend fetch permission is DENIED (provider updated 30 November at 22:02:26 UTC). The separate app-review request could not be reread; its status remains the dated historical observation."
+        "status": "changes-requested",
+        "note": "Refreshed owner console on 4 December shows Changes requested for version 0.0.3, with app history Private / Rejected. Feedback dated 1 December is Not Ready For Review and asks for a development-ready app before another submission. Both roobsworld.com and the Firebase Functions host show Rejected; the official CLI independently maps the backend request to DENIED. No duplicate upload or resubmission was made."
       },
       "live": {
         "status": "not-live",
         "url": null,
-        "note": "4 Dec 2026: version 0.0.3 remains Private. Backend fetch permission for roobsworld.com is DENIED. Public approval and working signed-in gameplay are not established."
+        "note": "Version 0.0.3 remains Private and Changes requested; no public Reddit release."
       },
-      "nextAction": "Inspect the existing owner-console review feedback and resolve whether Reddit permits the documented shared-backend exception. Keep the existing Firebase backend and same-origin client architecture; after permission is resolved, complete hosted acceptance and confirm the app-review decision.",
+      "nextAction": "Resolve the denied shared-backend permission and the Not Ready For Review feedback before resubmitting. Preserve the Firebase backend and same-origin client architecture; verify the exact hosted candidate and obtain a new review decision after these gates are resolved.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04T09:43:16.426Z",
-        "note": "Fresh official Devvit CLI readback confirms Private version and denied backend permission; denial rationale was not returned."
+        "date": "2026-12-04T10:34:00Z",
+        "note": "Fresh owner-console review and domain status agree with the official Devvit API. Earlier Pending domain display was stale."
       },
       "evidence": [
         {
@@ -836,6 +842,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/deployment-recheck-2026-12-04.md",
           "kind": "provider-observation",
           "date": "2026-12-04T09:43:16.426Z"
+        },
+        {
+          "label": "Refreshed app review and rejected domain requests",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/reddit/docs/reddit/evidence/deployment-recheck-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T10:34:00Z"
         }
       ],
       "website": {
@@ -843,7 +855,7 @@
         "url": null,
         "observedAt": null,
         "sourceUrl": null,
-        "note": "4 Dec 2026: version 0.0.3 remains Private. Backend fetch permission for roobsworld.com is DENIED. Public approval and working signed-in gameplay are not established."
+        "note": "Version 0.0.3 remains Private and Changes requested; no public Reddit release."
       },
       "metrics": [
         {
@@ -1513,7 +1525,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Full game build from itch-release f81e9935 (merged deploy/web): archive 3,574,837 bytes / 412 files, SHA-256 11534777…9bf8, owner-approved itch audit updates. Pushed with butler to channel html5, upload #20965094, build #2551939."
+        "note": "Full game build from itch-release f81e9935 (merged deploy/web): archive 3,574,837 bytes / 412 files, SHA-256 11534777\u20269bf8, owner-approved itch audit updates. Pushed with butler to channel html5, upload #20965094, build #2551939."
       },
       "submission": {
         "status": "accepted",
@@ -2777,7 +2789,7 @@
       },
       "submission": {
         "status": "accepted",
-        "note": "GamePix approval received 2 Dec 2026 at 18:54:13 UTC confirms mobile usability and SDK integration approval. Provider describes an initial 7–14 days of limited-channel distribution before broader distribution. The approved public version is 3MuaxeKypBmFiFdZf87sEAY2LqX; shop remains disabled."
+        "note": "GamePix approval received 2 Dec 2026 at 18:54:13 UTC confirms mobile usability and SDK integration approval. Provider describes an initial 7\u201314 days of limited-channel distribution before broader distribution. The approved public version is 3MuaxeKypBmFiFdZf87sEAY2LqX; shop remains disabled."
       },
       "live": {
         "status": "verified-live",
@@ -3009,7 +3021,7 @@
       },
       "submission": {
         "status": "pending",
-        "note": "In review queue. Addicting Games Support updated request 405935 on 1 December 2026 at 16:21 UTC: \"Your game has been added to the review queue!\" The queued build is the HTML5 ZIP attached on 30 November (SHA-256 cb2d58f3…d9a8, the ad-free solo edition), not the newer full game. Request 405933 (09:29 UTC) offered the public itch.io link. Follow-up request 405935, received 13:10 UTC after owner email verification, attaches the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3…d9a8). Editorial acceptance, integration and publication remain separate."
+        "note": "In review queue. Addicting Games Support updated request 405935 on 1 December 2026 at 16:21 UTC: \"Your game has been added to the review queue!\" The queued build is the HTML5 ZIP attached on 30 November (SHA-256 cb2d58f3\u2026d9a8, the ad-free solo edition), not the newer full game. Request 405933 (09:29 UTC) offered the public itch.io link. Follow-up request 405935, received 13:10 UTC after owner email verification, attaches the verified itch.io HTML5 build ZIP (SHA-256 cb2d58f3\u2026d9a8). Editorial acceptance, integration and publication remain separate."
       },
       "live": {
         "status": "unverified",
@@ -3397,8 +3409,8 @@
       "branch": {
         "name": "deploy/playkovo",
         "status": "pushed",
-        "commit": "cf71a88c4896ab1b815ceae89a1bea7e1b8dda00",
-        "observedOn": "2026-12-02T07:45:00Z",
+        "commit": "5e83c0c238fba3e88feb962229f8cfd6074a0fb3",
+        "observedOn": "2026-12-04T10:41:00Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/playkovo"
       },
       "portalUrl": "https://developer.playkovo.com/",
@@ -3412,17 +3424,17 @@
         "note": "2 Dec 2026: the authenticated PlayKovo developer workspace is accessible and holds the existing Riddle Quest draft. 4 Dec 2026: the available browser session is signed out; restore the existing account session. This does not imply the account or draft was removed.",
         "dashboard": {
           "status": "verified-active",
-          "url": "https://developer.playkovo.com/developer",
-          "observedAt": "2026-11-30T04:27:52.748Z",
+          "url": "https://developer.playkovo.com/games/a9fb54c8-581c-4632-8733-7e87d4698622",
+          "observedAt": "2026-12-04T10:41:00Z",
           "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified."
         },
         "verification": {
           "status": "verified",
-          "observedAt": "2026-11-30T04:27:52.748Z",
+          "observedAt": "2026-12-04T10:41:00Z",
           "url": "https://developer.playkovo.com/developer",
-          "note": "Active developer console observed with workspace account, My games, Analytics, Profile and Billing. It reports zero submitted, in-review and live games. Enrollment changed during the concurrent browser session; only the resulting dashboard access is verified.",
-          "nextAction": "Use the existing developer workspace for the release; no duplicate account needed."
+          "note": "Existing signed-in workspace and submitted game management page verified. This establishes account access and pending moderation, not public approval.",
+          "nextAction": "Await review of the existing submitted game; no further owner declaration or duplicate submission is needed."
         }
       },
       "build": {
@@ -3430,19 +3442,19 @@
         "note": "2 Dec 2026: new dedicated PlayKovo SDK target on deploy/playkovo cf71a88c4: the full game with the official SDK as the first head script, init() with the documented 8 s offline fallback, platform pause/resume and audio, loading and gameplay reporting; no ads or purchases, local saves. Artifact audit passed; sealed ZIP 3,575,112 bytes / 412 files / SHA256 b66a26e3f349e0636be94898829689fb6b2d5add05f172dad158a84080d084e7. Uploaded to the existing draft, replacing the earlier external-iframe build. In PlayKovo's hosted preview the SDK reported ready and a full Classic round reached the win screen with no detected issues."
       },
       "submission": {
-        "status": "not-submitted",
-        "note": "Draft a9fb54c8 is at the final step with the build, new thumbnail and cover saved. The owner must tick the rights, ad-policy, family-safety and review confirmations (and decide on optional partner-catalog distribution) before Submit for review."
+        "status": "pending",
+        "note": "Submitted the existing uploaded draft a9fb54c8-581c-4632-8733-7e87d4698622 on 4 December at about 10:41 UTC after owner confirmation of the factual declarations. Partner website catalog distribution is enabled; all optional mobile distribution settings remain off. My Games confirms Submitted and waiting for moderation; the game page says In review. The displayed 30 November date is the original draft date, not this submission action."
       },
       "live": {
         "status": "unverified",
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Restore the existing signed-in PlayKovo session, then inspect and confirm the four factual declarations on the saved final step and choose optional partner-catalog distribution. Mobile distribution with PlayKovo ads stays off. Submit the existing uploaded draft once these owner requirements are satisfied.",
+      "nextAction": "Await the moderation decision on the existing submitted build. Partner website catalog distribution is authorized after approval; mobile/app-store distribution remains off. Do not submit a duplicate or claim public release before approval and a verified live page.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-02T07:45:00Z",
-        "note": "Hosted PlayKovo preview of the uploaded build observed in the authenticated developer console."
+        "date": "2026-12-04T10:41:00Z",
+        "note": "Submission success message and independent game-management readback both confirm moderation pending."
       },
       "evidence": [
         {
@@ -3498,6 +3510,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playkovo/platforms/web/playkovo/release.json",
           "kind": "provider-observation",
           "date": "2026-12-02T07:45:00Z"
+        },
+        {
+          "label": "Submitted build and moderation readback",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/playkovo/docs/playkovo/evidence/review-submission-2026-12-04.json",
+          "kind": "provider-observation",
+          "date": "2026-12-04T10:41:00Z"
         }
       ],
       "website": {
@@ -4045,7 +4063,7 @@
       },
       "account": {
         "status": "pending",
-        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3–5 business days. No approval email observed. No duplicate registration attempted. 2 Dec 2026: Google sign-in through Azerion Connect returns to the login page and no approval email has arrived; the registration is still awaiting curation.",
+        "note": "Existing Roobs World Limited developer registration received by GameDistribution on 2026-11-30T04:31:02Z; curation review normally takes 3\u20135 business days. No approval email observed. No duplicate registration attempted. 2 Dec 2026: Google sign-in through Azerion Connect returns to the login page and no approval email has arrived; the registration is still awaiting curation.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -4628,7 +4646,7 @@
       "portalUrl": "https://core.telegram.org/bots/webapps",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://core.telegram.org/bots/webapps"
       },
       "account": {
@@ -4824,7 +4842,7 @@
       "portalUrl": "https://developer.y8.com/",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developer.y8.com/"
       },
       "account": {
@@ -5043,7 +5061,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Full-game build deploy/playgama 6d7c3f6: shared full game (solar system, all screens) on Bridge storage/lifecycle/audio/sign-in, with the Bridge interstitial at the result screen's Next and main's sandbox-channel startup fix. Audited ZIP ef7a8c22… (8,571,947 bytes, 422 files). The QA Tool verified a won round, interstitial pause/resume, next riddle and save persistence on the preceding build."
+        "note": "Full-game build deploy/playgama 6d7c3f6: shared full game (solar system, all screens) on Bridge storage/lifecycle/audio/sign-in, with the Bridge interstitial at the result screen's Next and main's sandbox-channel startup fix. Audited ZIP ef7a8c22\u2026 (8,571,947 bytes, 422 files). The QA Tool verified a won round, interstitial pause/resume, next riddle and save persistence on the preceding build."
       },
       "submission": {
         "status": "not-submitted",
@@ -5314,7 +5332,7 @@
       "portalUrl": "https://developer.amazon.com/apps-and-games",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developer.amazon.com/apps-and-games"
       },
       "account": {
@@ -5908,7 +5926,7 @@
       "portalUrl": "https://gamepush.com/en/distribution/",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://gamepush.com/en/distribution/"
       },
       "account": {
@@ -6131,7 +6149,7 @@
       },
       "submission": {
         "status": "pending",
-        "note": "Official SOFTGAMES HTML5 publishing contact form displayed “Thank you for your message. It has been sent.” after one non-exclusive Riddle Quest enquiry on 30 November 2026. This is an initial publisher enquiry, not a game upload, agreement or editorial approval."
+        "note": "Official SOFTGAMES HTML5 publishing contact form displayed \u201cThank you for your message. It has been sent.\u201d after one non-exclusive Riddle Quest enquiry on 30 November 2026. This is an initial publisher enquiry, not a game upload, agreement or editorial approval."
       },
       "live": {
         "status": "unverified",
@@ -6912,7 +6930,7 @@
       "portalUrl": "https://developer.huawei.com/consumer/en/quickGame/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developer.huawei.com/consumer/en/quickGame/"
       },
       "account": {
@@ -7108,7 +7126,7 @@
       "portalUrl": "https://distribution.gameflare.com/developers/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://distribution.gameflare.com/developers/"
       },
       "account": {
@@ -7518,7 +7536,7 @@
       "portalUrl": "https://developers.airconsole.com/",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developers.airconsole.com/"
       },
       "account": {
@@ -7714,7 +7732,7 @@
       "portalUrl": "https://docs.world.org/mini-apps/quick-start/installing",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://docs.world.org/mini-apps/quick-start/installing"
       },
       "account": {
@@ -7732,7 +7750,7 @@
           "observedAt": "2026-11-30T04:36:53Z",
           "url": "https://developer.world.org/",
           "note": "World authentication shows an empty email field with Continue and Continue with World options. No saved identifier, password or Google SSO option is available; no authenticated developer account was observed.",
-          "nextAction": "Provide the existing World developer login or approve through the owner’s World app, then verify organisation and Mini App access."
+          "nextAction": "Provide the existing World developer login or approve through the owner\u2019s World app, then verify organisation and Mini App access."
         }
       },
       "build": {
@@ -7910,7 +7928,7 @@
       "portalUrl": "https://miniapps.farcaster.xyz/docs/getting-started",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://miniapps.farcaster.xyz/docs/getting-started"
       },
       "account": {
@@ -8106,7 +8124,7 @@
       "portalUrl": "https://developers.minepi.com/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developers.minepi.com/"
       },
       "account": {
@@ -8302,7 +8320,7 @@
       "portalUrl": "https://docs.minipay.xyz/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://docs.minipay.xyz/"
       },
       "account": {
@@ -8498,7 +8516,7 @@
       "portalUrl": "https://developers.zoom.us/docs/zoom-apps/create/",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developers.zoom.us/docs/zoom-apps/create/"
       },
       "account": {
@@ -8694,24 +8712,24 @@
       "portalUrl": "https://developers.miro.com/docs/publish-your-app",
       "api": {
         "status": "needs-integration",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://developers.miro.com/docs/publish-your-app"
       },
       "account": {
         "status": "owner-action",
-        "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
+        "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What\u2019s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
         "dashboard": {
           "status": "unverified",
           "url": null,
           "observedAt": "2026-11-30T04:36:53Z",
           "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
-          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete."
+          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What\u2019s your team name. No team name was entered and no team was created. Developer access remains incomplete."
         },
         "verification": {
           "status": "owner-action",
           "observedAt": "2026-11-30T04:36:53Z",
           "url": "https://miro.com/app/settings/user-profile/apps",
-          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What’s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
+          "note": "Google sign-in with the owner identity completed using basic profile/email scope. The old apps URL did not resolve to a usable developer page; the dashboard instead opens team onboarding asking What\u2019s your team name. No team name was entered and no team was created. Developer access remains incomplete.",
           "nextAction": "Confirm the existing Miro team or complete owner-approved team onboarding, then verify developer-app management; do not infer Marketplace eligibility from sign-in."
         }
       },
@@ -8890,7 +8908,7 @@
       "portalUrl": "https://docs.ghg.gg/getting-started",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://docs.ghg.gg/getting-started"
       },
       "account": {
@@ -9704,7 +9722,7 @@
       "portalUrl": "https://yalgames.com/developers/",
       "api": {
         "status": "needs-review",
-        "note": "Review the destination’s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
+        "note": "Review the destination\u2019s supported APIs and implement applicable game consumers. A neutral archive does not establish integration.",
         "sourceUrl": "https://yalgames.com/developers/"
       },
       "account": {
@@ -9939,7 +9957,7 @@
       },
       "submission": {
         "status": "not-submitted",
-        "note": "Owner-approved third single attempt at 12:40 UTC (current web game URL, Roobs World Limited, owner contact) again returned the provider error: \"We can't take submissions right now — we're investigating an error. Please try again later.\" No acceptance reference was returned. All three attempts on 30 November failed the same way."
+        "note": "Owner-approved third single attempt at 12:40 UTC (current web game URL, Roobs World Limited, owner contact) again returned the provider error: \"We can't take submissions right now \u2014 we're investigating an error. Please try again later.\" No acceptance reference was returned. All three attempts on 30 November failed the same way."
       },
       "live": {
         "status": "not-live",
@@ -10713,7 +10731,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Live deployment dpl_2UwqTk2prwAktg3gyHX92SFSVL4m from deploy/web 69df657a (ZIP cb22dca8…fd0e, 423 files, all public bytes matched). Full game for guests and signed-in players; guests see Multiplayer and are sent to Google sign-in."
+        "note": "Live deployment dpl_2UwqTk2prwAktg3gyHX92SFSVL4m from deploy/web 69df657a (ZIP cb22dca8\u2026fd0e, 423 files, all public bytes matched). Full game for guests and signed-in players; guests see Multiplayer and are sent to Google sign-in."
       },
       "submission": {
         "status": "accepted",
@@ -10722,13 +10740,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://riddle-quest-web.vercel.app/",
-        "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (£0.99–£19.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
+        "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (\u00a30.99\u2013\u00a319.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
       },
       "nextAction": "Owner: add tax registrations (e.g. UK VAT) in Stripe if required. Then complete one real low-value purchase and refund to verify grant, webhook settlement and reversal; run a two-account multiplayer race.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T16:41:08.541Z",
-        "note": "Owner-approved live Stripe setup on account acct_1UHhWoGdNz1QjXZf: six products/prices (tax code txcd_10201000), web webhook, web payment functions deployed. Checkout sessions disable account-default Managed Payments. Stripe Tax is active with no registrations, so £0 tax is calculated until registrations are added."
+        "note": "Owner-approved live Stripe setup on account acct_1UHhWoGdNz1QjXZf: six products/prices (tax code txcd_10201000), web webhook, web payment functions deployed. Checkout sessions disable account-default Managed Payments. Stripe Tax is active with no registrations, so \u00a30 tax is calculated until registrations are added."
       },
       "evidence": [
         {
@@ -10833,7 +10851,7 @@
         "url": "https://riddle-quest-web.vercel.app/",
         "observedAt": "2026-11-30T16:41:08.541Z",
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/deploy/web/docs/web/phone-fix-release-2026-11-30.md",
-        "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (£0.99–£19.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
+        "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (\u00a30.99\u2013\u00a319.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
       },
       "metrics": [
         {
