@@ -1,0 +1,144 @@
+{
+  "observedAt": "2026-12-04T09:41:55Z",
+  "scope": "Read-only authenticated Playgama Developer Console recheck. No game test, browser harness, upload, publication, catalog submission or traffic campaign was performed.",
+  "application": {
+    "id": "cmx2tw0o14lwxn50hu3s20hif",
+    "title": "Riddle Quest",
+    "status": "DRAFT",
+    "publishState": "SANDBOX",
+    "catalogAvailable": false,
+    "activeArchives": [
+      {
+        "gameArchiveId": "cmx447epb15b9ie0hw1szglzz",
+        "platform": "PLAYGAMA_SANDBOX",
+        "updatedAt": "2026-12-01T03:08:32.404Z"
+      }
+    ],
+    "supportedDevices": [
+      "DESKTOP"
+    ]
+  },
+  "archive": {
+    "id": "cmx447epb15b9ie0hw1szglzz",
+    "name": "riddle-quest-playgama-6d7c3f612-sandbox-fix",
+    "extension": "zip",
+    "size": 8571947,
+    "createdAt": "2026-12-01T03:05:56.015Z",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND",
+    "errorMessage": null,
+    "inForm": true,
+    "state": {
+      "status": "PASSED",
+      "reason": null,
+      "message": null
+    },
+    "analysis": {
+      "bridgeVersion": "2.4.4",
+      "bridgeEngine": "javascript"
+    }
+  },
+  "qualification": {
+    "site": {
+      "siteId": "3iujclsuwbft6x",
+      "url": "https://playgama.ai/play/3iujclsuwbft6x",
+      "status": "ACTIVE",
+      "discoveryStatus": "VISIBLE",
+      "publishedAt": "2026-12-01T03:08:32.400Z",
+      "revision": {
+        "id": "cmx44ard815eiie0h247kvbls",
+        "archiveId": "cmx447epb15b9ie0hw1szglzz",
+        "title": "Riddle Quest",
+        "createdAt": "2026-12-01T03:08:32.396Z"
+      },
+      "takenDownBy": null
+    },
+    "publish": {
+      "allowed": true,
+      "reason": null,
+      "message": null,
+      "changeStatus": "UNCHANGED",
+      "archiveChanged": false
+    }
+  },
+  "publications": [
+    {
+      "id": "cmx44an5l12kdhi0hup0aea66",
+      "platform": "PLAYGAMA_SANDBOX",
+      "releaseId": "cmx44an5a12kahi0ht8witqux",
+      "status": "PUBLISHED",
+      "archive": {
+        "id": "cmx447epb15b9ie0hw1szglzz",
+        "name": "riddle-quest-playgama-6d7c3f612-sandbox-fix"
+      },
+      "startedAt": "2026-12-01T03:08:26.937Z",
+      "updatedAt": "2026-12-01T03:08:32.684Z",
+      "retryAfterSeconds": null
+    }
+  ],
+  "submission": {
+    "reason": "MODERATION_UNAVAILABLE",
+    "failedAttempts": 0,
+    "lockedUntil": null,
+    "lockDaysLeft": null,
+    "extendedCertResetAvailable": true,
+    "bannedUntil": null,
+    "banReason": null,
+    "allowed": false,
+    "message": "This game cannot be submitted to moderation. Publish it to the sandbox instead",
+    "catalogAvailable": false,
+    "changeStatus": "UNKNOWN",
+    "canDiscardChanges": false,
+    "lastVersionAt": null,
+    "status": "DRAFT",
+    "isUpdate": false,
+    "certificationPassedLevel": null,
+    "lastComment": null,
+    "updatePlatforms": [
+      "PLAYGAMA"
+    ],
+    "autoReviewPlatforms": []
+  },
+  "certification": {
+    "url": "https://developer.playgama.com/qa-tool/cmx447epb15b9ie0hw1szglzz?mode=certification",
+    "processing": "DONE",
+    "failedAt": null,
+    "bridgeSdk": "FOUND"
+  },
+  "traffic": {
+    "hasCompletedRun": true,
+    "current": null,
+    "runs": [
+      {
+        "id": "cmx5xgrej1k4vn70gpiidfuap",
+        "kind": "FREE",
+        "status": "FINISHED",
+        "startsAt": "2026-12-02T09:32:47.377Z",
+        "endsAt": "2026-12-03T09:32:47.377Z",
+        "failureReason": null,
+        "postUrls": []
+      }
+    ],
+    "shareOffer": {
+      "available": true,
+      "durationDays": 3,
+      "remainingFreeRuns": 3,
+      "requires": "One or two owner-provided published public-post URLs and a fresh explicit approval before start_qualification_traffic."
+    },
+    "referralOffer": {
+      "available": false,
+      "reason": "NO_REFERRAL_BONUS"
+    }
+  },
+  "limitations": [
+    "Current qualification play counts, average play duration and ad-show targets were not returned by these reads and were not re-observed. The 2 December metric snapshot is not a current measurement.",
+    "Bridge PASSED and active sandbox do not establish human certification, device acceptance or catalog publication.",
+    "The API marks the artifact and saved form UNCHANGED; another upload or sandbox publication would duplicate the current release."
+  ],
+  "nextActions": [
+    "Complete human certification for the exact current archive using the returned certification URL.",
+    "Meet provider qualification targets and recheck catalogAvailable. The game cannot currently be submitted to catalog moderation.",
+    "After eligibility opens, a human must submit through the developer console. Optional additional share traffic requires real published post links and a separate explicit approval."
+  ]
+}

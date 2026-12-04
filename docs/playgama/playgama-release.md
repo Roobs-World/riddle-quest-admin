@@ -1,5 +1,29 @@
 # Playgama Bridge release
 
+## Current release checkpoint — 4 December 2026
+
+The [authenticated release recheck](evidence/release-continuation-2026-12-04.json)
+confirms that archive `cmx447epb15b9ie0hw1szglzz` remains processed and `PASSED`
+with Bridge 2.4.4. The [public qualification page](https://playgama.ai/play/3iujclsuwbft6x)
+is `ACTIVE` and `VISIBLE`, serving that exact archive. Its saved form and archive
+are unchanged, so no replacement upload or repeated publication is needed.
+
+Catalog release remains blocked: `catalogAvailable` is false and the submission
+check returns `MODERATION_UNAVAILABLE`: “This game cannot be submitted to
+moderation. Publish it to the sandbox instead”. The sandbox is already published;
+this message does not call for another sandbox publication. Human certification
+is still absent. Complete it using the provider-returned
+[certification link](https://developer.playgama.com/qa-tool/cmx447epb15b9ie0hw1szglzz?mode=certification),
+meet the qualification targets, then recheck eligibility. A human submits the
+game for catalog moderation in the console once it becomes available.
+
+The starter traffic campaign finished on 3 December. A separate share traffic
+offer is available, but requires real published post links and a fresh explicit
+approval before starting it. No additional traffic was requested. Qualification
+play counts and target progress were not returned by these API reads; the
+2 December figures remain a historical snapshot. This checkpoint ran no tests,
+game harnesses, uploads or provider mutations.
+
 The user-authorized `deploy/playgama` branch replaces the neutral review ZIP with a dedicated Bridge integration. The authenticated developer console created the **Riddle Quest** draft application `cmx2tw0o14lwxn50hu3s20hif` on 30 November 2026. The committed `playgama.config.json` binds local release receipts to that application and keeps the native `playgama` channel. Its project ID is release-receipt metadata, not an SDK initialization requirement. Launch URLs and top-level versus embedded placement do not restrict the game. A draft application and local package do not establish exact hosted acceptance, moderation approval, a sandbox link or a public listing.
 
 ## Scope
