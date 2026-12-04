@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "target": "airconsole",
-  "observedAt": "2026-12-04T18:44:46.066229+00:00",
+  "observedAt": "2026-12-04T18:49:35.428686+00:00",
   "status": "sealed-private-candidate",
   "artifact": {
     "schemaVersion": 1,
     "platform": "airconsole",
     "artifact": "build-airconsole.zip",
-    "sourceCommit": "3b6c98be5e3dc63d6dfa0341b2cfdea49f95533b",
-    "sha256": "123898001c894c9dcd5ca416c823c3d84c99520088b702b91bb1b8f598fee4d1",
-    "archiveBytes": 1048979,
+    "sourceCommit": "199da2d2a2a286b4e32e16596d76247c2714fc1d",
+    "sha256": "61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0",
+    "archiveBytes": 1048849,
     "entrypoints": [
       "screen.html",
       "controller.html"
@@ -32,76 +32,76 @@
         "sha256": "d434de20ec0904e372448e25f3f173181ce7bdbdd2848d63bb05e453fd92f6a3"
       },
       {
-        "file": "assets/playable-pack-ar-D7Ge5bze.js",
-        "sha256": "8d09d884004eee2df907653aba56d67737eec398cde77fb9977308600db2d7f2"
+        "file": "assets/playable-pack-ar-BUUAA7K0.js",
+        "sha256": "438ec53285e63160cfec671186f789add74d31f3eb3eb030e9d72fe4f4c7803a"
       },
       {
-        "file": "assets/playable-pack-de-Jo6yTep5.js",
-        "sha256": "5b3fa76eacf773099826f722d672fdc35ab020b8328036deeb5f411b8a072cc5"
+        "file": "assets/playable-pack-de-MoZVVynV.js",
+        "sha256": "776e81d740e8351ed4f199618bc37a710b308e498265f72c8f527dee0bb87eee"
       },
       {
-        "file": "assets/playable-pack-en-Bg6Oi76B.js",
-        "sha256": "6d9aec6977349a1648ca03e30ddcace901b296dc51e89e0d6b2611fba52bec02"
+        "file": "assets/playable-pack-en-CUILrdQS.js",
+        "sha256": "baec13b1dbee1b697584f9dc5261aad8f3a55b4dca594881bbb010b07ac07dc7"
       },
       {
-        "file": "assets/playable-pack-es-By9zFrNk.js",
-        "sha256": "252016afa10031f1b131aeb93484aa99e548154b36400478104a12b34bde7fa1"
+        "file": "assets/playable-pack-es-Bu5sXR0t.js",
+        "sha256": "b1ffc8599928f91ccad707b2d57edaa8774a9b17fa1658af6e00ad7a4b8ef46d"
       },
       {
-        "file": "assets/playable-pack-fr-o_wmkjWH.js",
-        "sha256": "94df942bbfa9e5b72e05c515b2703d92a8d22d3f695f5f13c5374a8c7255e7d2"
+        "file": "assets/playable-pack-fr-Dd7YsiKY.js",
+        "sha256": "ce2ac29e043e0084422df3a0d1a7e944cfe466354d9690cc9ad722f8ee4d6eb9"
       },
       {
-        "file": "assets/playable-pack-hi-00zGd37P.js",
-        "sha256": "814a4d2e4efa981832faf2f3c6671319ddd5612fb018b02ed44b96159f12684f"
+        "file": "assets/playable-pack-hi-DJrlyb-3.js",
+        "sha256": "ca5bee20ea15aa411b9564ef1522ea407fc8c39c28ecc3e9d635817acbac3996"
       },
       {
-        "file": "assets/playable-pack-id-C3XIpvUO.js",
-        "sha256": "141a81942b266918c938d483279e7ecbdfe62f221574212836dbc6092fe45c46"
+        "file": "assets/playable-pack-id-DPcTtItT.js",
+        "sha256": "3fa5c9943fe54a5fdff8c2137fe5cc746a4218ff1630d09f722d6ace7094f41b"
       },
       {
-        "file": "assets/playable-pack-it-CiHQzj8R.js",
-        "sha256": "d5e36fa8aa9cee0efa1b863f96616c9ae2dfb51c860d0c3914880ba813896d44"
+        "file": "assets/playable-pack-it-CQMlm_J3.js",
+        "sha256": "832e72479feb10f73b55e2f1f984ee89ac9d5896c3f3e1e2e3b80d3cfe95bc86"
       },
       {
-        "file": "assets/playable-pack-ja-C5HJU3US.js",
-        "sha256": "8f9c207d06308e6b94aad855cb746630b406bfc2782ed808848729c3e84c3e44"
+        "file": "assets/playable-pack-ja-UEbfYkDe.js",
+        "sha256": "1d4948879ac7631c24f6ba55581f4f46a92d3affd7b57220f01415a7fafcf0fb"
       },
       {
-        "file": "assets/playable-pack-ko-C6fE7wei.js",
-        "sha256": "eca7ecf9001116f7ce6613b8d35fb24c2db9f42ea55efee5cce7872a5c3bcec2"
+        "file": "assets/playable-pack-ko-BzOxSzSE.js",
+        "sha256": "013eb340ff9f549e6177106373bcda43c8242e78b3864ff9af26c19d92daaa4c"
       },
       {
-        "file": "assets/playable-pack-nl-CTnno_Wz.js",
-        "sha256": "57ba6ca11aed3b2a550e1d0924b150bb5652bcbd6af1da9083b8ae4f0c8e5e0f"
+        "file": "assets/playable-pack-nl-BKkTw2qf.js",
+        "sha256": "9843eeb805924161664e59f5e6aaf5e56eba976a9db51526d71ec1e568b26717"
       },
       {
-        "file": "assets/playable-pack-pl-iCQzzB8K.js",
-        "sha256": "e3af6afaf0ad4a9e6e8658560da1254636ded6b96cfab45c2cc849a54d87f6f4"
+        "file": "assets/playable-pack-pl-BJyps0yr.js",
+        "sha256": "b0ff82b03699179addd2ceda205334f4d9732d7c7d0fb730a9096e034d8dd79b"
       },
       {
-        "file": "assets/playable-pack-pt-YeKY_NGf.js",
-        "sha256": "df4ab0515e79213e8a1a9fab656236e4f4e9a52b40fcc35b4c9348116dafd46f"
+        "file": "assets/playable-pack-pt-DBg2ZUW5.js",
+        "sha256": "4e75a53d2b8e3394965d264902821bca67d6961c13a2723694c4a4672229d7fe"
       },
       {
-        "file": "assets/playable-pack-ru-BDOveERu.js",
-        "sha256": "a552d618ad668a3e5f56cddc53ca384c49c444c943a35f68fdf0b47ea09d1ce2"
+        "file": "assets/playable-pack-ru-DF53L66n.js",
+        "sha256": "6814efaad901a0d46ba9f1c6c8d5add0dd521bf36bca2e321cee3105ffa3dc76"
       },
       {
-        "file": "assets/playable-pack-tr-DjnDVbQI.js",
-        "sha256": "9f29d9a8398819e2e4b84a74a508a14e1c47f61fd48f2543c8c6f93a62db9906"
+        "file": "assets/playable-pack-tr-B7m2Snuy.js",
+        "sha256": "c77a3245eafe4640abbb881f171ce68ac3b106dbb90eaeca3661069984ce387d"
       },
       {
-        "file": "assets/playable-pack-vi-Df3a-oTO.js",
-        "sha256": "9d82441df515174596a49022b7c84e4a834bccf5c7811eb4a94425f7bb92ef06"
+        "file": "assets/playable-pack-vi-C1ilXeUu.js",
+        "sha256": "9804f1f46042ec9e796836d0b6683484386ad0ce7475dca65caef997412eee4b"
       },
       {
         "file": "assets/rolldown-runtime-B8xr6ykz.js",
         "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
       },
       {
-        "file": "assets/screen-BZiXBmzI.js",
-        "sha256": "79100b2c412e143dc1cb0ae5b38282e4012d67ec75610754fd4f49874ac43949"
+        "file": "assets/screen-BtmUQfWD.js",
+        "sha256": "4046c7a92d11582d0429e37d6d7ac8aa2f1a377f295afc64036d746b2236ec34"
       },
       {
         "file": "assets/screen-C3i4Wlzf.css",
@@ -117,7 +117,7 @@
       },
       {
         "file": "screen.html",
-        "sha256": "e328fce280f3a617240c84dfdf3068189251a6a1389973b3e9b40866be7c79a8"
+        "sha256": "b987d7737064bab0770c92ba92fc5727dce8499262faefa46b545bec55bee43e"
       },
       {
         "file": "third-party-licenses.txt",
@@ -132,7 +132,7 @@
     "sdkVersion": "1.11.0",
     "keyboardCommit": "286dd190c2550975cf4fc68141a8153b5cbe4032",
     "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
-    "dependencyEvidenceSha256": "ffe3dac9d18daa6aed5324e5d1a46b9f31b7c29ecf775f14287d1d750aff0c87",
+    "dependencyEvidenceSha256": "12d90dcb5325d5076729ae50b9520ad260a7789f7266c7a00bb5c6f8840e829d",
     "gameId": "com.roobsworld.riddlequest",
     "persistence": "AirConsole cloud storage for the master controller UID; loaded successfully before writes; local earned economy only",
     "validation": {
@@ -147,12 +147,13 @@
     },
     "releaseBoundary": "Provider upload, paired-controller acceptance, required distribution choices, review and publication remain outstanding; native ads are disabled pending owner decision."
   },
-  "manifestSha256": "509088e1acbd831123e81ecda851641ee1edc2d2d4ebf19199b82634271b0dcc",
+  "manifestSha256": "b14a25c3b1ae66ae05f3581a864929826286305935ac725c42fbebb556abc3ab",
   "staticReview": {
     "cloud": "Independent root review of UID ownership, successful load before write, serialized ACK completion, timeout retirement and ambiguous-owner protection; no blocking finding.",
     "phoneUi": "Independent reviewer traced guidance/menu, Classic/Daily, slot editing/official Keyboard, hints/continue/skip/results, progress/scrolling, settings/reduced motion, reset/retry and fatal reload; no blocking finding.",
     "sdkLifecycle": "Independent SDK researcher reviewed master admission, sender/nonce/epoch/sequence/view validation, independent pause gates, screen/phone locales and keyboard lifecycle; corrections incorporated.",
-    "limitation": "Source review and artifact checks only. No paired-device or provider execution is implied."
+    "limitation": "Source review and artifact checks only. No paired-device or provider execution is implied.",
+    "merge": "Preserved prior remote Playgama target and shared hosted-game work; AirConsole target source and shared LocalGameApp/Views/copy/achievement implementations remain unchanged. Rebuilt all AirConsole runtime files and repeated static content, locale, type, boundary and artifact checks."
   },
   "browserCompatibility": {
     "buildTarget": "chrome66",
@@ -186,5 +187,10 @@
     "browserHarnessRun": false,
     "ciRun": false,
     "newUpload": false
+  },
+  "supersededCandidate": {
+    "sourceCommit": "3b6c98be5e3dc63d6dfa0341b2cfdea49f95533b",
+    "sha256": "123898001c894c9dcd5ca416c823c3d84c99520088b702b91bb1b8f598fee4d1",
+    "reason": "Preserving merge of existing remote branch history required a fresh build from the final combined source. Neither candidate was uploaded."
   }
 }

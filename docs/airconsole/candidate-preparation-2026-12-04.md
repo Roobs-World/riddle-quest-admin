@@ -10,8 +10,10 @@ The [dedicated candidate](airconsole-release.md) integrates the official API and
 
 ## Sealed candidate
 
-The final build from source `3b6c98be5e3dc63d6dfa0341b2cfdea49f95533b` contains **28 runtime files / 2,040,580 bytes**. The ZIP is **1,048,979 bytes**, SHA-256 `123898001c894c9dcd5ca416c823c3d84c99520088b702b91bb1b8f598fee4d1`; its manifest SHA-256 is `509088e1acbd831123e81ecda851641ee1edc2d2d4ebf19199b82634271b0dcc`.
+The final build from source `199da2d2a2a286b4e32e16596d76247c2714fc1d` contains **28 runtime files / 2,040,580 bytes**. The ZIP is **1,048,849 bytes**, SHA-256 `61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0`; its manifest SHA-256 is `b14a25c3b1ae66ae05f3581a864929826286305935ac725c42fbebb556abc3ab`.
 
 Target TypeScript, platform layout/boundaries, full content, locale and emitted artifact audits passed. Packaging independently compared every extracted ZIP file with its audited SHA-256. Separate source reviewers found no remaining concrete blocker in the reviewed cloud transport, controller/lifecycle admission and phone UI paths after corrections. The Chrome 66-targeted build excludes the identified newer project runtime API calls; actual old-browser acceptance remains unverified.
 
 [Sealed artifact and review evidence](evidence/sealed-candidate-2026-12-04.json) preserves the generated manifest. Fresh-player cloud responses, native paired-phone behavior, viewport compatibility, required ad/distribution choices, provider upload/review and publication remain outstanding. No tests, browser harnesses, native gameplay, upload or CI runs were performed for this candidate.
+
+The final source preserves the existing remote branch history and its earlier shared/Playgama changes. A fresh AirConsole build after that merge supersedes the earlier unpublished package; the evidence records both identities.
