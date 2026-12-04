@@ -53,3 +53,5 @@ Move callers and links with a document so it has one canonical location. Add sha
 The root `readme.md` and `SECURITY.md` are discovery links. `AGENTS.md` and `.agents/` contain agent guidance and retain their tool-discovered locations. Third-party license notices stay beside the runtime artifacts that distribute them.
 
 The [marketing kit](common/marketing/README.md) includes [daily update drafts and chat approval](common/marketing/daily-updates.md) for the Roobs World Facebook Page.
+
+The [business and funding plans](common/funding/README.md) include the current investor and partner plan toward £10,000 in monthly business revenue, its financial scenarios, and the superseded May 2026 funding pack.

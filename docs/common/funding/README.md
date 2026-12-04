@@ -1,38 +1,34 @@
-# Riddle Quest Funding Pack
+# Riddle Quest business and funding plans
 
-This folder turns the funding plan into working materials for a sub-GBP 30k raise.
+The current investor and partner plan targets **£10,000 in monthly business revenue**. It reflects the commercial release position checked on 4 December 2026 and separates verified evidence from proposed audience, monetisation and spending assumptions.
 
-## Funding Positioning
+## Current plan
 
-Riddle Quest is a pre-launch HTML5 puzzle game for Jest that combines Wordle-style deduction with riddle solving, persistent progression, fair freemium monetization, and scalable content generation.
+- [Editable business plan](business-plan-2026-12-04.docx)
+- [Business plan source](business-plan-2026-12-04.md)
+- [Twelve month financial scenarios](business-plan-financial-model-2026-12-04.csv)
+- [Document and model generator](build-business-plan-2026-12-04.py)
 
-Primary ask: **GBP 24,500** to fund a focused 90-day beta, polish, evidence, and launch-preparation sprint.
+The model uses company net receipts after platform/payment deductions, indirect taxes and refunds, before operating costs. It is not a prediction of demand or an accounting revenue policy. The target case reaches £10,000 in month 12 with 50,000 monthly active channel users; these are summed channel counts, not deduplicated people. Purchases and advertising remain subject to the relevant platform contracts and supported integrations.
 
-Primary route: **non-dilutive grant first**, with publisher, investor, community, and bootstrapped revenue routes kept warm in parallel.
+The illustrative £35,000 opening cash balance is a provisional working-capital assumption, not an agreed investment ask or verified available cash. The model assumes a one-month payout delay and no unawarded funding. It exposes cautious, target and stronger outcomes so real evidence can replace the assumptions. Actual liabilities, invoices, staffing costs and company cash must be reconciled before fundraising.
 
-## Pack Contents
+To regenerate the DOCX, Markdown and CSV, run the generator with `python-docx` from the Codex workspace runtime. The source is deliberately dated; do not overwrite later business-plan editions. After changes, render the DOCX with the documents skill and inspect every page. The CSV contains calculated values and explicit monthly inputs; changing a cell in the CSV alone does not recalculate other values. Update the generator assumptions and regenerate, or import the logic into a finance workbook.
 
-- [one-page-summary.md](one-page-summary.md): Send this as the first attachment or paste into application forms.
-- [pitch-deck-outline.md](pitch-deck-outline.md): 10-slide deck copy and proof objects.
-- [budget-and-runway.csv](budget-and-runway.csv): Funding ask, cost categories, and six-month runway assumptions.
-- [grant-application-checklist.md](grant-application-checklist.md): UKGF-first application checklist and eligibility risks.
-- [publisher-outreach.md](publisher-outreach.md): Publisher/investor outreach scripts and target criteria.
-- [beta-validation-plan.md](beta-validation-plan.md): 100-300 player beta plan, survey, metrics, and dashboard spec.
-- [two-minute-pitch-video-script.md](two-minute-pitch-video-script.md): UKGF-style video structure that shows game assets and route to market.
-- [outreach-tracker.csv](outreach-tracker.csv): Lightweight CRM for publishers, grants, angels, platforms, and community partners.
-- [90-day-execution-plan.md](90-day-execution-plan.md): Weekly execution checklist and acceptance gates.
+## Historical May 2026 funding pack
 
-## Immediate Next Actions
+These materials preserve the earlier pre-launch proposal. They are superseded by the current commercial plan and must not be sent as current evidence without revision.
 
-1. Confirm company eligibility: UK company age, PAYE status, employee/contractor structure, IP ownership, and subsidy history.
-2. Record a 2-minute pitch video using the script in this folder.
-3. Build and upload the current Jest sandbox candidate for reviewers.
-4. Fill the first 20 rows of `outreach-tracker.csv` with real publishers, grant contacts, and platform contacts.
-5. Run a closed beta signup campaign and start collecting D1/D7 retention, completion rate, hint usage, ad opt-in, and IAP intent.
+**Budget correction:** the nine cost lines in `budget-and-runway.csv` total **£27,500**, including £3,000 contingency. Its stated £24,500 total and ask omit that contingency. The figures were planning estimates, not actual spend, committed finance or verified runway. The historic pack also mixed a 90-day sprint with a six-month spend schedule.
 
-## Sources To Recheck Before Submission
+- [One-page summary](one-page-summary.md)
+- [Pitch deck outline](pitch-deck-outline.md)
+- [Historical budget](budget-and-runway.csv)
+- [Grant application checklist](grant-application-checklist.md)
+- [Publisher outreach materials](publisher-outreach.md)
+- [Beta validation plan](beta-validation-plan.md)
+- [Pitch video script](two-minute-pitch-video-script.md)
+- [Outreach tracker](outreach-tracker.csv)
+- [Ninety day execution plan](90-day-execution-plan.md)
 
-- UK Games Fund Prototype Fund: https://www.ukgamesfund.com/prototype-fund/
-- UK Games Fund Starter Fund / Head Start Pathway: https://starterfund.ukgamesfund.com/head-start/
-- BFI UK Global Screen Fund video game release funding: https://www.bfi.org.uk/get-funding-support/funding-support-international-activity/uk-global-screen-fund/uk-global-screen-fund-ukgsf-international-distribution-video-game-release-funding
-- Ukie Access to Finance guide: https://cms.ukie.org.uk/wp-content/uploads/2025/04/Ukie-Access-to-Finance-Guide-2025-PDF.pdf
+No completed planning checkbox, draft application or outreach row establishes a submitted application, funding award, signed agreement or player traction. Recheck current programme terms and the actual company eligibility before using any historic funding route.
