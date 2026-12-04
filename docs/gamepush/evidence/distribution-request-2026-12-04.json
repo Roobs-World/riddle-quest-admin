@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamepush",
+  "observedAt": "2026-12-04T13:21:58Z",
+  "persistedStateRecheckedAt": "2026-12-04T13:24:00Z",
+  "basis": "Authenticated browser observations supplied by the release operator; reloaded project state confirmed.",
+  "projectId": 34466,
+  "title": "Riddle Quest",
+  "dashboardUrl": "https://gamepush.com/panel/projects/34466/distribution/",
+  "account": {
+    "authenticated": true,
+    "existingProjectsBeforeCreation": 0,
+    "normalAccountTermsAccepted": true,
+    "accountTermsUrls": [
+      "https://gamepush.com/service/terms-of-service/",
+      "https://gamepush.com/service/privacy-policy/",
+      "https://gamepush.com/service/developer-players-privacy-policy/"
+    ]
+  },
+  "request": {
+    "status": "Under review",
+    "requestSentDisplay": "Dec 4, 2026, 01:21 PM",
+    "submittedAtPrecision": "2026-12-04T13:21Z (minute precision)",
+    "submissionCount": 1,
+    "route": "Add Game → Distribution; external playable URL",
+    "playableUrl": "https://roobsworld.itch.io/riddle-quest",
+    "country": "GB",
+    "legalEntity": true,
+    "hasPurchases": false,
+    "platformSelectionRequired": true,
+    "requestedPlatforms": [
+      "GamePush"
+    ],
+    "otherPlatformsSelected": false,
+    "reviewEstimateDisplay": "Usually 1–3 business days",
+    "commentScope": "Initial review only. Exclude existing releases, pending applications and declined destinations. Confirm additional destinations before any placement. No integrated build or distribution agreement supplied."
+  },
+  "separateDistributionOffer": {
+    "accepted": false,
+    "url": "https://gamepush.com/service/distribution-agreement/"
+  },
+  "releaseLimits": {
+    "gamePushIntegratedBuildSupplied": false,
+    "artifactUploaded": false,
+    "sdkDeployed": false,
+    "existingPlayerDataTransferred": false,
+    "gamePushHostingEnabled": false,
+    "paidPlanEnabled": false,
+    "broaderDestinationApproval": false,
+    "publicReleaseVerified": false
+  },
+  "nextAction": "Await the existing initial-review decision; do not duplicate the request. Resolve the separate offer, exact destinations and supported APIs before further placement or an integrated upload."
+}

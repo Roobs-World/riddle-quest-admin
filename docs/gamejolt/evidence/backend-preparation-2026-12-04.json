@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "platform": "gamejolt",
+  "observedAt": "2026-12-04T13:24:00Z",
+  "observationPrecision": "Approximate 13:23–13:24 UTC operator observations; minute precision. The existing draft and sealed artifact hash were rechecked.",
+  "status": "prepared-not-applied",
+  "branch": "deploy/gamejolt",
+  "commit": "fecf0afd9eb53e9530288b37d510d3ba2233eefd",
+  "auditUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fecf0afd9eb53e9530288b37d510d3ba2233eefd/docs/gamejolt/backend-configuration-audit-2026-12-04.md",
+  "detailedEvidenceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fecf0afd9eb53e9530288b37d510d3ba2233eefd/docs/gamejolt/evidence/backend-configuration-audit-2026-12-04.json",
+  "audit": {
+    "liveInventoryAt": "2026-12-04T13:08:00Z",
+    "pinnedArchiveChecksCompleteBy": "2026-12-04T13:11:00Z",
+    "callableNames": 24,
+    "regions": [
+      "us-central1",
+      "europe-west1"
+    ],
+    "instances": 48,
+    "proposedDelta": {
+      "GAMEJOLT_GAME_ID": "1124209"
+    },
+    "updateMask": "serviceConfig.environmentVariables",
+    "preserveFreshCompletePerInstanceEnvironmentMap": true,
+    "preserveNewerDeployedSource": true,
+    "applied": false,
+    "newEndpointsDeployed": false
+  },
+  "privatePreview": {
+    "gameId": 1124209,
+    "packageId": 1158300,
+    "releaseId": 1567003,
+    "dashboardUrl": "https://gamejolt.com/dashboard/games/1124209/packages/1158300/releases/1567003/edit",
+    "uploadedBuilds": 0,
+    "guestPreviewZipSha256": "d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1",
+    "uploadBlocker": "Browser tool cannot access the configured workspace file.",
+    "publicRelease": false
+  },
+  "nextAction": "Upload the sealed guest preview to the existing private draft through supported file access, record its actual iframe origin, then revalidate the prepared backend changes against fresh live state before applying any configuration."
+}

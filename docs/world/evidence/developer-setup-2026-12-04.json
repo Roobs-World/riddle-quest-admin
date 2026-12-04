@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "platform": "world",
+  "observedAt": "2026-12-04T13:24:00Z",
+  "basis": "Authenticated browser observations and reload readback supplied by the release operator.",
+  "dashboardUrl": "https://developer.world.org/teams/team_2b0214a48bf560539a033468460c7d4a/apps/app_de60424a48219874bc8b27d920c56a3a/configuration",
+  "team": {
+    "name": "ROOBS WORLD LIMITED",
+    "id": "team_2b0214a48bf560539a033468460c7d4a"
+  },
+  "app": {
+    "name": "Riddle Quest",
+    "id": "app_de60424a48219874bc8b27d920c56a3a",
+    "mode": "Mini App",
+    "miniAppSelectedAfterReload": true,
+    "integrationUrl": "https://docs.world.org/",
+    "integrationUrlIsProviderDefault": true,
+    "websiteUrl": "https://roobsworld.com"
+  },
+  "access": {
+    "authenticated": true,
+    "developerAccessVerified": true,
+    "accountSetupTermsAccepted": true,
+    "verificationStepsComplete": false
+  },
+  "termsObservation": {
+    "entryUrl": "https://developer.world.org/tos",
+    "resolvedUrl": "https://worldcoin.pactsafe.io/rjd5nsvyq.html#contract-b1q9midy9",
+    "title": "TFH Developer Portal Terms",
+    "version": "1.3",
+    "displayedEffectiveDate": "2024-10-17",
+    "section223": "Non-exclusive worldwide royalty-free display and promotion licence for submitted Mini Apps.",
+    "sections41And42": "The definition of Contribution includes submitted client or original work; the contribution licence includes perpetual and irrevocable copyright permissions, derivatives, sublicensing and distribution to TFH and other developers.",
+    "decision": "Clarify how the Contribution provisions apply before submitting game content. This is a scope question, not a determination that all game content is covered or that account access is blocked."
+  },
+  "privacyObservation": {
+    "resolvedUrl": "https://worldcoin.pactsafe.io/rjd5nsvyq.html#contract-9l-r7n2jt",
+    "displayedVersion": "6.0",
+    "displayedEffectiveDate": "2026-12-20",
+    "limitation": "The displayed effective date is later than this observation; this receipt does not assert that version is in force."
+  },
+  "releaseLimits": {
+    "gameUrlConfigured": false,
+    "gameCodeOrAssetsProvided": false,
+    "artifactUploaded": false,
+    "worldIdRelyingPartyConfigured": false,
+    "walletConfigured": false,
+    "sdkIntegrated": false,
+    "reviewSubmitted": false,
+    "publicReleaseVerified": false
+  },
+  "nextAction": "Clarify content-licence scope before supplying game content. Then complete the appropriate game endpoint, supported Mini App integration and verification/review requirements."
+}
