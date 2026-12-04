@@ -1,21 +1,28 @@
 {
   "target": "yandex",
-  "title": "Yandex Games review",
-  "boundary": "local-manual-handoff",
+  "title": "Yandex Games integration gate",
+  "boundary": "local-source-check",
   "publicCommand": "pnpm release:yandex",
-  "summary": "Create a neutral HTML5 archive for Yandex Games contract and integration review.",
-  "externalEffect": "None; developer registration, contract, mandatory SDK integration, Console upload and moderation remain manual.",
+  "summary": "Check the unbound Yandex full-game integration boundary; no neutral or native archive is produced.",
+  "externalEffect": "None. The release remains blocked until verified Yandex authority, complete native capabilities and an audited native artifact exist.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "yandex"
+      "platforms/web/yandex/scripts/preflight-yandex-release.mjs"
     ]
   },
-  "handoff": "Confirm contracting eligibility and obtain Console access before building the isolated mandatory SDK adapter.",
+  "handoff": "Bind the assigned-game signed identity/App Check exchange, scoped full-game multiplayer, native purchase authority and account lifecycle, then implement and audit the native build before Console upload.",
   "runbook": "docs/yandex/sdk-api-contract.md",
   "displayName": "Yandex Games",
-  "delivery": "neutral-html5",
-  "artifact": "build-yandex-review.zip",
-  "releaseGate": "Official API research recorded; native runtime/backend implementation, signed identity and purchase configuration, exact native build, Console validation and moderation remain outstanding."
+  "delivery": "source-gated",
+  "releaseGate": "Partial SDK/lifecycle/cache/full-UI source integration only. No configured authority, native entry/artifact, hosted acceptance or moderation.",
+  "platformApi": {
+    "status": "unverified"
+  },
+  "sourceIntegration": {
+    "status": "partial-authority-unbound",
+    "contract": "docs/yandex/source-integration-2026-12-04.md",
+    "adsEnabled": false,
+    "nativeArtifactAvailable": false
+  }
 }

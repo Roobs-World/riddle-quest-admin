@@ -1,6 +1,6 @@
 # Yandex Games API research checkpoint
 
-Official documentation checked 2026-11-30. Branch: `deploy/yandex`, starting source `b5a942a6ac137a087122bb7f7891fe4b3f0cc04a`. **Research only: no Yandex runtime, backend, native build or provider submission has been implemented.** The existing release command still creates a neutral review handoff, not a deployable Yandex integration.
+Official documentation checked 2026-11-30. Branch: `deploy/yandex`, starting source `b5a942a6ac137a087122bb7f7891fe4b3f0cc04a`. This paragraph describes the initial research checkpoint. The [4 December partial source unit](source-integration-2026-12-04.md) now implements SDK lifecycle, client cache and an unbound full-game composition. No verified backend, native build or provider submission exists. The release command now blocks export instead of producing a neutral handoff.
 
 The requested scope remains the full Riddle Quest experience, including online multiplayer and shop where supported. Classic/Daily alone must not be presented as completion of that scope. Use native platform billing where required; Stripe is only for destinations where policy permits it. No foreign ads or checkout should enter Yandex by default.
 
@@ -29,4 +29,4 @@ Signed purchase envelopes use two base64 components and HMAC-SHA256 over decoded
 
 Implementation should keep target source/server adapters inside `platforms/web/yandex`, reuse canonical shared game/content/authority, and require verified provider identity before Firebase-backed multiplayer or shop access. Keep unconfigured operations unavailable with an explicit release gate; do not silently substitute a solo-only release. Exact account ownership, purchase activation, secret/assertion schema, leaderboard names, product IDs, allowed origins and backend deployment remain unverified.
 
-Next source unit needs an isolated native build and artifact audit proving its real consumers, complete content, foreign-SDK exclusion, no server secrets, and clean-source immutable package hashes. Hosted SDK/device validation, moderation and observed publication remain separate. No tests, browser harnesses, runtime build, account/provider writes, deployment or outreach occurred in this checkpoint.
+After the current source unit, verified server identity/App Check, multiplayer, native commerce and account lifecycle binding must precede an isolated native build and artifact audit proving its real consumers, complete content, foreign-SDK exclusion, no server secrets, and clean-source immutable package hashes. Hosted SDK/device validation, moderation and observed publication remain separate. No tests, browser harnesses, runtime build, account/provider writes, deployment or outreach occurred in this checkpoint.
