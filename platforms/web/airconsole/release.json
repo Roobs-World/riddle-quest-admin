@@ -19,7 +19,7 @@
   "releaseGate": "Provider upload, paired-device acceptance, required distribution choices, review and public release remain outstanding. Ads remain disabled pending owner decision.",
   "platformApi": {
     "status": "integrated",
-    "contract": "https://airconsole.github.io/airconsole-api/",
+    "contract": "docs/airconsole/airconsole-release.md",
     "runtime": "AirConsole1.11.0 screen/controller messaging, native master and UID ownership, cloud persistence and lifecycle; official Keyboard commit286dd190 on controller; no ad requests or purchases.",
     "auditCommand": "pnpm audit:airconsole-artifact"
   }
