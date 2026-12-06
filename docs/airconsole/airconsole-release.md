@@ -4,6 +4,8 @@ The dedicated AirConsole target uses the shared `LocalGameApp`, `LocalSoloAuthor
 
 The provider record is private. A local build, an integrated API consumer and provider publication are separate states. See [the 4 December preparation record](candidate-preparation-2026-12-04.md).
 
+The [6 December local verification](local-verification-2026-12-06.md) records 71 passing shared-game/cloud tests and fresh audits of the unchanged sealed candidate. These local simulations do not establish native acceptance.
+
 ## Commands and output
 
 Run commands from the repository root on the owner-authorized `deploy/airconsole` branch:
@@ -36,7 +38,7 @@ This is player-modifiable game progress, not trusted paid currency or backend en
 1. Finish the existing private record's artwork with a square cover and an actual 16:9 screenshot.
 2. Upload the exact sealed ZIP and retain the provider's version identifier and processing result.
 3. Verify actual paired-phone behavior, saved UID ownership, reconnect/master changes, pause/resume, independent languages, keyboard resource failures and cloud failures in AirConsole when the owner authorizes execution checks. Static source review and artifact audits do not establish native acceptance. The build targets Chrome 66 syntax and the entry graph avoids known newer runtime calls such as randomUUID, Object.hasOwn, flatMap, queueMicrotask and replaceChildren. Actual old-browser/device compatibility remains unverified.
-4. Resolve AirConsole's required distribution/ad choices. Ad requests remain disabled pending the owner's AirConsole-specific exception to the repository's Facebook-only ad policy. Lifecycle callbacks already suspend play if the host raises an ad event.
+4. Complete and verify AirConsole's required native break integration and distribution choices. The owner authorized AirConsole-native ads on 6 December; the 4 December sealed candidate still has ad requests disabled and needs a separately reviewed replacement. Lifecycle callbacks already suspend play if the host raises an ad event.
 5. Request review only after the required provider conditions are met, and verify a public listing before recording a public release.
 
 Official references: [Quick start](https://developers.airconsole.com/quick-start), [API reference](https://airconsole.github.io/airconsole-api/), [device IDs and state](https://developers.airconsole.com/device-ids-and-state), [persistent player data](https://developers.airconsole.com/persisting-player-data), [review checklist](https://developers.airconsole.com/airconsole-checklist), [publishing](https://developers.airconsole.com/publishing-your-game). Contracts were reviewed on 4 December 2026; native execution remains unverified.

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "platform": "airconsole",
+  "observedAt": "2026-12-06T13:58:27Z",
+  "authorization": "Owner explicitly authorized provider-required gameplay/device release checks on 6 December 2026; coordinator assigned local read-only verification and then target-owned cloud tests. No upload, browser or live paid action was authorized to this task.",
+  "checkoutHeadBeforeVerificationCommit": "502440c2dfc63ad16b80c3f4afe316d440b6f1fc",
+  "sealedSourceCommit": "199da2d2a2a286b4e32e16596d76247c2714fc1d",
+  "runtimeChanged": false,
+  "artifact": {
+    "path": "platforms/web/airconsole/build/build-airconsole.zip",
+    "sha256": "61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0",
+    "archiveBytes": 1048849,
+    "files": 28,
+    "runtimeBytes": 2040580,
+    "manifestPath": "platforms/web/airconsole/build/build-airconsole.zip.manifest.json",
+    "manifestSha256": "b14a25c3b1ae66ae05f3581a864929826286305935ac725c42fbebb556abc3ab",
+    "dependencyEvidenceSha256": "12d90dcb5325d5076729ae50b9520ad260a7789f7266c7a00bb5c6f8840e829d",
+    "entrypoints": [
+      "screen.html",
+      "controller.html"
+    ],
+    "sdkVersion": "1.11.0",
+    "keyboardCommit": "286dd190c2550975cf4fc68141a8153b5cbe4032"
+  },
+  "identityVerification": {
+    "zipCrcPassed": true,
+    "allZipEntriesMatchManifest": true,
+    "allZipEntriesMatchExistingDist": true,
+    "noExtraDistFiles": true,
+    "trackedEmittedModulesUnchangedFromSealedSource": [
+      "platforms/web/airconsole/controller.html",
+      "platforms/web/airconsole/screen.html",
+      "platforms/web/airconsole/src/ControllerKeyboard.tsx",
+      "platforms/web/airconsole/src/Screen.tsx",
+      "platforms/web/airconsole/src/airconsole.css",
+      "platforms/web/airconsole/src/airconsoleApi.ts",
+      "platforms/web/airconsole/src/airconsoleCloud.ts",
+      "platforms/web/airconsole/src/airconsoleCopy.ts",
+      "platforms/web/airconsole/src/airconsoleScreen.ts",
+      "platforms/web/airconsole/src/controllerMain.tsx",
+      "platforms/web/airconsole/src/keyboardApi.ts",
+      "platforms/web/airconsole/src/remoteRegistry.ts",
+      "platforms/web/airconsole/src/screenMain.tsx",
+      "platforms/web/airconsole/src/secureNonce.ts",
+      "src/content/browser/bundledContent.ts",
+      "src/content/catalog/bundledContent.ts",
+      "src/content/transport/contentProtection.ts",
+      "src/gameplay/components/local/LocalAnswerInput.tsx",
+      "src/gameplay/components/local/LocalGameApp.tsx",
+      "src/gameplay/components/local/LocalGameIcon.tsx",
+      "src/gameplay/components/local/LocalGameViews.tsx",
+      "src/gameplay/hooks/browser/useLocalGameBoot.ts",
+      "src/gameplay/hooks/browser/useLocalReadySession.ts",
+      "src/gameplay/input/browser/useNativeAnswerBackspace.ts",
+      "src/gameplay/input/graphemes.ts",
+      "src/gameplay/input/localInput.ts",
+      "src/gameplay/local/LocalSoloAuthority.contract.ts",
+      "src/gameplay/local/LocalSoloAuthority.ts",
+      "src/gameplay/local/hooks/index.ts",
+      "src/gameplay/local/hooks/useYouTubePlayableBoot.ts",
+      "src/gameplay/local/hooks/useYouTubeReadySession.ts",
+      "src/gameplay/local/localSoloGameRules.ts",
+      "src/gameplay/persistence/YouTubeSaveGate.ts",
+      "src/gameplay/persistence/localSave.ts",
+      "src/gameplay/remote/RemoteControls.tsx",
+      "src/gameplay/styles/local-game.css",
+      "src/locales/ar/achievements.json",
+      "src/locales/ar/stats.json",
+      "src/locales/de/achievements.json",
+      "src/locales/de/stats.json",
+      "src/locales/en/achievements.json",
+      "src/locales/en/stats.json",
+      "src/locales/es/achievements.json",
+      "src/locales/es/stats.json",
+      "src/locales/fr/achievements.json",
+      "src/locales/fr/stats.json",
+      "src/locales/hi/achievements.json",
+      "src/locales/hi/stats.json",
+      "src/locales/id/achievements.json",
+      "src/locales/id/stats.json",
+      "src/locales/it/achievements.json",
+      "src/locales/it/stats.json",
+      "src/locales/ja/achievements.json",
+      "src/locales/ja/stats.json",
+      "src/locales/ko/achievements.json",
+      "src/locales/ko/stats.json",
+      "src/locales/nl/achievements.json",
+      "src/locales/nl/stats.json",
+      "src/locales/pl/achievements.json",
+      "src/locales/pl/stats.json",
+      "src/locales/pt/achievements.json",
+      "src/locales/pt/stats.json",
+      "src/locales/ru/achievements.json",
+      "src/locales/ru/stats.json",
+      "src/locales/tr/achievements.json",
+      "src/locales/tr/stats.json",
+      "src/locales/vi/achievements.json",
+      "src/locales/vi/stats.json",
+      "src/localization/copy/achievementCopy.ts",
+      "src/localization/copy/localGameCopy.ts",
+      "src/progression/achievements/achievementMilestones.ts",
+      "src/progression/achievements/achievementPresentation.ts",
+      "src/progression/achievements/achievementRewards.ts",
+      "src/progression/achievements/catalog/achievementMilestones.ts",
+      "src/progression/achievements/catalog/soloAchievements.ts",
+      "src/progression/achievements/localAchievements.ts",
+      "src/progression/components/LocalAchievementCollection.tsx",
+      "src/progression/economy/localEconomy.ts",
+      "src/progression/economy/rewardRules.ts"
+    ]
+  },
+  "toolVersions": {
+    "node": "24.17.0",
+    "pnpm": "12.21.0",
+    "typescript": "6.0.2",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "react": "19.3.1",
+    "vite": "8.3.8"
+  },
+  "checks": [
+    {
+      "command": "pnpm exec tsc -p platforms/web/airconsole/tsconfig.json --noEmit",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm check:target-boundaries",
+      "result": "passed",
+      "details": "9 web apps, 49 release owners and Android; 492 files / 2011 module references; rerun after the test addition"
+    },
+    {
+      "command": "pnpm check:locales",
+      "result": "passed",
+      "details": "16 locales × 23 namespaces"
+    },
+    {
+      "command": "pnpm check:youtube-content:release",
+      "result": "passed",
+      "details": "youtube-content-v1-c9d7fda289aaeb84; 16 locales; 180 riddles per locale"
+    },
+    {
+      "command": "pnpm audit:airconsole-artifact",
+      "result": "passed",
+      "details": "28 files / 2040580 bytes; SDK, keyboard SRI, content, dependency/runtime inventory and foreign SDK/network exclusions; non-failing MODULE_TYPELESS_PACKAGE_JSON Node warning"
+    },
+    {
+      "command": "RIDDLE_QUEST_JEST_GROUP=interface pnpm exec jest --runInBand --no-cache --runTestsByPath src/gameplay/local/__tests__/LocalSoloAuthority.test.ts src/gameplay/persistence/__tests__/localSave.test.ts src/gameplay/input/__tests__/localInput.test.ts src/progression/economy/__tests__/localEconomy.test.ts src/localization/copy/__tests__/localGameCopy.test.ts",
+      "result": "passed",
+      "suites": 5,
+      "tests": 51
+    },
+    {
+      "command": "RIDDLE_QUEST_JEST_GROUP=local-game pnpm exec jest --runInBand --no-cache --runTestsByPath src/content/catalog/__tests__/bundledContent.test.ts",
+      "result": "passed",
+      "suites": 1,
+      "tests": 5
+    },
+    {
+      "command": "RIDDLE_QUEST_JEST_GROUP=interface pnpm exec jest --runInBand --no-cache --runTestsByPath platforms/web/airconsole/src/__tests__/airconsoleCloud.test.ts",
+      "result": "passed",
+      "suites": 1,
+      "tests": 15
+    },
+    {
+      "command": "TypeScript compiler API: target tsconfig plus airconsoleCloud.test.ts, noEmit true, getPreEmitDiagnostics",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "tests": {
+    "suites": 7,
+    "passed": 71,
+    "failed": 0,
+    "cloudTransportTestsAreLocalSimulation": true,
+    "browserTestsRun": false,
+    "nativePairedPhoneTestsRun": false
+  },
+  "independentReview": "Root reviewed the new 15-case cloud suite on 6 December and found no blocking issue before authorizing the scoped test/documentation commit.",
+  "preferencesInspection": "Persisted preferences are reducedMotion and guidanceComplete only. No sound/music/language setting is saved; screen language is read from getLanguage(AIRCONSOLE_SCREEN). Active-puzzle continuity is separate gameplay state.",
+  "remainingGates": [
+    "Exact private provider upload and version processing",
+    "Fresh UID persistent-data response shape and actual load/write round trip",
+    "Real paired phones, master/UID handoff, reconnect, independent lifecycle and visibility gates",
+    "TV 960×540 and phone 320×480 layouts, phone keyboard, independent screen/controller languages, SDK/CDN failure and old-browser/device acceptance",
+    "AirConsole native break integration and distribution requirements; owner authorized native ads on 6 December after this verification, but requests remain disabled in this unchanged sealed candidate",
+    "Provider review and public listing"
+  ],
+  "notPerformed": [
+    "Rebuild",
+    "Archive or manifest modification",
+    "Runtime source change",
+    "Browser interaction",
+    "Provider upload",
+    "Provider review submission",
+    "Paid action",
+    "CI execution"
+  ]
+}
