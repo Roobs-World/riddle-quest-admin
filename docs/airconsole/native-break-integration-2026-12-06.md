@@ -22,7 +22,17 @@ Ownership uses an instance identity as well as UID. After A→B→A, the old A c
 
 The two target suites pass **29 tests**: 15 cloud ownership cases and 14 native-break/runtime cases. The latter exercise successful/no-fill completion, duplicate prevention, unavailable screen/owner admission, start timeout, shown-promotion waiting, unsolicited native promotion, send failure, disposal, independent native/visibility/disconnection gates, audio restoration, fatal handoff and nonfatal A→B→A ownership. They run the real target coordinator/runtime with a typed fake SDK and timer/event environment. They do not run a browser or deliver a real promotion.
 
-The artifact audit now requires native break consumers and their emitted module while rejecting third-party ad SDK markers and purchase APIs. The release command runs the two authorized target suites, then builds and seals an exact clean source revision. The replacement artifact identity is recorded separately after packaging. The [earlier local verification](local-verification-2026-12-06.md) remains an accurate record of the unchanged 4 December ZIP checked before this implementation.
+The artifact audit now requires native break consumers and their emitted module while rejecting third-party ad SDK markers and purchase APIs. The release command runs the two authorized target suites, then builds and seals an exact clean source revision. The [earlier local verification](local-verification-2026-12-06.md) remains an accurate record of the unchanged 4 December ZIP checked before this implementation.
+
+## Replacement seal
+
+The completed release from source **`4cd050a776fdb1625553bb17a17bda6cc27e8822`** passed the 29 target tests, target types, layout/boundaries, content, locale and artifact audits. At **2026-12-06T14:09:53Z**, independent ZIP CRC/inventory/hash checks matched all 28 entries to the manifest and existing runtime files. Exact copies replaced only the AirConsole ZIP/manifest in the canonical ignored upload staging area, with the AirConsole instructions updated. No provider upload occurred.
+
+- ZIP: **1,049,357 bytes**, SHA-256 `b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7`.
+- Runtime: **28 files / 2,041,782 bytes**.
+- Manifest SHA-256: `229f4b6a598a1449b20085613d85ca7b38e3cc649935c8877bfc4d683b3d8c74`.
+
+The [native-break candidate receipt](evidence/native-break-candidate-2026-12-06.json) embeds the complete manifest and review/check evidence. The original unpublished ZIP remains in immutable local receipts. An initial packaging attempt was stopped by an audit false positive against React's `onDoubleClick` event; narrowing the prohibited marker to the actual `doubleclick.net` domain preserved the foreign-network exclusion and allowed the final full release to pass.
 
 Private upload, native promotion behavior, real paired-phone input and audio, first-player cloud response/round trip, actual TV/phone/browser compatibility, provider review and public publication remain separate gates. No provider upload or paid action occurs in this unit.
 

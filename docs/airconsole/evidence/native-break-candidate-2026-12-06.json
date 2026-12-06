@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "platform": "airconsole",
+  "observedAt": "2026-12-06T14:09:53Z",
+  "authorization": "Owner explicitly authorized AirConsole-native ads and provider-required release checks on 6 December 2026. No provider upload or paid action performed.",
+  "sourceCommit": "4cd050a776fdb1625553bb17a17bda6cc27e8822",
+  "manifestSha256": "229f4b6a598a1449b20085613d85ca7b38e3cc649935c8877bfc4d683b3d8c74",
+  "manifest": {
+    "schemaVersion": 1,
+    "platform": "airconsole",
+    "artifact": "build-airconsole.zip",
+    "sourceCommit": "4cd050a776fdb1625553bb17a17bda6cc27e8822",
+    "sha256": "b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7",
+    "archiveBytes": 1049357,
+    "entrypoints": [
+      "screen.html",
+      "controller.html"
+    ],
+    "files": [
+      {
+        "file": "assets/airconsole-BQLfdI4x.js",
+        "sha256": "9934bddf7b993f14802044df9f41da9f4c6a275635fc77ecc39037d10a58c6e8"
+      },
+      {
+        "file": "assets/airconsole-Dme09UBc.css",
+        "sha256": "22e6fee57665950e161268a8e447a0e4bb0a9bb68a5a3c5a764a0ef045bef03f"
+      },
+      {
+        "file": "assets/controller-B1yk1sXu.js",
+        "sha256": "94b026db72898e73afe500e75d55135ee39e8b114fc3f84946d28a8b086c3367"
+      },
+      {
+        "file": "assets/core-game-CbKm5SL-.js",
+        "sha256": "d434de20ec0904e372448e25f3f173181ce7bdbdd2848d63bb05e453fd92f6a3"
+      },
+      {
+        "file": "assets/playable-pack-ar-EiluHfT3.js",
+        "sha256": "06aaef1d870a103d0a3491452c81110132eda82533d9ca7f551da474acf330a5"
+      },
+      {
+        "file": "assets/playable-pack-de-B3N7XVzw.js",
+        "sha256": "06d0b49f105d4a11ee6545110dc9763725d60a93f36ec2a0634fae9f5c2f98f2"
+      },
+      {
+        "file": "assets/playable-pack-en-CBkYoh9i.js",
+        "sha256": "9bf4c412b34f2c89e78b4c0273523df821c19b1e4a68c495c200c6fb1fd36dda"
+      },
+      {
+        "file": "assets/playable-pack-es-DqlazAU6.js",
+        "sha256": "7dca0baa3a17118df04085d559c1f6d3800845b107dcb2b43c0bde0ebf2eb037"
+      },
+      {
+        "file": "assets/playable-pack-fr-yQbs4oSE.js",
+        "sha256": "ff4e2f239c4293911c77fb92f5535e0fe9dadc9b07afa5649943bb3b4898b9ff"
+      },
+      {
+        "file": "assets/playable-pack-hi-B-mVcE0Q.js",
+        "sha256": "3a21a02918eb3b950e44cf4f5202ac641ece399f242c115b31877acd050fbead"
+      },
+      {
+        "file": "assets/playable-pack-id-C1Ab1Kvl.js",
+        "sha256": "038ff3d0385a0b9b306341073b2fd28880cf926771bc253c28ba04710860ff6b"
+      },
+      {
+        "file": "assets/playable-pack-it-CJBBQ0WL.js",
+        "sha256": "e767b35047a9df8f8c7a8332e80432f8f6240ba9222780dcb1c74fe680f67f0d"
+      },
+      {
+        "file": "assets/playable-pack-ja-CreZ5s-l.js",
+        "sha256": "e03b2cb5dd76f0b42c5c6c3c333dbcef379ca4e6d3bfaf7ccb811d04afc8b246"
+      },
+      {
+        "file": "assets/playable-pack-ko-Bs9XgbLZ.js",
+        "sha256": "add373cc2f7e81127066aefc6c27ff870900c226f5d8126ee8ed5da4d1db03f9"
+      },
+      {
+        "file": "assets/playable-pack-nl-Cow-g4KT.js",
+        "sha256": "35d452ad38bbce38e153e9104ad1f91335df0871088219b1849acda154ff4979"
+      },
+      {
+        "file": "assets/playable-pack-pl-BDM20_4i.js",
+        "sha256": "cb18edb2ce7ef4c3540d6fe7099e4a401d1b3cc42fa42ebca34b2a937aaff650"
+      },
+      {
+        "file": "assets/playable-pack-pt-CpJPGAL_.js",
+        "sha256": "ff8250843919273e38c2aae396f38e76f8ccfe094aca7ff2fdf569b3043908cb"
+      },
+      {
+        "file": "assets/playable-pack-ru-BpORgxtp.js",
+        "sha256": "cd45934de9f46936f00c081ad8a6e6200f1bcdc997b15395bed8ae6e6fc0fe98"
+      },
+      {
+        "file": "assets/playable-pack-tr-dpvUQ-lW.js",
+        "sha256": "3bf6424500df8e25203892882fd789c2aa90c1cff6bd1af90d8959d8f490e591"
+      },
+      {
+        "file": "assets/playable-pack-vi-BYLRpTCZ.js",
+        "sha256": "4311088037263b430b4d7d0eb751979a65c6d813758fcf8dc22c910741b6d050"
+      },
+      {
+        "file": "assets/rolldown-runtime-B8xr6ykz.js",
+        "sha256": "2f07bcaeb2363f421e78b786c603bda7bc3fa14247d21fbdf9cdf8202193f89e"
+      },
+      {
+        "file": "assets/screen-C3i4Wlzf.css",
+        "sha256": "e761d51c7351d20fd7d2a95327f091ed56f88866af06682829c0e446d0f9c93d"
+      },
+      {
+        "file": "assets/screen-EhUjtFSG.js",
+        "sha256": "1b7128d783869ebe3d0da7482b30300a0ff39a1e43fa88645be8211173278edc"
+      },
+      {
+        "file": "assets/vendor-react-BMTG3mjA.js",
+        "sha256": "6f2d6f1ae0d8b52afd23d4c26975c377ae0727e46a2b66f3864fe63847a6dda8"
+      },
+      {
+        "file": "controller.html",
+        "sha256": "e8ebde248ec3999d70eb752c4a5d12e155dbff20f1305ad2c8a07022ed579097"
+      },
+      {
+        "file": "screen.html",
+        "sha256": "6903f3823bfd503b2d1ef2b12f015799bd471e7d87471ba71fc1e69e57d123ea"
+      },
+      {
+        "file": "third-party-licenses.txt",
+        "sha256": "7cb722e7a7fc28243a111da07ffd46ba4a70be86a6846af637d42fdbf965da91"
+      },
+      {
+        "file": "youtube-content-manifest.json",
+        "sha256": "80b6ca76331f32a006f62e1b0e333d5e5f3e42d32da2a58af70acbc5c329fcd6"
+      }
+    ],
+    "runtimeBytes": 2041782,
+    "sdkVersion": "1.11.0",
+    "keyboardCommit": "286dd190c2550975cf4fc68141a8153b5cbe4032",
+    "contentSha256": "0c78fe40c02afe2ff4937632e658c701a4c1963bd9972d0f4d762dda33f4d020",
+    "dependencyEvidenceSha256": "18212e7a9da84805852fdecfb77d467388bc2dcd8fbb2ef203aea3090bfbec4b",
+    "gameId": "com.roobsworld.riddlequest",
+    "persistence": "AirConsole cloud storage for the master controller UID; loaded successfully before writes; local earned economy only",
+    "nativeBreaks": "Official screen showAd at saved Classic/Daily round dismissal; native onAdShow/onAdComplete pause lifecycle; no third-party advertising",
+    "validation": {
+      "types": true,
+      "content": true,
+      "locales": true,
+      "boundaries": true,
+      "artifact": true,
+      "testsRun": true,
+      "hostedPreview": false,
+      "nativeAirConsoleAcceptance": false
+    },
+    "releaseBoundary": "Provider upload, paired-controller and actual native-break acceptance, required distribution choices, review and publication remain outstanding."
+  },
+  "verification": {
+    "releaseCommand": "pnpm release:airconsole",
+    "passed": true,
+    "cloudTests": 15,
+    "nativeBreakAndRuntimeTests": 14,
+    "testSuites": 2,
+    "types": true,
+    "newTestTypesCheckedSeparately": true,
+    "boundaries": {
+      "files": 493,
+      "moduleReferences": 2014
+    },
+    "locales": 16,
+    "namespaces": 23,
+    "classicRiddlesPerLocale": 180,
+    "artifactAudit": true,
+    "zipCrc": true,
+    "zipEntryHashAndDistComparison": 28,
+    "nativeAcceptance": false,
+    "browserExecution": false,
+    "upload": false,
+    "ci": false
+  },
+  "review": {
+    "root": "Source and auditor reviewed before packaging; no blocking finding",
+    "independent": "Read-only reviewer checked true result-boundary consumer, independent pause/audio, ad callbacks and tests; nonfatal A\u2192B\u2192A coverage added; no remaining blocker"
+  },
+  "resolvedPackagingFailure": {
+    "sourceCommit": "1976cbc4b8bbf5f691f52c1c09cbf815faf5ce2d",
+    "reason": "New generic doubleclick marker falsely matched React onDoubleClick handlers",
+    "resolution": "Restricted marker to doubleclick.net while retaining third-party ad SDK, provider and direct-network exclusions; final full release succeeded"
+  },
+  "nonFailingWarnings": [
+    "Node MODULE_TYPELESS_PACKAGE_JSON for shared build tooling",
+    "Vite future native config-loader compatibility warnings"
+  ],
+  "staging": {
+    "directory": "/home/craig-beswetherick/Documents/riddle-quest/.release-upload-staging/airconsole",
+    "archiveSha256": "b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7",
+    "manifestSha256": "229f4b6a598a1449b20085613d85ca7b38e3cc649935c8877bfc4d683b3d8c74",
+    "instructions": "AirConsole section only in .release-upload-staging/UPLOAD-INSTRUCTIONS.md"
+  },
+  "supersedes": {
+    "sourceCommit": "199da2d2a2a286b4e32e16596d76247c2714fc1d",
+    "sha256": "61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0",
+    "evidence": "sealed-candidate-2026-12-04.json",
+    "previousArtifactRetainedInImmutableReceipts": true
+  },
+  "remainingGates": [
+    "Private provider upload/version processing and required actual screenshot",
+    "Real paired-phone lifecycle/input/audio/keyboard and master/UID changes",
+    "Actual native break shown/no-fill and unsolicited Hero promotion behavior",
+    "Fresh-player cloud response shape and UID load/write round trip",
+    "TV/phone viewport and supported browser/device compatibility",
+    "Provider distribution/review decisions and public listing"
+  ]
+}
