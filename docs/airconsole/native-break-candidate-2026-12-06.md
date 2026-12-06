@@ -34,3 +34,5 @@ native shown/no-fill behavior, paired-phone input/audio/keyboard, fresh-player
 cloud handling, real device compatibility, distribution choices and moderation
 remain outstanding. No provider upload, public release or live ad serving is
 claimed.
+
+A later authorized native-preview attempt at 14:11–14:12 UTC reached the official simulator UI, but its game-load flow redirected to a failing provider HTTP route. The exact sealed game received zero local HTTP requests and no game DOM appeared; the local server was stopped at 14:12:56 UTC. This is a provider-preview access blocker before game loading, not evidence of a candidate defect or native acceptance. No tunnel, upload bypass or browser security-warning dismissal was used.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-06T14:12:44.432274+00:00",
+  "updatedAt": "2026-12-06T14:14:19.027811+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -7739,7 +7739,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Replacement sealed TV/phone candidate from 4cd050a776fd: AirConsole SDK 1.11.0, pinned Keyboard, shared Classic/Daily and 16 locales; 28 files, 1,049,357 bytes, SHA-256 b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7. Final release passed 29 typed-fake SDK tests, type/boundary/content/locale/build/artifact checks and every ZIP entry comparison. This supersedes the unpublished 4 December ZIP; no browser, real promotion, provider upload or paired-phone/cloud acceptance."
+        "note": "Replacement sealed TV/phone candidate from 4cd050a776fd: AirConsole SDK 1.11.0, pinned Keyboard, shared Classic/Daily and 16 locales; 28 files, 1,049,357 bytes, SHA-256 b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7. Final release passed 29 typed-fake SDK tests, type/boundary/content/locale/build/artifact checks and every ZIP entry comparison. This supersedes the unpublished 4 December ZIP; no game-browser execution, real promotion, provider upload or paired-phone/cloud acceptance."
       },
       "submission": {
         "status": "not-submitted",
@@ -7750,11 +7750,11 @@
         "url": null,
         "note": "Private developer record and local candidate only; no public availability verified."
       },
-      "nextAction": "Complete the required actual screenshot and upload the new sealed native-break ZIP to the existing private game, retaining its provider version. Verify real paired phones, fresh UID cloud save, native shown/no-fill/Hero behavior and device compatibility; resolve distribution choices before review. Native breaks are owner-approved, but provider acceptance and public release remain outstanding.",
+      "nextAction": "Resolve the official simulator route failure and complete the required actual screenshot; upload the new sealed native-break ZIP to the existing private game and retain its provider version. Verify real paired phones, fresh UID cloud save, native shown/no-fill/Hero behavior and device compatibility; resolve distribution choices before review. Native breaks are owner-approved; provider acceptance/public release remain outstanding.",
       "record": {
         "basis": "release-evidence",
-        "date": "2026-12-06T14:09:53Z",
-        "note": "Owner-approved native-break source and replacement exact seal committed/pushed with 29 passing target tests and static/build/artifact checks. No provider upload, native promotion delivery or new public release; old seals remain historical."
+        "date": "2026-12-06T14:12:56Z",
+        "note": "Owner-approved native-break source and replacement exact seal committed/pushed with 29 passing target tests and static/build/artifact checks. No provider upload, native promotion delivery or new public release; old seals remain historical. A later official simulator attempt failed on the provider HTTP route before game loading (zero game requests); no candidate defect or native acceptance is inferred."
       },
       "evidence": [
         {
@@ -10448,7 +10448,7 @@
         "url": null,
         "note": "No public Google Play release is verified."
       },
-      "nextAction": "Owner: resolve the Play Console restriction by uploading a new identity document (or appealing), re-verifying organisation name/address and phone numbers, and declaring trader status. Then validate the exact signed candidate through the required test channel before release. Advertising: reconcile the historical Expo deployment branch with canonical bare React Native before native AdMob integration; verify account review, app/ad-unit configuration and consent before test-mode acceptance and release.",
+      "nextAction": "Owner: resolve the Play Console restriction by uploading a new identity document (or appealing), re-verifying organisation name/address and phone numbers, and declaring trader status. Then validate the exact signed candidate through the required test channel before release. Advertising: reconcile the historical Expo deployment branch with canonical bare React Native while preserving its newer signing/auth/navigation fixes before native AdMob integration; verify account review, app/ad-unit configuration and consent before test-mode acceptance and release.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T13:20:00.000Z",

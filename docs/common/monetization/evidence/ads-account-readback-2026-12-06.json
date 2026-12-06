@@ -23,7 +23,7 @@
   },
   "runtimePreparation": {
     "web": "Existing Google H5 adapter remains disabled in ads.config.json; no ad-serving change.",
-    "android": "The deployment branch still carries historical Expo source, while canonical main has bare React Native. Reconcile that branch/runtime before a target-owned native AdMob integration; no new SDK or app configuration is verified."
+    "android": "The deployment branch still carries historical Expo source, while canonical main has bare React Native. Reconcile that branch/runtime before a target-owned native AdMob integration; no new SDK or app configuration is verified. Canonical main retains orphan Expo dependencies, and deployment-branch signing/auth/navigation fixes must survive target-only reconciliation; no completed migrated native candidate is claimed."
   },
   "adsServingVerified": false,
   "newAdUnitsCreated": false,

@@ -49,5 +49,16 @@
     "TV/phone/browser compatibility",
     "Provider distribution choices, review and public listing"
   ],
-  "privacy": "Local absolute paths and account/billing identifiers are omitted."
+  "privacy": "Local absolute paths and account/billing identifiers are omitted.",
+  "nativePreviewAttempt": {
+    "observedWindow": "2026-12-06 14:11–14:12 UTC",
+    "candidateSha256": "b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7",
+    "method": "Release coordinator extracted the exact sealed ZIP, served it on loopback and used the official simulator flow after ordinary email-only sign-in.",
+    "providerRoute": "http://http.airconsole.com/simulator/",
+    "result": "The simulator UI loaded, but loading the game redirected to the provider HTTP simulator route and produced a browser error page. One ordinary HTTPS simulator navigation redirected back to the same failing HTTP route. No game DOM appeared.",
+    "localGameRequests": 0,
+    "localServerStoppedAt": "2026-12-06T14:12:56Z",
+    "acceptance": false,
+    "note": "The provider preview route failed before game loading; this does not identify a candidate bug. No screenshot, paired-phone/cloud/native-ad acceptance, public tunnel, upload bypass or browser security-warning dismissal occurred."
+  }
 }

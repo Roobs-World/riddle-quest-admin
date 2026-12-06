@@ -14,7 +14,7 @@ A missing provider ad API is not advertising permission. Keep Google code out of
 
 At approximately 14:02–14:05 UTC on 6 December, reactivation of the existing inactive AdMob account was requested and the provider reported review pending. The AdSense account shows Open but lists only AdMob as an active product. H5 Games/site approval and consent/CMP configuration remain unverified; this is not evidence of ad serving. The official H5 signup form was opened, but its initial account-selection control could not be activated; no details were entered or form submitted. A subsequent AdMob access step encountered an ad-blocker prompt, and browser privacy/security settings were unchanged. [Sanitized account receipt](evidence/ads-account-readback-2026-12-06.json).
 
-The standalone web H5 adapter remains disabled in its current configuration. The Android deployment branch still contains historical Expo source while canonical main uses bare React Native; reconcile that runtime before introducing a native AdMob adapter. No new SDK or ad-unit configuration is established by this audit.
+The standalone web H5 adapter remains disabled in its current configuration. The Android deployment branch still contains historical Expo source while canonical main uses bare React Native; reconcile that runtime before introducing a native AdMob adapter. Canonical main still contains orphan Expo package entries, while the deployment branch has newer signing/auth/navigation fixes that must be preserved; wholesale copying is not a verified native migration. No new SDK or ad-unit configuration is established by this audit.
 
 ## Classification
 
