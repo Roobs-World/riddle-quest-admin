@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "target": "web",
+  "observedAt": "2026-12-06T14:53:07Z",
+  "method": "Release coordinator ordinary public HTTPS read",
+  "url": "https://riddle-quest-web.vercel.app/",
+  "httpStatus": 200,
+  "publicIndexSha256": "bc1d6d16fb60652ab05d1f73528f0e1ebcca3f806f2b71719159bfc116b3a9d9",
+  "newLocalCandidate": {
+    "sourceCommit": "95dfde5d88963f08fc8bb88ad9f4a2da0e6e31d3",
+    "indexSha256": "863d221eaff3fd042dbcaf1901ab11821c40f539ff4f498994b18c7ebc5d5bbb",
+    "zipSha256": "44249b25a9c3903f4e1ec6ac27bac8dad12d7070616b574fe3cd6d3be386bdb8"
+  },
+  "candidateObservedLive": false,
+  "scope": "The public index differs from the newly sealed local candidate. This check did not compare every public runtime file, exercise gameplay, request an ad or establish any Google approval. Earlier public release evidence retains its original date and scope."
+}

@@ -10,8 +10,9 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 
 | Platform | Documentation |
 | --- | --- |
-| Android / Google Play | [Android documentation](android/README.md), [attestation investigation](android/evidence/android-attestation-diagnostic-2026-11-29.md), [separate Expo mobile branch](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md), historical Expo [build](android/evidence/android-expo-local-build-2026-11-29.md) and [partial device acceptance](android/evidence/android-expo-device-partial-2026-11-29.md) |
+| Android / Google Play | [Android documentation](android/README.md), [bare release reconciliation](android/bare-release-reconciliation-2026-12-06.md), [native AdMob preparation](android/admob-native-integration-2026-12-06.md), [attestation investigation](android/evidence/android-attestation-diagnostic-2026-11-29.md), [separate Expo mobile branch](https://github.com/Roobs-World/riddle-quest-admin/blob/android-expo/docs/android/expo-branch.md), historical Expo [build](android/evidence/android-expo-local-build-2026-11-29.md) and [partial device acceptance](android/evidence/android-expo-device-partial-2026-11-29.md) |
 | Jest | [Jest documentation](jest/README.md) |
+| Standalone web | [Google H5 consumer repair, disabled candidate and approval gates](web/google-h5-consumer-2026-12-06.md) |
 | Facebook Instant Games | [Current review and publication status](facebook/evidence/facebook-general-review-approved-2026-11-29.md), [setup guide](facebook/facebook-setup-guide.md), [Facebook documentation](facebook/README.md) |
 | Reddit Devvit Web | [Game and review guide](reddit/README.md), [operations](reddit/reddit-games-operations.md), [progress](reddit/reddit-games-progress.html) |
 | Discord Activities | [Commerce queue instrumentation and release gates](discord/commerce-queue-health-2026-12-06.md) |

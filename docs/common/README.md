@@ -15,7 +15,7 @@ These modules and operations support the platform targets. Provider-specific SDK
 | Architecture | [Platform ownership, integration matrix and decisions](architecture/README.md) |
 | Development | [Packages, CI cost controls and task declarations](development/README.md) |
 | Releases | [Release procedures, handoffs and platform research](releases/README.md) |
-| Monetization | [Advertising eligibility across all deployment targets](monetization/ads-rollout-2026-12-06.md) |
+| Monetization | [Advertising eligibility across all deployment targets](monetization/ads-rollout-2026-12-06.md), [eight-target policy follow-up](monetization/evidence/platform-ad-policies-2026-12-06.md) |
 | Security and privacy | [Security policy, privacy inventory and runbooks](security/README.md) |
 | Agents | [Domain documentation, issues and triage](agents/README.md) |
 | Funding | [Funding guide](funding/README.md) |

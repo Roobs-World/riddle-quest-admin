@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-06T14:14:19.027811+00:00",
+  "updatedAt": "2026-12-06T15:06:03.934403+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -2030,7 +2030,7 @@
         "url": null,
         "note": "No public Newgrounds release is verified."
       },
-      "nextAction": "Owner: supply the one-time Newgrounds login code (sent to the grindheadgames.com mailbox) or sign in once; then create or access the Newgrounds project, configure app/cloud/medal/scoreboard IDs, package and verify its hosted preview before publication.",
+      "nextAction": "Owner: supply the one-time Newgrounds login code (sent to the grindheadgames.com mailbox) or sign in once; then create or access the Newgrounds project, configure app/cloud/medal/scoreboard IDs, package and verify its hosted preview before publication. Any external ad service needs accepted disclosure and session opt-out behavior; current HTML5 Google approval remains unverified.",
       "record": {
         "basis": "release-evidence",
         "date": "2026-11-30",
@@ -2066,6 +2066,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/account-verification-2026-11-30.json",
           "kind": "provider-observation",
           "date": "2026-11-30T04:26:59.375Z"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -2226,7 +2232,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Upload the sealed guest preview to existing private draft 1567003 through supported file access, then record its exact iframe origin. Revalidate the prepared 48-instance public environment-key addition against fresh live state, preserving newer deployed source. Separately deploy the two reviewed new endpoints, build/upload the configured candidate and complete hosted acceptance, artwork and maturity before publication.",
+      "nextAction": "Upload the sealed guest preview to existing private draft 1567003 through supported file access, then record its exact iframe origin. Revalidate the prepared 48-instance public environment-key addition against fresh live state, preserving newer deployed source. Separately deploy the two reviewed new endpoints, build/upload the configured candidate and complete hosted acceptance, artwork and maturity before publication. Advertising remains off until an explicit agreement permits in-game commercial advertising; surrounding Game Jolt page ads do not supply that permission.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-06",
@@ -2298,6 +2304,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-06.json",
           "kind": "provider-observation",
           "date": "2026-12-06"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -2458,7 +2470,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Wait for Coolmath editorial interest and licensing review. The submitted playable link is the verified existing itch.io release; provider integration and publication follow any approved agreement.",
+      "nextAction": "Wait for Coolmath editorial interest and licensing review. The submitted playable link is the verified existing itch.io release; provider integration and publication follow any approved agreement. Preserve an ad-free candidate: the current licensing checklist requires removal of in-game ads; its simple SDK requirement is separate.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T08:49:05.423Z",
@@ -2506,6 +2518,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
+        },
+        {
+          "label": "Coolmath licensing checklist requires removal of in-game ads",
+          "url": "https://developers.coolmathgames.com/",
+          "kind": "official-source",
+          "date": "2026-12-06"
         }
       ],
       "website": {
@@ -3522,7 +3540,7 @@
         "url": "https://playkovo.com/games/riddle-quest",
         "note": "Signed-out public page observed from 18:10:38 UTC with the correct title, canonical URL and Roobs World studio; embedded Riddle Quest onboarding loaded. Public CDN file comparison binds the runtime to the approved sealed candidate, with a documented provider-transformed index."
       },
-      "nextAction": "Preserve the approved public build. Verify any future replacement against its exact hosted files. Partner-site propagation and commercial metrics remain unobserved; optional mobile distribution remains off.",
+      "nextAction": "Preserve the approved public build. Verify any future replacement against its exact hosted files. Partner-site propagation and commercial metrics remain unobserved; optional mobile distribution remains off. Advertising: implement the documented native SDK 2 ad consumer and verify the updated candidate before review; current public in-game content is ad-free. No Google fallback is appropriate while a provider route exists.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-04T18:15:24.820475+00:00",
@@ -3600,6 +3618,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/646569d5d3c2691cb6c5401b9161fbe7b1f8b3d6/docs/playkovo/evidence/public-release-2026-12-04.json",
           "kind": "release-evidence",
           "date": "2026-12-04T18:12:53Z"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -3760,7 +3784,7 @@
         "url": null,
         "note": "Developer approval and the actual game upload remain outstanding."
       },
-      "nextAction": "After developer approval, upload the exact candidate, configure its four Max statistics, verify the private preview, then submit and publish.",
+      "nextAction": "After developer approval, upload the exact candidate, configure its four Max statistics, verify the private preview, then submit and publish. Advertising: confirm the accepted native program after admission; current terms prohibit third-party ads without an exception. Preserve the ad-free candidate.",
       "record": {
         "basis": "release-evidence",
         "date": "2026-11-30",
@@ -3796,6 +3820,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -7924,6 +7954,44 @@
         "classification": "historical-neutral-review",
         "exportCount": 1,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+      },
+      "advertising": {
+        "route": {
+          "status": "provider-native",
+          "observedAt": "2026-12-06T14:09:53Z",
+          "sourceUrl": "https://developers.airconsole.com/airconsole-hero-and-revenue",
+          "note": "AirConsole showAd requests native Hero/multiscreen promotions; it is not AdMob or proof of advertising revenue."
+        },
+        "integration": {
+          "status": "artifact-verified",
+          "observedAt": "2026-12-06T14:09:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+          "note": "Native break consumer is sealed in source 4cd050a776fdb1625553bb17a17bda6cc27e8822, ZIP SHA-256 b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7. Classic/Daily saved result dismissal only."
+        },
+        "configuration": {
+          "status": "candidate-configured",
+          "observedAt": "2026-12-06T14:09:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+          "note": "Target-owned native API is present in the local candidate. No third-party ad tags or rewards; this candidate has not been uploaded."
+        },
+        "verification": {
+          "status": "local-tests",
+          "observedAt": "2026-12-06T14:12:56Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/f02f9e0b5e7bdadc143cbe6496621bf24cf3e299/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+          "note": "29 typed-fake target tests and exact artifact checks passed. The ordinary provider simulator route failed before loading any game file; no actual native delivery or paired-phone acceptance observed."
+        },
+        "approval": {
+          "status": "unverified",
+          "observedAt": "2026-12-06T14:09:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+          "note": "Provider upload/review and actual native acceptance remain outstanding. A locally verified SDK consumer does not establish approval."
+        },
+        "serving": {
+          "status": "unverified",
+          "observedAt": "2026-12-06T14:09:53Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+          "note": "No provider ad/promotion delivery, ad impression or revenue was observed."
+        }
       }
     },
     {
@@ -8790,7 +8858,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Resolve the connected hosting account/team access mismatch: project listing returned 403 and team authorization returned 404, with no consent link. Then host the exact sealed candidate on an authorized dedicated HTTPS origin, configure the existing private Zoom app, and verify host security and native-client behavior. Separate Marketplace agreement and review remain required; no alternate credentials were used to create hosting.",
+      "nextAction": "Resolve the connected hosting account/team access mismatch: project listing returned 403 and team authorization returned 404, with no consent link. Then host the exact sealed candidate on an authorized dedicated HTTPS origin, configure the existing private Zoom app, and verify host security and native-client behavior. Separate Marketplace agreement and review remain required; no alternate credentials were used to create hosting. Preserve the ad-free artifact: current Zoom app-review guidance excludes advertising to Zoom users.",
       "record": {
         "basis": "release-evidence",
         "date": "2026-12-04T14:39:33.746097+00:00",
@@ -8850,6 +8918,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/2314bbc0e4c3fb13b0d6b7e77d42af6a556ddcb7/docs/zoom/zoom-release.md",
           "kind": "repository",
           "date": "2026-12-04"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -9010,7 +9084,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Resolve the owner decision on the presented Developer Terms before developer-team or app creation. If accepted, implement a dedicated Miro collaboration flow and supported APIs, then establish beta-adoption evidence and Marketplace eligibility before review.",
+      "nextAction": "Resolve the owner decision on the presented Developer Terms before developer-team or app creation. If accepted, implement a dedicated Miro collaboration flow and supported APIs, then establish beta-adoption evidence and Marketplace eligibility before review. Preserve an ad-free target: current Miro app-development policy prohibits advertising within the application experience.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-04",
@@ -9052,6 +9126,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/miro/evidence/developer-terms-gate-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
+        },
+        {
+          "label": "Miro policy excludes in-app advertising",
+          "url": "https://developers.miro.com/docs/app-development-policy",
+          "kind": "official-source",
+          "date": "2026-12-06"
         }
       ],
       "website": {
@@ -9414,7 +9494,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Await OzoGames editorial response, then verify any agreement, exact hosted build and public listing separately. No provider SDK is required by the current official intake page.",
+      "nextAction": "Await OzoGames editorial response, then verify any agreement, exact hosted build and public listing separately. No provider SDK is required by the current official intake page. Advertising: obtain acceptance of the particular Google H5 integration and actual hosting/iframe domain; developer-owned monetization is conditional, not automatically approved.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T08:52:50.907Z",
@@ -9462,6 +9542,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/provider-queue-recheck-2026-12-04.json",
           "kind": "provider-observation",
           "date": "2026-12-04"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -9622,7 +9708,7 @@
         "url": null,
         "note": "No public listing was verified after submission: the catalog returned no match, and the expected slug reported no published game. The generic thank-you message is not publication proof. 2 Dec 2026 13:00 UTC recheck: the site search for 'riddle' returned no Riddle Quest result and /game/riddle-quest/ and /games/riddle-quest/ return 404; still not published. 6 Dec 2026: fresh anonymous live catalog (1,945,498 bytes) and 3,429-URL sitemap contain no Riddle Quest match. This does not establish rejection or a new assigned game page; preserve the existing submission."
       },
-      "nextAction": "Recheck the existing submission and public catalog for its assigned game page, then verify the embedded release. Do not submit a duplicate; no owner approval or account step remains for this submission.",
+      "nextAction": "Recheck the existing submission and public catalog for its assigned game page, then verify the embedded release. Do not submit a duplicate; no owner approval or account step remains for this submission. Developer-hosted ads are anticipated by terms, but this exact Google integration and URL still need eligibility review.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-12-06",
@@ -9682,6 +9768,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/release-queue-checkpoint-2026-12-06.json",
           "kind": "provider-observation",
           "date": "2026-12-06"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -10407,8 +10499,8 @@
       "branch": {
         "name": "deploy/android",
         "status": "pushed",
-        "commit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
-        "observedOn": "2026-11-30T04:20:16Z",
+        "commit": "18d469645b18ade56717971dfc7ddd390df6c15f",
+        "observedOn": "2026-12-06T14:55:18.855432Z",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/android"
       },
       "portalUrl": "https://play.google.com/console/",
@@ -10437,7 +10529,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "Historical Expo source 96819dc052305d6b8e83766593522174dc774fcf: upload-signed AAB 55,296,608 bytes, SHA-256 c704ad4c005f1e0c667674308d5c0fa809f1dc30282b86c192544c835c331495. Exact retained receipt and bytes match. Signing/bundle validation are prior evidence, not current bare React Native or Play acceptance."
+        "note": "6 Dec native AdMob preparation, exact committed source c59e85513ed8ae165e8941b799183790bf9149b1: default SDK-excluded APK 66,625,797 bytes, SHA-256 0c2fa641a25e5129e22bf4c28800f670636de87417071d48b159bcc21d6fc9ce; explicit Google sample-ID APK 70,308,029 bytes, SHA-256 80aeb96749be458ca4686bea266003d72bec23609c5735009de5c3cfe716ff9c. Both development/debug signed, four ABIs; 288 local tests, types/layout/build/signature/CRC/16 KB ZIP/ELF audits passed. No install/device execution, actual ad delivery, AAB, upload signing or Play acceptance. Historical Expo AAB remains historical."
       },
       "submission": {
         "status": "not-submitted",
@@ -10448,11 +10540,11 @@
         "url": null,
         "note": "No public Google Play release is verified."
       },
-      "nextAction": "Owner: resolve the Play Console restriction by uploading a new identity document (or appealing), re-verifying organisation name/address and phone numbers, and declaring trader status. Then validate the exact signed candidate through the required test channel before release. Advertising: reconcile the historical Expo deployment branch with canonical bare React Native while preserving its newer signing/auth/navigation fixes before native AdMob integration; verify account review, app/ad-unit configuration and consent before test-mode acceptance and release.",
+      "nextAction": "Resolve the recorded Play Console verification requirements and finish the AdMob app store/package association, account/app review and privacy/consent setup. Real app/interstitial units exist privately; wire production identifiers only with matching approval evidence. Run authorized device UMP, privacy, no-fill/display, background/account/recovery checks, then upload-sign and complete Play test-channel acceptance. The native source and disabled/test APKs are ready for those checks; actual ad delivery remains unverified.",
       "record": {
-        "basis": "provider-observation",
-        "date": "2026-11-30T13:20:00.000Z",
-        "note": "Signed-in read-only Play Console check: developer account restricted since 16 January 2026; no Android release is possible until identity verification is resolved."
+        "basis": "release-evidence",
+        "date": "2026-12-06T14:55:18.855432Z",
+        "note": "Bare React Native reconciliation and target-owned native AdMob/UMP preparation completed. Both APKs were built after the final source commit, with 1,284 tracked inputs recorded; independent reviewer rehashed them. Default excludes the SDKs; explicit sample-ID mode is local verification only. Production configuration and actual device/Google serving evidence remain absent."
       },
       "evidence": [
         {
@@ -10512,6 +10604,24 @@
         {
           "label": "Google account review and unsubmitted H5 intake",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/ads-account-readback-2026-12-06.json",
+          "kind": "provider-observation",
+          "date": "2026-12-06"
+        },
+        {
+          "label": "Bare React Native release reconciliation and exact verification APK",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/9a3c509b38fc710c42121d413b9216c0b31eb1bc/docs/android/evidence/bare-release-reconciliation-2026-12-06.json",
+          "kind": "release-evidence",
+          "date": "2026-12-06T14:24:55Z"
+        },
+        {
+          "label": "Native AdMob source and exact disabled/test verification APKs",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "kind": "release-evidence",
+          "date": "2026-12-06T14:55:18.855432Z"
+        },
+        {
+          "label": "Google account, unpublished consent draft and unsubmitted H5 application",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/google-setup-followup-2026-12-06.json",
           "kind": "provider-observation",
           "date": "2026-12-06"
         }
@@ -10586,6 +10696,44 @@
         "classification": "historical-expo-upload-signed-aab",
         "exportCount": 3,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+      },
+      "advertising": {
+        "route": {
+          "status": "admob-native",
+          "observedAt": "2026-12-06T14:55:18.855432Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "note": "Target-owned native Google Mobile Ads Next-Gen 1.7.0 and UMP 4.0.0; browser H5 is a separate implementation/product."
+        },
+        "integration": {
+          "status": "artifact-verified",
+          "observedAt": "2026-12-06T14:55:18.855432Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "note": "Exact source c59e85513ed8ae165e8941b799183790bf9149b1 is bound to disabled and sample-ID verification APKs. Current authoritative entitlement, result ownership, consent and lifecycle gates are implemented."
+        },
+        "configuration": {
+          "status": "test-only",
+          "observedAt": "2026-12-06T14:55:18.855432Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "note": "Only the explicit Google sample-ID verification variant contains GMA/UMP. The default variant excludes both SDKs; real identifiers observed later in the portal have not been wired into production source. Actual matching configuration and approval evidence remain gated."
+        },
+        "verification": {
+          "status": "local-tests",
+          "observedAt": "2026-12-06T14:55:18.855432Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "note": "32 suites / 288 tests with simulated provider/native responses, native types/layout, both builds and signature/CRC/16 KB ZIP/ELF audits passed. No device, actual UMP form or test-ad execution."
+        },
+        "approval": {
+          "status": "unverified",
+          "observedAt": "2026-12-06",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/google-setup-followup-2026-12-06.json",
+          "note": "Account remains unapproved/being verified. Existing real app/interstitial units were observed privately, but the app requires review and lacks its store/package association. The saved European-consent message is Draft/unpublished with no privacy URL; actual consent and app approval remain incomplete."
+        },
+        "serving": {
+          "status": "unverified",
+          "observedAt": "2026-12-06T14:55:18.855432Z",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/18d469645b18ade56717971dfc7ddd390df6c15f/docs/android/evidence/admob-native-integration-2026-12-06.json",
+          "note": "No actual test or production ad was displayed. The default APK is disabled; the sample-ID APK has not been installed. Neither was uploaded or submitted."
+        }
       }
     },
     {
@@ -10852,7 +11000,7 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Configure actual Activity/Bot/OAuth/Firebase, exact URL mappings and native SKUs/webhooks; deploy the reviewed backend/indexes and observe live queue health before paid activation. Complete desktop/Android and two-account play, race rollout and public discovery requirements.",
+      "nextAction": "Configure actual Activity/Bot/OAuth/Firebase, exact URL mappings and native SKUs/webhooks; deploy the reviewed backend/indexes and observe live queue health before paid activation. Complete desktop/Android and two-account play, race rollout and public discovery requirements. Activity ad policy recognizes advertising, but Google, proxy and app-host compatibility remain unverified. Keep third-party ad code out of the candidate until those gates are resolved.",
       "record": {
         "basis": "release-evidence",
         "date": "2026-12-06T14:00:11Z",
@@ -10906,6 +11054,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/6997b7383ed6f7b935ff4e2798e72adf572e7b53/docs/discord/evidence/2026-12-06-commerce-queue-health.json",
           "kind": "release-evidence",
           "date": "2026-12-06T14:00:11Z"
+        },
+        {
+          "label": "Current platform advertising policy and route",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/platform-ad-policies-2026-12-06.md",
+          "kind": "repository",
+          "date": "2026-12-06T14:36:00Z"
         }
       ],
       "website": {
@@ -11025,8 +11179,8 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "0340e79b2",
-        "observedOn": "2026-11-30T16:41:08.541Z",
+        "commit": "5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d",
+        "observedOn": "2026-12-06T14:42:50.150715+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/web"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
@@ -11055,7 +11209,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "Live deployment dpl_2UwqTk2prwAktg3gyHX92SFSVL4m from deploy/web 69df657a (ZIP cb22dca8…fd0e, 423 files, all public bytes matched). Full game for guests and signed-in players; guests see Multiplayer and are sent to Google sign-in."
+        "note": "Live deployment dpl_2UwqTk2prwAktg3gyHX92SFSVL4m from deploy/web 69df657a (ZIP cb22dca8…fd0e, 423 files, all public bytes matched). Full game for guests and signed-in players; guests see Multiplayer and are sent to Google sign-in. Separately, 6 Dec local H5-consumer candidate from source 95dfde5d88963f08fc8bb88ad9f4a2da0e6e31d3 is sealed: ZIP SHA-256 44249b25a9c3903f4e1ec6ac27bac8dad12d7070616b574fe3cd6d3be386bdb8, 3,663,156 bytes / 425 files; 51 focused tests and build/artifact audits passed. Google configuration remains disabled; this candidate was not deployed and does not replace the public-release evidence."
       },
       "submission": {
         "status": "accepted",
@@ -11066,11 +11220,11 @@
         "url": "https://riddle-quest-web.vercel.app/",
         "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (£0.99–£19.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
       },
-      "nextAction": "Owner: add tax registrations (e.g. UK VAT) in Stripe if required. Then complete one real low-value purchase and refund to verify grant, webhook settlement and reversal; run a two-account multiplayer race. Advertising: keep the H5 adapter disabled until separate AdSense H5/site approval and consent configuration are verified. The H5 intake was only opened, not submitted; pending AdMob reactivation does not establish browser H5 approval.",
+      "nextAction": "Owner: add tax registrations (e.g. UK VAT) in Stripe if required. Then complete one real low-value purchase and refund to verify grant, webhook settlement and reversal; run a two-account multiplayer race. Advertising: keep the H5 adapter disabled until separate AdSense H5/site approval and consent configuration are verified. The H5 application is partially filled but unsubmitted; required phone, factual daily-player range and CAPTCHA remain. Finish the applicable privacy/CMP work and approved-origin device checks; the Android consent draft and AdMob review do not establish browser H5 approval.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T16:41:08.541Z",
-        "note": "Owner-approved live Stripe setup on account acct_1UHhWoGdNz1QjXZf: six products/prices (tax code txcd_10201000), web webhook, web payment functions deployed. Checkout sessions disable account-default Managed Payments. Stripe Tax is active with no registrations, so £0 tax is calculated until registrations are added."
+        "note": "Owner-approved live Stripe setup: six products/prices (tax code txcd_10201000), web webhook, web payment functions deployed. Checkout sessions disable account-default Managed Payments. Stripe Tax is active with no registrations, so £0 tax is calculated until registrations are added."
       },
       "evidence": [
         {
@@ -11178,6 +11332,24 @@
         {
           "label": "Google account review and unsubmitted H5 intake",
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/ads-account-readback-2026-12-06.json",
+          "kind": "provider-observation",
+          "date": "2026-12-06"
+        },
+        {
+          "label": "Full-game H5 consumer repair and exact disabled candidate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d/docs/web/evidence/google-h5-consumer-2026-12-06.json",
+          "kind": "release-evidence",
+          "date": "2026-12-06T14:42:50.150715+00:00"
+        },
+        {
+          "label": "Public index differs from the new local H5 candidate",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/web/evidence/google-h5-public-readback-2026-12-06.json",
+          "kind": "provider-observation",
+          "date": "2026-12-06T14:53:07Z"
+        },
+        {
+          "label": "Google account, unpublished consent draft and unsubmitted H5 application",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/google-setup-followup-2026-12-06.json",
           "kind": "provider-observation",
           "date": "2026-12-06"
         }
@@ -11306,6 +11478,44 @@
         "classification": "native-candidate",
         "exportCount": 3,
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/distribution-artifacts.json"
+      },
+      "advertising": {
+        "route": {
+          "status": "google-h5",
+          "observedAt": "2026-12-06T14:42:50.150715+00:00",
+          "sourceUrl": "https://developers.google.com/ad-placement/docs/signup",
+          "note": "Ordinary browser games use approved AdSense H5 Games/Ad Placement API. AdMob account access does not establish this separate product approval."
+        },
+        "integration": {
+          "status": "artifact-verified",
+          "observedAt": "2026-12-06T14:42:50.150715+00:00",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d/docs/web/evidence/google-h5-consumer-2026-12-06.json",
+          "note": "The guest saved-result Next consumer is connected in the exact 6 Dec disabled artifact. Session ownership, successful save and no pending mutation gate the placement; online Premium entitlement is unavailable so account play has no ad callback."
+        },
+        "configuration": {
+          "status": "disabled",
+          "observedAt": "2026-12-06T14:42:50.150715+00:00",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d/docs/web/evidence/google-h5-consumer-2026-12-06.json",
+          "note": "The committed source configuration remains disabled. No actual approved publisher/site/CMP configuration was supplied or activated."
+        },
+        "verification": {
+          "status": "local-tests",
+          "observedAt": "2026-12-06T14:42:50.150715+00:00",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d/docs/web/evidence/google-h5-consumer-2026-12-06.json",
+          "note": "51 focused tests plus target types/build/content/locales/boundaries/artifact and ZIP checks passed. No approved-origin browser/device or served-ad verification."
+        },
+        "approval": {
+          "status": "unverified",
+          "observedAt": "2026-12-06",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/google-setup-followup-2026-12-06.json",
+          "note": "H5 application is partially filled but unsubmitted: required phone, actual daily-player range and CAPTCHA remain missing. AdSense H5/site/CMP approvals remain unverified. The Android-only unpublished consent draft and AdMob account review do not establish browser approval."
+        },
+        "serving": {
+          "status": "disabled",
+          "observedAt": "2026-12-06T14:42:50.150715+00:00",
+          "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/5a7fbd895b676fdadbc5523cbe4aec7e0e3d020d/docs/web/evidence/google-h5-consumer-2026-12-06.json",
+          "note": "This unit made no live ad request and did not upload or deploy its candidate. The existing public release remains separately recorded."
+        }
       }
     }
   ],

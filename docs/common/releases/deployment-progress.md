@@ -49,6 +49,21 @@ account's address has changed.
 
 Schema 2 adds `branch.url`, separate `account.dashboard` and `website` observations, `metrics`, and `distribution`. General platform or registration URLs do not prove active accounts. Dashboard status is `unverified`, `activation-required`, or `verified-active`; website status is independently `unverified`, `reported`, or `verified-public`. Verified records require a specific URL, observation date/time, source URL and scope note.
 
+### Advertising evidence
+
+An optional `advertising` record distinguishes six observations: `route`, `integration`, `configuration`, `verification`, `approval` and `serving`. Each contains a constrained `status`, dated `observedAt`, public HTTPS `sourceUrl` and specific `note`. Add it only when useful evidence exists; omission is not permission or an enabled network. The [53-target eligibility audit](../monetization/ads-rollout-2026-12-06.md) remains the routing reference for all destinations.
+
+| Field | Allowed status values |
+| --- | --- |
+| `route` | `provider-native`, `google-h5`, `admob-native`, `excluded`, `unverified` |
+| `integration` | `absent`, `source-only`, `artifact-verified`, `unverified` |
+| `configuration` | `disabled`, `test-only`, `candidate-configured`, `production-configured`, `unverified` |
+| `verification` | `not-run`, `local-tests`, `device-test`, `provider-test`, `unverified` |
+| `approval` | `unverified`, `pending`, `approved`, `not-required`, `excluded` |
+| `serving` | `disabled`, `test-only`, `unverified`, `verified` |
+
+Browser Google advertising means AdSense H5; native AdMob has a separate route. A source change, local test or account review never establishes production serving. The renderer rejects a verified-serving record without a verified artifact, actual device/provider execution, recorded production configuration and explicit approval (or a documented no-approval requirement). `serving: test-only` also requires observed device/provider delivery; a test-ID APK alone is only test configuration, with serving still unverified. Excluded targets must remain disabled. No app, publisher or ad-unit identifiers, billing data or credentials belong in this public evidence. This optional Schema 2 extension does not change release, submission or public-availability status.
+
 ### Account verification queue
 
 Use the canonical page's **Accounts needing verification** filter for every

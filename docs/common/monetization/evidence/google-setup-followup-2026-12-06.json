@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-06",
+  "observedWindow": "6 December continuation after Chrome control was returned; precise event times were not retained",
+  "method": "Release coordinator readback and supported editing in the existing Google account after the owner returned Chrome control",
+  "admob": {
+    "account": "Provider says account is not approved yet and is being verified",
+    "paymentProfile": "Complete; no payment or billing details retained here",
+    "existingAndroidApp": {
+      "realAppAndInterstitialUnitsObserved": true,
+      "reviewLabel": "Requires review",
+      "servingLabel": "Limited serving",
+      "storeLinkPresent": false,
+      "packageIdPresent": false,
+      "productionSourceConfigured": false,
+      "note": "A limited-serving label is a provider state, not an observed ad impression. App and ad-unit identifiers remain private."
+    },
+    "consent": {
+      "saved": true,
+      "scope": "Only the existing Android app",
+      "kind": "European regulations message",
+      "status": "Draft",
+      "published": false,
+      "language": "English",
+      "doNotConsent": "On for all regions",
+      "savedName": "Untitled European regulations message",
+      "renamePersisted": false,
+      "privacyUrlPresent": false,
+      "complete": false,
+      "note": "The current public privacy page does not yet describe the native AdMob/H5 flows. A saved unpublished draft is not completed consent configuration or acceptance."
+    },
+    "accountWideActivity": {
+      "periodLabel": "Provider's displayed last 7 days",
+      "requests": 0,
+      "impressions": 0,
+      "scope": "Account-wide, not attributed to this game",
+      "note": "These ad-delivery counters are not game players, DAU, revenue or traction. They do not replace any target's unavailable metrics."
+    }
+  },
+  "h5": {
+    "application": "Partially filled with known identity, project and account information",
+    "submitted": false,
+    "missing": [
+      "Required phone number",
+      "Factual daily-player range",
+      "CAPTCHA completion"
+    ],
+    "captchaChecked": false,
+    "ownerInformationRequested": true,
+    "accessApproved": false,
+    "siteApprovalVerified": false,
+    "cmpApprovalVerified": false
+  },
+  "externalEffects": {
+    "consentDraftSaved": true,
+    "consentPublished": false,
+    "h5ApplicationSubmitted": false,
+    "gameUploadedOrDeployed": false,
+    "liveAdRequestMade": false,
+    "adServingVerified": false
+  },
+  "privacy": "No personal contact data, publisher/customer/app/ad-unit identifiers, billing details, authentication routes, credentials or email bodies are included."
+}
