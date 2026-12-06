@@ -3,18 +3,20 @@ import {resolveYouTubeLocale} from "../../../../src/content/catalog/bundledConte
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
 import {AIRCONSOLE_SCREEN, createAirConsole, record} from "./airconsoleApi";
 import {createAirConsoleCloud} from "./airconsoleCloud";
+import {createAirConsoleAds} from "./airconsoleAds";
 import {createRemoteRegistry} from "./remoteRegistry";
 
 export function createScreenRuntime() {
   const api = createAirConsole("landscape");
   let gameLocale = resolveYouTubeLocale(navigator.language);
-  let ready = false, disposed = false, platformPaused = false, adPaused = false, fatal = false;
-  type Owner = {device: number; uid: string; sdk: YouTubeSdkPort};
+  let ready = false, disposed = false, platformPaused = false, adPaused = false, adFatal = false, fatal = false;
+  type Owner = {device: number; uid: string; lifetime: object; sdk: YouTubeSdkPort; requestBreak: () => Promise<void>};
   let owner: Owner | null = null;
   let cloud: ReturnType<typeof createAirConsoleCloud> | null = null;
   let epoch = secureNonce();
   const clients = new Map<number, {nonce: string; sequence: number; seen: number; visible: boolean}>();
   const listeners = new Set<() => void>(), pauseListeners = new Set<() => void>(), resumeListeners = new Set<() => void>();
+  const audioListeners = new Set<(enabled: boolean) => void>();
   let snapshot: Readonly<{ready: boolean; paused: boolean; failed: boolean; owner: Owner | null; locale: typeof gameLocale}> = {ready: false, paused: true, failed: false, owner: null, locale: gameLocale};
   const send = () => {
     if (!ready || disposed) return;
@@ -34,12 +36,20 @@ export function createScreenRuntime() {
     const changed = paused !== snapshot.paused;
     if (snapshot.ready !== ready || snapshot.owner !== owner || snapshot.failed !== fatal || snapshot.locale !== gameLocale || changed) {
       snapshot = {ready, owner, failed: fatal, paused, locale: gameLocale};
-      if (changed) for (const listener of paused ? pauseListeners : resumeListeners) listener();
+      if (changed) {
+        for (const listener of audioListeners) listener(!paused);
+        for (const listener of paused ? pauseListeners : resumeListeners) listener();
+      }
       for (const listener of listeners) listener();
     }
     send();
   };
   const onFatal = () => {fatal = true; publish();};
+  const ads = createAirConsoleAds(api, {
+    canRequest: () => {publish(); return !disposed && ready && !snapshot.paused && !fatal;},
+    setPaused: paused => {adPaused = paused; publish();},
+    onFatal: () => {adFatal = true; onFatal();},
+  });
   const reconcile = () => {
     if (!ready || disposed) return;
     const devices = api.getControllerDeviceIds();
@@ -48,10 +58,10 @@ export function createScreenRuntime() {
     const uid = device === undefined ? "" : api.getUID(device);
     if (device === undefined || typeof uid !== "string" || !uid || uid.length > 256) {publish(); return;}
     if (owner?.uid !== uid) {
-      cloud?.dispose(); registry.clear(); pauseListeners.clear(); resumeListeners.clear();
-      epoch = secureNonce(); fatal = false;
-      const sessionOwner = {uid};
-      const owns = () => !disposed && owner?.uid === sessionOwner.uid;
+      cloud?.dispose(); registry.clear(); pauseListeners.clear(); resumeListeners.clear(); audioListeners.clear();
+      epoch = secureNonce(); fatal = adFatal;
+      const lifetime = {};
+      const owns = () => !disposed && owner?.lifetime === lifetime;
       cloud = createAirConsoleCloud(api, uid, owns, onFatal);
       const sessionCloud = cloud;
       const language = api.getLanguage(AIRCONSOLE_SCREEN) || "en";
@@ -62,12 +72,12 @@ export function createScreenRuntime() {
         loadData: () => sessionCloud.load(), saveData: value => sessionCloud.save(value),
         getLanguage: async () => language,
         isAudioEnabled: () => !snapshot.paused,
-        onAudioEnabledChange: () => () => {},
+        onAudioEnabledChange(callback) {audioListeners.add(callback); callback(!snapshot.paused); return () => {audioListeners.delete(callback);};},
         onPause(callback) {pauseListeners.add(callback); if (snapshot.paused) callback(); return () => {pauseListeners.delete(callback);};},
         onResume(callback) {resumeListeners.add(callback); if (!snapshot.paused) callback(); return () => {resumeListeners.delete(callback);};},
         logError() {}, logWarning() {},
       };
-      owner = {device, uid, sdk};
+      owner = {device, uid, lifetime, sdk, requestBreak: () => ads.request(owns)};
     } else if (owner.device !== device) {epoch = secureNonce(); owner = {...owner, device};}
     publish();
   };
@@ -78,8 +88,8 @@ export function createScreenRuntime() {
   api.onPremium = reconcile;
   api.onPause = () => {platformPaused = true; publish();};
   api.onResume = () => {platformPaused = false; reconcile();};
-  api.onAdShow = () => {adPaused = true; publish();};
-  api.onAdComplete = () => {adPaused = false; reconcile();};
+  api.onAdShow = () => ads.shown();
+  api.onAdComplete = shown => {ads.completed(shown); reconcile();};
   api.onPersistentDataLoaded = data => cloud?.loaded(data);
   api.onPersistentDataStored = uid => cloud?.stored(uid);
   api.onSetSafeArea = area => {
@@ -113,10 +123,10 @@ export function createScreenRuntime() {
     getSnapshot: () => snapshot,
     subscribe(listener: () => void) {listeners.add(listener); return () => {listeners.delete(listener);};},
     dispose() {
-      disposed = true; cloud?.dispose(); registry.clear(); api.destroy();
+      disposed = true; ads.dispose(); cloud?.dispose(); registry.clear(); api.destroy();
       window.clearInterval(heartbeat); window.clearTimeout(startupTimeout);
       document.removeEventListener("visibilitychange", onVisibility);
-      listeners.clear(); pauseListeners.clear(); resumeListeners.clear(); clients.clear();
+      listeners.clear(); pauseListeners.clear(); resumeListeners.clear(); audioListeners.clear(); clients.clear();
     },
   };
 }

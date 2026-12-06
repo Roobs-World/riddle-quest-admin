@@ -16,11 +16,11 @@
   "displayName": "AirConsole",
   "delivery": "web-target",
   "artifact": "build-airconsole.zip",
-  "releaseGate": "Provider upload, paired-device acceptance, required distribution choices, review and public release remain outstanding. Ads remain disabled pending owner decision.",
+  "releaseGate": "Provider upload, paired-device and actual native-break acceptance, required distribution choices, review and public release remain outstanding.",
   "platformApi": {
     "status": "integrated",
     "contract": "docs/airconsole/airconsole-release.md",
-    "runtime": "AirConsole1.11.0 screen/controller messaging, native master and UID ownership, cloud persistence and lifecycle; official Keyboard commit286dd190 on controller; no ad requests or purchases.",
+    "runtime": "AirConsole1.11.0 screen/controller messaging, native master and UID ownership, cloud persistence and lifecycle; official Keyboard commit286dd190 on controller; native showAd breaks after saved rounds; no third-party ads or purchases.",
     "auditCommand": "pnpm audit:airconsole-artifact"
   }
 }

@@ -20,6 +20,7 @@ export type AirConsoleApi = {
   message(device: number, data: unknown): void;
   requestPersistentData(uids: string[]): void;
   storePersistentData(key: string, value: unknown, uid: string): void;
+  showAd(): void;
   setCustomDeviceState(state: unknown): void;
   destroy(): void;
 };

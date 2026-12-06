@@ -1,5 +1,7 @@
 # Repository instructions
 
+- Owner instruction of 6 December 2026 authorizes AirConsole-native `showAd` breaks and provider-required local/device release checks. This supersedes the Facebook-only ad restriction for AirConsole's official API only. Keep third-party advertising out of the AirConsole artifact. It does not authorize uploads, paid actions or backend changes beyond the active deployment request.
+
 - Owner instruction of 30 November 2026 supersedes the older main-only branch policy: maintain a separate deployment branch for every target, with its relevant official API integration. `release-progress` owns the cross-platform HTML tracker and branch registry. Preserve the existing `reddit`, `facebook`, `itch-release` and `kongregate-release` branches; other target branches use `deploy/<target>`. See `docs/common/releases/deployment-branches.json`. Do not reset existing branches or merge unrelated platform releases together. Commit and push completed work to its assigned branch. A branch or review ZIP does not establish API integration or a live deployment.
 
 - The client is a React HTML5 game built with Vite for separate Jest, Facebook Instant Games, Reddit Devvit Web, YouTube Playables, Netflix candidate, Yahoo candidate and GameSnacks targets, plus one bare React Native Android app for Google Play.

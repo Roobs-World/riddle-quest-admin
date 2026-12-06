@@ -25,13 +25,13 @@ export async function auditAirConsoleArtifact(rootDirectory = canonicalOutput) {
     if (name === "controller.html" && (!html.includes(`${keyboardBase}airconsole-keyboard.js`) || !html.includes("sha384-mPcsr83Evq8oovuQRd1J9cLISkIgZ2+mWOVu4IJsgaH4BocTfZ+0oASohO2q24c9") || !html.includes("sha384-7Uqup9FjnrWMs5LITXCuGsbSEEXSAEz7YGN6+TYE+Zj7SURY7T48O0uSgtx1dfbF"))) throw new Error("Pinned official keyboard / SRI missing");
   }
   const runtime = textFiles.filter(({file}) => path.basename(file) !== "third-party-licenses.txt").map(({source}) => source).join("\n");
-  for (const marker of ["getMasterControllerDeviceId", "getUID", "requestPersistentData", "storePersistentData", "onPersistentDataStored", "onPersistentDataLoaded", "riddle-quest-progress-v1", "AirConsoleKeyboard", "onAdShow", "onAdComplete", "onPause", "onResume"]) if (!runtime.includes(marker)) throw new Error(`AirConsole consumer missing: ${marker}`);
+  for (const marker of ["getMasterControllerDeviceId", "getUID", "requestPersistentData", "storePersistentData", "onPersistentDataStored", "onPersistentDataLoaded", "riddle-quest-progress-v1", "AirConsoleKeyboard", "showAd", "requestBreak", "onNaturalBreak", "onAdShow", "onAdComplete", "onPause", "onResume"]) if (!runtime.includes(marker)) throw new Error(`AirConsole consumer missing: ${marker}`);
   for (const [label, pattern] of [
     ["foreign provider", /cdn\.jest\.com|\bJestSDK\b|connect\.facebook\.net|\bFBInstant\b|\bdevvit(?:-internal)?\b|youtube\.com\/game_api|\bytgame\b|\bGameSnacks\b|kongregate_api|bridge\.playgama|@zoom\/appssdk|html5\.api\.gamedistribution/iu],
     ["Firebase", /firebaseio\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
     ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
     ["direct network", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["ads or purchases", /\b(?:showAd|showInterstitialAd|showRewardedAd|AdMob|purchaseProduct)\s*\(/u],
+    ["foreign ads or purchases", /\b(?:showInterstitialAd|showRewardedAd|purchaseProduct)\s*\(|\bAdMob\b|adsbygoogle|googlesyndication|doubleclick/iu],
     ["DOM click bridge", /\.click\(\)|querySelectorAll\(["'](?:button|\[data-remote)/u],
   ]) if (pattern.test(runtime)) throw new Error(`${label} found in AirConsole artifact`);
   const content = JSON.parse(await readFile(path.join(root, "youtube-content-manifest.json"), "utf8"));
@@ -40,7 +40,7 @@ export async function auditAirConsoleArtifact(rootDirectory = canonicalOutput) {
   const dependencies = JSON.parse(await readFile(dependencyFile, "utf8"));
   if (dependencies.target !== "airconsole" || path.resolve(dependencies.outputDirectory) !== root) throw new Error("AirConsole dependency evidence mismatched");
   for (const module of dependencies.modules) assertTargetDependency("airconsole", path.resolve(repository, module));
-  for (const module of ["platforms/web/airconsole/src/screenMain.tsx", "platforms/web/airconsole/src/controllerMain.tsx", "platforms/web/airconsole/src/airconsoleScreen.ts", "platforms/web/airconsole/src/airconsoleCloud.ts", "platforms/web/airconsole/src/remoteRegistry.ts", "platforms/web/airconsole/src/ControllerKeyboard.tsx", "src/gameplay/components/local/LocalGameApp.tsx", "src/gameplay/remote/RemoteControls.tsx", "src/gameplay/local/LocalSoloAuthority.ts"]) if (!dependencies.modules.includes(module)) throw new Error(`AirConsole emitted graph missing ${module}`);
+  for (const module of ["platforms/web/airconsole/src/screenMain.tsx", "platforms/web/airconsole/src/controllerMain.tsx", "platforms/web/airconsole/src/airconsoleScreen.ts", "platforms/web/airconsole/src/airconsoleCloud.ts", "platforms/web/airconsole/src/airconsoleAds.ts", "platforms/web/airconsole/src/remoteRegistry.ts", "platforms/web/airconsole/src/ControllerKeyboard.tsx", "src/gameplay/components/local/LocalGameApp.tsx", "src/gameplay/remote/RemoteControls.tsx", "src/gameplay/local/LocalSoloAuthority.ts"]) if (!dependencies.modules.includes(module)) throw new Error(`AirConsole emitted graph missing ${module}`);
   const expected = dependencies.files.map(({file}) => file).sort();
   if (new Set(expected).size !== expected.length || JSON.stringify(expected) !== JSON.stringify(relativeFiles)) throw new Error("AirConsole runtime inventory changed");
   const fileHashes = [];

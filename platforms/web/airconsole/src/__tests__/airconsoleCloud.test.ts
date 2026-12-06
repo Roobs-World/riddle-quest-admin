@@ -16,6 +16,7 @@ function fakeApi() {
     message() {},
     requestPersistentData: jest.fn<(uids: string[]) => void>(),
     storePersistentData: jest.fn<(key: string, value: unknown, uid: string) => void>(),
+    showAd() {},
     setCustomDeviceState() {},
     destroy() {},
   } satisfies AirConsoleApi;

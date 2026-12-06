@@ -17,6 +17,7 @@ export function Screen({runtime}: {runtime: ScreenRuntime}) {
       <header className="ac-header"><p>{state.owner ? copy.savedOwner : copy.connect}</p><p>{copy.controls}</p>{state.owner && <nav aria-label={text("progress")}><RemoteButton aria-label={`${text("progress")} ↑`} disabled={state.paused} onClick={() => gameViewport.current?.scrollBy({top: -300})}>↑</RemoteButton><RemoteButton aria-label={`${text("progress")} ↓`} disabled={state.paused} onClick={() => gameViewport.current?.scrollBy({top: 300})}>↓</RemoteButton></nav>}</header>
       {state.owner && <div ref={gameViewport} inert={state.paused} className="ac-game">
         <YouTubePlayableApp key={state.owner.uid} sdk={state.owner.sdk} inputDevice="desktop" enableInteractiveGuidance
+          onNaturalBreak={state.owner.requestBreak}
           renderSettings={({locale: gameLocale}) => <p>{airconsoleCopy(gameLocale).savedOwner}</p>} />
       </div>}
       {state.paused && <div className="ac-pause" role="status">{state.owner ? text("paused") : copy.connect}</div>}

@@ -24,6 +24,9 @@ const lock = await open(lockFile, "wx", 0o600);
 let temporary;
 try {
   await lock.writeFile(JSON.stringify({pid: process.pid, sourceCommit, startedAt: new Date().toISOString()}));
+  execFileSync("pnpm", ["exec", "jest", "--runInBand", "--no-cache", "--runTestsByPath",
+    "platforms/web/airconsole/src/__tests__/airconsoleCloud.test.ts", "platforms/web/airconsole/src/__tests__/airconsoleAds.test.ts"],
+  {cwd: repository, env: {...process.env, RIDDLE_QUEST_JEST_GROUP: "interface"}, stdio: "inherit"});
   execFileSync("pnpm", ["build:airconsole"], {cwd: repository, stdio: "inherit"});
   assertCleanSource();
   const report = await auditAirConsoleArtifact();
@@ -52,8 +55,9 @@ try {
     dependencyEvidenceSha256: report.dependencyEvidenceSha256,
     gameId: "com.roobsworld.riddlequest",
     persistence: "AirConsole cloud storage for the master controller UID; loaded successfully before writes; local earned economy only",
-    validation: {types: true, content: true, locales: true, boundaries: true, artifact: true, testsRun: false, hostedPreview: false, nativeAirConsoleAcceptance: false},
-    releaseBoundary: "Provider upload, paired-controller acceptance, required distribution choices, review and publication remain outstanding; native ads are disabled pending owner decision.",
+    nativeBreaks: "Official screen showAd at saved Classic/Daily round dismissal; native onAdShow/onAdComplete pause lifecycle; no third-party advertising",
+    validation: {types: true, content: true, locales: true, boundaries: true, artifact: true, testsRun: true, hostedPreview: false, nativeAirConsoleAcceptance: false},
+    releaseBoundary: "Provider upload, paired-controller and actual native-break acceptance, required distribution choices, review and publication remain outstanding.",
   };
   const manifestBytes = `${JSON.stringify(manifest, null, 2)}\n`;
   const receiptFile = path.join(receipts, `artifact-${sha256}.json`);
