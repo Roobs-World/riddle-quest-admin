@@ -177,3 +177,5 @@ platforms/web/*/.facebook-setup-receipts/
 platforms/web/*/.reddit-release-receipts/
 platforms/web/*/build*.zip
 firebase-functions/.build-source/
+platforms/native/android/android/app/ads.properties
+platforms/native/android/android/app/ads-approval.json

@@ -25,6 +25,8 @@ import {useAndroidNotifications} from "./notifications/androidNotifications";
 import {useAndroidEntries} from "./hosted/useAndroidEntries";
 import {HostedShopScreen} from "./screens/HostedShopScreen";
 import {SoloPlayableApp} from "./SoloPlayableApp";
+import type {AndroidAdController} from "./ads/androidAdController";
+import {useAndroidAdOwner} from "./ads/useAndroidAdOwner";
 /** Props for {@link AndroidApp}. */
 export type AndroidAppProps = Readonly<{
   /** Device-bound host port for the self-contained game. */
@@ -41,6 +43,9 @@ export type AndroidAppProps = Readonly<{
   journal?: AndroidPendingPlayStorage;
   /** Google Play Billing, or `null` when the device has none. */
   billing?: PlayBillingPort | null;
+  ads?: AndroidAdController | null;
+  authEpoch?: number;
+  isCurrentAccount?: () => boolean;
 }>;
 /** Screens reachable while the Global Game Account is confirmed. */
 type HostedRoute =
@@ -68,7 +73,7 @@ type HostedRoute =
  * Global Game Account on launch and plays server-issued riddles. The
  * self-contained game remains available as the offline surface.
  */
-export function AndroidApp({sdk, contentSource, client, services, onLocaleResolved, journal, billing = null}: AndroidAppProps) {
+export function AndroidApp({sdk, contentSource, client, services, onLocaleResolved, journal, billing = null, ads = null, authEpoch = 0, isCurrentAccount}: AndroidAppProps) {
   /** Device locale, once the host port has reported it. */
   const [locale, setLocale] = useState<YouTubeLocale | null>(null);
   /** Which surface the player is on. */
@@ -117,6 +122,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   useEffect(() => {
     /** Retains subscription for this operation. */
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (ads?.getSnapshot().presenting) return true;
       if (surface === "offline") return false;
       if (typeof route === "object" && "race" in route) return false;
       if (route === "home") return false;
@@ -125,7 +131,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
       return true;
     });
     return () => subscription.remove();
-  }, [route, surface, accountReturnRoute, acknowledge]);
+  }, [route, surface, accountReturnRoute, acknowledge, ads]);
   /** Auth can observe a missing document before provisioning; refresh after that write commits. */
   const confirmProfile = useCallback((uid: string) => services.loadProfile(uid), [services]);
   /** Account controller publishes readiness only after host authority is refreshed. */
@@ -136,6 +142,8 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   const commerce = useMemo(() => (billing ? createAndroidCommerce(billing, client.purchases, {canCheckout: uid => client.currentUser()?.uid === uid && client.googleIdentity?.isLinked() === true}) : null), [billing, client]);
   /** Confirmed account uid, once connected. */
   const accountUid = account.state.kind === "ready" ? account.state.account.uid : null;
+  const adOwner = surface === "online" && typeof route === "object" && "hosted" in route && confirmed.user?.uid === accountUid ? accountUid : null;
+  useAndroidAdOwner(ads, adOwner, commerce, billing, authEpoch);
   /** Retains notifications for this operation. */
   const notifications = useAndroidNotifications(accountUid, locale ?? "en", client.notifications);
   useEffect(() => {
@@ -202,7 +210,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
       onBack={() => {if (route.entryId) void acknowledge(route.entryId); setRoute("home");}} onGoogle={() => {setAccountReturnRoute(route); setRoute("account");}} />;
   }
   if (typeof route === "object") {
-    return <HostedGameScreen services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} />;
+    return <HostedGameScreen key={`${accountUid}:${authEpoch}:${route.hosted}`} services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} onNaturalBreak={ads?.atResult} onPuzzleReady={ads?.prepare} isCurrentAccount={isCurrentAccount} />;
   }
   if (route === "profile") {
     return (

@@ -1,6 +1,7 @@
 # Android and Google Play
 
 - [Current bare React Native release reconciliation](bare-release-reconciliation-2026-12-06.md)
+- [Native AdMob source, explicit test mode and production gates](admob-native-integration-2026-12-06.md)
 - [Historical Expo branch setup and native builds](expo-branch.md)
 - [Android Google account setup](android-google-account-setup.md)
 - [Android Google Play operations](android-google-play-operations.md)

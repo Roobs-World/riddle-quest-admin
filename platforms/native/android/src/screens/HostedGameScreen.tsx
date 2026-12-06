@@ -2,7 +2,7 @@ import type {HostServices, WebGameMode} from "../../../../../src/platform/contra
 import {canShowLatinShortcut} from "../../../../../src/gameplay/input/localInput";
 import {youtubeText, type YouTubeCopyKey} from "../../../../../src/localization/copy/localGameCopy";
 import {type YouTubeLocale} from "../../../../../src/gameplay/local/types";
-import {useRef} from "react";
+import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {Pressable, StyleSheet, Text, useWindowDimensions, View} from "react-native";
 import {ActionButton, Eyebrow, Heading, Notice, Panel, Screen} from "../components/Primitives";
 import {AchievementRow} from "../components/StatusViews";
@@ -50,11 +50,33 @@ export type HostedGameScreenProps = Readonly<{
   onBack: () => void;
   /** Provisional Play journal storage; optional for tests. */
   journal?: AndroidPendingPlayStorage;
+  onNaturalBreak?: () => Promise<void>;
+  onPuzzleReady?: () => Promise<void>;
+  isCurrentAccount?: () => boolean;
 }>;
 /** Server-authoritative Classic or Daily play: every guess, hint, continue, skip and completion is confirmed by the backend. */
-export function HostedGameScreen({services, mode, locale, onBack, journal}: HostedGameScreenProps) {
+export function HostedGameScreen({services, mode, locale, onBack, journal, onNaturalBreak, onPuzzleReady, isCurrentAccount}: HostedGameScreenProps) {
   /** Session controller. */
   const game = useHostedGame(services, mode, locale, {journal});
+  const [breakPending, setBreakPending] = useState(false);
+  const pending = useRef(false);
+  const latest = useRef(game.state);
+  useLayoutEffect(() => {latest.current = game.state;}, [game.state]);
+  const mounted = useRef(true);
+  useLayoutEffect(() => {mounted.current = true; return () => {mounted.current = false;};}, []);
+  useEffect(() => {if (game.state.kind === "playing") void onPuzzleReady?.();}, [game.state.kind, onPuzzleReady]);
+  const continueResult = async () => {
+    if (pending.current || game.state.kind !== "complete") return;
+    const completed = game.state;
+    pending.current = true; setBreakPending(true);
+    try {await onNaturalBreak?.();} catch { /* Ads cannot invalidate a saved result. */ }
+    finally {
+      if (mounted.current) {
+        pending.current = false; setBreakPending(false);
+        if (latest.current === completed && (isCurrentAccount?.() ?? true)) {if (mode === "classic") void game.next(); else onBack();}
+      }
+    }
+  };
   /** Window width used to size one row of tiles. */
   const {width} = useWindowDimensions();
   /** Native answer editor. */
@@ -76,7 +98,7 @@ export function HostedGameScreen({services, mode, locale, onBack, journal}: Host
   /** Header shared by every state. */
   const header = (
     <View style={styles.status} testID="hosted-status">
-      <ActionButton label={`← ${text("back")}`} onPress={onBack} style={styles.back} testID="hosted-back" />
+      <ActionButton label={`← ${text("back")}`} onPress={onBack} disabled={breakPending} style={styles.back} testID="hosted-back" />
       <Text accessibilityLabel={`${text("coins")}: ${coins ?? text("loading")}`} style={styles.coins} testID="hosted-coins">
         🪙 {coins ?? "…"}
       </Text>
@@ -141,7 +163,8 @@ export function HostedGameScreen({services, mode, locale, onBack, journal}: Host
           <ActionButton
             tone="primary"
             label={mode === "classic" ? hosted("nextRiddle") : hosted("done")}
-            onPress={mode === "classic" ? game.next : onBack}
+            onPress={() => {void continueResult();}}
+            disabled={breakPending}
             testID="hosted-next"
           />
         </Panel>

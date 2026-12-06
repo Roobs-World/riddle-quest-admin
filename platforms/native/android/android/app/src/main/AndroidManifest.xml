@@ -20,6 +20,7 @@
       android:theme="@style/AppTheme"
       android:networkSecurityConfig="@xml/network_security_config"
       android:supportsRtl="true">
+      <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${riddleQuestAdsAppId}" />
       <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
       <meta-data android:name="firebase_analytics_collection_deactivated" android:value="${analyticsDeactivated}" />
       <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />

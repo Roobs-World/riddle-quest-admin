@@ -242,3 +242,4 @@ dependencies {
         implementation jscFlavor
     }
 }
+apply from: "ads.gradle"

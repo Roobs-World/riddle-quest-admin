@@ -1,0 +1,58 @@
+// No live identifiers or approval assertions are supplied by the source checkout.
+def adsMode = providers.gradleProperty("riddleQuestAdsMode").getOrElse("disabled")
+if (!(adsMode in ["disabled", "test", "production"])) throw new GradleException("Unknown riddleQuestAdsMode")
+def adsProperties = new Properties()
+def adsFile = file("ads.properties")
+if (adsFile.exists()) adsFile.withInputStream { adsProperties.load(it) }
+def appId = ""
+def unitId = ""
+if (adsMode == "test") {
+    appId = "ca-app-pub-3940256099942544~3347511713"
+    unitId = "ca-app-pub-3940256099942544/1033173712"
+}
+if (adsMode == "production") {
+    appId = adsProperties.getProperty("appId", "").trim()
+    unitId = adsProperties.getProperty("interstitialUnitId", "").trim()
+    if (!(appId ==~ /ca-app-pub-[0-9]{16}~[0-9]{10}/) || !(unitId ==~ /ca-app-pub-[0-9]{16}\/[0-9]{10}/) ||
+        appId.contains("3940256099942544") || unitId.contains("3940256099942544") ||
+        appId.split("~")[0] != unitId.split("/")[0] ||
+        adsProperties.getProperty("accountApproved") != "true" || !adsProperties.getProperty("approvedConsentEvidence", "").trim()) {
+        throw new GradleException("Production AdMob requires real app/unit IDs, approved account and recorded consent evidence in ignored app/ads.properties")
+    }
+    def evidenceFile = file(adsProperties.getProperty("approvedConsentEvidence"))
+    if (evidenceFile.canonicalFile != file("ads-approval.json").canonicalFile || !evidenceFile.isFile() || evidenceFile.length() > 65536) {
+        throw new GradleException("Production AdMob requires the actual ignored app/ads-approval.json evidence file")
+    }
+    def approval = new groovy.json.JsonSlurper().parse(evidenceFile)
+    def checks = ["accountApproved", "appOwnershipVerified", "consentMessagePublished", "consentFlowVerified", "privacyOptionsVerified", "audienceReviewed", "dataSafetyReviewed"]
+    if (!(approval instanceof Map) || approval.schemaVersion != 1 || approval.appId != appId || approval.interstitialUnitId != unitId ||
+        checks.any { approval[it] != true } || !(approval.verifiedAt instanceof String) ||
+        !(approval.evidenceReferences instanceof List) || approval.evidenceReferences.isEmpty() ||
+        approval.evidenceReferences.any { !(it instanceof String) || it.trim().length() < 10 || it ==~ /(?i).*(TODO|TBC|PENDING|UNKNOWN).*/ }) {
+        throw new GradleException("Production AdMob approval evidence must match the app/unit and record every reviewed account, consent, audience and disclosure check")
+    }
+    try {
+        if (java.time.Instant.parse(approval.verifiedAt).isAfter(java.time.Instant.now())) throw new IllegalArgumentException("future approval")
+    } catch (Exception ignored) { throw new GradleException("Production AdMob evidence requires a valid observed UTC verification timestamp") }
+}
+android {
+    sourceSets.main.java.srcDir("src/${adsMode == 'disabled' ? 'adsDisabled' : 'adsEnabled'}/java")
+    defaultConfig {
+        buildConfigField "String", "RQ_ADS_MODE", groovy.json.JsonOutput.toJson(adsMode)
+        buildConfigField "String", "RQ_ADS_APP_ID", groovy.json.JsonOutput.toJson(appId)
+        buildConfigField "String", "RQ_ADS_UNIT_ID", groovy.json.JsonOutput.toJson(unitId)
+        manifestPlaceholders.riddleQuestAdsAppId = appId
+    }
+}
+if (adsMode != "disabled") {
+    dependencies {
+        implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
+        implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    }
+}
+def validateAdsRelease = tasks.register("validateAdsRelease") {
+    doLast {
+        if (adsMode == "test") throw new GradleException("Google test ads are forbidden in a release build; choose disabled or approved production")
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(validateAdsRelease) }

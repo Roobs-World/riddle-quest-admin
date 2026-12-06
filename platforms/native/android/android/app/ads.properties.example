@@ -1,0 +1,6 @@
+# Copy to ignored ads.properties only after the real account/app/message setup is verified.
+# Default builds are disabled. Debug/verification test ads use -PriddleQuestAdsMode=test.
+appId=
+interstitialUnitId=
+accountApproved=false
+approvedConsentEvidence=ads-approval.json
