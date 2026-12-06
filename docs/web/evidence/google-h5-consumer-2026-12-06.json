@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-06T14:42:50.150715+00:00",
+  "target": "web",
+  "sourceCommit": "95dfde5d88963f08fc8bb88ad9f4a2da0e6e31d3",
+  "sourceBranch": "deploy/web",
+  "artifact": {
+    "path": "platforms/web/web/build/build-web.zip",
+    "sha256": "44249b25a9c3903f4e1ec6ac27bac8dad12d7070616b574fe3cd6d3be386bdb8",
+    "bytes": 3663156,
+    "files": 425,
+    "runtimeBytes": 5940565,
+    "manifestSha256": "7ea9f1efea09a67a5c19272c31864a637ef6c4f5c55b2e60a13a95884f9781b2",
+    "dependencyEvidenceSha256": "e5d3f4593b79c5d4f5f79373369283d38ba5d3efae01d038d1757c9d8ad9d49c"
+  },
+  "checks": {
+    "interfaceSuites": 6,
+    "interfaceTests": 31,
+    "servicesSuites": 1,
+    "servicesTests": 20,
+    "types": true,
+    "platformLayout": true,
+    "targetBoundaries": true,
+    "content": true,
+    "locales": true,
+    "artifactIsolation": true,
+    "zipEntriesAndBytes": true,
+    "independentSourceReview": "no blocking findings after sound, fatal-state and lifecycle corrections"
+  },
+  "advertising": {
+    "integration": "full-game guest saved-result Next consumer connected; current online entitlement unavailable so online ads omitted",
+    "configuration": "disabled",
+    "approval": "AdMob account review pending; AdSense H5/site/CMP approvals unverified",
+    "verifiedExecution": "local unit tests and exact disabled artifact; no approved-origin browser or served-ad verification",
+    "serving": "not enabled by this candidate"
+  },
+  "externalEffects": {
+    "uploaded": false,
+    "deployed": false,
+    "reviewSubmitted": false,
+    "googleApprovalChanged": false,
+    "liveAdImpressionsObserved": false
+  },
+  "remaining": [
+    "Actual approved AdSense/H5/site identifiers and certified CMP evidence",
+    "Approved-origin device/consent/audio/input/ad-failure verification with official test procedures",
+    "Explicit current online Premium/ad-free entitlement contract before online placement admission"
+  ]
+}
