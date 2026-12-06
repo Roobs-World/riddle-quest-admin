@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-06",
+  "approximateObservationWindow": "14:02–14:05 UTC",
+  "method": "Release coordinator supported-browser readback and ordinary account reactivation acknowledgement. No publisher/customer identifiers, private billing details, authentication routes or personal account fields retained.",
+  "admob": {
+    "sourceUrl": "https://admob.google.com/",
+    "previousStatus": "deactivated-for-inactivity",
+    "action": "Existing-account reactivation requested through the visible acknowledgement and Reactivate account control.",
+    "observedResponse": "Review pending",
+    "note": "The provider said it is reviewing the information. The review timing message is not approval or a guarantee. Continuing to the dashboard encountered an ad-blocker prompt; no browser privacy/security setting was changed. No new terms, billing details or financial commitment were entered."
+  },
+  "adsense": {
+    "sourceUrl": "https://adsense.google.com/",
+    "accountStatus": "Open",
+    "activeProductsObserved": [
+      "AdMob"
+    ],
+    "h5GamesApprovalVerified": false,
+    "siteApprovalVerified": false,
+    "consentConfigurationVerified": false,
+    "note": "An Open account and an active AdMob product entry do not establish AdSense H5 Games, site or consent approval."
+  },
+  "runtimePreparation": {
+    "web": "Existing Google H5 adapter remains disabled in ads.config.json; no ad-serving change.",
+    "android": "The deployment branch still carries historical Expo source, while canonical main has bare React Native. Reconcile that branch/runtime before a target-owned native AdMob integration; no new SDK or app configuration is verified."
+  },
+  "adsServingVerified": false,
+  "newAdUnitsCreated": false,
+  "gameBuildOrRelease": false,
+  "h5Intake": {
+    "sourceUrl": "https://adsense.google.com/start/h5-game-ads-apply/?src=devsite",
+    "status": "opened-not-submitted",
+    "note": "The official signup form was opened, but its initial AdSense-account Yes radio could not be activated through supported keyboard input. No form details were entered and no submission was made; this is not a completed draft or application."
+  }
+}

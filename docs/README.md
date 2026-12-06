@@ -14,6 +14,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | Jest | [Jest documentation](jest/README.md) |
 | Facebook Instant Games | [Current review and publication status](facebook/evidence/facebook-general-review-approved-2026-11-29.md), [setup guide](facebook/facebook-setup-guide.md), [Facebook documentation](facebook/README.md) |
 | Reddit Devvit Web | [Game and review guide](reddit/README.md), [operations](reddit/reddit-games-operations.md), [progress](reddit/reddit-games-progress.html) |
+| Discord Activities | [Commerce queue instrumentation and release gates](discord/commerce-queue-health-2026-12-06.md) |
 | YouTube Playables | [YouTube documentation](youtube/README.md) |
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
@@ -27,7 +28,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | MiniPay | [Current intake route](minipay/intake-route-2026-12-04.md), [prepared screenshots](minipay/screenshot-handoff-2026-12-04.md), [unsent intake draft](minipay/intake-draft-2026-12-04.md) |
 | Poki | [Prepared initial pitch and screenshot gate](poki/initial-pitch-2026-12-04.md) |
 | WGPlayground | [Registration agreement decision](wgplayground/registration-agreement-gate-2026-12-04.md) |
-| AirConsole | [Private game and sealed TV/phone candidate](airconsole/private-candidate-2026-12-04.md) |
+| AirConsole | [Native-break candidate and local checks](airconsole/native-break-candidate-2026-12-06.md), [earlier private game and TV/phone candidate](airconsole/private-candidate-2026-12-04.md) |
 | Zoom | [Private developer draft](zoom/evidence/developer-draft-2026-12-04.json), [sealed SDK candidate and release gates](zoom/evidence/sealed-candidate-2026-12-04.json) |
 | Y8 | [Account confirmation and profile gate](y8/evidence/account-onboarding-2026-12-04.json) |
 | Miro | [Existing account and developer-terms decision](miro/evidence/developer-terms-gate-2026-12-04.json) |

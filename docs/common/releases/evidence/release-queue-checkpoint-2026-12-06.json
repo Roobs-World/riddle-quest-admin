@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-06",
+  "timezone": "Europe/London",
+  "method": "Owner-authorized provider-page readback and focused connected-mailbox search by the release coordinator. Observations retain their own dates; a saved draft, account reminder or pending review is not a completed upload or approval.",
+  "mail": {
+    "afterDate": "2026-12-05",
+    "note": "The focused provider search found no new platform approval. This dated search does not establish continuous provider inactivity. Private message identifiers and bodies are omitted."
+  },
+  "observations": [
+    {
+      "target": "gamejolt",
+      "sourceUrl": "https://gamejolt.com/dashboard/games/1124209/packages/1158300/releases/1567003/edit",
+      "status": "private-draft-without-build",
+      "note": "The existing private release 1567003 explicitly reports no builds, including the fresh supported-browser readback. The sealed guest-preview ZIP hash was rechecked and is unchanged. A prepared manual file-selection handoff is not an upload; no provider hosting origin or public release is established.",
+      "sealedPreviewSha256": "d25ad15d9c152fd7686db381199b18664d96e0f00b54a6aa593ee1ba511e92c1"
+    },
+    {
+      "target": "youtube",
+      "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODDDUbVINCRJQ/viewform",
+      "status": "unsent-interest-form-awaiting-actual-mau",
+      "note": "The existing interest-form draft still has no required combined monthly active player range selected. No forecast or daily count replaces actual MAU; the existing owner rights confirmation remains available. No submission receipt or channel approval is claimed."
+    },
+    {
+      "target": "gamepush",
+      "sourceUrl": "https://gamepush.com/panel/projects/34466/distribution/",
+      "observedAt": "2026-12-06T13:50:53Z",
+      "status": "initial-review-pending",
+      "note": "The reloaded dashboard still reports Under review for the original request sent on 4 December at 13:21. GamePush remains the only requested destination; no duplicate request or additional placement was made."
+    },
+    {
+      "target": "reddit",
+      "sourceUrl": "https://developers.reddit.com/apps/riddle-quest/review-status",
+      "status": "changes-requested",
+      "note": "The reloaded review page still shows version 0.0.3 Private with Changes requested and the 1 December Not Ready For Review feedback. No replacement upload, resubmission or public release is established."
+    },
+    {
+      "target": "yandex",
+      "sourceUrl": "https://games.yandex.com/console/",
+      "status": "account-reminder-loop",
+      "note": "Canonical Console navigation reaches a signed-in account reminder with an enabled Remind me later option. Mouse attempts timed out, but supported keyboard deferral reached a confirmation that the reminder would be shown later. Confirming that page returned to the initial reminder, so the developer console and assigned app configuration were not reached. This account-flow loop supersedes the earlier interaction-only description and the 4 December navigation timeout. No mandatory recovery-detail change, account rejection, credential change or security-setting change is inferred."
+    },
+    {
+      "target": "playgama",
+      "sourceUrl": "https://playgama.ai/play/3iujclsuwbft6x",
+      "observedOn": "2026-12-06",
+      "observedTimeApproximate": "13:49 UTC",
+      "method": "Official Playgama developer connector readback.",
+      "status": "sandbox-unchanged-catalog-unavailable",
+      "archive": {
+        "id": "cmx447epb15b9ie0hw1szglzz",
+        "processing": "DONE",
+        "analysis": "PASSED",
+        "bytes": 8571947,
+        "bridge": "FOUND 2.4.4 JS"
+      },
+      "publication": {
+        "channel": "PLAYGAMA_SANDBOX",
+        "status": "PUBLISHED",
+        "releaseId": "cmx44an5a12kahi0ht8witqux",
+        "revisionId": "cmx44ard815eiie0h247kvbls",
+        "availability": "ACTIVE/VISIBLE",
+        "comparison": "UNCHANGED",
+        "archiveChanged": false
+      },
+      "catalog": {
+        "available": false,
+        "manualModerationAllowed": false,
+        "automaticModerationAllowed": false,
+        "reason": "MODERATION_UNAVAILABLE",
+        "requiredLaunchStep": null,
+        "optionalForm": "NO_CERTIFICATION",
+        "screenshotsPresent": false,
+        "trailerPresent": false,
+        "mediaStepsOptional": true
+      },
+      "note": "Archive, Bridge, covers, qualification and traffic workflow steps report DONE, but no current play-count, play-time or ad-show metric is exposed by this receipt. These states do not establish catalog eligibility or completed human certification. No mutation, duplicate publication or traffic campaign was made. Missing certification/media are optional in the observed launch workflow and are not a verified reason for catalog moderation being unavailable."
+    },
+    {
+      "target": "slowden",
+      "status": "no-public-listing-found",
+      "catalog": {
+        "sourceUrl": "https://slowden.com/api/games-live",
+        "observedAt": "2026-12-06T13:50:24.901894Z",
+        "httpStatus": 200,
+        "bytes": 1945498,
+        "matchingEntries": 0
+      },
+      "sitemap": {
+        "sourceUrl": "https://slowden.com/sitemap.xml",
+        "observedAt": "2026-12-06T13:50:26.963627Z",
+        "httpStatus": 200,
+        "urlCount": 3429,
+        "matchingEntries": 0
+      },
+      "searchTerms": [
+        "riddle quest",
+        "riddle-quest",
+        "ghw1o",
+        "roobs"
+      ],
+      "note": "Single ordinary anonymous reads found no matching public entry. The existing acknowledged submission remains pending; absence from these views does not establish rejection. No duplicate submission or bypass was attempted."
+    },
+    {
+      "target": "noadsgames",
+      "status": "no-public-listing-found",
+      "sitemap": {
+        "sourceUrl": "https://noadsgames.org/sitemap-en.xml",
+        "observedAt": "2026-12-06T13:50:28.160404Z",
+        "httpStatus": 200,
+        "bytes": 180665,
+        "urlCount": 1049,
+        "matchingEntries": 0
+      },
+      "candidatePage": {
+        "sourceUrl": "https://noadsgames.org/en/game/riddle-quest",
+        "observedAt": "2026-12-06T13:50:28.631168Z",
+        "httpStatus": 404
+      },
+      "searchTerms": [
+        "riddle quest",
+        "riddle-quest",
+        "ghw1o",
+        "roobs"
+      ],
+      "note": "Single ordinary anonymous reads did not establish a live listing. Submission 549 has no new provider decision in this receipt. No duplicate submission or bypass was attempted."
+    }
+  ],
+  "limits": "These are provider observations, not native acceptance results. Later code, artifact, gameplay/device checks and manual upload outcomes require their own evidence. Earlier dated records remain historical. No new public release is inferred."
+}

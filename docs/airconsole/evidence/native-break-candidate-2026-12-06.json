@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "platform": "airconsole",
+  "observedAt": "2026-12-06T14:09:53Z",
+  "method": "Completed target-owned implementation/seal report, exact committed receipt read and remote branch verification. Local tests are distinct from provider/device acceptance.",
+  "branch": "deploy/airconsole",
+  "verifiedRemoteHead": "fb9ae3423f7750835bbe515714a31081c0bf4eb1",
+  "sourceCommit": "4cd050a776fdb1625553bb17a17bda6cc27e8822",
+  "sourceReceiptUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/evidence/native-break-candidate-2026-12-06.json",
+  "handoffUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/fb9ae3423f7750835bbe515714a31081c0bf4eb1/docs/airconsole/native-break-integration-2026-12-06.md",
+  "artifact": {
+    "archiveBytes": 1049357,
+    "runtimeBytes": 2041782,
+    "files": 28,
+    "sha256": "b42bafb60bd94df0a9767d7c1904ee8fd384481be54fdd3cb0f2e585daf875a7",
+    "manifestSha256": "229f4b6a598a1449b20085613d85ca7b38e3cc649935c8877bfc4d683b3d8c74",
+    "sdkVersion": "1.11.0"
+  },
+  "implemented": "Official native showAd is requested only when a saved Classic/Daily result is dismissed; native callbacks retain independent input/audio/visibility/ownership/connection pause gates. No third-party advertising SDK or reward grant.",
+  "checks": {
+    "tests": 29,
+    "suites": 2,
+    "method": "Typed-fake SDK coordinator/runtime tests, including 15 cloud ownership and 14 native-break/runtime cases.",
+    "targetAndTestTypes": "passed",
+    "buildBoundariesContentLocalesArtifact": "passed",
+    "zipCrcHashAndRuntimeComparisons": 28,
+    "locales": 16,
+    "classicRiddlesPerLocale": 180,
+    "localeNamespaces": 23,
+    "independentSourceReview": "No remaining blocking finding reported."
+  },
+  "supersedes": {
+    "sourceCommit": "199da2d2a2a286b4e32e16596d76247c2714fc1d",
+    "sha256": "61e9f0401766bcb0ba0672363c1aa0eea5b94195a0187688ee76f4a46c11bdf0",
+    "note": "The earlier unpublished archive and its 71-test local baseline remain dated history; those counts are not added to this final candidate."
+  },
+  "nativeAcceptance": false,
+  "browserExecution": false,
+  "providerUpload": false,
+  "reviewSubmission": false,
+  "publicRelease": false,
+  "adsServingOrRevenueVerified": false,
+  "ciRun": false,
+  "remainingGates": [
+    "Provider upload/version processing and actual screenshot",
+    "Real paired-phone lifecycle/input/audio/keyboard and master/UID changes",
+    "Actual native shown/no-fill and unsolicited Hero promotion behavior",
+    "Fresh-player cloud response/UID load-write round trip",
+    "TV/phone/browser compatibility",
+    "Provider distribution choices, review and public listing"
+  ],
+  "privacy": "Local absolute paths and account/billing identifiers are omitted."
+}
