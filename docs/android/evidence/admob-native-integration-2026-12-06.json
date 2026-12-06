@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "observedAt": "2026-12-06T14:55:18.855432Z",
+  "branch": "deploy/android",
+  "baselineCommit": "9a3c509b38fc710c42121d413b9216c0b31eb1bc",
+  "featureCommit": "7badc3053cbf70dd3a202c6158f57f94f8c286e9",
+  "sourceCommit": "c59e85513ed8ae165e8941b799183790bf9149b1",
+  "authorization": "Owner authorized native Android AdMob and required release tests on 6 December 2026. No upload, paid action, live configuration or device clearing.",
+  "buildProvenance": {
+    "builtAfterSourceCommit": true,
+    "trackedInputFiles": 1284,
+    "trackedInputAggregateSha256": "6249c0eada1549dee66c4e1c9e168cac1dcd80975f50893fe3f07cac89a28bdf",
+    "inputScope": [
+      "src",
+      "platforms/native/android",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      ".pnpmfile.cjs",
+      "patches"
+    ],
+    "sourceWorktreeCleanAtBuild": true
+  },
+  "sdk": {
+    "mobileAds": "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
+    "ump": "com.google.android.ump:user-messaging-platform:4.0.0",
+    "defaultMode": "disabled; both SDK dependencies excluded",
+    "testMode": "explicit; official Google sample app/interstitial IDs",
+    "production": "unconfigured; real matching IDs and actual ignored approval JSON required"
+  },
+  "artifacts": [
+    {
+      "mode": "disabled",
+      "path": "platforms/native/android/android/app/build/outputs/admob-verification/app-disabled.apk",
+      "bytes": 66625797,
+      "sha256": "0c2fa641a25e5129e22bf4c28800f670636de87417071d48b159bcc21d6fc9ce",
+      "hermesSha256": "1df4badd9511fa4f1aaf5dddce3e506d6c6fa6f2a74c83908c20f7083aea682a",
+      "signerCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+      "zipCrc": "passed",
+      "zipAlignment16KB": "passed",
+      "elf64BitLibrariesWith16KBLoadAlignment": 26,
+      "definedDexClasses": 19564,
+      "definedClassPrefixCounts": {
+        "Lcom/google/android/libraries/ads/mobile/sdk/": 0,
+        "Lcom/google/android/ump/": 0,
+        "Lexpo/": 0,
+        "Lhost/exp/": 0,
+        "Lcom/google/firebase/auth/": 0
+      },
+      "mobileAdsAutoInitProvider": false,
+      "advertisingIdPermission": false,
+      "permissions": [
+        "package: com.roobsworld.riddlequest",
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='android.permission.POST_NOTIFICATIONS'",
+        "uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'",
+        "uses-permission: name='android.permission.ACCESS_NETWORK_STATE'",
+        "uses-permission: name='android.permission.WAKE_LOCK'",
+        "uses-permission: name='com.google.android.c2dm.permission.RECEIVE'",
+        "uses-permission: name='android.permission.FOREGROUND_SERVICE'",
+        "uses-permission: name='android.permission.USE_BIOMETRIC'",
+        "uses-permission: name='android.permission.USE_FINGERPRINT'",
+        "uses-permission: name='com.android.vending.BILLING'",
+        "uses-permission: name='com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'",
+        "permission: com.roobsworld.riddlequest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "uses-permission: name='com.roobsworld.riddlequest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+      ],
+      "applicationId": "com.roobsworld.riddlequest",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "cleartextTraffic": false,
+      "signatureScheme": "v2",
+      "purpose": "local verification, not Play upload"
+    },
+    {
+      "mode": "test",
+      "path": "platforms/native/android/android/app/build/outputs/admob-verification/app-test-ads.apk",
+      "bytes": 70308029,
+      "sha256": "80aeb96749be458ca4686bea266003d72bec23609c5735009de5c3cfe716ff9c",
+      "hermesSha256": "1df4badd9511fa4f1aaf5dddce3e506d6c6fa6f2a74c83908c20f7083aea682a",
+      "signerCertificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+      "zipCrc": "passed",
+      "zipAlignment16KB": "passed",
+      "elf64BitLibrariesWith16KBLoadAlignment": 26,
+      "definedDexClasses": 30483,
+      "definedClassPrefixCounts": {
+        "Lcom/google/android/libraries/ads/mobile/sdk/": 248,
+        "Lcom/google/android/ump/": 19,
+        "Lexpo/": 0,
+        "Lhost/exp/": 0,
+        "Lcom/google/firebase/auth/": 0
+      },
+      "mobileAdsAutoInitProvider": false,
+      "advertisingIdPermission": false,
+      "permissions": [
+        "package: com.roobsworld.riddlequest",
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='android.permission.POST_NOTIFICATIONS'",
+        "uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'",
+        "uses-permission: name='android.permission.ACCESS_NETWORK_STATE'",
+        "uses-permission: name='android.permission.WAKE_LOCK'",
+        "uses-permission: name='com.google.android.c2dm.permission.RECEIVE'",
+        "uses-permission: name='android.permission.READ_BASIC_PHONE_STATE'",
+        "uses-permission: name='android.permission.FOREGROUND_SERVICE'",
+        "uses-permission: name='android.permission.USE_BIOMETRIC'",
+        "uses-permission: name='android.permission.USE_FINGERPRINT'",
+        "uses-permission: name='com.android.vending.BILLING'",
+        "uses-permission: name='com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'",
+        "permission: com.roobsworld.riddlequest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "uses-permission: name='com.roobsworld.riddlequest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+      ],
+      "applicationId": "com.roobsworld.riddlequest",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "cleartextTraffic": false,
+      "signatureScheme": "v2",
+      "purpose": "local verification, not Play upload"
+    }
+  ],
+  "checks": {
+    "typescript": "passed",
+    "unitSuites": 32,
+    "unitTests": 288,
+    "newBehaviorCases": 27,
+    "unitScope": "Simulated native/provider responses, authoritative entitlement/recovery ordering, owner lifetime, duplicate and stale result continuation, privacy/recovery UI, independent pause/audio gates. No real SDK/device execution.",
+    "platformLayout": "passed",
+    "nativeBuilds": [
+      "assembleVerification --offline --no-daemon --console=plain",
+      "assembleVerification -PriddleQuestAdsMode=test --offline --no-daemon --console=plain"
+    ],
+    "negativeGates": [
+      {
+        "command": ":app:validateAdsRelease -PriddleQuestAdsMode=test",
+        "exitCode": 1,
+        "expected": true,
+        "reason": "Test IDs forbidden in release"
+      },
+      {
+        "command": "help -PriddleQuestAdsMode=production",
+        "exitCode": 1,
+        "expected": true,
+        "reason": "Actual app/unit IDs, account and consent evidence absent"
+      }
+    ],
+    "independentStaticReview": "yandex_checkpoint: no remaining blocker; source review only",
+    "manifestRegressionFixed": "Explicit RECEIVE_BOOT_COMPLETED override preserves notification/work scheduling against Google library removal marker",
+    "enabledOnlyPermission": "android.permission.READ_BASIC_PHONE_STATE",
+    "noRootDependencyOrLockChange": true,
+    "noSharedSourceOrBackendChange": true,
+    "strictSigningAuthBillingPreserved": true
+  },
+  "toolchain": {
+    "node": "24.17.0",
+    "pnpm": "12.21.0",
+    "reactNative": "0.88.1",
+    "react": "19.3.1",
+    "java": "25.0.2",
+    "gradle": "9.4.1",
+    "androidGradlePlugin": "9.2.1",
+    "kotlin": "2.2.10",
+    "buildTools": "37.0.0",
+    "ndk": "27.1.12297006"
+  },
+  "warnings": [
+    "Existing RN/Gradle legacy variant API deprecations and future Gradle 10 warnings.",
+    "Java25 apksigner native-access warning; signature verification passed.",
+    "Root Functions Node22 engine warning under Node24; no backend commands/deployment."
+  ],
+  "execution": {
+    "attachedDevice": "none observed by root",
+    "configuredAvd": "none observed by root",
+    "deviceInstall": false,
+    "actualUmpForm": false,
+    "actualTestAdDisplay": false,
+    "liveAdDisplay": false,
+    "providerApproval": "unverified",
+    "productionConfigured": false,
+    "upload": false,
+    "githubActions": false
+  },
+  "remaining": [
+    "Genuine AdMob app/unit/account and configured UMP message evidence",
+    "Target audience/child-directed or under-age request settings and Data safety review before production",
+    "Authorized device checks: UMP accept/decline/privacy changes, ad no-fill/display, background/foreground, account/purchase changes and explicit task recovery",
+    "Actual Play-delivered app/Integrity/Billing acceptance and provider review"
+  ],
+  "primarySources": [
+    "https://developers.google.com/admob/android/next-gen/quick-start",
+    "https://developers.google.com/admob/android/next-gen/interstitial/single-load",
+    "https://developers.google.com/admob/android/privacy"
+  ]
+}
