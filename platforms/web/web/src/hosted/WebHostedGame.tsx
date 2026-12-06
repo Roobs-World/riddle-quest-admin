@@ -3,7 +3,7 @@ import {PlayHostApp} from "../../../../../src/app/components/PlayHostApp";
 import {createHostedPlaySession} from "../../../../../src/app/session/HostedPlaySession";
 import {createFirebaseHostServices} from "../../../../../src/platform/firebase/browserHostServices";
 import type {HostServices, ProductSummary} from "../../../../../src/platform/contracts/hostServices";
-import type {PlayerData, PlatformCapabilities} from "../../../../../src/platform/contracts/capabilities";
+import type {PlayerData, PlatformCapabilities, LifecycleCapability} from "../../../../../src/platform/contracts/capabilities";
 import {PlayerProjectionPersistence} from "../../../../../src/accounts/browser/playerState/PlayerProjectionPersistence";
 import {usePlayerProjectionRecovery} from "../../../../../src/accounts/hooks/usePlayerProjectionRecovery";
 import {PlayerSaveRecoveryLayout} from "../../../../../src/accounts/components/recovery/PlayerSaveRecoveryLayout";
@@ -24,8 +24,8 @@ type Ready = {kind: "ready"; uid: string; services: HostServices; isCurrent: () 
   initial: PlayerData | null; gate: ReturnType<typeof createWebHostedStorage>["gate"]; capabilities: PlatformCapabilities;
   races: ReturnType<typeof createWebMatchmaking>; commerce: ReturnType<typeof createWebCommerce>; retire: () => void};
 type State = {kind: "loading" | "error" | "deleted"} | Ready;
-export function WebHostedGame({credentials, locale, onLocaleReady, onExit}: {credentials: WebCredentials; locale: YouTubeLocale;
-  onLocaleReady: (locale: YouTubeLocale) => void; onExit: () => void}) {
+export function WebHostedGame({credentials, locale, onLocaleReady, onExit, lifecycle, externalInteractionBlocked = false}: {credentials: WebCredentials; locale: YouTubeLocale;
+  onLocaleReady: (locale: YouTubeLocale) => void; onExit: () => void; lifecycle?: LifecycleCapability; externalInteractionBlocked?: boolean}) {
   const [state, setState] = useState<State>({kind: "loading"});
   const [products, setProducts] = useState<ProductSummary[]>([]);
   const [pending, setPending] = useState<Array<{orderId: string}>>([]);
@@ -95,10 +95,10 @@ export function WebHostedGame({credentials, locale, onLocaleReady, onExit}: {cre
       })().finally(() => {if (state.isCurrent()) setChecking(false);});
     }}>{copy.checkPayment}</button></aside>}
     <PlayerSaveRecoveryLayout recovery={recovery}>
-      <PlayHostApp session={createHostedPlaySession({hostServices: state.services, platformCapabilities: state.capabilities,
+      <PlayHostApp session={createHostedPlaySession({hostServices: state.services, platformCapabilities: {...state.capabilities, lifecycle},
         platformPlayerId: state.uid, initialPlayerData: state.initial, accountDeletionServiceGate: state.gate,
         platformProducts: products, platformPurchase: products.length ? state.commerce.purchase : undefined,
-        hostConfigurationWarning: null, initialGameMode: "classic", initialRaceInbox: false, externalInteractionBlocked: false,
+        hostConfigurationWarning: null, initialGameMode: "classic", initialRaceInbox: false, externalInteractionBlocked,
         raceAvailable: true, economyAvailable: true, raceLocalePolicy: "all",
         onPlayerDataChange: update => {if (state.isCurrent()) void state.persistence.update(update).catch(() => {});}})}
         onAccountDeletionRequested={async () => {state.gate.close(); state.races.retire(); state.commerce.retire(); await state.persistence.closeAndFlush().catch(() => {});}}

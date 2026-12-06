@@ -47,6 +47,7 @@ import type {ActivePresenceState} from "../../presence/PlatformPresenceSession";
 import {useGameSurfaceCoordination} from "../../app/hooks/useGameSurfaceCoordination";
 import {useClassicQuestionPreparation} from "../hooks/browser/useClassicQuestionPreparation";
 import {useAttemptRecovery} from "../hooks/browser/useAttemptRecovery";
+import {useResultContinue} from "../hooks/browser/useResultContinue";
 import type {RaceTo10GameProps} from "../../races/components/recorded/RaceTo10Game.types.ts";
 import type {AttemptRecoveryCapability} from "../../platform/contracts/capabilities";
 
@@ -64,6 +65,8 @@ export function GameFrameApp({
   raceOwnerId,
   onLiveRaceBalance,
   interactionBlocked = false,
+  platformPaused = false,
+  beforeResultContinue,
   startupError,
   restoredGame,
   onSaveGame,
@@ -100,6 +103,10 @@ export function GameFrameApp({
   onLiveRaceBalance?: (coins: number, ownerId: string) => void;
   /** Stores interaction blocked. */
   interactionBlocked?: boolean;
+  /** Aggregate target pause also gates audio before a provider overlay appears. */
+  platformPaused?: boolean;
+  /** Optional target-owned break; supplied only when this player is eligible. */
+  beforeResultContinue?: () => Promise<void>;
   /** Failed initial content load, shown with a usable Settings recovery control. */
   startupError?: string;
   /** Stores restored game. */
@@ -165,7 +172,7 @@ export function GameFrameApp({
   /** Provides {shell ref, content ref} behavior. */
   const {shellRef, contentRef} = useViewportFit();
   /** Provides {music ref, play feedback} behavior. */
-  const {musicRef, playFeedback} = useGameAudio(state);
+  const {musicRef, playFeedback} = useGameAudio(state, platformPaused);
   /** Provides online behavior. */
   const online = useOnlineStatus();
   /** Provides [solar ready, set solar ready] behavior. */
@@ -270,6 +277,15 @@ export function GameFrameApp({
     updateAvatar,
     deleteAccount,
   } = useGameOperations({state, stateRef, restoredGame, dispatch, postToHost, playFeedback});
+
+  const continueAfterResult = useResultContinue({
+    read: () => stateRef.current,
+    blocked: () => interactionBlocked || platformPaused || !online || raceOpen,
+    recoveryPending: recovery.isPending,
+    beforeContinue: () => beforeResultContinue?.() ?? Promise.resolve(),
+    advance: requestRiddle,
+  }, surfaceOwner);
+  const advanceResult = beforeResultContinue ? continueAfterResult : requestRiddle;
 
   useEffect(() => {
     if (!state.initialized || solarReady || reducedMotion || raceOpen || state.paused ||
@@ -478,7 +494,7 @@ export function GameFrameApp({
               if (current.lastOutcome.kind === "win") window.dispatchEvent(new CustomEvent("riddle-quest:victory-dismissed", {
                 detail: {outcomeKey: completionPresentationKey(current.lastOutcome)},
               }));
-              requestRiddle();
+              advanceResult();
             } : undefined}
             nextBlocked={state.guessPending || isCompletionAdvancePending(state)}
             continuation={state.modal === "continue" ? {
@@ -516,7 +532,7 @@ export function GameFrameApp({
               onRecoverAttempt={isFacebookWebTarget && attemptRecovery ? recovery.request : undefined}
               continuationPending={recovery.pending || !coinActionsReady}
               onPurchase={requestPurchase}
-              onNext={requestRiddle}
+              onNext={advanceResult}
               onOpenModal={(modal) => dispatch({type: "openModal", modal})}
               onToggleMute={() => dispatch({type: "toggleMute"})}
               commerceAvailable={commerceAvailable}

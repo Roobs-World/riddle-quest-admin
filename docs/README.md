@@ -17,7 +17,7 @@ The [security policy](common/security/SECURITY.md) describes transport encryptio
 | YouTube Playables | [YouTube documentation](youtube/README.md) |
 | Netflix candidate | [Candidate build guide](netflix/README.md) |
 | Yahoo candidate | [Candidate build guide](yahoo/README.md) |
-| Standalone web | [Release](web/release.md), [account and Stripe operations](web/web-online-operations.md), [ledger invariants](web/stripe-ledger-invariants.md) |
+| Standalone web | [Release](web/release.md), [account and Stripe operations](web/web-online-operations.md), [ledger invariants](web/stripe-ledger-invariants.md), [Google H5 integration and approval gates](web/google-h5-api.md) |
 | GameSnacks | [Build and handoff guide](gamesnacks/README.md) |
 
 Other web destinations use the [shared release guides](common/releases/README.md) and [platform integration matrix](common/architecture/platform-integration-matrix.md).

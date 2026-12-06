@@ -4,8 +4,12 @@ import {youtubeText} from "../../../../src/localization/copy/localGameCopy";
 import {mountWebSignIn, type WebCredentials} from "./identity";
 import {WebHostedGame} from "./hosted/WebHostedGame";
 import {webAccountCopy} from "./webAccountCopy";
+import type {LifecycleCapability} from "../../../../src/platform/contracts/capabilities";
 
-export function WebOnlineApp({locale, onLocaleReady, onExit}: {locale: YouTubeLocale; onLocaleReady: (locale: YouTubeLocale) => void; onExit: () => void}) {
+export function WebOnlineApp({locale, onLocaleReady, onExit, lifecycle, externalInteractionBlocked}: {
+  locale: YouTubeLocale; onLocaleReady: (locale: YouTubeLocale) => void; onExit: () => void;
+  lifecycle?: LifecycleCapability; externalInteractionBlocked?: boolean;
+}) {
   const [credentials, setCredentials] = useState<WebCredentials | null>(null);
   const [purpose, setPurpose] = useState<"signin" | "delete">("signin");
   const [recreate, setRecreate] = useState(false);
@@ -23,7 +27,9 @@ export function WebOnlineApp({locale, onLocaleReady, onExit}: {locale: YouTubeLo
       .then(dispose => {if (active) stop = dispose; else dispose();}).catch(() => {if (active) setError("unavailable");});
     return () => {active = false; stop();};
   }, [credentials, purpose, recreate, revision, onExit]);
-  if (credentials) return <WebHostedGame credentials={credentials} locale={locale} onLocaleReady={onLocaleReady} onExit={onExit} />;
+  // Hosted Premium entitlement is not projected authoritatively; no ad callback is admitted here.
+  if (credentials) return <WebHostedGame credentials={credentials} locale={locale} onLocaleReady={onLocaleReady} onExit={onExit}
+    lifecycle={lifecycle} externalInteractionBlocked={externalInteractionBlocked} />;
   const copy = webAccountCopy(locale);
   return <main className="yt-shell yt-center web-sign-in"><h1>{copy.online}</h1><p>{copy.separate}</p>
     <div ref={element} />

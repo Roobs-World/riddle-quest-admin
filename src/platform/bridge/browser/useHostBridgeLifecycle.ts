@@ -109,9 +109,10 @@ export function useHostBridgeLifecycle({router, postToGame, setNotice, ownsMessa
         captureBrowserException(error, {component: "play_host", operation: requestPrefix});
       }
     };
-    /** Projects browser visibility into the target-neutral game lifecycle. */
+    let providerPaused = false;
+    /** Visibility cannot release an independent provider pause. */
     const handleVisibilityChange = () => {
-      deliverLifecycle(document.visibilityState === "hidden" ? "host:pause" : "host:resume", "visibility");
+      deliverLifecycle(document.visibilityState === "hidden" || providerPaused ? "host:pause" : "host:resume", "visibility");
     };
     window.addEventListener(GAME_TO_HOST_EVENT, handleLocalMessage);
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -138,10 +139,12 @@ export function useHostBridgeLifecycle({router, postToGame, setNotice, ownsMessa
     };
     /** Detaches provider pause notifications when the host unmounts. */
     const unsubscribePause = lifecycle ? subscribeLifecycle("platform-pause", (callback) => lifecycle.onPause(callback), () => {
+      providerPaused = true;
       deliverLifecycle("host:pause", "platform-pause");
     }) : undefined;
     /** Detaches provider resume notifications when the host unmounts. */
     const unsubscribeResume = lifecycle?.onResume ? subscribeLifecycle("platform-resume", (callback) => lifecycle.onResume?.(callback), () => {
+      providerPaused = false;
       if (document.visibilityState !== "hidden") {
         deliverLifecycle("host:resume", "platform-resume");
       }

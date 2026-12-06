@@ -63,7 +63,7 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
   }
   if (!adsApproved && /adsbygoogle|adBreakDone|pagead2\.googlesyndication|fundingchoicesmessages|ca-pub-\d{16}|__tcfapi/u.test(runtime)) throw new Error("Disabled web artifact contains Google ads or consent runtime");
   if (adsApproved) {
-    for (const marker of ["adsbygoogle", "adConfig", "adBreak", "beforeAd", "afterAd", "adBreakDone", "round-complete-menu", "__tcfapi", "fundingchoicesmessages.google.com"]) {
+    for (const marker of ["adsbygoogle", "adConfig", "adBreak", "beforeAd", "afterAd", "adBreakDone", "round-complete-next", "__tcfapi", "fundingchoicesmessages.google.com"]) {
       if (!runtime.includes(marker)) throw new Error(`Approved web ads runtime is missing ${marker}`);
     }
     if (runtime.includes("data-adbreak-test") || runtime.includes("beforeReward") || runtime.includes("adViewed")) throw new Error("Web production artifact cannot contain test ads or ad rewards");
@@ -86,6 +86,14 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
   }
   if (dependencies.modules.some(module => /(?:@firebase\/(?:analytics|messaging)|src\/observability\/analytics\/(?:googleAnalytics|GoogleAnalyticsConsentRuntime)|platforms\/web\/web\/server\/|node_modules\/stripe\/)/u.test(module))) throw new Error("External analytics, push, Stripe server SDK or server code reached the Web runtime");
   for (const marker of ["beginWebIdentity", "exchangeWebIdentity", "renewWebAppCheck", "getWebStripeCatalog", "createWebStripeCheckout", "reconcileWebStripeCheckout", "listPendingWebStripeCheckouts", "riddle-quest:web:save:v1"]) if (!runtime.includes(marker)) throw new Error(`Missing web consumer: ${marker}`);
+  if (adsApproved) {
+    for (const required of ["platforms/web/web/src/GoogleH5Ads.ts", "platforms/web/web/src/WebLocalFullGame.tsx",
+      "src/app/components/LocalFullGame.tsx", "src/gameplay/components/GameFrameApp.tsx",
+      "platforms/web/web/src/WebGuestResultBreak.ts", "src/gameplay/hooks/browser/useResultContinue.ts",
+      "src/gameplay/session/completion/resultContinue.ts"]) {
+      if (!dependencies.modules.includes(required)) throw new Error(`Approved ads have no full-game consumer: ${required}`);
+    }
+  }
   const expected = dependencies.files.map(({file}) => file).sort();
   if (new Set(expected).size !== expected.length || JSON.stringify(expected) !== JSON.stringify(relativeFiles)) {
     throw new Error("Web artifact file inventory changed after dependency inspection");
