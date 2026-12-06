@@ -1,12 +1,12 @@
 # Platform source ownership
 
-The owner-requested `android-expo` branch is based on `web` at `c3b74fa3773e635d664b7bed72065585cf9eafd5`. It adds Expo to the existing native Android project and makes Android the default root start/run/build target. Keep this conversion on `android-expo` and push completed units to `origin/android-expo`. Other platform development and monitoring repairs retain their existing branch authority. See the [Expo branch guide](../../android/expo-branch.md).
+This checkout maintains the owner-authorized `deploy/android` bare React Native target. The [6 December reconciliation](../../android/bare-release-reconciliation-2026-12-06.md) restores reviewed native bootstrap files while retaining this branch's newer signing, authentication and navigation safeguards. Root start/run/build commands select Android. Keep completed units on `deploy/android`; preserve the separate legacy Expo/native worktrees and their historical evidence. Other platform development and monitoring repairs retain their existing branch authority.
 
 ## Target roots
 
 | Target | Canonical source | Boundary |
 | --- | --- | --- |
-| Android / Google Play | `platforms/native/android` | React Native app with Expo modules and CLI, native views, device bridges and Android-only server integration |
+| Android / Google Play | `platforms/native/android` | Bare React Native app and CLI, native views, device bridges and Android-only server integration |
 | Jest | `platforms/web/jest` | English-only HTML5 entry, Jest SDK adapter, identity/commerce integration and release scripts |
 | Facebook | `platforms/web/facebook` | FBInstant entry, SDK adapter, Facebook-only ads, provider authority and release scripts |
 | Reddit | `platforms/web/reddit` | Browser adapter, Devvit package and trusted same-origin gateway; Firebase integration in `server` |

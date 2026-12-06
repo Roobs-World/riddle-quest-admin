@@ -5,8 +5,8 @@
   "main": "index.js",
   "description": "React Native Android app for Google Play: self-contained solo play shared with the web Playable targets",
   "scripts": {
-    "start": "expo start --dev-client --localhost --scheme exp+riddle-quest",
-    "android": "cross-env REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 expo run:android --app-id com.roobsworld.riddlequest",
+    "start": "react-native start",
+    "android": "react-native run-android",
     "build:debug": "cd android && ./gradlew assembleDebug",
     "build:verification": "cd android && ./gradlew assembleVerification",
     "build:release": "cd android && ./gradlew bundleRelease",
@@ -18,8 +18,6 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "3.1.1",
-    "expo": "~58.0.26",
-    "expo-dev-client": "~58.0.21",
     "firebase": "^13.4.0",
     "react": "19.3.1",
     "react-native": "0.88.1",
@@ -43,7 +41,6 @@
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "@typescript/native": "npm:typescript@7.0.2",
-    "babel-preset-expo": "~58.0.26",
     "cross-env": "10.1.0",
     "hermes-compiler": "260318099.0.5",
     "jest": "30.5.2",

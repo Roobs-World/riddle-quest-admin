@@ -44,7 +44,7 @@ Before completing 2.6b or 4.3, install from the Play internal-testing track usin
 
 ## Local verification
 
-Use `pnpm build` from the repository root for the standalone verification APK, or `pnpm android` for an Expo development build. The checked-in native bridges require a custom client; do not regenerate the Android project with `prebuild --clean`. The verification variant retains the app ID and existing debug signer, embeds JavaScript, and permanently deactivates analytics.
+Use `pnpm build` from the repository root for the standalone verification APK, or `pnpm android` for a bare React Native development build. `pnpm start` runs the React Native Metro server. Preserve the checked-in Android project and native bridges; this target no longer uses Expo or prebuild generation. The verification variant retains the app ID and existing debug signer, embeds JavaScript, and permanently deactivates analytics. See the [6 December bare reconciliation](bare-release-reconciliation-2026-12-06.md) for its exact source and verification scope.
 
 Before updating a personal-device installation, compare package/version/signing certificates and use a compatible non-clearing update. The smoke and scenario harnesses below deliberately clear data and can uninstall an incompatible package; they are only suitable for disposable test installations. Record hosted and offline acceptance separately.
 
@@ -71,7 +71,7 @@ Pass an APK path or `--serial <device>` to `verify:device`, or set `RIDDLE_QUEST
 
 For two-device private-invitation verification, run a second emulator and set `RIDDLE_QUEST_SECOND_SERIAL` plus `FIRESTORE_EMULATOR_HOST=127.0.0.1:8099` alongside `RIDDLE_QUEST_HOSTED_EMULATOR=1`. The device suite uses real share-link entry and server-confirmed results; its Admin SDK access is restricted to the emulator. The seed script also seeds reviewed race content and enables the local race rollout.
 
-The [29 November reviewed artifact receipt](evidence/android-reviewed-release-artifacts-2026-11-29.json) records the current upload-signed AAB and compatible verification APK, their exact hashes, source-map provenance, signatures and 16 KB alignment. The [physical Expo reload check](evidence/android-expo-fast-refresh-2026-11-29.json) passes; production online acceptance is a separate requirement.
+The [29 November reviewed artifact receipt](evidence/android-reviewed-release-artifacts-2026-11-29.json) records that date's upload-signed AAB and compatible Expo verification APK, their exact hashes, source-map provenance, signatures and 16 KB alignment. The [physical Expo reload check](evidence/android-expo-fast-refresh-2026-11-29.json) belongs to that earlier source. Those results do not establish device acceptance of the later bare React Native reconciliation; production online acceptance also remains separate.
 
 ## Google Play submission
 
@@ -92,7 +92,7 @@ The current target SDK 36 meets the [new-app requirement in force from 31 August
 
 ## Boundaries
 
-- Native Firebase Analytics is optional and consent-controlled. Gradle generates its native Firebase resource values from the selected public hosted config, including the registered Android `google_app_id`; manual JS Firebase configuration alone is insufficient. Debug and emulator-config builds permanently deactivate analytics. Never add ads or another target's SDK to the Android app. The Firebase JS SDK is limited to Auth, Functions and Firestore reads; native Firebase Messaging is used only after notification consent. Play Install Referrer is limited to the strict pending-entry handoff described above. Native views and Android-only commerce controllers stay in Android. Common race controllers live in `src/races/controllers`.
+- Native Firebase Analytics is optional and consent-controlled. Gradle generates its native Firebase resource values from the selected public hosted config, including the registered Android `google_app_id`; manual JS Firebase configuration alone is insufficient. Debug, verification and emulator-config builds permanently deactivate analytics. The bare baseline contains no advertising SDK; the owner's 6 December AdMob request is a separate native implementation unit. Never include another target's SDK in Android. The Firebase JS SDK is limited to Auth, Functions and Firestore reads; native Firebase Messaging is used only after notification consent. Play Install Referrer is limited to the strict pending-entry handoff described above. Native views and Android-only commerce controllers stay in Android. Common race controllers live in `src/races/controllers`.
 - Purchases go only through Google Play Billing and are granted only by the backend after Play Developer API verification; the app never grants coins or Premium itself, and never ships another store's or provider's payment SDK.
 - Keep common local gameplay rules and authority in `src/gameplay`. Browser-only components and adapters stay inside the corresponding feature, and native views stay in Android. Callers import the canonical implementation directly.
 

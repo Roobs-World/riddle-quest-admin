@@ -1,6 +1,7 @@
 # Android and Google Play
 
-- [Expo branch setup and native builds](expo-branch.md)
+- [Current bare React Native release reconciliation](bare-release-reconciliation-2026-12-06.md)
+- [Historical Expo branch setup and native builds](expo-branch.md)
 - [Android Google account setup](android-google-account-setup.md)
 - [Android Google Play operations](android-google-play-operations.md)
 - [Android parity plan](android-parity-plan.md)

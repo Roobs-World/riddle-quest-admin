@@ -1,13 +1,11 @@
 package com.roobsworld.riddlequest
 
 import android.app.Application
-import android.content.res.Configuration
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
-import expo.modules.ApplicationLifecycleDispatcher
-import expo.modules.ExpoReactHostFactory
+import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.roobsworld.riddlequest.notifications.NotificationPackage
 import com.roobsworld.riddlequest.notifications.AndroidNotifications
 import com.roobsworld.riddlequest.auth.GoogleCredentialsPackage
@@ -20,7 +18,7 @@ import com.roobsworld.riddlequest.analytics.AnalyticsPackage
 class MainApplication : Application(), ReactApplication {
 
   override val reactHost: ReactHost by lazy {
-    ExpoReactHostFactory.getDefaultReactHost(
+    getDefaultReactHost(
       context = applicationContext,
       packageList =
         PackageList(this).packages.apply {
@@ -39,11 +37,5 @@ class MainApplication : Application(), ReactApplication {
     super.onCreate()
     AndroidNotifications.restore(this)
     loadReactNative(this)
-    ApplicationLifecycleDispatcher.onApplicationCreate(this)
-  }
-
-  override fun onConfigurationChanged(newConfig: Configuration) {
-    super.onConfigurationChanged(newConfig)
-    ApplicationLifecycleDispatcher.onConfigurationChanged(this, newConfig)
   }
 }
