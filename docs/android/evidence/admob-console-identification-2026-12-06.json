@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "recordedAt": "2026-12-06T15:07:51.856478Z",
+  "providerObservationSource": "Root coordinator authenticated Chrome readback supplied in the task; this worker did not browse the console. Exact provider observation timestamp not supplied.",
+  "status": "identifiers recorded privately; production disabled and approval unresolved",
+  "observations": {
+    "existingAppIdentified": true,
+    "existingInterstitialIdentified": true,
+    "accountVerification": "in progress; not approved",
+    "appReview": "requires review",
+    "servingLabel": "limited serving; not proof of actual ad delivery",
+    "storeLinkPresent": false,
+    "packageIdPresentInConsole": false,
+    "europeanConsentDraft": {
+      "count": 1,
+      "published": false,
+      "language": "English",
+      "refusalOption": "On for all regions",
+      "privacyPolicyUrlPresent": false
+    },
+    "audienceVendorDataSafetyDeviceEvidence": "unverified"
+  },
+  "privateConfiguration": {
+    "paths": [
+      "platforms/native/android/android/app/ads.properties",
+      "platforms/native/android/android/app/ads-approval.json"
+    ],
+    "gitIgnored": true,
+    "permissions": "0600",
+    "identifiersOmittedFromReceipt": true,
+    "allApprovalAssertionsFalse": true,
+    "approvalTimestampEmpty": true,
+    "approvalEvidenceReferencesEmpty": true,
+    "defaultMode": "disabled",
+    "productionGate": "Incomplete approval record fails source schema; no Gradle execution in this step"
+  },
+  "sealedSourceCommit": "c59e85513ed8ae165e8941b799183790bf9149b1",
+  "sealedReceiptCommit": "18d469645b18ade56717971dfc7ddd390df6c15f",
+  "artifacts": [
+    {
+      "mode": "disabled",
+      "bytes": 66625797,
+      "sha256": "0c2fa641a25e5129e22bf4c28800f670636de87417071d48b159bcc21d6fc9ce",
+      "unchanged": true
+    },
+    {
+      "mode": "test",
+      "bytes": 70308029,
+      "sha256": "80aeb96749be458ca4686bea266003d72bec23609c5735009de5c3cfe716ff9c",
+      "unchanged": true
+    }
+  ],
+  "actionsNotPerformed": [
+    "build",
+    "test suite",
+    "device action",
+    "ad request",
+    "UMP publication",
+    "upload",
+    "live backend change",
+    "portfolio or tracker change"
+  ],
+  "privacyDraft": "../android-privacy-and-data-safety.md#advertising-wording-for-an-enabled-android-release-draft",
+  "remaining": [
+    "AdMob account approval and app review",
+    "Verify store/package link",
+    "Publish actual privacy policy URL and review UMP message/vendors/audience",
+    "Actual consent and privacy-options device checks",
+    "Final Data safety disclosure and version-specific SDK data review"
+  ]
+}
