@@ -2,6 +2,8 @@
 
 The owner requested a bare React Native Android baseline before adding AdMob. This unit reconciles only Android bootstrap, build configuration and its dependency graph on `deploy/android`; it adds no advertising SDK, changes no live configuration and makes no upload. The existing `android-expo` and `android-react-native` worktrees, signing material and historical evidence remain intact.
 
+The reviewed source is committed as `b47ead28253da30b6a9fb57da5b187e990725881`. The [dated verification receipt](evidence/bare-release-reconciliation-2026-12-06.json) records the APK, toolchain, individual checks and source hashes. The build ran before that commit; all **1,268 captured tracked source/configuration inputs** were confirmed unchanged and committed equivalently. The receipt does not claim a post-commit build.
+
 ## Preserved target behavior
 
 The deployment branch started at `5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6`. Eight isolated bootstrap files were restored from reviewed main revision `66ef5b23aa7b349cbfd8def0c3e910e609a3e37f`: activity/application, debug manifest, Gradle settings, app registration, Babel, JavaScript entry and Metro. `RiddleQuest` now matches across AppRegistry, app.json and MainActivity. All seven native packages and notification restoration remain registered.

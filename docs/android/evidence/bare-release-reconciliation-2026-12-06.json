@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "observedAt": "2026-12-06T14:24:55Z",
+  "authorization": "Owner requested target-only bare React Native reconciliation and required release tests before an AdMob follow-up. No upload, paid action, live configuration or device mutation performed.",
+  "branch": "deploy/android",
+  "baseCommit": "5e6b1fcfe0ddb8fb1fba57f1b80f139b0e5031a6",
+  "bootstrapReferenceCommit": "66ef5b23aa7b349cbfd8def0c3e910e609a3e37f",
+  "committedEquivalentSource": "b47ead28253da30b6a9fb57da5b187e990725881",
+  "buildProvenance": {
+    "performedBeforeSourceCommit": true,
+    "explanation": "The verification build ran against the reviewed working tree. No runtime/build inputs changed afterward; all 1,268 captured tracked source/config/dependency inputs match the committed equivalent source. Later documentation edits do not change the APK. This is not a claim that the Gradle command ran after the commit.",
+    "trackedInputFiles": 1268,
+    "trackedInputAggregateSha256": "8991f301711b31544b32103085ef0ab6a016fdd72450fe6e3d0c363aa8f5c7ee",
+    "inputScope": [
+      "src",
+      "platforms/native/android",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      ".pnpmfile.cjs",
+      "patches"
+    ],
+    "changedReviewedSourceHashes": {
+      "platforms/native/android/android/app/build.gradle": "da2255ede2ce9dd5835eb6e0055752716a6374123f75ec3c8ebd48bb4681e45b",
+      "platforms/native/android/android/app/src/debug/AndroidManifest.xml": "dabbf1269f72668f3827d78cbb957cdaeeba4d1a0359a95d0de5c022c4650936",
+      "platforms/native/android/android/app/src/main/java/com/roobsworld/riddlequest/MainActivity.kt": "fc2903755ae5d76663f57e4ad2aee79b6cfb9f5d741df620f360160fee8ac5d1",
+      "platforms/native/android/android/app/src/main/java/com/roobsworld/riddlequest/MainApplication.kt": "cd74f15bec41653babc2419ef905510230ce819be0c7af10eebde773b96922bb",
+      "platforms/native/android/android/build.gradle": "27a2ea970fce4289704498153ba72b7cfd26c404a0100ba219c669e146717a58",
+      "platforms/native/android/android/settings.gradle": "bc35f207e0e1a355d647d54184b494c83c142963416cc6f5c1ade8fb395862b4",
+      "platforms/native/android/app.json": "968dc09804588fa5ce20767721636ed03aecea6d222563edac65b4de3b5b0e03",
+      "platforms/native/android/babel.config.js": "4f814c3b85c1f294ae7e4d6653bf5fc1e242e0cb096ccd827202a903f64749bf",
+      "platforms/native/android/index.js": "7ca70a28a1430ef28b0577e970c224956d0e1af20ce249982cefffaab3ce98d0",
+      "platforms/native/android/metro.config.js": "dc9cae96d92b1ea22783131cd5d87ec6546cfc5f3dc32eb0a928d1229fa08116",
+      "platforms/native/android/package.json": "ea9cff6bbe595c10de002261f7cb86e6e2ca9a85f5a651e0c9f16a1e1626f47d",
+      "pnpm-lock.yaml": "30a0cda0880249c64907381b13c8d14c57a9e553c00cb46e0a782cb429aa7dc8"
+    },
+    "preservedSourceHashes": {
+      "platforms/native/android/src/hosted/firebaseClient.ts": "4d625dbb4ff46f5a148b4d8f3baa3d57741fe83d0bc003b62f75d3c753e68f03",
+      "platforms/native/android/src/AndroidApp.tsx": "5babdef922113e4c9923e0d5ac29d0fb964ed748508bd6b3a55831f2b252ddf8",
+      "platforms/native/android/src/SoloPlayableApp.tsx": "3967e83a1486ee36be18f8154cfa108a0d30fe2a281e504fca226592fb136953",
+      "platforms/native/android/src/hosted/useAndroidEntries.ts": "c892f78aeaa8544f1d12453f877ce3081991a8ff43b2d12e731f8c9b4bb832e3",
+      "platforms/native/android/android/app/src/main/AndroidManifest.xml": "b5fed2e3724c8c33730bdfd3a751be35c4b32fabd48abdbff731d919cae5049c",
+      "package.json": "5981e0879a8e416df8f3f44a42a75ce4c77140c19b503a54b2a8d131c8d107c6"
+    },
+    "machineLocalHostedConfigPresent": false,
+    "privateSigningConfigPresent": false
+  },
+  "dependencyReview": {
+    "removedNativeDeclarations": [
+      "expo",
+      "expo-dev-client",
+      "babel-preset-expo"
+    ],
+    "changedImporters": [
+      "platforms/native/android"
+    ],
+    "packagesRemoved": 142,
+    "snapshotsRemoved": 142,
+    "packagesOrSnapshotsAdded": 0,
+    "packagesOrSnapshotsChanged": 0,
+    "otherImportersUnchanged": true,
+    "firstLockYamlDocumentUnchanged": true,
+    "installation": "offline frozen lock, root and Android only, ignore scripts; 939 reused / 0 downloaded"
+  },
+  "artifact": {
+    "kind": "verification APK",
+    "path": "platforms/native/android/android/app/build/outputs/apk/verification/app-verification.apk",
+    "bytes": 66603429,
+    "sha256": "fce2aa3e23b25de055b3bc66b2e8bfc3abd0774c1a3d71ab5896b8cad90d8994",
+    "applicationId": "com.roobsworld.riddlequest",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "compileSdk": 37,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "embeddedHermesSha256": "dc29f8da68eda907f6b2f81e3c98ac907726f176e9265824c8e771db8288839d",
+    "signer": "existing checked-in development/debug certificate",
+    "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "uploadSigned": false
+  },
+  "toolchain": {
+    "node": "24.17.0",
+    "pnpm": "12.21.0",
+    "reactNative": "0.88.1",
+    "react": "19.3.1",
+    "kotlin": "2.2.10",
+    "gradle": "9.4.1",
+    "androidGradlePlugin": "9.2.1",
+    "java": "25.0.2",
+    "ndk": "27.1.12297006",
+    "androidBuildTools": "37.0.0"
+  },
+  "verification": [
+    {
+      "command": "pnpm --filter @riddle-quest/android check:types",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm check:platform-layout",
+      "result": "passed",
+      "webApps": 7,
+      "releaseOwners": 49
+    },
+    {
+      "command": "pnpm --filter @riddle-quest/android test --runInBand --no-cache",
+      "result": "passed",
+      "suites": 29,
+      "tests": 261,
+      "failed": 0
+    },
+    {
+      "command": "./gradlew assembleVerification --offline --no-daemon --console=plain",
+      "cwd": "platforms/native/android/android",
+      "result": "passed",
+      "seconds": 59,
+      "executedTasks": 157
+    },
+    {
+      "command": "./gradlew :app:validateReleaseUploadSigning --offline --no-daemon --console=plain",
+      "result": "expected rejection",
+      "exitCode": 1,
+      "reason": "Missing private keystore.properties fields; no debug-signing fallback allowed"
+    },
+    {
+      "command": "./gradlew :app:validateGooglePlayReleaseConfig --offline --no-daemon --console=plain",
+      "result": "passed",
+      "exitCode": 0,
+      "configuration": "unchanged checked-in public example; not native provider acceptance"
+    },
+    {
+      "command": "apksigner verify --verbose --print-certs app-verification.apk",
+      "result": "passed",
+      "scheme": "v2",
+      "matchesExistingDebugCertificate": true
+    },
+    {
+      "command": "zipalign -c -P 16 4 app-verification.apk",
+      "result": "passed",
+      "actualArguments": [
+        "-c",
+        "-P",
+        "16",
+        "4"
+      ]
+    },
+    {
+      "command": "ZIP CRC, DEX class inventory, 64-bit ELF program headers and aapt2 manifest inspection",
+      "result": "passed",
+      "dexClasses": 19560,
+      "nativeAppClasses": 77,
+      "expoClasses": 0,
+      "inheritedAdsIdentifierClasses": 5,
+      "otherGoogleMobileAdsClasses": 0,
+      "verified64BitElfLibraries": 26,
+      "minimumLoadSegmentAlignment": 16384,
+      "cleartextTraffic": false,
+      "analyticsDeactivated": true,
+      "debuggableAttributePresent": false,
+      "advertisingIdPermissionPresent": false,
+      "externalStoragePermissionsPresent": false
+    },
+    {
+      "command": "./gradlew :app:dependencyInsight --dependency play-services-ads-identifier --configuration verificationRuntimeClasspath --offline --no-daemon --console=plain",
+      "result": "passed",
+      "finding": "play-services-ads-identifier 18.0.0 is inherited via Firebase Analytics 23.2.0 and measurement; no Mobile Ads SDK added"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "review": "Independent reviewer checked bootstrap/component registration, all seven native packages, signer/config safeguards, untouched auth/nav, parsed lockfile, final docs and independently rehashed the APK; no blocking finding.",
+  "inspectionCorrections": [
+    "The unchanged Google configuration validator passed; an initial expectation of missing OAuth was incorrect.",
+    "A broad gms.ads class scan matched only inherited Analytics identifier helpers; no Mobile Ads implementation was added."
+  ],
+  "nonFailingWarnings": [
+    "Existing React Native/native-module deprecations",
+    "Gradle 10 API compatibility warnings",
+    "Workspace Firebase Functions Node 22 engine warning under native Node 24 commands; no Functions execution"
+  ],
+  "notPerformed": [
+    "AdMob SDK integration",
+    "Device installation or gameplay",
+    "Personal-device clearing",
+    "Google Play upload",
+    "Upload-signed AAB build",
+    "Private credential copying or generation",
+    "Live backend/configuration change",
+    "CI/Actions"
+  ],
+  "remainingGates": [
+    "Separate AdMob integration/configuration/consent/lifecycle verification",
+    "Compatible non-clearing real-device verification of the bare APK",
+    "Upload-signing configuration in the release environment",
+    "Play Integrity and Google account linking acceptance",
+    "Real Play Billing, FCM and install-referrer acceptance",
+    "Play Console declarations, review and publication"
+  ]
+}
