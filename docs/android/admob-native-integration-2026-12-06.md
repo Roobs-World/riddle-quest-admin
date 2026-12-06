@@ -43,3 +43,5 @@ Before production: complete the actual AdMob app/unit/message and audience revie
 - [Google UMP integration](https://developers.google.com/admob/android/privacy): 4.0.0, launch updates, required form, `canRequestAds` and privacy options.
 
 The downloaded official Google Maven 1.7.0 AAR and Kotlin compiler confirmed the next-generation namespaces and actual method/property signatures. The existing Analytics advertising-ID helper dependency is not treated as the Mobile Ads SDK.
+
+The enabled SDK manifest adds the normal `READ_BASIC_PHONE_STATE` permission; its data use belongs in the production disclosure review. Advertising-ID and AdServices permissions remain removed. APK comparison also caught Google's library manifest removing `RECEIVE_BOOT_COMPLETED`; the app explicitly preserves this existing notification/work-scheduling permission in both modes. Neither artifact declares an ad auto-initialization provider.
