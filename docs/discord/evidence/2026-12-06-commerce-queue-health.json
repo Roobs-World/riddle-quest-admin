@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T13:59:58.655813+00:00",
+  "branch": "deploy/discord",
+  "baseCommit": "35cbbff07515d56de9703e2f75628f4813da6cf9",
+  "classification": "verified-source-preparation",
+  "testsAuthorisedByOwner": true,
+  "sourceSha256": {
+    "platforms/web/discord/server/commerce/queueHealth.ts": "26edfc36a9a3e5a957b7a936c2cdea55eb2ca18c6b93f21a3e1a14109a80e13a",
+    "platforms/web/discord/server/commerce/webhook.ts": "7917f691ae5519dc3484bc05adcc954cd181328194b30fe290ecdf98deaaf60f",
+    "platforms/web/discord/server/commerce/__tests__/queueHealth.test.ts": "db47704fc2490f58f024302be947ce8e26087985a8e25a5b7ca0fef90c143217",
+    "platforms/web/discord/server/commerce/__tests__/queueWorker.test.ts": "4293d63d6d1e26c61003963097c1525ba8eee889c01d5adcb1c60f68a3b2b659",
+    "platforms/web/discord/server/commerce/__tests__/jest.config.cjs": "bd010053a20bb35324789d906ca47d07b3dfd0b39821595b2087d9d3f01e3ec5",
+    "platforms/web/discord/server/commerce/__tests__/tsconfig.json": "5b1ee7110ded9744ba57ecd0807092d1337afd4e91a6d8e39d0b5dc0bdaf6ab7",
+    "firebase-functions/firestore.indexes.json": "00d2f5a122fc70c5da6da375851011b14183cae35207835ff889e077901ea7c1"
+  },
+  "compiledHelper": {
+    "path": "firebase-functions/lib/platforms/web/discord/server/commerce/queueHealth.js",
+    "sha256": "5a130050b6c76176c264f54fcf266bab3141ffe6c451048441f1171e33a1bfee"
+  },
+  "checks": [
+    {
+      "command": "pnpm --dir firebase-functions exec jest --config ../platforms/web/discord/server/commerce/__tests__/jest.config.cjs --runInBand",
+      "result": "passed",
+      "suites": 2,
+      "tests": 15,
+      "method": "Hermetic mocked queue and worker unit tests; no provider or Firestore connection"
+    },
+    {
+      "command": "pnpm --dir firebase-functions exec tsc -p ../platforms/web/discord/server/commerce/__tests__/tsconfig.json --noEmit",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm --dir firebase-functions check:types",
+      "result": "passed",
+      "modules": 299,
+      "runtimeReferences": 1544
+    },
+    {
+      "command": "pnpm check:platform-layout",
+      "result": "passed"
+    },
+    {
+      "command": "pnpm check:functions-layout",
+      "result": "passed",
+      "folders": 42,
+      "largestDirectNonTestFiles": 15
+    },
+    {
+      "command": "pnpm --dir firebase-functions build",
+      "result": "passed",
+      "compiledModules": 299,
+      "artifactDependencyReferences": 1540,
+      "uploadFiles": 600,
+      "capacity": "zero warm instances and no maximum-instance resets"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "runtimeBounds": {
+    "healthQueries": 3,
+    "maximumReturnedDocuments": 43,
+    "healthWaitTimeoutMs": 3000,
+    "workerJobLimit": 2,
+    "workerSchedule": "every 5 minutes"
+  },
+  "releaseBoundary": {
+    "deployed": false,
+    "indexDeployed": false,
+    "paidActivation": false,
+    "liveMetricsObserved": false,
+    "newFrontendArchive": false
+  },
+  "limits": [
+    "Health samples are independent non-atomic queries. Counts above 20 are lower bounds.",
+    "Due records match the existing worker nextAttemptAt query, not a state-only pending filter.",
+    "Oldest indexed pending age assumes schema-valid createdAt; malformed clocks outside the sample are not ruled out.",
+    "The timeout limits waiting; it does not cancel an already issued Firestore read.",
+    "A build and mocked unit tests do not demonstrate production query/index readiness or provider acceptance."
+  ]
+}

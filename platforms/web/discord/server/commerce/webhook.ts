@@ -7,6 +7,7 @@ import {DISCORD_IDENTITIES, discordIdentityId, isDiscordUid, validDiscordGenerat
 import {discordObject} from "../api/client";
 import {discordCommerceCatalog} from "./catalog";
 import {reconcileDiscordForUser} from "./reconcile";
+import {reportDiscordQueueHealth, type DiscordQueueOutcomes} from "./queueHealth";
 
 /** Acknowledge only after durable enqueue. Secrets and unsigned events never enter fulfillment. */
 export const discordCommerceWebhook = onRequestWithSentry("discordCommerceWebhook", {
@@ -52,17 +53,25 @@ export const processDiscordCommerceEvents = onScheduleWithSentry("processDiscord
   schedule: "every 5 minutes", timeZone: "Etc/UTC", timeoutSeconds: 120, minInstances: 0, secrets: [discordBotToken],
 }, async () => {
   if (!discordCommerceCatalog().enabled) return;
-  const db = admin.firestore(); const pending = await db.collection("discordCommerceEvents").where("nextAttemptAt", "<=", new Date()).orderBy("nextAttemptAt").limit(2).get();
-  for (const job of pending.docs) {
-    const data = job.data(); if (!isDiscordUid(data.uid ?? "") || !validDiscordGeneration(data.generation) || !snowflake(data.entitlementId)) throw new Error("discord-invalid-event-job");
-    const identity = (await db.collection(DISCORD_IDENTITIES).doc(data.identityId).get()).data();
-    if (identity?.uid !== data.uid || identity?.accountGeneration !== data.generation || identity?.status !== "active") {await job.ref.update({state: "retired", nextAttemptAt: admin.firestore.FieldValue.delete(), expiresAt: new Date(Date.now() + 30 * 86_400_000)}); continue;}
-    try {
-      await runWithJestAccountOperationLease(data.uid, 60, () => reconcileDiscordForUser(data.uid, data.generation, {entitlementId: data.entitlementId}));
-      await job.ref.update({state: "completed", completedAt: new Date(), nextAttemptAt: admin.firestore.FieldValue.delete(), expiresAt: new Date(Date.now() + 30 * 86_400_000)});
-    } catch {
-      const attempts = Math.min(20, (Number.isSafeInteger(data.attempts) ? data.attempts : 0) + 1);
-      await job.ref.update({attempts, nextAttemptAt: new Date(Date.now() + Math.min(3_600_000, 30_000 * 2 ** attempts))});
+  const db = admin.firestore();
+  const outcomes: DiscordQueueOutcomes = {selected: 0, completed: 0, retired: 0, deferred: 0, interrupted: true};
+  try {
+    const pending = await db.collection("discordCommerceEvents").where("nextAttemptAt", "<=", new Date()).orderBy("nextAttemptAt").limit(2).get();
+    outcomes.selected = pending.size;
+    for (const job of pending.docs) {
+      const data = job.data(); if (!isDiscordUid(data.uid ?? "") || !validDiscordGeneration(data.generation) || !snowflake(data.entitlementId)) throw new Error("discord-invalid-event-job");
+      const identity = (await db.collection(DISCORD_IDENTITIES).doc(data.identityId).get()).data();
+      if (identity?.uid !== data.uid || identity?.accountGeneration !== data.generation || identity?.status !== "active") {await job.ref.update({state: "retired", nextAttemptAt: admin.firestore.FieldValue.delete(), expiresAt: new Date(Date.now() + 30 * 86_400_000)}); outcomes.retired++; continue;}
+      try {
+        await runWithJestAccountOperationLease(data.uid, 60, () => reconcileDiscordForUser(data.uid, data.generation, {entitlementId: data.entitlementId}));
+        await job.ref.update({state: "completed", completedAt: new Date(), nextAttemptAt: admin.firestore.FieldValue.delete(), expiresAt: new Date(Date.now() + 30 * 86_400_000)});
+        outcomes.completed++;
+      } catch {
+        const attempts = Math.min(20, (Number.isSafeInteger(data.attempts) ? data.attempts : 0) + 1);
+        await job.ref.update({attempts, nextAttemptAt: new Date(Date.now() + Math.min(3_600_000, 30_000 * 2 ** attempts))});
+        outcomes.deferred++;
+      }
     }
-  }
+    outcomes.interrupted = false;
+  } finally {await reportDiscordQueueHealth(db, outcomes);}
 });

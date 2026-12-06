@@ -1,0 +1,12 @@
+{
+  "extends": "../../../../../../firebase-functions/config/testing/tsconfig.test.json",
+  "compilerOptions": {
+    "paths": {
+      "firebase-functions": ["../../../../../../firebase-functions/node_modules/firebase-functions"],
+      "firebase-functions/params": ["../../../../../../firebase-functions/node_modules/firebase-functions/lib/params/index.d.ts"],
+      "firebase-functions/v2/https": ["../../../../../../firebase-functions/node_modules/firebase-functions/lib/v2/providers/https.d.ts"],
+      "firebase-admin/firestore": ["../../../../../../firebase-functions/node_modules/firebase-admin/lib/firestore/index.d.ts"]
+    }
+  },
+  "include": ["*.test.ts", "../*.ts"]
+}
