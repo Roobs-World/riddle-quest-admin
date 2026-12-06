@@ -41,15 +41,25 @@
     "application": "Partially filled with known identity, project and account information",
     "submitted": false,
     "missing": [
-      "Required phone number",
       "Factual daily-player range",
-      "CAPTCHA completion"
+      "CAPTCHA completion after required fields are ready"
     ],
     "captchaChecked": false,
     "ownerInformationRequested": true,
     "accessApproved": false,
     "siteApprovalVerified": false,
-    "cmpApprovalVerified": false
+    "cmpApprovalVerified": false,
+    "phoneProvidedPrivately": true,
+    "dailyPlayers": "Owner confirms unknown; no range selected",
+    "dailyPlayerChoices": [
+      "0–5,000",
+      "5,000–50,000",
+      "50,000–250,000",
+      "250,000+"
+    ],
+    "unknownChoiceAvailable": false,
+    "captchaAuthorizedWhenReady": true,
+    "captchaDeferredReason": "Required factual daily-player range is unresolved"
   },
   "externalEffects": {
     "consentDraftSaved": true,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-06T15:06:03.934403+00:00",
+  "updatedAt": "2026-12-06T15:07:09.985752+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -11220,7 +11220,7 @@
         "url": "https://riddle-quest-web.vercel.app/",
         "note": "Public at riddle-quest-web.vercel.app. Full game for guests and signed-in players; signed-in Multiplayer (LIVE PVP Race to 10) verified. Live Stripe coin shop: six GBP packs (£0.99–£19.99, tax-inclusive, automatic tax) reach Stripe Checkout for RoobsWorld; no purchase was completed in verification."
       },
-      "nextAction": "Owner: add tax registrations (e.g. UK VAT) in Stripe if required. Then complete one real low-value purchase and refund to verify grant, webhook settlement and reversal; run a two-account multiplayer race. Advertising: keep the H5 adapter disabled until separate AdSense H5/site approval and consent configuration are verified. The H5 application is partially filled but unsubmitted; required phone, factual daily-player range and CAPTCHA remain. Finish the applicable privacy/CMP work and approved-origin device checks; the Android consent draft and AdMob review do not establish browser H5 approval.",
+      "nextAction": "Owner: add tax registrations (e.g. UK VAT) in Stripe if required. Then complete one real low-value purchase and refund to verify grant, webhook settlement and reversal; run a two-account multiplayer race. Advertising: keep the H5 adapter disabled until separate AdSense H5/site approval and consent configuration are verified. The H5 application is partially filled but unsubmitted; phone is supplied, but actual daily players are unknown and the required field has no Unknown choice. Establish a factual daily range before the authorized CAPTCHA step; do not guess. Finish the applicable privacy/CMP work and approved-origin device checks; the Android consent draft and AdMob review do not establish browser H5 approval.",
       "record": {
         "basis": "provider-observation",
         "date": "2026-11-30T16:41:08.541Z",
@@ -11508,7 +11508,7 @@
           "status": "unverified",
           "observedAt": "2026-12-06",
           "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/evidence/google-setup-followup-2026-12-06.json",
-          "note": "H5 application is partially filled but unsubmitted: required phone, actual daily-player range and CAPTCHA remain missing. AdSense H5/site/CMP approvals remain unverified. The Android-only unpublished consent draft and AdMob account review do not establish browser approval."
+          "note": "H5 application is partially filled but unsubmitted. Phone was supplied privately; actual daily players remain unknown and the required range has no Unknown choice, so no value was guessed. CAPTCHA remains unchecked until fields are ready. H5/site/CMP approvals are unverified; the Android consent draft and AdMob review do not establish browser approval."
         },
         "serving": {
           "status": "disabled",
