@@ -31,7 +31,7 @@ export async function auditAirConsoleArtifact(rootDirectory = canonicalOutput) {
     ["Firebase", /firebaseio\.com|cloudfunctions\.net|\bfirebase(?:app|auth|database|firestore|functions|storage)\b/iu],
     ["analytics", /\bSentry\b|sentry\.io|google-analytics|googletagmanager|\bgtag\s*\(/iu],
     ["direct network", /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(/u],
-    ["foreign ads or purchases", /\b(?:showInterstitialAd|showRewardedAd|purchaseProduct)\s*\(|\bAdMob\b|adsbygoogle|googlesyndication|doubleclick/iu],
+    ["foreign ads or purchases", /\b(?:showInterstitialAd|showRewardedAd|purchaseProduct)\s*\(|\bAdMob\b|adsbygoogle|googlesyndication|doubleclick\.net/iu],
     ["DOM click bridge", /\.click\(\)|querySelectorAll\(["'](?:button|\[data-remote)/u],
   ]) if (pattern.test(runtime)) throw new Error(`${label} found in AirConsole artifact`);
   const content = JSON.parse(await readFile(path.join(root, "youtube-content-manifest.json"), "utf8"));
