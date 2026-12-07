@@ -45,3 +45,20 @@ A synchronous failure before provider invocation completes without an ad. A thro
 Behavior tests cover consent, exact origin, readiness, no-fill, duplicate admission, actual sound state, late callbacks, storage failures, ownership retirement, wrapper propagation and independent pause/audio. The disabled build is audited for absent Google code and requests. These checks are source/artifact verification, not Google approval, deployed CMP acceptance or served-ad evidence. The account is under review; H5 access and site/CMP approval remain unverified. No production switch was enabled.
 
 The [6 December candidate receipt](evidence/google-h5-consumer-2026-12-06.json) records the exact source and archive, 51 focused tests, disabled-artifact audit and outstanding approval/hosting gates.
+
+## AdSense account, ad domain and ads.txt, 7 December 2026
+
+The owner chose Google AdSense H5 Games Ads for the web targets that lack their own advertising API: the standalone web game only. Facebook (its own ads API), Jest, Reddit, YouTube, Netflix, Yahoo, portal builds hosted on a provider's CDN and the Android app (AdMob) remain outside this scope. Interstitials come first: the existing guest result-screen `next` placement will be enabled once Google approves. Web rewarded placements are a later follow-up.
+
+Recorded decisions and completed setup:
+
+| Item | State |
+| --- | --- |
+| Publisher | `ca-pub-7987225509395106`, as supplied by the owner. AdSense account approval is not yet verified. |
+| Planned `siteOrigin` | `https://play.roobsworld.com`, a subdomain of the owner's site `roobsworld.com`, so AdSense reviews one owned site rather than `vercel.app`. |
+| Vercel | `play.roobsworld.com` attached to project `riddle-quest-web` on 7 December. Vercel reports ownership verified for the team's `roobsworld.com`. |
+| DNS | **Owner action:** the `roobsworld.com` zone is not in any of the owner's Google Cloud projects (Google-managed `ns-cloud-a*.googledomains.com`, probably the registrar's DNS). Add `CNAME play → 4241ab3abec2099c.vercel-dns-016.com.` at the registrar. |
+| ads.txt | Live at `https://roobsworld.com/ads.txt` (also `www`) with `google.com, pub-7987225509395106, DIRECT, f08c47fec0942fa0`, deployed by the portfolio production workflow (revision `1c831ed7`). Root-domain ads.txt covers the subdomain. |
+| Game origin | `online.config.json` still names `https://riddle-quest-web.vercel.app`. Moving the canonical origin needs a rebuilt and approved web release after DNS resolves. Firebase Auth authorized domains do not list either Vercel origin and were left unchanged. |
+
+Remaining owner steps before `ads.config.json` can leave disabled mode: confirm the AdSense account is approved; add `roobsworld.com` under **Sites** and request review; apply for H5 Games Ads access; publish a certified-CMP **Privacy & messaging** GDPR message for the site and supply its generated code. Then commit the approval evidence and consent bootstrap as described above, build the approved artifact for `https://play.roobsworld.com`, and verify it on that origin. None of these approvals has been observed.
