@@ -14,10 +14,15 @@ import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
+import com.google.android.libraries.ads.mobile.sdk.rewarded.OnUserEarnedRewardListener
+import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAd
+import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAdEventCallback
+import com.google.android.libraries.ads.mobile.sdk.rewarded.ServerSideVerificationOptions
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.roobsworld.riddlequest.BuildConfig
+import java.util.UUID
 import java.util.concurrent.Executors
 
 /** All mutable SDK admission and callbacks are serialized on the Android main thread. */
@@ -41,13 +46,20 @@ class AdsModule(private val context: ReactApplicationContext) : ReactContextBase
   private var loading: Promise? = null
   private var showing: Promise? = null
   private var initialized = false
+  private var rewardedLoaded: RewardedAd? = null
+  private var rewardedLoadedAt = 0L
+  /** In-flight rewarded load and its own waiters; replaced or cleared to retire a stale load. */
+  private class RewardedLoad {val waiters = mutableListOf<(RewardedAd?) -> Unit>()}
+  private var rewardedLoading: RewardedLoad? = null
   private val enabled get() = BuildConfig.RQ_ADS_MODE != "disabled"
+  private val rewardedConfigured get() = enabled && BuildConfig.RQ_ADS_REWARDED_UNIT_ID.isNotEmpty()
 
   init {context.addLifecycleEventListener(this)}
   override fun getName() = NAME
   private fun state() = Arguments.createMap().apply {
     putString("mode", BuildConfig.RQ_ADS_MODE)
     putBoolean("canRequestAds", enabled && !recoveryRequired && consentUpdated && consent.canRequestAds())
+    putBoolean("rewardedAvailable", rewardedConfigured && !recoveryRequired && consentUpdated && consent.canRequestAds())
     putBoolean("privacyOptionsRequired", enabled && consentUpdated && consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED)
     putBoolean("presenting", presenting)
     putBoolean("recoveryRequired", recoveryRequired)
@@ -57,7 +69,20 @@ class AdsModule(private val context: ReactApplicationContext) : ReactContextBase
   }
   private fun admission(expected: String, generation: Long) = !retired && !recoveryRequired && enabled && foreground && !presenting &&
     owner == expected && epoch == generation && consentUpdated && consent.canRequestAds() && context.currentActivity?.isFinishing == false
-  private fun discard() {loaded?.destroy(); loaded = null; loading?.resolve(false); loading = null}
+  private fun discard() {
+    loaded?.destroy(); loaded = null; loading?.resolve(false); loading = null
+    rewardedLoaded?.destroy(); rewardedLoaded = null; rewardedLoading = null
+  }
+  /** Initializes the SDK once, off the main thread, then continues on it. */
+  private fun withSdk(ready: () -> Unit, failed: () -> Unit) {
+    if (initialized) {ready(); return}
+    initializer.execute {
+      try {
+        if (!MobileAds.isInitialized) MobileAds.initialize(context, InitializationConfig.Builder(BuildConfig.RQ_ADS_APP_ID).build())
+        main.post {initialized = true; ready()}
+      } catch (_: Exception) {main.post {failed()}}
+    }
+  }
   private fun ambiguousPresentation() {recoveryRequired = true; epoch++; owner = null; discard(); publish()}
   @ReactMethod fun addListener(name: String) {}
   @ReactMethod fun removeListeners(count: Double) {}
@@ -127,13 +152,7 @@ class AdsModule(private val context: ReactApplicationContext) : ReactContextBase
         override fun onAdFailedToLoad(adError: LoadAdError) {main.post {complete(null)}}
       })} catch (_: Exception) {complete(null)}
     }
-    if (initialized) load()
-    else initializer.execute {
-      try {
-        if (!MobileAds.isInitialized) MobileAds.initialize(context, InitializationConfig.Builder(BuildConfig.RQ_ADS_APP_ID).build())
-        main.post {initialized = true; load()}
-      } catch (_: Exception) {main.post {complete(null)}}
-    }
+    withSdk({load()}, {complete(null)})
   }}
   @ReactMethod fun show(expected: String, promise: Promise) {main.post {
     val ad = loaded
@@ -154,6 +173,73 @@ class AdsModule(private val context: ReactApplicationContext) : ReactContextBase
       ambiguousPresentation()
     }
     // No synthetic dismissal timer: a visible native surface owns its actual completion.
+  }}
+  /** Loads one rewarded ad for the bound owner; a loaded ad expires after five minutes. */
+  @ReactMethod fun preloadRewarded(expected: String, promise: Promise) {main.post {loadRewarded(expected, epoch) {promise.resolve(it != null)}}}
+  private fun loadRewarded(expected: String, generation: Long, done: (RewardedAd?) -> Unit) {
+    if (!rewardedConfigured || !admission(expected, generation)) {done(null); return}
+    val existing = rewardedLoaded
+    if (existing != null && SystemClock.elapsedRealtime() - rewardedLoadedAt < 300000) {done(existing); return}
+    // A player tap during a preload waits for that same load instead of failing.
+    rewardedLoading?.let {it.waiters.add(done); return}
+    rewardedLoaded?.destroy(); rewardedLoaded = null
+    val marker = RewardedLoad()
+    rewardedLoading = marker
+    marker.waiters.add(done)
+    var settled = false
+    fun complete(ad: RewardedAd?) {
+      if (settled) {ad?.destroy(); return}
+      settled = true
+      val waiters = marker.waiters.toList(); marker.waiters.clear()
+      if (rewardedLoading !== marker || !admission(expected, generation)) {
+        ad?.destroy(); if (rewardedLoading === marker) rewardedLoading = null
+        waiters.forEach {it(null)}; return
+      }
+      rewardedLoading = null; rewardedLoaded = ad; rewardedLoadedAt = SystemClock.elapsedRealtime()
+      waiters.forEach {it(ad)}
+    }
+    main.postDelayed({complete(null)}, 15000)
+    withSdk({
+      try {RewardedAd.load(AdRequest.Builder(BuildConfig.RQ_ADS_REWARDED_UNIT_ID).build(), object : AdLoadCallback<RewardedAd> {
+        override fun onAdLoaded(ad: RewardedAd) {main.post {complete(ad)}}
+        override fun onAdFailedToLoad(adError: LoadAdError) {main.post {complete(null)}}
+      })} catch (_: Exception) {complete(null)}
+    }, {complete(null)})
+  }
+  /**
+   * Shows a player-requested rewarded ad. Only a SecureRandom nonce is sent to Google as
+   * server-side-verification custom data; the game grants nothing until the server receives
+   * Google's signed callback for that nonce.
+   */
+  @ReactMethod fun showRewarded(expected: String, promise: Promise) {main.post {
+    val generation = epoch
+    fun result(outcome: String, nonce: String? = null) = Arguments.createMap().apply {
+      putString("outcome", outcome); if (nonce == null) putNull("nonce") else putString("nonce", nonce)
+    }
+    loadRewarded(expected, generation) load@ {ad ->
+      val activity = context.currentActivity
+      if (ad == null || activity == null || !admission(expected, generation)) {promise.resolve(result("skipped")); return@load}
+      val nonce = "rv-" + UUID.randomUUID().toString()
+      val operation = ++presentationEpoch
+      var earned = false
+      rewardedLoaded = null; showing = promise; presenting = true; publish()
+      fun finish(outcome: String) {
+        if (retired || operation != presentationEpoch || showing !== promise) return
+        showing = null; presenting = false; ad.destroy(); publish()
+        promise.resolve(if (outcome == "dismissed" && earned) result("earned", nonce) else result(outcome))
+      }
+      try {
+        ad.setServerSideVerificationOptions(ServerSideVerificationOptions("", nonce))
+        ad.adEventCallback = object : RewardedAdEventCallback {
+          override fun onAdDismissedFullScreenContent() {main.post {finish("dismissed")}}
+          override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {main.post {finish("failed")}}
+        }
+        ad.show(activity, OnUserEarnedRewardListener {main.post {if (operation == presentationEpoch) earned = true}})
+      } catch (_: Exception) {
+        // As with interstitials, a failed invocation may still have scheduled a fullscreen surface.
+        ambiguousPresentation()
+      }
+    }
   }}
   override fun onHostResume() {main.post {foreground = true; if (consentRequested && !consentUpdated) gather(null)}}
   override fun onHostPause() {main.post {foreground = false; epoch++; discard()}}

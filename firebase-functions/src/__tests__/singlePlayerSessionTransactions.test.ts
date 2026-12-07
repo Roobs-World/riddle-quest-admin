@@ -422,6 +422,14 @@ describe("single-player session transactions", () => {
     ).resolves.toMatchObject({attempts: 6, isCorrect: false, gameOver: true});
   });
 
+  it("grants an AdMob-verified extra try with zero coins and records its funding", async () => {
+    mockDocuments.set(userPath, {...baseUser(), coins: 0});
+    mockDocuments.set(sessionPath(), baseSession({attempts: 5, awaitingContinue: true}));
+    await expect(grantAuthoritativeContinue(USER_ID, "classic", "classic-1", "rv-3f1c2a9e-7b4d-4c1a-9e2f-0123456789ab", TOKEN, "admob-rewarded")).resolves.toBe(0);
+    expect(mockDocuments.get(userPath)?.coins).toBe(0);
+    expect(mockDocuments.get(sessionPath())).toMatchObject({hasUsedContinue: true, awaitingContinue: false, continueFunding: "admob-rewarded"});
+  });
+
   it("grants one rewarded extra try with zero coins and cannot stack it with paid continue", async () => {
     mockDocuments.set(userPath, {...baseUser(), coins: 0});
     mockDocuments.set(sessionPath(), baseSession({attempts: 5, awaitingContinue: true}));

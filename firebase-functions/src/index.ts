@@ -61,6 +61,7 @@ import {dispatchAndroidNotification} from "../../platforms/native/android/server
 import {provisionAndroidAccount} from "../../platforms/native/android/server/provisionAndroidAccount";
 import {grantAndroidPurchase, syncAndroidSubscriptions} from "../../platforms/native/android/server/androidPurchaseEndpoints";
 import {exchangeAndroidAttestation, issueAndroidAttestationNonce} from "../../platforms/native/android/server/androidAttestation";
+import {admobRewardedVerification, claimAndroidRewardedContinue} from "../../platforms/native/android/server/androidRewardedContinue";
 import {facebookDataDeletionCallback, facebookDataDeletionStatus} from "../../platforms/web/facebook/server/facebookDataDeletionEndpoints";
 import {listFacebookTournament, recordFacebookTournament} from "../../platforms/web/facebook/server/race/facebookTournamentCallable";
 import {blockRival, reportRival} from "./social/socialSafetyCallables";
@@ -139,6 +140,8 @@ export {
   syncAndroidSubscriptions,
   issueAndroidAttestationNonce,
   exchangeAndroidAttestation,
+  admobRewardedVerification,
+  claimAndroidRewardedContinue,
   issueFacebookIdentityNonce,
   exchangeFacebookIdentity,
   grantFacebookPurchase,

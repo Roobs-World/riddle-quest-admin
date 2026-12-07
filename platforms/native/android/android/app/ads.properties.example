@@ -2,5 +2,7 @@
 # Default builds are disabled. Debug/verification test ads use -PriddleQuestAdsMode=test.
 appId=
 interstitialUnitId=
+# Optional. Requires the server-side verification URL to be set on this unit in AdMob.
+rewardedUnitId=
 accountApproved=false
 approvedConsentEvidence=ads-approval.json

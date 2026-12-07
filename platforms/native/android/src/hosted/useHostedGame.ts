@@ -9,6 +9,7 @@ import {readPendingGuessJournal} from "../../../../../src/gameplay/session/journ
 import {deleteYouTubeAnswerLetter, insertYouTubeAnswerText} from "../../../../../src/gameplay/input/localInput";
 import type {AndroidPendingPlayStorage} from "./pendingPlayStorage";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import type {RewardedContinueInput, RewardedContinueResult} from "../ads/androidRewardedContinue";
 /** Positional colour of one accepted letter, matching the shared single-player feedback names. */
 export type HostedFeedback = "green" | "yellow" | "red";
 /** One accepted guess as the server scored it. */
@@ -70,6 +71,8 @@ export type HostedGameState =
 export type HostedGameOptions = Readonly<{
   /** Provisional Play journal; without it drafts and in-flight guesses live only in memory. */
   journal?: AndroidPendingPlayStorage;
+  /** Player-requested rewarded video followed by a server-verified continue (Android AdMob builds only). */
+  rewardedContinue?: (input: RewardedContinueInput) => Promise<RewardedContinueResult>;
 }>;
 /** Controller returned by {@link useHostedGame}. */
 export type HostedGameController = Readonly<{
@@ -89,6 +92,8 @@ export type HostedGameController = Readonly<{
   hint: () => void;
   /** Buys the extra attempt. */
   buyContinue: () => void;
+  /** Watches a rewarded video for the extra attempt; a no-op when the device offers none. */
+  watchAdToContinue: () => void;
   /** Declines the extra attempt and settles the loss. */
   finish: () => void;
   /** Skips the current Classic riddle for coins. */
@@ -195,6 +200,9 @@ export function useHostedGame(services: HostServices, mode: WebGameMode, locale:
   const accountRef = useRef<AuthSnapshot>({user: null, profile: null});
   /** Journal storage, when the device provides one. */
   const journal = options.journal;
+  /** Latest rewarded-continue adapter; read at click time so a new callback never rebuilds the controller. */
+  const rewardedRef = useRef(options.rewardedContinue);
+  rewardedRef.current = options.rewardedContinue;
   /** Journal scope for the signed-in account and locale, once known. */
   const scopeRef = useRef<string | null>(null);
   /** Guess sent but not yet confirmed; redelivered with the same request id. */
@@ -532,6 +540,17 @@ export function useHostedGame(services: HostServices, mode: WebGameMode, locale:
           });
           recordHelp(riddle, "continue", SOLO_COIN_COSTS.continue);
           publish(riddle, rows, {awaitingContinue: false, hasUsedContinue: true});
+        }),
+      watchAdToContinue: () =>
+        operate("rewarded_continue", async (riddle, rows) => {
+          const rewarded = rewardedRef.current;
+          if (!rewarded) return false;
+          const outcome = await rewarded({gameMode: riddle.gameMode, riddleId: riddle.riddleId, sessionToken: riddle.sessionToken});
+          if (outcome === "pending") throw Object.assign(new Error("rewarded-verification-pending"), {code: "unavailable"});
+          if (outcome !== "granted") return false;
+          trackEvent("continue_used", {game_mode: riddle.gameMode, play_surface: "online", cost: 0});
+          publish(riddle, rows, {awaitingContinue: false, hasUsedContinue: true});
+          return undefined;
         }),
       finish: () => operate("finish", (riddle, rows) => complete(riddle, rows)),
       skip: () =>

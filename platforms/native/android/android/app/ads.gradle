@@ -6,13 +6,23 @@ def adsFile = file("ads.properties")
 if (adsFile.exists()) adsFile.withInputStream { adsProperties.load(it) }
 def appId = ""
 def unitId = ""
+def rewardedUnitId = ""
 if (adsMode == "test") {
     appId = "ca-app-pub-3940256099942544~3347511713"
     unitId = "ca-app-pub-3940256099942544/1033173712"
+    // Google's sample rewarded unit. Its rewards are never server-verified, so test builds
+    // exercise the video flow only; a real unit plus registered test device verifies the grant.
+    rewardedUnitId = "ca-app-pub-3940256099942544/5224354917"
 }
 if (adsMode == "production") {
     appId = adsProperties.getProperty("appId", "").trim()
     unitId = adsProperties.getProperty("interstitialUnitId", "").trim()
+    // Optional: without a rewarded unit the game simply never offers the rewarded continue.
+    rewardedUnitId = adsProperties.getProperty("rewardedUnitId", "").trim()
+    if (rewardedUnitId && (!(rewardedUnitId ==~ /ca-app-pub-[0-9]{16}\/[0-9]{10}/) || rewardedUnitId.contains("3940256099942544") ||
+        rewardedUnitId.split("/")[0] != appId.split("~")[0] || rewardedUnitId == unitId)) {
+        throw new GradleException("Production rewardedUnitId must be a real, distinct unit from the same AdMob publisher")
+    }
     if (!(appId ==~ /ca-app-pub-[0-9]{16}~[0-9]{10}/) || !(unitId ==~ /ca-app-pub-[0-9]{16}\/[0-9]{10}/) ||
         appId.contains("3940256099942544") || unitId.contains("3940256099942544") ||
         appId.split("~")[0] != unitId.split("/")[0] ||
@@ -26,7 +36,7 @@ if (adsMode == "production") {
     def approval = new groovy.json.JsonSlurper().parse(evidenceFile)
     def checks = ["accountApproved", "appOwnershipVerified", "consentMessagePublished", "consentFlowVerified", "privacyOptionsVerified", "audienceReviewed", "dataSafetyReviewed"]
     if (!(approval instanceof Map) || approval.schemaVersion != 1 || approval.appId != appId || approval.interstitialUnitId != unitId ||
-        checks.any { approval[it] != true } || !(approval.verifiedAt instanceof String) ||
+        checks.any { approval[it] != true } || (rewardedUnitId && (approval.rewardedUnitId != rewardedUnitId || approval.rewardedVerificationUrlConfigured != true)) || !(approval.verifiedAt instanceof String) ||
         !(approval.evidenceReferences instanceof List) || approval.evidenceReferences.isEmpty() ||
         approval.evidenceReferences.any { !(it instanceof String) || it.trim().length() < 10 || it ==~ /(?i).*(TODO|TBC|PENDING|UNKNOWN).*/ }) {
         throw new GradleException("Production AdMob approval evidence must match the app/unit and record every reviewed account, consent, audience and disclosure check")
@@ -41,6 +51,7 @@ android {
         buildConfigField "String", "RQ_ADS_MODE", groovy.json.JsonOutput.toJson(adsMode)
         buildConfigField "String", "RQ_ADS_APP_ID", groovy.json.JsonOutput.toJson(appId)
         buildConfigField "String", "RQ_ADS_UNIT_ID", groovy.json.JsonOutput.toJson(unitId)
+        buildConfigField "String", "RQ_ADS_REWARDED_UNIT_ID", groovy.json.JsonOutput.toJson(rewardedUnitId)
         manifestPlaceholders.riddleQuestAdsAppId = appId
     }
 }

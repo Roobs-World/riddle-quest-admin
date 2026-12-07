@@ -9,7 +9,7 @@ const ready: RestoreOutcome = {coinsAwarded: 0, failedPurchases: 0, activeSkus: 
 function fixture(restore: () => Promise<RestoreOutcome>) {
   const bind = jest.fn(async (_uid: string | null) => {});
   const ads: AndroidAdController = {bind, prepare: jest.fn(async () => {}), start: async () => {}, atResult: async () => {}, privacyOptions: async () => {}, closeForRecovery: async () => {}, dispose: () => {},
-    getSnapshot: () => ({mode: "test", canRequestAds: true, privacyOptionsRequired: false, presenting: false, recoveryRequired: false}), subscribe: () => () => {}};
+    getSnapshot: () => ({mode: "test", canRequestAds: true, rewardedAvailable: false, privacyOptionsRequired: false, presenting: false, recoveryRequired: false}), subscribe: () => () => {}, rewardedOffered: () => false, prepareRewarded: async () => {}, showRewarded: async () => ({outcome: "unavailable" as const, nonce: null})};
   const commerce: AndroidCommerce = {restore, checkout: async () => ({kind: "cancelled"}), syncSubscriptions: async () => ({verified: true, activeSkus: [], premiumCoinsAwarded: 0, newCoins: 300})};
   return {ads, commerce, bind};
 }

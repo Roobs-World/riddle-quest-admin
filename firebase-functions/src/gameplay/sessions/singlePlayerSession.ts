@@ -350,7 +350,7 @@ export async function grantAuthoritativeContinue(
   riddleId: string,
   requestId: string,
   sessionToken: string,
-  funding: "coins" | "facebook-rewarded" = "coins",
+  funding: "coins" | "facebook-rewarded" | "admob-rewarded" = "coins",
 ): Promise<number> {
   /** Provides session ref behavior. */
   const sessionRef = getSessionRef(userId, sessionToken);
@@ -389,7 +389,7 @@ export async function grantAuthoritativeContinue(
       throw new HttpsError("failed-precondition", "This riddle is not eligible for another attempt.");
     }
     /** Server-selected continuation charge; ad-funded grants use the approved funding path. */
-    const cost = funding === "facebook-rewarded" ? 0 : CONTINUE_COST_COINS;
+    const cost = funding === "coins" ? CONTINUE_COST_COINS : 0;
     if (coins < cost) {
       throw new HttpsError("failed-precondition", "Insufficient coins to continue.");
     }

@@ -16,7 +16,7 @@ import {AccountScreen} from "./screens/AccountScreen";
 import {LoadingScreen} from "./screens/BootScreens";
 import {HostedConnectScreen} from "./screens/HostedConnectScreen";
 import type {AndroidPendingPlayStorage} from "./hosted/pendingPlayStorage";
-import {HostedGameScreen} from "./screens/HostedGameScreen";
+import {HostedGameScreen, type HostedRewardedContinue} from "./screens/HostedGameScreen";
 import {HostedHomeScreen} from "./screens/HostedHomeScreen";
 import {HostedProfileScreen} from "./screens/HostedProfileScreen";
 import {HostedRaceScreen} from "./screens/HostedRaceScreen";
@@ -27,6 +27,7 @@ import {HostedShopScreen} from "./screens/HostedShopScreen";
 import {SoloPlayableApp} from "./SoloPlayableApp";
 import type {AndroidAdController} from "./ads/androidAdController";
 import {useAndroidAdOwner} from "./ads/useAndroidAdOwner";
+import {createAndroidRewardedContinue} from "./ads/androidRewardedContinue";
 /** Props for {@link AndroidApp}. */
 export type AndroidAppProps = Readonly<{
   /** Device-bound host port for the self-contained game. */
@@ -144,6 +145,18 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   const accountUid = account.state.kind === "ready" ? account.state.account.uid : null;
   const adOwner = surface === "online" && typeof route === "object" && "hosted" in route && confirmed.user?.uid === accountUid ? accountUid : null;
   useAndroidAdOwner(ads, adOwner, commerce, billing, authEpoch);
+  /** Opt-in rewarded continue: the video is the player's choice; the server grants only after Google's signed callback. */
+  const rewarded = useMemo<HostedRewardedContinue | undefined>(() => {
+    const claim = client.rewards?.claimContinue;
+    if (!ads || !claim || !accountUid) return undefined;
+    const owner = accountUid;
+    const flow = createAndroidRewardedContinue({
+      showRewarded: () => ads.showRewarded(),
+      claim: input => claim({...input, expectedOwnerId: owner}),
+      isActive: () => client.currentUser()?.uid === owner && (isCurrentAccount?.() ?? true),
+    });
+    return {offered: ads.rewardedOffered, subscribe: ads.subscribe, prepare: ads.prepareRewarded, request: flow.request};
+  }, [ads, client, accountUid, isCurrentAccount]);
   /** Retains notifications for this operation. */
   const notifications = useAndroidNotifications(accountUid, locale ?? "en", client.notifications);
   useEffect(() => {
@@ -210,7 +223,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
       onBack={() => {if (route.entryId) void acknowledge(route.entryId); setRoute("home");}} onGoogle={() => {setAccountReturnRoute(route); setRoute("account");}} />;
   }
   if (typeof route === "object") {
-    return <HostedGameScreen key={`${accountUid}:${authEpoch}:${route.hosted}`} services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} onNaturalBreak={ads?.atResult} onPuzzleReady={ads?.prepare} isCurrentAccount={isCurrentAccount} />;
+    return <HostedGameScreen key={`${accountUid}:${authEpoch}:${route.hosted}`} services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} onNaturalBreak={ads?.atResult} onPuzzleReady={ads?.prepare} isCurrentAccount={isCurrentAccount} rewarded={rewarded} />;
   }
   if (route === "profile") {
     return (

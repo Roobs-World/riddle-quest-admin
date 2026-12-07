@@ -3,12 +3,12 @@ import type {FacebookInstantSdk} from "./fbinstant";
 import {runFacebookSdkDialog} from "./FacebookSdkDialogGate";
 import {trackEvent} from "../../../../src/observability/analytics/events";
 import {
-  canShowFacebookInterstitial,
-  createFacebookInterstitialState,
-  recordFacebookInterstitialShown,
-  recordFacebookRewardedShown,
-  type FacebookInterstitialState,
-} from "./FacebookInterstitialPolicy";
+  canShowInterstitial,
+  createInterstitialFrequencyState,
+  recordInterstitialShown,
+  recordRewardedShown,
+  type InterstitialFrequencyState,
+} from "../../../../src/commerce/ads/interstitialFrequency";
 
 /** Provides failure behavior. */
 const failure = (error: unknown): PlatformResult<void> => ({
@@ -62,7 +62,7 @@ export function createFacebookAdsCapability({
   /** Provides state behavior. */
   const hasAdFreeEntitlement = () => typeof adFree === "function" ? adFree() : adFree;
   /** Current interstitial readiness, cooldown, and entitlement state. */
-  let state: FacebookInterstitialState = createFacebookInterstitialState(hasAdFreeEntitlement());
+  let state: InterstitialFrequencyState = createInterstitialFrequencyState(hasAdFreeEntitlement());
   /** Provides showing interstitial behavior. */
   let showingInterstitial = false;
   /** Provides showing rewarded behavior. */
@@ -88,7 +88,7 @@ export function createFacebookAdsCapability({
         showingInterstitial ||
         showingRewarded ||
         placement !== "result" ||
-        !canShowFacebookInterstitial({...state, adFree: hasAdFreeEntitlement()}, "result", startedAtMs)
+        !canShowInterstitial({...state, adFree: hasAdFreeEntitlement()}, "result", startedAtMs)
       ) {
         return {status: "unavailable", message: "facebook-interstitial-suppressed"};
       }
@@ -110,7 +110,7 @@ export function createFacebookAdsCapability({
           if (!Number.isSafeInteger(completedAtMs) || completedAtMs < startedAtMs) {
             throw new Error("facebook-interstitial-clock-invalid");
           }
-          state = recordFacebookInterstitialShown(state, completedAtMs);
+          state = recordInterstitialShown(state, completedAtMs);
           return {status: "success", value: undefined};
         } catch (error) {
           if (isActive()) trackEvent("ad_failed", {ad_format: "interstitial", placement});
@@ -145,7 +145,7 @@ export function createFacebookAdsCapability({
           if (!Number.isSafeInteger(completedAtMs) || completedAtMs < startedAtMs) {
             throw new Error("facebook-rewarded-clock-invalid");
           }
-          state = recordFacebookRewardedShown(state, completedAtMs);
+          state = recordRewardedShown(state, completedAtMs);
           return {status: "success", value: undefined};
         } catch (error) {
           if (typeof error === "object" && error !== null && "code" in error && error.code === "USER_INPUT") {

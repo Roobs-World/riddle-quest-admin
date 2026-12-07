@@ -6,7 +6,7 @@ import {createAndroidSdkPort, type AndroidLifecycle} from "../androidSdkPort";
 import type {AppStateStatus} from "react-native";
 
 const deferred = <T,>() => {let resolve!: (value: T) => void; const promise = new Promise<T>(r => {resolve = r;}); return {promise, resolve};};
-const state: NativeAdState = {mode: "test", canRequestAds: true, privacyOptionsRequired: true, presenting: false, recoveryRequired: false};
+const state: NativeAdState = {mode: "test", canRequestAds: true, rewardedAvailable: true, privacyOptionsRequired: true, presenting: false, recoveryRequired: false};
 const doc = (uid = "A") => ({userId: uid, androidProvider: "anonymous", hasPurchasedApp: false, hasActiveSubscription: false});
 function setup() {
   let uid: string | null = "A", active = true;
@@ -14,6 +14,7 @@ function setup() {
   const native: NativeAds = {
     closeForRecovery: jest.fn(async () => {}), getState: jest.fn(async () => state), gatherConsent: jest.fn(async () => state), showPrivacyOptions: jest.fn(async () => state),
     setOwner: jest.fn(async () => {}), preload: jest.fn(async () => true), show: jest.fn(async () => "dismissed" as const),
+    preloadRewarded: jest.fn(async () => true), showRewarded: jest.fn(async () => ({outcome: "earned" as const, nonce: "rv-0123456789abcdef0123456789abcdef"})),
     subscribe: listener => {emit = listener; return () => {};},
   };
   const read = jest.fn<() => Promise<Record<string, unknown> | null>>(async () => doc());

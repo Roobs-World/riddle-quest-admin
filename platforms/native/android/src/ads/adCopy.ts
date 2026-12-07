@@ -25,3 +25,12 @@ export const adRecoveryCopy: Readonly<Record<YouTubeLocale, {message: string; cl
   hi: {message: "विज्ञापन सुरक्षित रूप से बंद नहीं हुआ। Riddle Quest बंद करके फिर खोलें। आपकी सहेजी गई प्रगति बनी रहेगी।", close: "Riddle Quest बंद करें"},
   ar: {message: "تعذر إغلاق الإعلان بأمان. أغلق Riddle Quest ثم افتحه مجددًا. سيبقى تقدمك المحفوظ.", close: "إغلاق Riddle Quest"},
 };
+/** Opt-in rewarded continue offered beside the coin continue after the last attempt. */
+export const watchAdToContinueLabel: Readonly<Record<YouTubeLocale, string>> = {
+  en: "Watch an ad to continue", es: "Ver un anuncio para continuar", fr: "Regarder une annonce pour continuer",
+  de: "Werbung ansehen und weiterspielen", it: "Guarda un annuncio per continuare", pt: "Ver um anúncio para continuar",
+  ru: "Посмотреть рекламу и продолжить", ja: "広告を見て続ける", ko: "광고 보고 계속하기",
+  pl: "Obejrzyj reklamę, aby kontynuować", nl: "Bekijk een advertentie om door te gaan", vi: "Xem quảng cáo để tiếp tục",
+  tr: "Devam etmek için reklam izle", id: "Tonton iklan untuk lanjut", hi: "जारी रखने के लिए विज्ञापन देखें",
+  ar: "شاهد إعلانًا للمتابعة",
+};
