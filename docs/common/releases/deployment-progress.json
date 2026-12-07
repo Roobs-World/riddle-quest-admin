@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-07T15:30:00+00:00",
+  "updatedAt": "2026-12-07T16:30:00+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -11179,14 +11179,14 @@
       "branch": {
         "name": "deploy/web",
         "status": "pushed",
-        "commit": "78db3308a33abdeeb5981da374a84cb6ea7f674b",
-        "observedOn": "2026-12-07T15:30:00+00:00",
+        "commit": "41cfc1c80d9bb1e5480a5fa26d63ea43a157a51b",
+        "observedOn": "2026-12-07T16:30:00+00:00",
         "url": "https://github.com/Roobs-World/riddle-quest-admin/tree/deploy/web"
       },
       "portalUrl": "https://developers.google.com/ad-placement/docs/signup",
       "api": {
         "status": "integrated",
-        "note": "7 Dec 2026: owner chose AdSense H5 Games Ads (interstitials first, rewarded later) for this standalone target only, publisher ca-pub-7987225509395106 (account approval unverified). play.roobsworld.com was attached to the riddle-quest-web Vercel project; its DNS CNAME is an owner action at the roobsworld.com DNS host. ads.txt is verified live at roobsworld.com/ads.txt. The adapter stays disabled until AdSense site review, H5 access and a certified CMP message are approved. Source integrates nonce-bound Google identity, canonical hosted gameplay/multiplayer and server-verified Stripe Checkout/recovery/refunds/disputes. Packaged candidate fc8e6d8069 keeps online services disabled until actual provider/backend configuration and hosted checks. Live public release remains local Classic/Daily. 6 December: the Google H5 adapter remains disabled. AdMob reactivation was requested and is under review; the account shows only AdMob active, with H5/site approval and consent configuration unverified. The H5 application was opened but not submitted.",
+        "note": "7 Dec 2026: owner chose AdSense H5 Games Ads (interstitial and rewarded) for this standalone target only, publisher ca-pub-7987225509395106 (account approval unverified). play.roobsworld.com was attached to the riddle-quest-web Vercel project; its DNS CNAME is an owner action at the roobsworld.com DNS host. ads.txt is verified live at roobsworld.com/ads.txt. Guest interstitial (Next on a saved result, none within 90s of a reward video) and opt-in rewarded continue (one extra attempt, no coins, earned only on adViewed) are implemented and compiled out; the disabled artifact was rebuilt and audited. The adapter stays disabled until AdSense site review, H5 access and a certified CMP message are approved. Source integrates nonce-bound Google identity, canonical hosted gameplay/multiplayer and server-verified Stripe Checkout/recovery/refunds/disputes. Packaged candidate fc8e6d8069 keeps online services disabled until actual provider/backend configuration and hosted checks. Live public release remains local Classic/Daily. 6 December: the Google H5 adapter remains disabled. AdMob reactivation was requested and is under review; the account shows only AdMob active, with H5/site approval and consent configuration unverified. The H5 application was opened but not submitted.",
         "sourceUrl": "https://developers.google.com/ad-placement/docs/signup"
       },
       "account": {
