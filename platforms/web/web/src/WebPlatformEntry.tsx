@@ -9,8 +9,10 @@ import type {LifecycleCapability} from "../../../../src/platform/contracts/capab
 
 const OnlineApp = lazy(() => import("./WebOnlineApp").then(module => ({default: module.WebOnlineApp})));
 
-export function WebPlatformEntry({sdk, beforeResultContinue, lifecycle, externalInteractionBlocked}: {
+export function WebPlatformEntry({sdk, beforeResultContinue, requestRewardedContinue, lifecycle, externalInteractionBlocked}: {
   sdk: YouTubeSdkPort; beforeResultContinue?: () => Promise<void>; lifecycle?: LifecycleCapability; externalInteractionBlocked?: boolean;
+  /** Guest-only Google reward break; signed-in web play receives no ads. */
+  requestRewardedContinue?: () => Promise<"earned" | "dismissed" | "unavailable">;
 }) {
   const [locale, setLocale] = useState<YouTubeLocale>(() => resolveYouTubeLocale(navigator.language));
   const [online, setOnline] = useState(false);
@@ -28,6 +30,6 @@ export function WebPlatformEntry({sdk, beforeResultContinue, lifecycle, external
         <button type="button" onClick={() => setOnline(true)}>{webAccountCopy(locale).online}</button>}
     </header>
     <WebLocalFullGame sdk={sdk} multiplayerSignIn={onlineAvailable ? openOnline : undefined} beforeResultContinue={beforeResultContinue}
-      lifecycle={lifecycle} externalInteractionBlocked={externalInteractionBlocked} />
+      requestRewardedContinue={requestRewardedContinue} lifecycle={lifecycle} externalInteractionBlocked={externalInteractionBlocked} />
   </div>;
 }

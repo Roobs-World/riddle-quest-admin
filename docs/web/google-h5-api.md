@@ -15,7 +15,7 @@ Official API sources rechecked on 6 December 2026:
 
 `ads.config.json` is explicitly disabled because approved publisher/site/H5 and consent evidence have not been provided. No environment flag, guessed publisher ID or default consent enables ads. The build uses a literal disabled compile-time flag to eliminate the Google adapter, its URLs and consent code. Artifact auditing rejects all Google ads markers in this mode. The ad-free build retains its separate configured online-services CSP; disabling ads does not disable independently configured identity or gameplay services. The privacy-policy link is ordinary user-initiated navigation.
 
-Local saves, 16-language content, classic/daily play, achievements and in-game earned coins work independently of ads. The Google integration has no rewarded placements or production test-ad mode. Online commerce is separate; earned game coins never represent ad rewards.
+Local saves, 16-language content, classic/daily play, achievements and in-game earned coins work independently of ads. The Google integration has one interstitial (`next`) and one rewarded (`reward`) placement for guests, and no production test-ad mode. Online commerce is separate; ad rewards never grant coins.
 
 ## Future approved configuration
 
@@ -48,7 +48,7 @@ The [6 December candidate receipt](evidence/google-h5-consumer-2026-12-06.json) 
 
 ## AdSense account, ad domain and ads.txt, 7 December 2026
 
-The owner chose Google AdSense H5 Games Ads for the web targets that lack their own advertising API: the standalone web game only. Facebook (its own ads API), Jest, Reddit, YouTube, Netflix, Yahoo, portal builds hosted on a provider's CDN and the Android app (AdMob) remain outside this scope. Interstitials come first: the existing guest result-screen `next` placement will be enabled once Google approves. Web rewarded placements are a later follow-up.
+The owner chose Google AdSense H5 Games Ads for the web targets that lack their own advertising API: the standalone web game only. Facebook (its own ads API), Jest, Reddit, YouTube, Netflix, Yahoo, portal builds hosted on a provider's CDN and the Android app (AdMob) remain outside this scope. On 7 December the owner asked for both interstitial and rewarded placements; both are implemented and remain disabled until Google approves (see below).
 
 Recorded decisions and completed setup:
 
@@ -62,3 +62,18 @@ Recorded decisions and completed setup:
 | Game origin | `online.config.json` still names `https://riddle-quest-web.vercel.app`. Moving the canonical origin needs a rebuilt and approved web release after DNS resolves. Firebase Auth authorized domains do not list either Vercel origin and were left unchanged. |
 
 Remaining owner steps before `ads.config.json` can leave disabled mode: confirm the AdSense account is approved; add `roobsworld.com` under **Sites** and request review; apply for H5 Games Ads access; publish a certified-CMP **Privacy & messaging** GDPR message for the site and supply its generated code. Then commit the approval evidence and consent bootstrap as described above, build the approved artifact for `https://play.roobsworld.com`, and verify it on that origin. None of these approvals has been observed.
+
+## Interstitial and rewarded placements, 7 December 2026
+
+Both placements serve **guest** play only, from the approved origin, after affirmative CMP consent and SDK readiness. Signed-in web play receives no ads.
+
+| Placement | Google type and name | When | Grants |
+| --- | --- | --- | --- |
+| Interstitial | `next`, `round-complete-next` | Only from the player's Next action on a saved, acknowledged single-player result. Google's frequency hint stays at 180 seconds, and no break is requested within **90 seconds** of a reward video (the shared Facebook/Android rule). | Nothing |
+| Rewarded | `reward`, `attempt-continue-reward` | Only when the player has run out of attempts and taps the existing translated **watch a video for an extra attempt** button, beside the coin continue. | The single extra attempt for that riddle, without spending coins |
+
+The reward flow: the tap calls `adBreak({type: "reward"})`. Google calls `beforeReward(showAdFn)` only when an ad is ready, and the adapter starts it at once because the player has just asked for it. Only `adViewed` counts as earned; `adDismissed`, no-fill (`adBreakDone` without `beforeReward`), consent loss or an SDK error grant nothing. The game stays paused and muted from the request until `adBreakDone`. The shared local services then grant the extra attempt through `grantExtraAttempt`, which checks that the riddle and session token are still current and the continue has not been used. No coins are granted, and the coin price of a continue is unchanged.
+
+Guest progress is a browser-local save without a server economy, so the grant is local. The H5 API has no server-side verification callback. Online, server-authoritative economies never accept this signal.
+
+The shared continue button's compile-time gate now admits the Facebook and standalone web targets (`attemptRecoveryWebTarget`). The button appears only when a target actually supplies the capability: here, an approved and consented web build. The approved-artifact audit now requires the reward markers (`beforeReward`, `adViewed`, `adDismissed`, `attempt-continue-reward`) and still rejects test-ad markers. The disabled artifact still eliminates all Google code; it was rebuilt and audited on 7 December. No approved build exists yet, so no ad has been displayed.

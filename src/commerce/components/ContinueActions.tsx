@@ -1,7 +1,7 @@
 import type {GameModal} from "../../gameplay/session/gameSession";
 import {useTranslator} from "../../localization/browser/i18n";
 import {CONTINUE_COIN_COST, SKIP_COIN_COST} from "../browser/commerceCosts";
-import {isFacebookWebTarget} from "../../platform/browser/webTargetEnvironment";
+import {attemptRecoveryWebTarget} from "../../platform/browser/webTargetEnvironment";
 
 /** Opens another modal without allowing the null/closed state. */
 type OpenModalHandler = (modal: Exclude<GameModal, null>) => void;
@@ -62,7 +62,7 @@ export function ContinueModalPage({
         <strong>{tr("Profile.TOTAL_COINS_LABEL")}</strong>
         <span>{balance.toLocaleString()}</span>
       </div>
-      {isFacebookWebTarget && onRecoverAttempt ? (
+      {attemptRecoveryWebTarget && onRecoverAttempt ? (
         <button className="play-primary loss-video-action" disabled={pending || recoveryPending} aria-busy={pending} onClick={onRecoverAttempt}>
           {tr("LossModal.VIDEO_EXTRA_GO_BUTTON")}
         </button>

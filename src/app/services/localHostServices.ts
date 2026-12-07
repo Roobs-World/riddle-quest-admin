@@ -52,6 +52,15 @@ export type LocalHostServicesOptions = {
   now?: () => Date;
 };
 
+/** Offline services plus the local extra-attempt grant a target may fund with a player-requested video. */
+export type LocalHostServices = HostServices & {
+  /**
+   * Grants the single extra attempt for the exhausted current riddle without spending coins.
+   * Only a target that has confirmed the player watched a complete opt-in video may call this.
+   */
+  grantExtraAttempt(input: {riddleId: string; sessionToken: string}): Promise<{newCoins: number}>;
+};
+
 /** Stable identity for the device-local player; never sent to a server. */
 export const LOCAL_PLAYER_ID = "local-player";
 
@@ -77,7 +86,7 @@ const sessionTokenFor = (game: YouTubeActiveGame) =>
  * and read/write the same save, so a player's coins and progress carry across both presentations. Multiplayer and
  * purchases report unavailable because they require an online account.
  */
-export function createLocalHostServices(options: LocalHostServicesOptions): HostServices {
+export function createLocalHostServices(options: LocalHostServicesOptions): LocalHostServices {
   const now = options.now ?? (() => new Date());
   const contentByLocale = new Map<YouTubeLocale, Promise<YouTubeContent>>();
   const subscribers = new Set<(snapshot: AuthSnapshot) => void>();
@@ -352,6 +361,18 @@ export function createLocalHostServices(options: LocalHostServicesOptions): Host
         if (save.progression.coins < YOUTUBE_CONTINUE_COST) throw failure("Not enough coins.", "coins-insufficient");
         const next: YouTubeSaveV1 = structuredClone(save);
         next.progression.coins -= YOUTUBE_CONTINUE_COST;
+        next.activeGame!.hasUsedContinue = true;
+        next.activeGame!.awaitingContinue = false;
+        await writeSave(next);
+        return {newCoins: next.progression.coins};
+      });
+    },
+    grantExtraAttempt({riddleId, sessionToken}) {
+      return mutate(async (save) => {
+        const game = requireActive(save, riddleId);
+        if (sessionTokenFor(game) !== sessionToken) throw failure("This riddle is no longer active.", "session-mismatch");
+        if (!game.awaitingContinue || game.hasUsedContinue) throw failure("Continue is not available.", "continue-unavailable");
+        const next: YouTubeSaveV1 = structuredClone(save);
         next.activeGame!.hasUsedContinue = true;
         next.activeGame!.awaitingContinue = false;
         await writeSave(next);

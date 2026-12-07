@@ -18,7 +18,8 @@ function WebRuntime() {
   const failed = useSyncExternalStore(local.subscribe, local.needsReload);
   if (failed) return <BridgeStartupRecovery />;
   return <div inert={paused}><WebPlatformEntry sdk={local.sdk} lifecycle={local.lifecycle}
-    externalInteractionBlocked={paused} beforeResultContinue={ads?.beforeResultContinue} /></div>;
+    externalInteractionBlocked={paused} beforeResultContinue={ads?.beforeResultContinue}
+    requestRewardedContinue={ads?.requestRewardedContinue} /></div>;
 }
 const reactRoot = createRoot(root);
 reactRoot.render(<StrictMode><WebRuntime /></StrictMode>);

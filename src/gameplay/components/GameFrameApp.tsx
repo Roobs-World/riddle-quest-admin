@@ -2,7 +2,7 @@ import {Suspense, useCallback, useContext, useEffect, useMemo, useReducer, useRe
 import type {GameToHostMessage} from "../../platform/bridge/messages";
 import {BRIDGE_PROTOCOL_VERSION} from "../../platform/bridge/constants";
 import musicUrl from "../../../assets/audio-web/music.webm";
-import {isFacebookWebTarget} from "../../platform/browser/webTargetEnvironment";
+import {attemptRecoveryWebTarget, isFacebookWebTarget} from "../../platform/browser/webTargetEnvironment";
 import {canDraftWhileConfirming, canEditCurrentGuess, createInitialGameSession, gameSessionReducer, isBlockingGameModal} from "../session/gameSession";
 import {tr} from "../../localization/browser/i18n";
 import {createRequestId} from "../session/requestIds";
@@ -199,7 +199,7 @@ export function GameFrameApp({
   const stateRef = useRef(state);
   stateRef.current = state;
   /** Current target continuation hook supplies modal pending state and its guarded action. */
-  const recovery = useAttemptRecovery({capability: isFacebookWebTarget ? attemptRecovery : undefined, state, dispatch});
+  const recovery = useAttemptRecovery({capability: attemptRecoveryWebTarget ? attemptRecovery : undefined, state, dispatch});
 
   useOfflineDialog(online, offlineDialogRef);
 
@@ -502,7 +502,7 @@ export function GameFrameApp({
               onDecline: () => {if (!recovery.isPending() && !stateRef.current.guessPending && !stateRef.current.pendingCoinSpend) dispatch({type: "declineContinue"});},
               balance: state.profile?.coins ?? 0,
               onContinue: (amount) => {if (!recovery.isPending()) requestContinue(amount);},
-              onRecoverAttempt: isFacebookWebTarget && attemptRecovery ? recovery.request : undefined,
+              onRecoverAttempt: attemptRecoveryWebTarget && attemptRecovery ? recovery.request : undefined,
               pending: recovery.pending || !coinActionsReady,
               recoveryPending: state.guessPending,
               onSkip: () => {if (!recovery.isPending()) requestSkip();},
@@ -529,7 +529,7 @@ export function GameFrameApp({
               onCompletionMilestonesPresented={outcomeKey => dispatch({type: "completionMilestonesPresented", outcomeKey})}
               onClose={() => {if (!recovery.isPending()) dispatch(state.modal === "continue" ? {type: "declineContinue"} : {type: "closeModal"});}}
               onContinue={(amount) => {if (!recovery.isPending()) requestContinue(amount);}}
-              onRecoverAttempt={isFacebookWebTarget && attemptRecovery ? recovery.request : undefined}
+              onRecoverAttempt={attemptRecoveryWebTarget && attemptRecovery ? recovery.request : undefined}
               continuationPending={recovery.pending || !coinActionsReady}
               onPurchase={requestPurchase}
               onNext={advanceResult}

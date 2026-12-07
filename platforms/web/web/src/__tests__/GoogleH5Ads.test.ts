@@ -1,8 +1,8 @@
 import {afterEach, beforeEach, describe, expect, it, jest} from "@jest/globals";
-import {createGoogleH5Ads} from "../GoogleH5Ads";
+import {createGoogleH5Ads, REWARDED_SUPPRESSION_MS} from "../GoogleH5Ads";
 
 type Consent = {listenerId?: number; cmpStatus?: string; eventStatus?: string; vendor?: {consents: Record<number, boolean>}; purpose?: {consents: Record<number, boolean>}};
-type Placement = {type: string; name: string; beforeAd(): void; afterAd(): void; adBreakDone(): void};
+type Placement = {type: string; name: string; beforeAd(): void; afterAd(): void; adBreakDone(): void; beforeReward?(show: () => void): void; adViewed?(): void; adDismissed?(): void};
 type Configuration = {sound?: string; onReady?: () => void};
 const origin = "https://game.example";
 const config = {status: "approved" as const, siteOrigin: origin, publisherId: "ca-pub-0000000000000000"};
@@ -133,5 +133,46 @@ describe("Google H5 saved-result breaks", () => {
     ad.beforeAd(); ads.dispose(); expect(paused).toBe(true);
     ad.adBreakDone(); await result; expect(paused).toBe(false);
     await ads.beforeResultContinue(); expect(browser.adsbygoogle?.filter(value => "beforeAd" in value)).toHaveLength(1);
+  });
+});
+
+describe("Google H5 player-requested reward break", () => {
+  const rewardPlacement = () => browser.adsbygoogle?.find(value => "beforeReward" in value) as Placement;
+  it("shows the video only after Google offers it and earns only on adViewed", async () => {
+    const ads = start(); ready();
+    const result = ads.requestRewardedContinue();
+    expect(paused).toBe(true);
+    const ad = rewardPlacement();
+    expect(ad.type).toBe("reward"); expect(ad.name).toBe("attempt-continue-reward");
+    const show = jest.fn();
+    ad.beforeReward!(show); expect(show).toHaveBeenCalledTimes(1);
+    ad.beforeAd(); ad.adViewed!(); ad.afterAd(); ad.adBreakDone();
+    await expect(result).resolves.toBe("earned");
+    expect(paused).toBe(false);
+  });
+  it("grants nothing when the player closes the video early", async () => {
+    const ads = start(); ready();
+    const result = ads.requestRewardedContinue(); const ad = rewardPlacement();
+    ad.beforeReward!(() => undefined); ad.adDismissed!(); ad.adBreakDone();
+    await expect(result).resolves.toBe("dismissed");
+  });
+  it("reports unavailable on no-fill, before consent and while another break runs", async () => {
+    const before = start();
+    await expect(before.requestRewardedContinue()).resolves.toBe("unavailable");
+    ready();
+    const result = before.requestRewardedContinue();
+    await expect(before.requestRewardedContinue()).resolves.toBe("unavailable");
+    rewardPlacement().adBreakDone();
+    await expect(result).resolves.toBe("unavailable");
+  });
+  it("suppresses result-screen breaks for 90 seconds after a reward video", async () => {
+    const ads = start(); ready();
+    const result = ads.requestRewardedContinue(); const ad = rewardPlacement();
+    ad.beforeReward!(() => undefined); ad.adViewed!(); ad.adBreakDone(); await result;
+    await ads.beforeResultContinue(); expect(placement()).toBe(ad);
+    jest.advanceTimersByTime(REWARDED_SUPPRESSION_MS);
+    const next = ads.beforeResultContinue();
+    const nextBreak = browser.adsbygoogle?.filter(value => "beforeAd" in value).at(-1) as Placement;
+    expect(nextBreak.type).toBe("next"); nextBreak.adBreakDone(); await next;
   });
 });

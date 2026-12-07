@@ -63,10 +63,10 @@ export async function auditWebArtifact(rootDirectory = canonicalOutput) {
   }
   if (!adsApproved && /adsbygoogle|adBreakDone|pagead2\.googlesyndication|fundingchoicesmessages|ca-pub-\d{16}|__tcfapi/u.test(runtime)) throw new Error("Disabled web artifact contains Google ads or consent runtime");
   if (adsApproved) {
-    for (const marker of ["adsbygoogle", "adConfig", "adBreak", "beforeAd", "afterAd", "adBreakDone", "round-complete-next", "__tcfapi", "fundingchoicesmessages.google.com"]) {
+    for (const marker of ["adsbygoogle", "adConfig", "adBreak", "beforeAd", "afterAd", "adBreakDone", "round-complete-next", "beforeReward", "adViewed", "adDismissed", "attempt-continue-reward", "__tcfapi", "fundingchoicesmessages.google.com"]) {
       if (!runtime.includes(marker)) throw new Error(`Approved web ads runtime is missing ${marker}`);
     }
-    if (runtime.includes("data-adbreak-test") || runtime.includes("beforeReward") || runtime.includes("adViewed")) throw new Error("Web production artifact cannot contain test ads or ad rewards");
+    if (runtime.includes("data-adbreak-test")) throw new Error("Web production artifact cannot contain test ads");
   }
   const content = JSON.parse(await readFile(path.join(root, "youtube-content-manifest.json"), "utf8"));
   if (content.target !== "web" || content.fixture !== false || content.releaseReady !== true ||
