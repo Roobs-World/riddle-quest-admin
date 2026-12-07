@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-06T15:07:09.985752+00:00",
+  "updatedAt": "2026-12-07T13:20:00+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -5516,8 +5516,8 @@
         "sourceUrl": "https://developer.amazon.com/apps-and-games"
       },
       "account": {
-        "status": "owner-action",
-        "note": "An Amazon Developer Account exists for the owner mailbox. Amazon Appstore emailed on 30 November 2026 at 04:36 UTC asking the owner to complete identity verification for it; until that is done, enrollment remains incomplete. Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
+        "status": "available",
+        "note": "Owner reported on 7 December 2026 that Amazon Developer access has been granted and identity verification is complete. This is an owner report; the authenticated Developer Console has not been independently observed by the release coordinator.",
         "dashboard": {
           "status": "unverified",
           "url": null,
@@ -5526,16 +5526,16 @@
           "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session."
         },
         "verification": {
-          "status": "owner-action",
-          "observedAt": "2026-11-30T04:30:49.117Z",
+          "status": "unverified",
+          "observedAt": "2026-12-07T13:20:00Z",
           "url": "https://developer.amazon.com/home.html",
-          "note": "Developer Console redirects to Amazon Developer Sign-In and requires an account email/mobile number. No authenticated developer dashboard is available in this session.",
-          "nextAction": "Sign in to the existing Amazon Developer account, then verify enrollment and any outstanding identity requirements."
+          "note": "Owner reported on 7 December 2026 that Amazon Developer access has been granted and identity verification is complete. This is an owner report; the authenticated Developer Console has not been independently observed by the release coordinator.",
+          "nextAction": "In Developer Console, confirm that a new web app (packaged ZIP) can still be added. Amazon's current submission-requirements page (modified 16 November 2026) lists only APK, AAB and VPKG binaries."
         }
       },
       "build": {
-        "status": "unverified",
-        "note": "1 Dec 2026: branch carries the shared full game in the provider-neutral HTML5 build (no shop, purchases, ads or multiplayer). Build inputs match main 336215cdd, whose netflix build passed boundary, locale and artifact audits. No upload or submission. Release tooling exists; no current candidate has been verified in this rollout."
+        "status": "candidate",
+        "note": "7 Dec 2026: fresh provider-neutral packaged web app built from main 66ef5b23a (build-amazon-webapp-review.zip, SHA-256 51c373d46b8905056488ce358a3ae8548c38676001f34aa010a74f3e88f6b822, 3,595,380 bytes, index.html at the archive root). It is the offline 17-locale, 180-riddle build shared with the Netflix candidate: no network requests, Firebase, ads, analytics or purchases. Not yet run in Fire Web App Tester and not uploaded. Supersedes historical artifact 8ce3848abb79."
       },
       "submission": {
         "status": "unverified",
@@ -5546,11 +5546,11 @@
         "url": null,
         "note": "Public availability has not been verified."
       },
-      "nextAction": "Amazon developer enrollment, Fire compatibility testing, IAP setup, listing and certification remain manual.",
+      "nextAction": "Owner: confirm that Developer Console still offers web-app submission. If it does, test the 7 December package on a Fire tablet in Web App Tester, capture at least three screenshots, then create the free listing (no IAP) and submit it for certification. If only APK/AAB is accepted, a separate Fire OS packaging decision is needed: the Google Play Android build relies on Google services that Fire devices lack.",
       "record": {
-        "basis": "repository",
-        "date": "2026-11-30",
-        "note": "Initial planning record from release metadata. Portal availability and account state require fresh checks."
+        "basis": "user-report",
+        "date": "2026-12-07T13:20:00Z",
+        "note": "Owner reported Amazon Developer access and completed identity verification. A new candidate was built and audited locally. No upload or submission."
       },
       "evidence": [
         {
