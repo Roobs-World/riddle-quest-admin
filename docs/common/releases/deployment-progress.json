@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-07T13:20:00+00:00",
+  "updatedAt": "2026-12-07T14:00:00+00:00",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -10529,7 +10529,7 @@
       },
       "build": {
         "status": "candidate",
-        "note": "6 Dec native AdMob preparation, exact committed source c59e85513ed8ae165e8941b799183790bf9149b1: default SDK-excluded APK 66,625,797 bytes, SHA-256 0c2fa641a25e5129e22bf4c28800f670636de87417071d48b159bcc21d6fc9ce; explicit Google sample-ID APK 70,308,029 bytes, SHA-256 80aeb96749be458ca4686bea266003d72bec23609c5735009de5c3cfe716ff9c. Both development/debug signed, four ABIs; 288 local tests, types/layout/build/signature/CRC/16 KB ZIP/ELF audits passed. No install/device execution, actual ad delivery, AAB, upload signing or Play acceptance. Historical Expo AAB remains historical."
+        "note": "7 Dec AdMob timing and rewarded continue, deploy/android 6dd76fe76: interstitials now follow the shared Facebook rule (result screen only, 90 s apart, 10 per session, none within 90 s of a rewarded video); players out of attempts can opt into a rewarded video for one extra try, granted only after Google's signed server-side verification of a random nonce. Backend verification endpoint and claim callable deployed to production (inactive until a rewarded unit ID is configured). Explicit test APK 70,319,893 bytes, SHA-256 2f380af218004d34cd9b665cc4caba2d09b6ec1a6bc32e68b403445cc3930061; 299 app tests and functions build audits passed. No device run, live ad delivery, upload or Play acceptance. Previous: 6 Dec native AdMob preparation, exact committed source c59e85513ed8ae165e8941b799183790bf9149b1: default SDK-excluded APK 66,625,797 bytes, SHA-256 0c2fa641a25e5129e22bf4c28800f670636de87417071d48b159bcc21d6fc9ce; explicit Google sample-ID APK 70,308,029 bytes, SHA-256 80aeb96749be458ca4686bea266003d72bec23609c5735009de5c3cfe716ff9c. Both development/debug signed, four ABIs; 288 local tests, types/layout/build/signature/CRC/16 KB ZIP/ELF audits passed. No install/device execution, actual ad delivery, AAB, upload signing or Play acceptance. Historical Expo AAB remains historical."
       },
       "submission": {
         "status": "not-submitted",
