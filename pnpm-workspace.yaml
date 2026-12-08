@@ -44,6 +44,7 @@ overrides:
   fast-xml-parser: "5.12.1"
   fast-uri: "3.1.9"
   compression: "1.8.2"
+  cross-spawn: "7.1.2"
   graphql: "16.15.0"
   hono: "4.13.19"
   ip-address: "10.7.6"
@@ -65,6 +66,7 @@ overrides:
   # GHSA-gg6h-894w-4m9c: quadratic-time ReDoS in re2js below 2.8.7 (via @firebase/firestore).
   re2js: "2.10.0"
   source-map-js: "1.2.4"
+  tar: "8.1.4"
   "minimatch@3>brace-expansion": "1.1.22"
   "minimatch@8>brace-expansion": "2.1.8"
   "minimatch@9>brace-expansion": "2.1.8"
@@ -72,6 +74,7 @@ overrides:
   "undici@6": "6.29.1"
   "undici@8": "8.13.1"
   ws: "8.23.0"
+  websocket-driver: "0.8.3"
   "zod@4": "4.6.7"
 
 onlyBuiltDependencies:
@@ -110,3 +113,4 @@ packageExtensions:
 
 patchedDependencies:
   braces@3.0.3: config/security-patches/braces@3.0.3.patch
+  node-gyp@13.1.0: config/security-patches/node-gyp@13.1.0.patch

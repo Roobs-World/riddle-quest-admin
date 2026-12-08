@@ -85,6 +85,7 @@
     "@grpc/grpc-js": "1.14.7",
     "@modelcontextprotocol/sdk": "1.32.2",
     "compression": "1.8.2",
+    "cross-spawn": "7.1.2",
     "fast-uri": "3.1.9",
     "hono": "4.13.19",
     "ip-address": "10.7.6",
@@ -94,6 +95,7 @@
     "proxy-addr": "2.0.8",
     "undici@6": "6.29.1",
     "undici@8": "8.13.1",
+    "websocket-driver": "0.8.3",
     "firebase-admin": {
       "@firebase/database-compat": "2.1.7"
     }

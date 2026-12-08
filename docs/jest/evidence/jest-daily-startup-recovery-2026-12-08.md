@@ -39,6 +39,8 @@ are already evicted, so restoring content does not require another client change
 The repair does not fabricate a Daily completion or award, reset progress, or
 replace an already issued question. New Daily generation remains blocked until
 the OpenAI credit balance is restored and missing content is generated.
+The owner explicitly selected “Finish Classic recovery for now”; billing and
+Daily content generation are outside this release.
 
 No backend, provider configuration, scheduler, platform capability or other
 platform release is changed. The live backend includes newer provider integrations
@@ -52,3 +54,8 @@ and audit the artifact before its single upload and requested activation. Final
 provider processing and activation evidence will be recorded here after release.
 Unit tests, browser harnesses and hosted gameplay acceptance are not run under
 the owner's current instructions.
+
+The first release attempt stopped before build/upload on dependency advisories.
+The [dependency gate repair](../../common/security/evidence/jest-release-dependencies-2026-12-08.md)
+preserves the existing audits and build-tool compatibility; no upload occurred
+from that stopped attempt.
