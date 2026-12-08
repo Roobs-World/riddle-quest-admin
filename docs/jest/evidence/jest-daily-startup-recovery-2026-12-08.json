@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-08T15:32:06.026Z",
+  "timezone": "Europe/London",
+  "scope": "Owner-selected client-only Classic fallback while Daily generation is unavailable.",
+  "diagnosis": {
+    "symptom": "Jest startup blocked on No daily challenge available at the moment.",
+    "englishDailyDocumentsMissing": [
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "schedulerObservation": "8 December 09:03 UTC scheduler generation failed with credit_balance_exhausted (429).",
+    "method": "Read-only Firestore existence/metadata and Cloud Functions logs, correlated with the owner screenshot; no player identifiers or puzzle answers retained."
+  },
+  "source": {
+    "branch": "main",
+    "commit": "dc26c175026fd5f7526561a658f88bec77c32595",
+    "evidenceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/8a1f0df5d/docs/jest/evidence/jest-daily-startup-recovery-2026-12-08.md",
+    "evidenceCommit": "8a1f0df5d"
+  },
+  "behavior": {
+    "dailyFirstPreserved": true,
+    "unavailableDailyFallsBackTo": "Classic",
+    "automaticDailyReturn": "After generator credit access is restored and the current dated content exists, a fresh launch tries Daily normally without another client release.",
+    "dailyGenerationRestored": false,
+    "backendDeployed": false,
+    "otherPlatformsDisabled": false,
+    "otherPlatformsUploaded": false
+  },
+  "release": {
+    "command": "pnpm release:jest",
+    "buildVersion": "1.0.0-dev.20261208153048.dc26c175026f.82ea5472",
+    "versionId": "01a25648-3588-7398-b841-1a50e9f2ad4f",
+    "acceptedAt": "2026-12-08T15:31:50.902Z",
+    "httpStatus": 202,
+    "archiveBytes": 2598157,
+    "archiveSha256": "f2ddb62da743608d37d8a471d9fa4ebe2354e2388a5d6b28b3342fcf5c0ef39b",
+    "processingComplete": true,
+    "activationState": "Active",
+    "verifiedAt": "2026-12-08T15:32:06.026Z",
+    "verificationMethod": "Refreshed authenticated Developer Console listed the exact version Active, with View available and without Processing/Failed; previous version was Inactive.",
+    "providerDisplayedBundledSize": "4.1 MB",
+    "exactVersionUrl": "https://jest.com/g/riddle-q?versionId=01a25648-3588-7398-b841-1a50e9f2ad4f",
+    "acceptedUploadCount": 1
+  },
+  "checks": {
+    "canonicalProductionGate": "passed",
+    "securityAudit": {
+      "high": 0,
+      "critical": 0
+    },
+    "types": [
+      "shared",
+      "Android",
+      "Firebase backend",
+      "Reddit",
+      "notification manager"
+    ],
+    "backendBuildLintAndNode22": "passed",
+    "artifactBuildsAndAudits": [
+      "Jest",
+      "Facebook",
+      "Reddit"
+    ],
+    "additionalBuilds": [
+      "YouTube",
+      "Netflix",
+      "Yahoo"
+    ],
+    "w3cHtml": "passed",
+    "testsRun": false,
+    "browserHarnessRun": false,
+    "hostedGameplayAcceptanceRun": false,
+    "jestArtifact": {
+      "files": 104,
+      "totalMiB": 4.05,
+      "initialMiB": 0.39
+    }
+  },
+  "remaining": [
+    "Restore the Daily generator service credit balance and generate the current dated challenge.",
+    "Hosted gameplay acceptance of the exact new version remains unperformed."
+  ],
+  "privacy": "No credentials, private user data, signed URLs, account balances, billing identifiers or raw operational payloads retained."
+}

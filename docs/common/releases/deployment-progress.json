@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "Riddle Quest · Deployment progress",
-  "updatedAt": "2026-12-07T16:30:00+00:00",
+  "updatedAt": "2026-12-08T15:32:06.026Z",
   "timezone": "Europe/London",
   "scopeNote": "49 registered web destinations, Android, Poki, Discord and a new standalone web release. Each destination needs its relevant supported APIs and verified publication. Partner-gated candidates remain in scope until eligibility is resolved.",
   "verificationNote": "The published page on roobsworld.com is the canonical release progress record. It is a dated evidence-based snapshot, not a live provider monitor. A branch, SDK declaration or ZIP alone does not prove deployment.",
@@ -45,7 +45,7 @@
       },
       "build": {
         "status": "verified",
-        "note": "1 Dec 2026: merged main; hosted full game already; merge brings the shared race-service multiplayer gate with no Jest gameplay change; no new Jest upload. Active build is now 1.0.0-dev.20261130120040.d2ca060812b0.d5b8c9d7 (version 01a22c54-e8d4-7747-9be0-25c00d2b237f) from deploy/jest d2ca0608: the public game page embeds it and it started in visible Chrome at 12:18 UTC. Exact-byte comparison was not possible (signed CDN). Previous active build 01a21b74-dc62-77e0-8f8b-52c37bda0f85 is superseded."
+        "note": "8 December 2026: Classic recovery for unavailable Daily content built from main source dc26c175026fd5f7526561a658f88bec77c32595. Canonical production security/type/backend build/lint/runtime, Jest/Facebook/Reddit artifact and HTML gates passed; YouTube, Netflix and Yahoo builds also passed. Jest accepted build 1.0.0-dev.20261208153048.dc26c175026f.82ea5472 (version 01a25648-3588-7398-b841-1a50e9f2ad4f); refreshed Developer Console confirmed it finished processing and was Active at 15:32:06 UTC. The previous version is Inactive. No backend deployment, other-platform upload, tests, browser harness or hosted gameplay acceptance ran."
       },
       "submission": {
         "status": "accepted",
@@ -54,13 +54,13 @@
       "live": {
         "status": "verified-live",
         "url": "https://jest.com/g/riddle-q",
-        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f. 2 Dec 2026 ~13:20 UTC, Jest Developer Simulator on that active version: Basic Launch checklist 16/16, Fund applicants 6/6 (eligible to apply), Recommended 3/4. Observed in the Simulator: guest play and save, sandbox coin-pack purchase completed (+550 coins), registration via the platform prompt, a D1-D7 notification sequence scheduled after registration, Premium subscription offered and activated (+3,400 coins) and no longer offered once active, referral sharing with a custom image, and a friend lobby. The only open Recommended item is rescheduling notifications as progress changes; reviewer-assessed items remain for Jest staff. 4 December: two handled loadRiddle errors were reported on this same release; the existing monitoring worker has claimed the unresolved issue. Cause and broader impact remain unverified; no fix, outage or new release is claimed."
+        "note": "8 December 2026: Jest Developer Console confirms repair version 01a25648-3588-7398-b841-1a50e9f2ad4f is processed and Active. Daily remains the first launch choice; when its content is unavailable, the client falls back to Classic instead of blocking startup. New Daily content remains unavailable because generation exhausted its service credits. Once credit access is restored and the current dated challenge is generated, a fresh launch tries Daily normally without another client release. Hosted gameplay acceptance was not run. Historical 2 December Simulator results (Basic Launch 16/16, Fund 6/6, Recommended 3/4) apply only to the superseded November build; they do not certify this repair. The earlier notification-rescheduling and live two-account Race to 10 checks remain separate."
       },
-      "nextAction": "Follow the existing monitoring worker investigation of the two handled riddle-loading errors; establish cause and scope before a repair release. Keep the public listing unchanged. The earlier Recommended notification-rescheduling item and unrerun live two-account Race to 10 remain separate. For advertising, confirm a native Jest rewarded-ad invitation and current contract; third-party Google ads are prohibited and the present build stays ad-free.",
+      "nextAction": "Restore the Daily generator service credit balance and generate the current dated challenge; fresh launches will resume Daily automatically once that content exists. The owner chose the Classic fallback repair for now. Perform hosted gameplay acceptance of the new version when authorized. Preserve the public listing, other platform integrations and deployed backend. Existing notification-rescheduling, two-account Race to 10 and any invitation-gated native advertising acceptance remain separate; this Jest build stays ad-free.",
       "record": {
         "basis": "provider-observation",
-        "date": "2026-12-04",
-        "note": "Late read-only monitoring triage found two handled riddle-loading errors on the current hosted build and an existing worker claim without code changes or a repair PR. Earlier Simulator evidence is retained separately; no fix or broader outage is established."
+        "date": "2026-12-08",
+        "note": "A player screenshot, missing English dated-content metadata and scheduler credit_balance_exhausted errors establish the Daily startup failure. The client-only Classic recovery is processed and Active in Jest. Daily generation remains blocked; no end-to-end gameplay verification or other platform deployment is claimed."
       },
       "evidence": [
         {
@@ -140,6 +140,12 @@
           "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/monetization/ads-rollout-2026-12-06.md",
           "kind": "repository",
           "date": "2026-12-06"
+        },
+        {
+          "label": "Daily startup recovery, exact activation and remaining content blocker",
+          "url": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/jest/evidence/jest-daily-startup-recovery-2026-12-08.json",
+          "kind": "release-evidence",
+          "date": "2026-12-08"
         }
       ],
       "website": {
@@ -147,7 +153,7 @@
         "url": "https://jest.com/g/riddle-q",
         "observedAt": "2026-11-30T12:21:39.000Z",
         "sourceUrl": "https://github.com/Roobs-World/riddle-quest-admin/blob/release-progress/docs/common/releases/evidence/live-verification-2026-11-30T1220.json",
-        "note": "Public Jest page serves version 01a22c54-e8d4-7747-9be0-25c00d2b237f; anonymous visible-Chrome startup reached the Daily riddle with no page errors. Sandbox purchases, multiplayer and the Simulator checklist were not re-run for this version."
+        "note": "The public Jest listing remains https://jest.com/g/riddle-q. Its recorded 30 November visible-browser startup observation applies to the superseded November version. On 8 December the Developer Console confirmed the new repair version processed and Active; public startup and hosted gameplay acceptance were not rerun."
       },
       "metrics": [
         {
@@ -351,7 +357,7 @@
       ],
       "distribution": {
         "status": "unavailable",
-        "note": "The active version is verified by the provider, but its exact 2,594,215-byte archive (SHA-256 ca9c8f71ca1439bf0545152ec05507cf44e47f0d4c57bb7161056095cd916cea) was not found. Current build.zip differs and is not substituted.",
+        "note": "No distributable export is published for the new active repair. Its retained local upload is 2,598,157 bytes (SHA-256 f2ddb62da743608d37d8a471d9fa4ebe2354e2388a5d6b28b3342fcf5c0ef39b). The previous active version archive was not found; unrelated ZIPs were never substituted.",
         "latestPath": null,
         "classification": null,
         "exportCount": 0,
