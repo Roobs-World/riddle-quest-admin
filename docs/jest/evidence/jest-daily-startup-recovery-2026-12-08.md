@@ -49,11 +49,36 @@ checkout; a blanket backend deployment would not preserve them.
 
 ## Verification and release
 
-Source repair is prepared on `main`. The canonical Jest release gate will build
-and audit the artifact before its single upload and requested activation. Final
-provider processing and activation evidence will be recorded here after release.
-Unit tests, browser harnesses and hosted gameplay acceptance are not run under
-the owner's current instructions.
+The source repair and release dependency updates are committed on `main` at
+`dc26c175026fd5f7526561a658f88bec77c32595`. The canonical `pnpm release:jest`
+gate passed and uploaded one archive:
+
+- Build: `1.0.0-dev.20261208153048.dc26c175026f.82ea5472`.
+- Version: `01a25648-3588-7398-b841-1a50e9f2ad4f`.
+- Accepted: 8 December 2026, 15:31:50.902 UTC.
+- Archive: 2,598,157 bytes;
+  SHA256 `f2ddb62da743608d37d8a471d9fa4ebe2354e2388a5d6b28b3342fcf5c0ef39b`.
+- Refreshed official Developer Console at 15:32:06.026 UTC: this exact version
+  displays **Active**, **Bundled · 4.1 MB**, and a View link, without Processing
+  or Failed status. The previous version displays Inactive. This confirms
+  processing completed and the requested automatic activation took effect.
+- [Exact Jest version](https://jest.com/g/riddle-q?versionId=01a25648-3588-7398-b841-1a50e9f2ad4f).
+
+Security audits report zero high/critical findings. Shared, Android, Reddit,
+notification-manager and backend type checks, backend lint and Node 22
+compatibility, target boundaries, locale/license checks, Jest/Facebook/Reddit
+builds and artifact audits, and HTML validation passed. The final Jest artifact
+contains 104 files, 4.05 MB total and 0.39 MB initial resources.
+
+The fresh checkout needed separate YouTube, Netflix and Yahoo builds to supply
+the existing HTML validation gate; all three builds and artifact audits passed.
+That preparation followed a second pre-upload stop for absent HTML inputs.
+Neither stopped attempt transmitted an archive. The successful command's
+internal preflights/rebuilds were one release and produced one accepted upload.
+
+Unit tests, browser harnesses and hosted gameplay acceptance were not run under
+the owner's current instructions. Console activation verifies deployment, not
+on-device gameplay acceptance. No backend or other game artifact was deployed.
 
 The first release attempt stopped before build/upload on dependency advisories.
 The [dependency gate repair](../../common/security/evidence/jest-release-dependencies-2026-12-08.md)
