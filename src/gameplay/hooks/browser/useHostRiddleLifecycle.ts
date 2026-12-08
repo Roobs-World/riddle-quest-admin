@@ -352,15 +352,19 @@ export function useHostRiddleLifecycle({
         } catch (error) {
           if (!ownsDelivery()) return false;
           loadedRef.current = false;
+          const dailyErrorCode = input.gameMode === "challenge" && typeof error === "object" &&
+            error !== null && "code" in error ? error.code : undefined;
           /** Server-confirmed completion is an expected routing outcome. */
-          const dailyCompleted = input.gameMode === "challenge" && typeof error === "object" &&
-            error !== null && "code" in error && error.code === "daily-completed";
+          const dailyCompleted = dailyErrorCode === "daily-completed";
+          const unavailableInitialDaily = dailyErrorCode === "daily-unavailable" &&
+            !input.authoritative && !input.sessionToken && !input.riddleId &&
+            boardScopeRef.current?.viewed.size === 0;
           if (!dailyCompleted) reportRiddleFailure(error);
           /** Safe player-facing failure notice. */
           const message = getHostErrorMessage(error);
-          // Confirmed Daily completion routes both launch and Next Level requests to Classic.
-          // Outages remain on Daily and use the existing bounded recovery loop.
-          if (dailyCompleted) {
+          // Missing initial Daily content can use Classic without completing or disabling Daily.
+          // Issued-session recovery and other failures retain their existing mode and retry policy.
+          if (dailyCompleted || unavailableInitialDaily) {
             gameModeRef.current = "classic";
             setGameMode("classic");
             try {
@@ -372,7 +376,6 @@ export function useHostRiddleLifecycle({
               acceptRiddle(riddle, "daily_fallback");
               setStartupComplete(true);
               setStartupUnavailable(false);
-              // Completion is an expected launch decision, not a failure notice.
               setNotice(configurationWarning);
               onPlayable?.();
               return true;

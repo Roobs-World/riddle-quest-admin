@@ -2,6 +2,12 @@
 
 The Jest target is a standard React HTML5 game. Its artifact excludes native modules, external authentication, ads and native purchases. Other platform targets remain in their own platform folders.
 
+The [8 December Daily startup recovery](evidence/jest-daily-startup-recovery-2026-12-08.md)
+addresses missing Daily content trapping Jest at launch. The client can load
+Classic when the initial Daily is unavailable; Daily generation separately
+requires recovery from the observed OpenAI `credit_balance_exhausted` failure.
+See the evidence for exact release status and verification limits.
+
 For the source-audited map of player data, system boundaries, deletion, export, retention, and unresolved owner/counsel decisions, see the [privacy data inventory](../common/security/privacy-data-inventory.md).
 
 The [November 26 account reset release](evidence/jest-account-reset-2026-11-26.json) clears browser and Jest saved state, deletes the Firebase Auth user and game profile, and starts a fresh account generation. The seven supporting Jest endpoints are deployed. Jest confirmed version `01a21952-a37a-704f-85f4-747a25218a31` ready and active. The Jest production gate, backend build and HTML validation passed; tests, browser harnesses and hosted gameplay acceptance were not run.

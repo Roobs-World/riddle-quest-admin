@@ -8,6 +8,9 @@ export const mapRiddleResponse = (response: CurrentRiddleResponse, gameMode: "cl
   }
   /** Provides question behavior. */
   const question = response.challenge?.questions[0];
+  if (gameMode === "challenge" && !question && response.error === "No daily challenge available at the moment.") {
+    throw Object.assign(new Error(response.error), {code: "daily-unavailable"});
+  }
   if (!question || response.error) {
     throw new Error(response.error || "No riddle was returned.");
   }
