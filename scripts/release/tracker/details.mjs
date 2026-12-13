@@ -6,10 +6,13 @@ const number = value => Number(value).toLocaleString("en-GB");
 
 export function validateTrackerDetails(target) {
   if (!url(target.branch.url) || target.branch.url !== `https://github.com/Roobs-World/riddle-quest-admin/tree/${target.branch.name.split("/").map(encodeURIComponent).join("/")}`) throw new Error(`Missing exact branch link: ${target.id}`);
-  for (const [label, record, allowed] of [["dashboard", target.account.dashboard, ["unverified", "activation-required", "verified-active"]], ["website", target.website, ["unverified", "reported", "verified-public"]]]) {
+  const withheld = target.website?.status === "withheld";
+  if (withheld && (target.live?.status !== "not-live" || target.live.url !== null || target.website.url !== null ||
+      target.account.dashboard?.url !== null || !date(target.website.observedAt))) throw new Error(`Withheld destination needs a dated decision and no game or dashboard URLs: ${target.id}`);
+  for (const [label, record, allowed] of [["dashboard", target.account.dashboard, ["unverified", "activation-required", "verified-active"]], ["website", target.website, ["unverified", "reported", "verified-public", "withheld"]]]) {
     if (!record || !allowed.includes(record.status) || !record.note) throw new Error(`Invalid ${target.id}.${label}`);
     if (record.url !== null && !url(record.url)) throw new Error(`Invalid ${target.id}.${label} URL`);
-    if (record.status !== "unverified" && (!record.url || !date(record.observedAt) || !url(record.sourceUrl))) throw new Error(`Unproven ${target.id}.${label}`);
+    if (record.status !== "unverified" && record.status !== "withheld" && ((!withheld && !record.url) || !date(record.observedAt) || !url(record.sourceUrl))) throw new Error(`Unproven ${target.id}.${label}`);
   }
   if (target.website.status === "verified-public" && (target.live.status !== "verified-live" || target.website.url !== target.live.url)) throw new Error(`Conflicting public link: ${target.id}`);
   const identifiers = new Set();
@@ -29,7 +32,7 @@ export function detailsMarkup(target) {
   const dashboard = target.account.dashboard;
   const website = target.website;
   const access = dashboard.status === "verified-active" ? "Verified account access" : dashboard.status === "activation-required" ? "Account activation required" : "Dashboard access unverified";
-  return `<section class="verified-links" aria-label="Verified links"><p><strong>${escape(access)}</strong>${dashboard.url ? `<br>${link(dashboard.url, dashboard.status === "verified-active" ? "Open account dashboard" : "Open observed activation entry")}` : ""}<br><small>${escape(dashboard.note)}${dashboard.observedAt ? ` · Observed ${escape(dashboard.observedAt)}` : ""}</small></p><p><strong>${website.status === "verified-public" ? "Verified public website" : website.status === "reported" ? "Reported website" : "Public website unverified"}</strong>${website.url ? `<br>${link(website.url, "Open website")}` : ""}<br><small>${escape(website.note)}${website.observedAt ? ` · Observed ${escape(website.observedAt)}` : ""}</small></p></section>`;
+  return `<section class="verified-links" aria-label="Verified links"><p><strong>${escape(access)}</strong>${dashboard.url ? `<br>${link(dashboard.url, dashboard.status === "verified-active" ? "Open account dashboard" : "Open observed activation entry")}` : ""}<br><small>${escape(dashboard.note)}${dashboard.observedAt ? ` · Observed ${escape(dashboard.observedAt)}` : ""}</small></p><p><strong>${website.status === "verified-public" ? "Verified public website" : website.status === "reported" ? "Reported website" : website.status === "withheld" ? "Internal use only" : "Public website unverified"}</strong>${website.url ? `<br>${link(website.url, "Open website")}` : ""}<br><small>${escape(website.note)}${website.observedAt ? ` · Observed ${escape(website.observedAt)}` : ""}</small></p></section>`;
 }
 
 export function metricsMarkup(target) {

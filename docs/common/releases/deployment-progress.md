@@ -47,7 +47,9 @@ account's address has changed.
 
 ## Record structure
 
-Schema 2 adds `branch.url`, separate `account.dashboard` and `website` observations, `metrics`, and `distribution`. General platform or registration URLs do not prove active accounts. Dashboard status is `unverified`, `activation-required`, or `verified-active`; website status is independently `unverified`, `reported`, or `verified-public`. Verified records require a specific URL, observation date/time, source URL and scope note.
+Schema 2 adds `branch.url`, separate `account.dashboard` and `website` observations, `metrics`, and `distribution`. General platform or registration URLs do not prove active accounts. Dashboard status is `unverified`, `activation-required`, or `verified-active`; website status is independently `unverified`, `reported`, `verified-public` or `withheld`. Verified records require a specific URL, observation date/time, source URL and scope note.
+
+For an internal build, record the dated owner decision with `website.status` set to `withheld` and `live.status` set to `not-live`. Leave the game, website and dashboard URLs null. Preserve dated hosting and account evidence using the verification source URL. A withheld listing makes no claim about technical access controls.
 
 ### Advertising evidence
 
