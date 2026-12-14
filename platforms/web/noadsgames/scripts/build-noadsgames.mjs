@@ -1,0 +1,11 @@
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+const repository = fileURLToPath(new URL("../../../../", import.meta.url));
+const run = (args, cwd = repository) => execFileSync(process.execPath, args, {cwd, stdio: "inherit", env: {...process.env, NODE_ENV: "production"}});
+run(["scripts/audit-platform-layout.mjs"]);
+run(["scripts/web/audit-web-target-boundaries.mjs"]);
+run(["scripts/content/youtube-content-compile.js", "--check"], `${repository}/firebase-functions`);
+run(["scripts/web/audit-locales.mjs"]);
+run(["node_modules/@typescript/native/bin/tsc", "-b"]);
+run(["node_modules/vite/bin/vite.js", "build", "--mode", "noadsgames"]);
+run(["platforms/web/noadsgames/scripts/audit-noadsgames-artifact.mjs"]);

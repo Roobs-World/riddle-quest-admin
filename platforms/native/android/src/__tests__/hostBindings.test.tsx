@@ -23,7 +23,8 @@ describe("App", () => {
   it("connects hosted-first, then boots the offline game through the device port and persists to AsyncStorage", async () => {
     await AsyncStorage.removeItem(ANDROID_SAVE_KEY);
     await render(<App />);
-    await waitFor(() => expect(screen.getByTestId("screen-hosted-home")).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId("hosted-back")).toBeTruthy());
+    await fireEvent.press(screen.getByTestId("hosted-back"));
     await fireEvent.press(screen.getByTestId("play-offline"));
     await waitFor(() => expect(screen.getByTestId("screen-menu")).toBeTruthy());
     await fireEvent.press(screen.getByTestId("start-classic"));

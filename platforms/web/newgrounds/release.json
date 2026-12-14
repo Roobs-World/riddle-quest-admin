@@ -1,21 +1,26 @@
 {
   "target": "newgrounds",
   "title": "Newgrounds",
-  "boundary": "local-manual-handoff",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:newgrounds",
-  "summary": "Create a provider-neutral HTML5 archive for an authenticated Newgrounds game project.",
+  "summary": "Build the dedicated Newgrounds.io target and package it from a clean deploy/newgrounds commit once real API project configuration exists.",
   "externalEffect": "None; Newgrounds project creation, terms review, upload, and publication remain manual.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "newgrounds"
+      "platforms/web/newgrounds/scripts/prepare-newgrounds-release.mjs"
     ]
   },
-  "handoff": "Use platforms/web/newgrounds/build/build-newgrounds.zip only after the authenticated project requirements are reviewed.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "handoff": "Upload the hash-bound build-newgrounds.zip to the configured Newgrounds project; verify Passport, cloud saves, medals and high scores in its private preview before publishing.",
+  "runbook": "docs/newgrounds/newgrounds-release.md",
   "displayName": "Newgrounds",
-  "delivery": "neutral-html5",
+  "delivery": "web-target",
   "artifact": "build-newgrounds.zip",
-  "releaseGate": "Newgrounds project creation and publication remain manual."
+  "releaseGate": "Real app ID, cloud slot/origins, medals, high-score boards and reviewed API encryption setting are required before packaging; portal upload/preview/publication remain outstanding.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/newgrounds/newgrounds-release.md",
+    "runtime": "Newgrounds.io v3 official gateway API",
+    "auditCommand": "pnpm audit:newgrounds-artifact"
+  }
 }

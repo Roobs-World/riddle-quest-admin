@@ -1,7 +1,7 @@
 import {trackEvent} from "../../../../../src/observability/analytics/eventsRuntime";
 import type {ReactNode} from "react";
 import {Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle} from "react-native";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
+import {SafeAreaView} from "react-native-safe-area-context";
 import {palette, radius, spacing} from "../theme";
 /** Visual weight of an action. */
 export type ActionTone = "primary" | "secondary" | "danger";
@@ -58,15 +58,13 @@ export type ScreenProps = Readonly<{
 }>;
 /** Full-height scrollable surface with the Playable background and safe-area padding. */
 export function Screen({children, centered = false, paused = false, testID}: ScreenProps) {
-  /** Device safe-area insets. */
-  const insets = useSafeAreaInsets();
   return (
+    <SafeAreaView style={styles.screen}>
     <ScrollView
       style={styles.screen}
       contentContainerStyle={[
         styles.screenContent,
         centered && styles.screenCentered,
-        {paddingTop: insets.top + spacing.md, paddingBottom: insets.bottom + spacing.lg},
       ]}
       keyboardShouldPersistTaps="always"
       pointerEvents={paused ? "none" : "auto"}
@@ -74,6 +72,7 @@ export function Screen({children, centered = false, paused = false, testID}: Scr
     >
       {children}
     </ScrollView>
+    </SafeAreaView>
   );
 }
 /** Props for {@link Panel}. */
@@ -174,7 +173,7 @@ export function Banner({message, actionLabel, onAction, error = false, disabled 
 /** Styles shared by the primitives. */
 const styles = StyleSheet.create({
   screen: {flex: 1, backgroundColor: palette.background},
-  screenContent: {paddingHorizontal: spacing.md, gap: spacing.md},
+  screenContent: {paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.md},
   screenCentered: {flexGrow: 1, justifyContent: "center"},
   panel: {
     backgroundColor: palette.panel,

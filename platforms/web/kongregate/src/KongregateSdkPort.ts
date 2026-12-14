@@ -1,9 +1,10 @@
 import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
-import type {LocalGameCompletion} from "../../../../src/gameplay/components/local/LocalGameApp";
+import type {LocalGameCompletion, LocalGameProgress} from "../../../../src/gameplay/components/local/LocalGameApp";
 import {readKongregateIdentity, type KongregateApi, type KongregateIdentity} from "./kongregateSdk";
 
 const initializedUsers = new Set<number>();
 const MAX_STATISTIC = 2_147_483_647;
+let sessionSequence = 0;
 
 /** A game session owns a single immutable account scope; no guest progress is transferred. */
 export function createKongregateSession(api: KongregateApi, identity: KongregateIdentity) {
@@ -20,6 +21,11 @@ export function createKongregateSession(api: KongregateApi, identity: Kongregate
     if (!isCurrent() || identity.guest || !Number.isSafeInteger(value) || value < 0 || value > MAX_STATISTIC) return;
     // Native submission is fire-and-forget. It is not an acceptance receipt or reward authority.
     try { api.stats.submit(name, value); } catch { /* Statistics never undo a committed local save. */ }
+  };
+  const submitProgress = (progress: LocalGameProgress): void => {
+    submit("RiddlesSolved", progress.totalWins);
+    submit("HighestClassicLevel", progress.highestClassicLevel);
+    submit("BestDailyStreak", progress.bestDailyStreak);
   };
   const sdk: YouTubeSdkPort = {
     inPlayablesEnvironment: true,
@@ -72,6 +78,7 @@ export function createKongregateSession(api: KongregateApi, identity: Kongregate
     logWarning() {},
   };
   return {
+    instanceKey: ++sessionSequence,
     identity,
     sdk,
     retire: () => { active = false; },
@@ -79,11 +86,10 @@ export function createKongregateSession(api: KongregateApi, identity: Kongregate
       if (!isCurrent() || !identity.guest || document.visibilityState !== "visible") return;
       api.services.showRegistrationBox();
     },
+    onProgressReady: submitProgress,
     onCompletionCommitted(completion: LocalGameCompletion) {
       if (completion.kind !== "win") return;
-      submit("RiddlesSolved", completion.totalWins);
-      submit("HighestClassicLevel", completion.highestClassicLevel);
-      submit("BestDailyStreak", completion.bestDailyStreak);
+      submitProgress(completion);
     },
   };
 }

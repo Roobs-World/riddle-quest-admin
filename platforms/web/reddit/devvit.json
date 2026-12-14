@@ -10,6 +10,9 @@
       },
       "game": {
         "entry": "game.html"
+      },
+      "_direct_launch": {
+        "entry": "game.html"
       }
     }
   },
@@ -25,14 +28,8 @@
       ]
     },
     "redis": true,
-    "payments": true
-  },
-  "payments": {
-    "productsFile": "products.json",
-    "endpoints": {
-      "fulfillOrder": "/internal/payments/fulfill",
-      "refundOrder": "/internal/payments/refund"
-    }
+    "realtime": true,
+    "payments": false
   },
   "settings": {
     "global": {

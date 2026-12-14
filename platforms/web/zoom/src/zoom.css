@@ -1,0 +1,12 @@
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: #15130f; color: #fff8e8; font-family: system-ui, sans-serif; }
+.zoom-host { min-height: 100dvh; }
+.zoom-header { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .65rem 1rem; border-bottom: 1px solid #786847; }
+.zoom-header p { flex: 1 1 15rem; margin: 0; font-size: .85rem; }
+.zoom-host button, .zoom-startup button { font: inherit; }
+.zoom-header button, .zoom-startup button { color: #fff8e8; background: #3e3523; border: 1px solid #b99d59; border-radius: .4rem; padding: .6rem .8rem; cursor: pointer; }
+.zoom-header button:focus-visible, .zoom-startup button:focus-visible { outline: 3px solid #ffe49c; outline-offset: 3px; }
+.zoom-startup { display: grid; place-content: center; min-height: 100dvh; padding: 1rem; text-align: center; box-sizing: border-box; }
+.zoom-pause { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: #15130fe8; font-size: 1.3rem; pointer-events: auto; }
+.zoom-game { min-height: 0; }

@@ -16,7 +16,7 @@ import {AccountScreen} from "./screens/AccountScreen";
 import {LoadingScreen} from "./screens/BootScreens";
 import {HostedConnectScreen} from "./screens/HostedConnectScreen";
 import type {AndroidPendingPlayStorage} from "./hosted/pendingPlayStorage";
-import {HostedGameScreen} from "./screens/HostedGameScreen";
+import {HostedGameScreen, type HostedRewardedContinue} from "./screens/HostedGameScreen";
 import {HostedHomeScreen} from "./screens/HostedHomeScreen";
 import {HostedProfileScreen} from "./screens/HostedProfileScreen";
 import {HostedRaceScreen} from "./screens/HostedRaceScreen";
@@ -25,6 +25,9 @@ import {useAndroidNotifications} from "./notifications/androidNotifications";
 import {useAndroidEntries} from "./hosted/useAndroidEntries";
 import {HostedShopScreen} from "./screens/HostedShopScreen";
 import {SoloPlayableApp} from "./SoloPlayableApp";
+import type {AndroidAdController} from "./ads/androidAdController";
+import {useAndroidAdOwner} from "./ads/useAndroidAdOwner";
+import {createAndroidRewardedContinue} from "./ads/androidRewardedContinue";
 /** Props for {@link AndroidApp}. */
 export type AndroidAppProps = Readonly<{
   /** Device-bound host port for the self-contained game. */
@@ -41,6 +44,9 @@ export type AndroidAppProps = Readonly<{
   journal?: AndroidPendingPlayStorage;
   /** Google Play Billing, or `null` when the device has none. */
   billing?: PlayBillingPort | null;
+  ads?: AndroidAdController | null;
+  authEpoch?: number;
+  isCurrentAccount?: () => boolean;
 }>;
 /** Screens reachable while the Global Game Account is confirmed. */
 type HostedRoute =
@@ -68,13 +74,13 @@ type HostedRoute =
  * Global Game Account on launch and plays server-issued riddles. The
  * self-contained game remains available as the offline surface.
  */
-export function AndroidApp({sdk, contentSource, client, services, onLocaleResolved, journal, billing = null}: AndroidAppProps) {
+export function AndroidApp({sdk, contentSource, client, services, onLocaleResolved, journal, billing = null, ads = null, authEpoch = 0, isCurrentAccount}: AndroidAppProps) {
   /** Device locale, once the host port has reported it. */
   const [locale, setLocale] = useState<YouTubeLocale | null>(null);
   /** Which surface the player is on. */
   const [surface, setSurface] = useState<"online" | "offline">("online");
   /** Hosted route while the account is confirmed. */
-  const [route, setRoute] = useState<HostedRoute>("home");
+  const [route, setRoute] = useState<HostedRoute>({hosted: "classic"});
   /** Retains [account return route, set account return route] for this operation. */
   const [accountReturnRoute, setAccountReturnRoute] = useState<HostedRoute>("home");
   /** Retains route ref for this operation. */
@@ -86,8 +92,9 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   useLayoutEffect(() => {routeRef.current = route;}, [route]);
   /** Retains [incoming route, set incoming route] for this operation. */
   const [incomingRoute, setIncomingRoute] = useState<HostedRoute | null>(null);
-  /** Native reads are optional and never hold up authentication or the hosted home. */
-  const {pending, acknowledge} = useAndroidEntries({
+  const routedEntryId = useRef<string | null>(null);
+  /** Initial invitations take precedence over starting the default puzzle. */
+  const {pending, ready: entriesReady, acknowledge} = useAndroidEntries({
     ignoreEntry: entry => {
       /** Current native route checked before a duplicate invitation can replace queued work. */
       const active = routeRef.current;
@@ -97,6 +104,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   });
   useEffect(() => {
     if (!pending) return;
+    routedEntryId.current = pending.id;
     setIncomingRoute(pending.entry.kind === "race"
       ? {race: pending.entry.challengeId, entryId: pending.id}
       : {referral: pending.entry.token, entryId: pending.id});
@@ -115,7 +123,8 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   useEffect(() => {
     /** Retains subscription for this operation. */
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (surface === "offline") { setSurface("online"); return true; }
+      if (ads?.getSnapshot().presenting) return true;
+      if (surface === "offline") return false;
       if (typeof route === "object" && "race" in route) return false;
       if (route === "home") return false;
       if (typeof route === "object" && "referral" in route && route.entryId) void acknowledge(route.entryId);
@@ -123,7 +132,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
       return true;
     });
     return () => subscription.remove();
-  }, [route, surface, accountReturnRoute, acknowledge]);
+  }, [route, surface, accountReturnRoute, acknowledge, ads]);
   /** Auth can observe a missing document before provisioning; refresh after that write commits. */
   const confirmProfile = useCallback((uid: string) => services.loadProfile(uid), [services]);
   /** Account controller publishes readiness only after host authority is refreshed. */
@@ -134,6 +143,20 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
   const commerce = useMemo(() => (billing ? createAndroidCommerce(billing, client.purchases, {canCheckout: uid => client.currentUser()?.uid === uid && client.googleIdentity?.isLinked() === true}) : null), [billing, client]);
   /** Confirmed account uid, once connected. */
   const accountUid = account.state.kind === "ready" ? account.state.account.uid : null;
+  const adOwner = surface === "online" && typeof route === "object" && "hosted" in route && confirmed.user?.uid === accountUid ? accountUid : null;
+  useAndroidAdOwner(ads, adOwner, commerce, billing, authEpoch);
+  /** Opt-in rewarded continue: the video is the player's choice; the server grants only after Google's signed callback. */
+  const rewarded = useMemo<HostedRewardedContinue | undefined>(() => {
+    const claim = client.rewards?.claimContinue;
+    if (!ads || !claim || !accountUid) return undefined;
+    const owner = accountUid;
+    const flow = createAndroidRewardedContinue({
+      showRewarded: () => ads.showRewarded(),
+      claim: input => claim({...input, expectedOwnerId: owner}),
+      isActive: () => client.currentUser()?.uid === owner && (isCurrentAccount?.() ?? true),
+    });
+    return {offered: ads.rewardedOffered, subscribe: ads.subscribe, prepare: ads.prepareRewarded, request: flow.request};
+  }, [ads, client, accountUid, isCurrentAccount]);
   /** Retains notifications for this operation. */
   const notifications = useAndroidNotifications(accountUid, locale ?? "en", client.notifications);
   useEffect(() => {
@@ -179,7 +202,11 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
     return <SoloPlayableApp sdk={sdk} contentSource={contentSource} online={{label: hostedText(locale, "playOnline"), onPress: () => setSurface("online")}} />;
   }
   if (account.state.kind !== "ready") {
-    return <HostedConnectScreen locale={locale} client={client} state={account.state} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
+    return <HostedConnectScreen locale={locale} state={account.state} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
+  }
+  if (typeof route === "object" && "hosted" in route &&
+      ((route.hosted === "classic" && !entriesReady) || incomingRoute || (pending && routedEntryId.current !== pending.id))) {
+    return <HostedConnectScreen locale={locale} state={{kind: "connecting"}} onRetry={account.connect} onPlayOffline={() => setSurface("offline")} />;
   }
   if (route === "notifications") {
     return <HostedNotificationScreen locale={locale} controller={notifications} onBack={() => setRoute("home")} />;
@@ -196,7 +223,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
       onBack={() => {if (route.entryId) void acknowledge(route.entryId); setRoute("home");}} onGoogle={() => {setAccountReturnRoute(route); setRoute("account");}} />;
   }
   if (typeof route === "object") {
-    return <HostedGameScreen services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} />;
+    return <HostedGameScreen key={`${accountUid}:${authEpoch}:${route.hosted}`} services={services} mode={route.hosted} locale={locale} onBack={() => setRoute("home")} journal={journal} onNaturalBreak={ads?.atResult} onPuzzleReady={ads?.prepare} isCurrentAccount={isCurrentAccount} rewarded={rewarded} />;
   }
   if (route === "profile") {
     return (
@@ -207,7 +234,7 @@ export function AndroidApp({sdk, contentSource, client, services, onLocaleResolv
         onBack={() => setRoute("home")}
         onDeleted={() => {
           // The shared services signed the deleted account out; provision a fresh anonymous one.
-          setRoute("home");
+          setRoute({hosted: "classic"});
           account.connect();
         }}
       />

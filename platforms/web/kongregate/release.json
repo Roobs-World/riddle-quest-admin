@@ -3,7 +3,7 @@
   "title": "Kongregate",
   "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:kongregate",
-  "summary": "Build and package the isolated Kongregate SDK target from a clean main commit.",
+  "summary": "Build and package the isolated Kongregate SDK target from a clean kongregate-release commit.",
   "externalEffect": "None; developer approval, agreement acceptance, upload and publication remain authenticated portal steps.",
   "command": {
     "executable": "node",

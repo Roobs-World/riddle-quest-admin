@@ -29,7 +29,7 @@ const main = async () => {
   driver.clearData();
   driver.launch();
   log("Switching to the offline game from the hosted-first launch");
-  await driver.tapIdUntil("play-offline", "menu-heading");
+  await driver.openOffline();
   const startingCoins = await driver.readCoins();
   driver.capture("menu-first-run");
   if (startingCoins !== 300) throw new Error(`Expected a fresh save with 300 coins, saw ${startingCoins}`);
@@ -54,7 +54,7 @@ const main = async () => {
   log("Relaunching cold to confirm persistence");
   driver.stop();
   driver.launch();
-  await driver.tapIdUntil("play-offline", "menu-heading");
+  await driver.openOffline();
   const persistedCoins = await driver.readCoins();
   driver.capture("menu-after-relaunch");
   if (persistedCoins !== rewardedCoins) throw new Error(`Expected ${rewardedCoins} coins after relaunch, saw ${persistedCoins}`);

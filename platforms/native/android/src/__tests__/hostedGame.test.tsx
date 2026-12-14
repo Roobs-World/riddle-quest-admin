@@ -1,7 +1,7 @@
 import {beforeEach, describe, expect, it, jest} from "@jest/globals";
 import type {BridgeRiddle} from "../../../../../src/platform/bridge/messages";
 import type {HostServices} from "../../../../../src/platform/contracts/hostServices";
-import {fireEvent, render, screen, waitFor} from "@testing-library/react-native";
+import {act, fireEvent, render, screen, waitFor} from "@testing-library/react-native";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {createHostedRequestId} from "../hosted/useHostedGame";
 import {HostedGameScreen} from "../screens/HostedGameScreen";
@@ -75,6 +75,35 @@ describe("HostedGameScreen", () => {
     await fireEvent.press(screen.getByTestId("hosted-next"));
     await expectScreen("screen-hosted-game");
     expect(calls.filter((call) => call.startsWith("loadRiddle"))).toHaveLength(2);
+  });
+
+  it("requests one break only after confirmed completion and waits for actual dismissal", async () => {
+    let finish!: () => void;
+    const ad = jest.fn(() => new Promise<void>(resolve => {finish = resolve;}));
+    await render(<SafeAreaProvider><HostedGameScreen services={createServices()} mode="classic" locale="en" onBack={() => {}} onNaturalBreak={ad} /></SafeAreaProvider>);
+    await expectScreen("screen-hosted-game"); expect(ad).not.toHaveBeenCalled();
+    await typeAnswer("rome"); await fireEvent.press(screen.getByTestId("hosted-submit")); await expectScreen("screen-hosted-result");
+    expect(ad).not.toHaveBeenCalled(); await fireEvent.press(screen.getByTestId("hosted-next"));
+    expect(ad).toHaveBeenCalledTimes(1); expect(screen.getByTestId("hosted-next")).toBeDisabled(); expect(screen.getByTestId("hosted-back")).toBeDisabled();
+    await fireEvent.press(screen.getByTestId("hosted-next")); expect(ad).toHaveBeenCalledTimes(1);
+    await act(async () => finish()); await expectScreen("screen-hosted-game");
+  });
+
+  it("keeps a saved result when the account lifetime changes during the break", async () => {
+    let finish!: () => void, current = true;
+    const ad = () => new Promise<void>(resolve => {finish = resolve;});
+    await render(<SafeAreaProvider><HostedGameScreen services={createServices()} mode="classic" locale="en" onBack={() => {}} onNaturalBreak={ad} isCurrentAccount={() => current} /></SafeAreaProvider>);
+    await expectScreen("screen-hosted-game"); await typeAnswer("rome"); await fireEvent.press(screen.getByTestId("hosted-submit")); await expectScreen("screen-hosted-result");
+    await fireEvent.press(screen.getByTestId("hosted-next")); current = false; await act(async () => finish());
+    expect(screen.getByTestId("screen-hosted-result")).toBeTruthy(); expect(calls.filter(call => call.startsWith("loadRiddle"))).toHaveLength(1);
+  });
+
+  it("continues after a native no-fill/error without modifying the committed reward", async () => {
+    const ad = jest.fn(async () => {throw new Error("no fill");});
+    await render(<SafeAreaProvider><HostedGameScreen services={createServices()} mode="classic" locale="en" onBack={() => {}} onNaturalBreak={ad} /></SafeAreaProvider>);
+    await expectScreen("screen-hosted-game"); await typeAnswer("rome"); await fireEvent.press(screen.getByTestId("hosted-submit")); await expectScreen("screen-hosted-result");
+    await fireEvent.press(screen.getByTestId("hosted-next")); await expectScreen("screen-hosted-game"); expect(ad).toHaveBeenCalledTimes(1);
+    expect(calls.filter(call => call.startsWith("completeGame"))).toHaveLength(1);
   });
 
   it("locks a purchased hint letter into its slot", async () => {

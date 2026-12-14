@@ -1,0 +1,43 @@
+import type {YouTubeSdkPort} from "../../../../src/platform/contracts/localGamePolicy";
+import {gameMonetizeRuntime} from "./gameMonetizeSdk";
+
+/** Local progress is target-scoped; it is not a GameMonetize identity or cloud save. */
+export function createGameMonetizeSession() {
+  const runtime = gameMonetizeRuntime();
+  let active = true;
+  const resumeWaiters = new Set<() => void>();
+  const assertActive = () => { if (!active) throw new Error("gamemonetize-session-retired"); };
+  const subscribe = (callback: () => void) => runtime.subscribe(() => { if (active) callback(); });
+  const sdk: YouTubeSdkPort = {
+    inPlayablesEnvironment: true,
+    firstFrameReady() {},
+    gameReady() {},
+    async loadData() { assertActive(); return localStorage.getItem("riddle-quest:gamemonetize:save:v1") ?? ""; },
+    async saveData(data) { assertActive(); localStorage.setItem("riddle-quest:gamemonetize:save:v1", data); },
+    async getLanguage() { return navigator.language || "en"; },
+    isAudioEnabled: () => active && !runtime.paused(),
+    onAudioEnabledChange(callback) { return subscribe(() => callback(!runtime.paused())); },
+    onPause(callback) {
+      if (runtime.paused()) callback();
+      return subscribe(() => { if (runtime.paused()) callback(); });
+    },
+    onResume(callback) { return subscribe(() => { if (!runtime.paused()) callback(); }); },
+    logError() {},
+    logWarning() {},
+  };
+  return {
+    sdk,
+    async onNaturalBreak() {
+      assertActive();
+      await runtime.requestInterstitial();
+      assertActive();
+      if (runtime.paused()) await new Promise<void>(resolve => {
+        const finish = () => { unsubscribe(); resumeWaiters.delete(finish); resolve(); };
+        const unsubscribe = runtime.subscribe(() => { if (!active || !runtime.paused()) finish(); });
+        resumeWaiters.add(finish);
+      });
+      assertActive();
+    },
+    retire() { active = false; for (const resume of resumeWaiters) resume(); },
+  };
+}

@@ -8,8 +8,8 @@ export function directRedditReleaseError(action) {
   if (!actions.has(action)) throw new Error(`Unknown direct Reddit release action: ${action}`);
   return new Error(
     `Direct Reddit ${action} is disabled because Devvit rebuilds or creates a new version. ` +
-    "Run `pnpm release:reddit` only to create the immutable candidate; remote release remains blocked " +
-    "until an exact-byte adapter or equivalent proof is available.",
+    "Run `pnpm release:reddit` to create the immutable candidate, then use the guarded package " +
+    "release:upload or release:publish command with an explicit version and candidate hash. Exact remote runtime proof is required.",
   );
 }
 

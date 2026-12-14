@@ -19,6 +19,8 @@ if (!/^[a-z][a-z0-9-]{2,19}$/.test(config.name ?? "")) errors.push("app name is 
 if (config.post?.entrypoints?.default?.inline !== true) errors.push("default entrypoint must be inline");
 if (config.post?.entrypoints?.default?.entry !== "splash.html") errors.push("inline entrypoint must be splash.html");
 if (config.post?.entrypoints?.game?.entry !== "game.html") errors.push("expanded entrypoint must be game.html");
+if (config.post?.entrypoints?._direct_launch?.entry !== "game.html" || config.post.entrypoints._direct_launch.inline === true)
+  errors.push("direct launch must use the expanded game.html entrypoint");
 if (config.server?.entry !== "index.cjs") errors.push("server entrypoint must be index.cjs");
 if (config.post?.dir !== "build/devvit/client" || config.server?.dir !== "build/devvit/server") {
   errors.push("client and server output must remain in this project's build/devvit folder");
@@ -46,10 +48,14 @@ if (!Array.isArray(domains) || domains.length !== 1 || domains[0] !== "www.roobs
   errors.push("HTTP permission must contain only the reviewed Roobs World gateway host");
 }
 if (config.permissions?.redis !== true) errors.push("Redis permission is missing");
-if (config.permissions?.payments !== true) errors.push("Payments permission is missing");
-if (config.payments?.productsFile !== "products.json" ||
+if (config.permissions?.realtime !== true) errors.push("Realtime invalidation permission is missing");
+if (typeof config.permissions?.payments !== "boolean") errors.push("Payments deployment permission must be explicit");
+if (config.permissions?.payments === false && config.payments !== undefined) {
+  errors.push("Free-play deployments must not register products or payment hooks");
+}
+if (config.permissions?.payments === true && (config.payments?.productsFile !== "products.json" ||
   config.payments?.endpoints?.fulfillOrder !== "/internal/payments/fulfill" ||
-  config.payments?.endpoints?.refundOrder !== "/internal/payments/refund") {
+  config.payments?.endpoints?.refundOrder !== "/internal/payments/refund")) {
   errors.push("payment products/handlers are not exact");
 }
 const postMenu = config.menu?.items;

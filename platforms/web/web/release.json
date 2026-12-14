@@ -1,0 +1,26 @@
+{
+  "target": "web",
+  "title": "Standalone web game",
+  "displayName": "Standalone web",
+  "boundary": "local-deployment-candidate",
+  "publicCommand": "pnpm release:web",
+  "summary": "Build and package guest Classic/Daily plus configuration-gated Google accounts, full canonical multiplayer and server-verified Stripe Checkout; Google H5 ads retain their independent approval gate.",
+  "externalEffect": "None. Root performs the authorized public static-host deployment after reviewing the exact candidate.",
+  "command": {
+    "executable": "node",
+    "args": [
+      "platforms/web/web/scripts/prepare-web-release.mjs"
+    ]
+  },
+  "handoff": "Deploy the exact audited dist directory to the public web host and retain the provider URL and file-hash observation.",
+  "runbook": "docs/web/release.md",
+  "delivery": "web-target",
+  "artifact": "build-web.zip",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/web/web-online-operations.md",
+    "runtime": "Google Identity Services nonce-bound identity; Firebase canonical game/multiplayer; Stripe server Checkout/webhooks/refunds/disputes and browser recovery. Real configuration gates online services; browser-local guest saves remain separate.",
+    "auditCommand": "node platforms/web/web/scripts/audit-web-artifact.mjs"
+  },
+  "releaseGate": "Exact-source candidate only. Google/Firebase backend configuration, canonical multiplayer rollout, real Stripe account/catalog/secrets/tax policy/webhook and hosted verification remain outstanding; ads separately require approved H5/CMP configuration."
+}

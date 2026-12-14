@@ -195,13 +195,15 @@ describe("AndroidApp profile", () => {
         <AndroidApp sdk={createPort()} contentSource={contentSource} client={client} services={createServices()} />
       </SafeAreaProvider>,
     );
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
+    await press("hosted-back");
     await press("show-profile");
     await expectScreen("screen-profile");
     await press("profile-delete");
     await press("profile-delete-confirm-button");
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
     expect(provisioned).toEqual(["provision", "provision"]);
+    await press("hosted-back");
     await press("show-profile");
     await expectScreen("screen-profile");
     await press("back");

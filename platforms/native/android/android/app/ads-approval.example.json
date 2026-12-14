@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "appId": "",
+  "interstitialUnitId": "",
+  "rewardedUnitId": "",
+  "rewardedVerificationUrlConfigured": false,
+  "verifiedAt": "",
+  "accountApproved": false,
+  "appOwnershipVerified": false,
+  "consentMessagePublished": false,
+  "consentFlowVerified": false,
+  "privacyOptionsVerified": false,
+  "audienceReviewed": false,
+  "dataSafetyReviewed": false,
+  "evidenceReferences": []
+}

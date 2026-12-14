@@ -1,5 +1,6 @@
 import {requestExpandedMode} from "@devvit/client";
 import {readBrowserStorage} from "../../../../src/platform/browser/storage/browserStorage";
+import {readRedditShareHandoff} from "./native/RedditShareHandoff";
 
 /** Describes reddit copy. */
 type RedditCopy = {
@@ -61,4 +62,7 @@ tagline.textContent = copy.TAGLINE;
 const play = document.querySelector<HTMLButtonElement>("#play");
 if (!play) throw new Error("Reddit inline Play control is missing");
 play.textContent = copy.PLAY;
-play.addEventListener("click", (event) => requestExpandedMode(event, "game"));
+play.addEventListener("click", event => {
+  readRedditShareHandoff();
+  requestExpandedMode(event, "game");
+});

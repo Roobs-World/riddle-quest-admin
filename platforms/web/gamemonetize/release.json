@@ -1,21 +1,26 @@
 {
   "target": "gamemonetize",
-  "title": "GameMonetize review",
-  "boundary": "local-manual-handoff",
+  "title": "GameMonetize",
+  "boundary": "local-immutable-handoff",
   "publicCommand": "pnpm release:gamemonetize",
-  "summary": "Create a neutral HTML5 archive for GameMonetize account and SDK review.",
-  "externalEffect": "None; game creation, GameId issuance, SDK integration, upload and activation remain authenticated provider steps.",
+  "summary": "Build the dedicated GameMonetize SDK target and package the exact clean source with its assigned game ID.",
+  "externalEffect": "None; account, game registration, portal upload, hosted SDK activation and publication are separate provider steps.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
-      "gamemonetize"
+      "platforms/web/gamemonetize/scripts/prepare-gamemonetize-release.mjs"
     ]
   },
-  "handoff": "Create the provider game record, obtain its GameId, then integrate and validate the SDK before activation.",
-  "runbook": "docs/common/releases/research/html5-publishing-platforms-2026-09-20.md",
+  "handoff": "Register the game, commit the assigned ID, package on deploy/gamemonetize, upload the hash-bound ZIP and verify the hosted SDK before submission.",
+  "runbook": "docs/gamemonetize/gamemonetize-release.md",
   "displayName": "GameMonetize",
-  "delivery": "neutral-html5",
-  "artifact": "build-gamemonetize-review.zip",
-  "releaseGate": "GameMonetize account setup, GameId issuance, SDK integration, upload and activation remain manual."
+  "delivery": "web-target",
+  "artifact": "build-gamemonetize.zip",
+  "releaseGate": "A real assigned game ID, accepted agreement, hosted SDK activation and GameMonetize review/publication are required.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/gamemonetize/gamemonetize-release.md",
+    "runtime": "GameMonetize HTML5 SDK",
+    "auditCommand": "pnpm audit:gamemonetize-artifact"
+  }
 }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kongregate local SDK fixture</title>
+  <style>
+    * {box-sizing:border-box} body {margin:0;background:#181520;color:#f7f4ff;font:14px system-ui,sans-serif}
+    header,section {padding:12px 18px} h1 {font-size:20px;margin:0 0 8px} h2 {font-size:16px;margin:0 0 8px}
+    p {margin:6px 0} button {padding:9px 12px;margin:3px;border:1px solid #b4a1e5;border-radius:6px;background:#30273f;color:#fff;font:inherit}
+    button:focus-visible {outline:3px solid #f1cf70} .controls {border-block:1px solid #5a4a70}
+    iframe {display:block;width:100%;max-width:100%;height:760px;border:0;outline:2px solid #b4a1e5;background:#15130f}
+    .layout {display:grid;grid-template-columns:minmax(340px,1fr) minmax(260px,360px);gap:14px;padding:14px}
+    table {width:100%;border-collapse:collapse} th,td {padding:5px;text-align:left;border-bottom:1px solid #564566}
+    pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#211b2b;padding:10px;border-radius:6px}
+    #stats {max-height:360px;overflow:auto} @media(max-width:760px){.layout{grid-template-columns:1fr}iframe{height:720px}}
+  </style>
+  <script src="/fixture/controls.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>LOCAL SDK FIXTURE — not Kongregate hosted acceptance</h1>
+  <p>This local harness serves the existing release assets and substitutes only the Kongregate SDK. No provider calls are made.</p>
+  <p id="identity" role="status">Selected identity: Guest (0)</p>
+</header>
+<section class="controls" aria-label="Fixture controls">
+  <div aria-label="Account controls">
+    <button type="button" data-account="guest">Switch to Guest</button>
+    <button type="button" data-account="alpha">Switch to Alpha (101)</button>
+    <button type="button" data-account="beta">Switch to Beta (202)</button>
+    <button type="button" id="rename">Rename current account</button>
+    <button type="button" id="reload">Reload game iframe</button>
+    <button type="button" id="narrow">Narrow frame (375 × 700)</button>
+    <button type="button" id="wide">Wide frame (1000 × 760)</button>
+  </div>
+  <div aria-label="Storage controls">
+    <button type="button" id="fail-next-save">Fail next save write</button>
+    <button type="button" id="fail-all-saves">Fail all save writes</button>
+    <button type="button" id="restore-saves">Restore save writes</button>
+    <button type="button" id="fail-next-load">Fail next save load</button>
+    <button type="button" id="refresh">Refresh fixture diagnostics</button>
+  </div>
+  <p id="frame-status" role="status">Loading fixture iframe…</p>
+  <p id="frame-size">Frame size: available width × 760</p>
+</section>
+<div class="layout">
+  <iframe id="game" title="Riddle Quest local SDK fixture"></iframe>
+  <aside aria-label="Fixture diagnostics">
+    <section>
+      <h2>Fixture observations</h2>
+      <p id="login-count">Login dialog requests: 0</p>
+      <p id="error-count">Observed browser errors: 0</p>
+      <pre id="diagnostics" aria-label="Storage diagnostics">Waiting for fixture SDK</pre>
+    </section>
+    <section>
+      <h2>Captured statistics</h2>
+      <p id="stats-count">Statistic calls: 0</p>
+      <div id="stats"><table><thead><tr><th>Account</th><th>Statistic</th><th>Value</th></tr></thead><tbody id="stat-rows"></tbody></table></div>
+    </section>
+    <section><h2>Saved local progress</h2><pre id="saves" aria-label="Saved progress summaries">No saves observed</pre></section>
+  </aside>
+</div>
+</body>
+</html>

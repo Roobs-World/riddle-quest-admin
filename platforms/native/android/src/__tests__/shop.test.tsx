@@ -218,7 +218,8 @@ describe("AndroidApp shop", () => {
         <AndroidApp sdk={createPort()} contentSource={contentSource} client={client} services={createFakeHostServices()} billing={billing} />
       </SafeAreaProvider>,
     );
-    await expectScreen("screen-hosted-home");
+    await expectScreen("screen-hosted-game");
+    await press("hosted-back");
     await waitFor(() => expect(calls).toContain("loadProfile:device-uid"));
     expect(backend.calls.slice(0, 2)).toEqual(["grant:left", "sync:"]);
     await press("show-shop");

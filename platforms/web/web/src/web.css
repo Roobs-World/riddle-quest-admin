@@ -1,0 +1,54 @@
+.web-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.web-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--yt-border);
+  background: var(--yt-panel);
+}
+.web-header small {
+  display: block;
+  max-width: 44rem;
+  margin-top: 0.2rem;
+  color: #d4d1eb;
+}
+.web-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--yt-accent);
+}
+.web-header a:focus-visible {
+  outline: 3px solid var(--yt-accent);
+  outline-offset: 3px;
+}
+.web-game {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.web-sign-in {display: flex; flex-direction: column; gap: 1rem; max-width: 36rem; margin: auto; padding: 2rem 1rem;}
+.web-sign-in p {line-height: 1.5;}
+.web-sign-in button, .web-header button, .web-payment-recovery button {font: inherit; min-height: 44px; padding: .6rem 1rem; cursor: pointer;}
+.web-payment-recovery {padding: 1rem; max-width: 52rem; margin: auto;}
+
+/* Signed-in full game: header row plus the hosted game filling the remaining viewport. */
+.web-hosted {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.web-hosted > .player-save-layout {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}

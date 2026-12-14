@@ -1,5 +1,5 @@
-import {getWebViewMode, requestExpandedMode, showLoginPrompt} from "@devvit/client";
-import {lazy, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent} from "react";
+import {getWebViewMode, requestExpandedMode} from "@devvit/client";
+import {lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent} from "react";
 import type {
   CommerceProduct,
   PlatformPreferences,
@@ -10,7 +10,7 @@ import type {
 import type {ProductSummary} from "../../../../src/platform/contracts/hostServices";
 import {resolveRedditGoldProduct} from "./shared/redditCatalog";
 import {PlayHostApp} from "../../../../src/app/components/PlayHostApp";
-import {detectDeviceLanguage, tr, useLocale} from "../../../../src/localization/browser/i18n";
+import {detectDeviceLanguage, useLocale, useTranslator} from "../../../../src/localization/browser/i18n";
 import {applyPlayerPreferences, subscribeToPlayerPreferenceChanges} from "../../../../src/settings/browser/playerPreferences";
 import {RedditPlatformBootstrap} from "./RedditPlatformBootstrap";
 import {createRedditHostServices} from "./RedditHostServices";
@@ -21,6 +21,10 @@ import {PlayerProjectionPersistence} from "../../../../src/accounts/browser/play
 import {usePlayerProjectionRecovery} from "../../../../src/accounts/hooks/usePlayerProjectionRecovery";
 import {PlayerSaveRecoveryLayout} from "../../../../src/accounts/components/recovery/PlayerSaveRecoveryLayout";
 import {createHostedPlaySession} from "../../../../src/app/session/HostedPlaySession";
+import {createRedditNativeActions} from "./native/RedditNativeActions";
+import {RedditHostControls} from "./native/RedditHostControls";
+import {clearRedditShareEntry, readRedditShareEntry} from "./native/RedditShareEntry";
+import {createRedditStartupDiagnostic, readRedditStartupDiagnostic, type RedditStartupDiagnostic} from "./shared/redditStartupDiagnostic";
 
 /** Load the provider-owned board only when multiplayer is opened. */
 const RedditRaceEntry = lazy(() => import("./RedditRaceEntry").then(module => ({default: module.RedditRaceEntry})));
@@ -44,19 +48,35 @@ type StartupState =
   | {
       /** Stores state. */
       state: "error";
+      diagnostic?: RedditStartupDiagnostic;
     };
 
 /** Reddit-only application. Devvit supplies authenticated services through same-origin /api routes. */
 export function RedditPlatformEntry() {
-  useLocale();
+  const locale = useLocale();
+  const tr = useTranslator();
   /** Provides [expanded] behavior. */
   const [expanded, setExpanded] = useState(() => getWebViewMode() === "expanded");
   /** Provides [startup, set startup] behavior. */
   const [startup, setStartup] = useState<StartupState>({state: "loading", progress: 5});
+  const [incomingShare, setIncomingShare] = useState(() => readRedditShareEntry());
+  const [acceptedChallengeId, setAcceptedChallengeId] = useState<string>();
   /** Provides [presence enabled, set presence enabled] behavior. */
   const [presenceEnabled, setPresenceEnabled] = useState(false);
   /** Provides player persistence ref behavior. */
   const playerPersistenceRef = useRef<PlayerProjectionPersistence | null>(null);
+  const nativeLifetime = useMemo(() => ({active: false}), [startup.state, startup.state === "ready" ? startup.session : undefined, expanded]);
+  const nativeLifetimeRef = useRef(nativeLifetime);
+  const nativeActions = useMemo(() => createRedditNativeActions({
+    isActive: () => nativeLifetime.active && document.visibilityState === "visible",
+    flush: async () => {await playerPersistenceRef.current?.flush();},
+    liveSharing: startup.state === "ready" && Boolean(startup.session.capabilities.matchmaking?.live),
+  }), [nativeLifetime, locale, startup.state === "ready" ? startup.session.capabilities.matchmaking?.live : undefined]);
+  useLayoutEffect(() => {
+    nativeLifetimeRef.current = nativeLifetime;
+    nativeLifetime.active = true;
+    return () => {nativeLifetime.active = false;};
+  }, [nativeLifetime]);
   /** Inline posts retain progress but recovery runs only in the expanded target-owned view. */
   const saveRecovery = usePlayerProjectionRecovery(startup.state === "ready" ? playerPersistenceRef.current : null, {
     lifecycle: startup.state === "ready" ? startup.session.capabilities.lifecycle : undefined,
@@ -186,14 +206,17 @@ export function RedditPlatformEntry() {
   useEffect(() => {
     /** Provides active behavior. */
     let active = true;
-    void new RedditPlatformBootstrap()
+    void new RedditPlatformBootstrap(() => {
+      const owner = nativeLifetimeRef.current;
+      return () => active && owner.active;
+    })
       .initialize((progress) => {
         if (active) setStartup({state: "loading", progress});
       })
       .then(async (result) => {
         if (!active) return;
         if (result.status !== "success") {
-          setStartup({state: "error"});
+          setStartup({state: "error", diagnostic: result.diagnostic});
           return;
         }
         /** Provides player data behavior. */
@@ -206,11 +229,14 @@ export function RedditPlatformEntry() {
         );
         if (active) setStartup({state: "ready", session: result.value, playerData});
       })
-      .catch(() => {
-        if (active) setStartup({state: "error"});
+      .catch((error: unknown) => {
+        if (active) setStartup({state: "error", diagnostic: readRedditStartupDiagnostic(error) ?? createRedditStartupDiagnostic("player-data", "state-validation")});
       });
     return () => {
       active = false;
+      const persistence = playerPersistenceRef.current;
+      playerPersistenceRef.current = null;
+      void persistence?.closeAndFlush().catch(() => undefined);
     };
   }, []);
 
@@ -227,43 +253,65 @@ export function RedditPlatformEntry() {
     [startup],
   );
 
-  if (startup.state === "loading")
-    return (
-      <main className="reddit-entry">
+  if (startup.state !== "ready") {
+    const diagnostic = startup.state === "error" ? startup.diagnostic : undefined;
+    const content = (
+      <main className="reddit-entry" data-reddit-startup-phase={diagnostic?.phase}
+        data-reddit-startup-stage={diagnostic?.stage} data-reddit-startup-status={startup.state === "error" ? diagnostic?.status ?? "unknown" : undefined}>
         <h1>Riddle Quest</h1>
-        <p role="status">{tr("RedditPlatform.LOADING", {progress: startup.progress})}</p>
+        {startup.state === "loading" ? <p role="status">{tr("RedditPlatform.LOADING", {progress: startup.progress})}</p> : <>
+          <p role="alert">{tr("RedditPlatform.CONNECT_ERROR")}</p>
+          <button type="button" onClick={() => window.location.reload()}>{tr("CommonButtons.RETRY")}</button>
+        </>}
       </main>
     );
-  if (startup.state === "error")
-    return (
-      <main className="reddit-entry">
-        <h1>Riddle Quest</h1>
-        <p role="alert">{tr("RedditPlatform.CONNECT_ERROR")}</p>
-        <button onClick={() => window.location.reload()}>{tr("CommonButtons.RETRY")}</button>
-      </main>
-    );
+    return expanded ? <div className="reddit-host-layout">
+      <RedditHostControls actions={nativeActions} />
+      {content}
+    </div> : content;
+  }
 
   if (expanded) {
     if (startup.session.playerId !== "reddit-guest") {
+      if (incomingShare?.kind === "live-race") return <div className="reddit-host-layout">
+        <RedditHostControls actions={nativeActions} />
+        <section className="reddit-incoming-share" aria-labelledby="reddit-invitation-title">
+          <h1 id="reddit-invitation-title">{tr("RaceTo10.CHALLENGE_FRIEND")}</h1>
+          <button type="button" disabled={!startup.session.capabilities.matchmaking?.live?.challenge} onClick={() => {
+            setAcceptedChallengeId(incomingShare.challengeId);
+            clearRedditShareEntry();
+            setIncomingShare(null);
+          }}>{tr("RaceTo10.ACCEPT_CHALLENGE")}</button>
+          <button type="button" onClick={() => {clearRedditShareEntry(); setIncomingShare(null);}}>{tr("CommonAlerts.CANCEL_BUTTON")}</button>
+        </section>
+      </div>;
       return (
+        <div className="reddit-host-layout">
+        <RedditHostControls actions={nativeActions} />
         <PlayerSaveRecoveryLayout recovery={saveRecovery}>
           <PlayHostApp
             raceSurface={RedditRaceEntry}
             session={createHostedPlaySession({
               hostServices,
+              referralSharing: nativeActions.sharing,
+              initialRaceChallengeId: acceptedChallengeId,
               platformProducts: commerceProducts,
               platformPurchase:
               startup.session.capabilities.commerce
                 ? async (productId) => {
+                    const active = () => nativeLifetime.active && document.visibilityState === "visible" && getWebViewMode() === "expanded";
+                    const cancelled = {success: false, cancelled: true, productId, purchaseType: "consumable"} as const;
+                    if (!active()) return cancelled;
                     /** Provides before behavior. */
                     const before = await hostServices.loadProfile(startup.session.playerId);
+                    if (!active()) return cancelled;
                     /** Provides result behavior. */
                     const result = await startup.session.capabilities.commerce!.purchase(productId);
-                    if (result.status === "cancelled")
-                      return {success: false, cancelled: true, productId, purchaseType: "consumable"};
+                    if (!active() || result.status === "cancelled") return cancelled;
                     if (result.status !== "success") throw new Error(result.message);
                     /** Provides after behavior. */
                     const after = await hostServices.loadProfile(startup.session.playerId);
+                    if (!active()) return cancelled;
                     return {
                       success: true,
                       productId,
@@ -283,11 +331,18 @@ export function RedditPlatformEntry() {
               onPresenceStateChange: (state) => void presenceRef.current?.setState(state).catch(() => undefined),
             })}
             onAccountDeletionRequested={() => playerPersistenceRef.current?.closeAndFlush()}
+            onAccountDeleted={() => {
+              nativeLifetime.active = false;
+              clearRedditShareEntry();
+            }}
           />
         </PlayerSaveRecoveryLayout>
+        </div>
       );
     }
     return (
+      <div className="reddit-host-layout">
+      <RedditHostControls actions={nativeActions} />
       <div className="reddit-guest-layout">
         <aside className="reddit-entry reddit-guest-banner" aria-label={tr("RedditPlatform.GUEST_ARIA")}>
           <details>
@@ -295,9 +350,10 @@ export function RedditPlatformEntry() {
             <div className="reddit-guest-details">
               <p>{tr("RedditPlatform.GUEST_LIMITS")}</p>
               <p>{tr("RedditPlatform.CONFIG_WARNING")}</p>
+              {incomingShare?.kind === "live-race" && <p>{tr("RaceTo10.CHALLENGE_FRIEND")}</p>}
             </div>
           </details>
-          <button type="button" onClick={() => showLoginPrompt()}>
+          <button type="button" onClick={() => void nativeActions.login()}>
             {tr("RedditPlatform.LOGIN")}
           </button>
         </aside>
@@ -305,6 +361,7 @@ export function RedditPlatformEntry() {
           <PlayHostApp
             session={createHostedPlaySession({
               hostServices: guestHostServices,
+              referralSharing: nativeActions.sharing,
               economyAvailable: false,
               platformCapabilities: startup.session.capabilities,
               platformPlayerId: startup.session.playerId,
@@ -314,6 +371,7 @@ export function RedditPlatformEntry() {
             })}
           />
         </PlayerSaveRecoveryLayout>
+      </div>
       </div>
     );
   }

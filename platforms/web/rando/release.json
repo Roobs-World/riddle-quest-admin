@@ -1,21 +1,27 @@
 {
   "target": "rando",
-  "title": "Rando.gg review",
-  "boundary": "local-manual-handoff",
+  "title": "Rando.gg hosted submission",
+  "boundary": "local-hosted-submission-preparation",
   "publicCommand": "pnpm release:rando",
-  "summary": "Create an ad-free, commerce-disabled HTML5 handoff for Rando.gg iframe review.",
-  "externalEffect": "None; hosted-URL submission and listing review remain manual.",
+  "summary": "Verify every selected public runtime file and cover, then prepare a hosted-URL submission record without building or copying a neutral ZIP.",
+  "externalEffect": "Read-only HTTPS GET requests; no account creation, form submission, upload or publication.",
   "command": {
     "executable": "node",
     "args": [
-      "scripts/release/package-html5-platform.mjs",
+      "scripts/release/prepare-hosted-url-submission.mjs",
       "rando"
     ]
   },
-  "handoff": "Submit the canonical HTTPS playable after cross-origin iframe verification.",
-  "runbook": "docs/common/releases/research/additional-release-targets-round-12-2026-09-21.md",
+  "handoff": "Use the checked playable URL in the official form; retain the actual provider response and inspect the final listing before claiming publication.",
+  "runbook": "docs/rando/release.md",
   "displayName": "Rando.gg",
-  "delivery": "neutral-html5",
-  "artifact": "build-rando-review.zip",
-  "releaseGate": "Rando.gg hosted-URL submission and listing review remain manual; ads and commerce stay disabled."
+  "delivery": "hosted-url",
+  "artifact": "hosted-submission.json",
+  "releaseGate": "Official form submission and provider review remain required. The 30 November attempt returned a provider error; no acceptance or publication is confirmed.",
+  "platformApi": {
+    "status": "not-required",
+    "contract": "docs/rando/api-contract.md",
+    "runtime": "The official hosted-URL submission route requires an embeddable browser game and no documented destination runtime SDK. Browser-local game authority stays on the selected canonical web deployment.",
+    "auditCommand": "node scripts/release/prepare-hosted-url-submission.mjs rando"
+  }
 }

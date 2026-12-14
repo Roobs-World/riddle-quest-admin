@@ -1,0 +1,4 @@
+/* The full game fills the host frame. */
+html, body, #root { height: 100%; margin: 0; }
+.sdk-full { display: flex; flex-direction: column; height: 100dvh; min-height: 0; }
+.sdk-full > .player-save-layout { flex: 1 1 0; height: auto; min-height: 0; }

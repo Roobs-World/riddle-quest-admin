@@ -19,7 +19,7 @@ export async function auditKongregateArtifact(rootDirectory = canonicalOutput) {
   const relativeFiles = files.map(file => path.relative(root, file).replaceAll("\\", "/")).sort();
   for (const name of relativeFiles) {
     if (name.startsWith("-") || name.split("/").some(part => part.startsWith(".")) ||
-      /(?:^|\/)(?:node_modules|server|src|__tests__|package(?:-lock)?\.json)(?:\/|$)|\.(?:map|ts|tsx|zip)$/iu.test(name)) {
+      /(?:^|\/)(?:node_modules|server|src|__tests__|test|tests|package(?:-lock)?\.json)(?:\/|$)|\.(?:map|ts|tsx|zip)$/iu.test(name)) {
       throw new Error(`Source, secret or non-runtime file in Kongregate artifact: ${name}`);
     }
   }

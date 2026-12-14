@@ -1,0 +1,38 @@
+import {getCurrentLocale, type Locale} from "../../../../../src/localization/browser/i18n";
+
+type StatusCopy = {pending: string; ambiguous: string};
+const copy: Record<Locale, StatusCopy> = {
+  en: {pending: "Your payment is awaiting confirmation. Reopen the shop to recover it without paying again.",
+    ambiguous: "Multiple payments need reconciliation. Your verified items are saved; another payment has not been opened."},
+  ar: {pending: "دفعتك بانتظار التأكيد. أعد فتح المتجر لاستعادتها دون الدفع مرة أخرى.",
+    ambiguous: "تحتاج عدة دفعات إلى مراجعة. عناصر مشترياتك المؤكدة محفوظة، ولم تبدأ عملية دفع أخرى."},
+  de: {pending: "Deine Zahlung wartet auf Bestätigung. Öffne den Shop erneut, um sie ohne weitere Zahlung wiederherzustellen.",
+    ambiguous: "Mehrere Zahlungen müssen abgeglichen werden. Deine bestätigten Artikel sind gespeichert. Es wurde keine weitere Zahlung gestartet."},
+  es: {pending: "Tu pago está pendiente de confirmación. Vuelve a abrir la tienda para recuperarlo sin pagar de nuevo.",
+    ambiguous: "Hay varios pagos que deben revisarse. Tus artículos confirmados están guardados; no se ha iniciado otro pago."},
+  fr: {pending: "Votre paiement attend confirmation. Rouvrez la boutique pour le récupérer sans payer à nouveau.",
+    ambiguous: "Plusieurs paiements doivent être vérifiés. Vos articles confirmés sont enregistrés ; aucun autre paiement n’a été lancé."},
+  hi: {pending: "आपके भुगतान की पुष्टि बाकी है। दोबारा भुगतान किए बिना उसे प्राप्त करने के लिए दुकान फिर खोलें।",
+    ambiguous: "कई भुगतानों की जाँच आवश्यक है। आपकी पुष्टि की गई वस्तुएँ सुरक्षित हैं; कोई और भुगतान शुरू नहीं किया गया है।"},
+  id: {pending: "Pembayaran Anda menunggu konfirmasi. Buka kembali toko untuk memulihkannya tanpa membayar lagi.",
+    ambiguous: "Beberapa pembayaran perlu diperiksa. Item yang sudah dikonfirmasi tersimpan; pembayaran lain belum dimulai."},
+  it: {pending: "Il pagamento è in attesa di conferma. Riapri il negozio per recuperarlo senza pagare di nuovo.",
+    ambiguous: "È necessario verificare più pagamenti. Gli articoli confermati sono salvati; non è stato avviato un altro pagamento."},
+  ja: {pending: "お支払いの確認を待っています。ショップを開き直すと、再度支払うことなく購入を復元できます。",
+    ambiguous: "複数のお支払いの照合が必要です。確認済みのアイテムは保存されています。新たなお支払いは開始していません。"},
+  ko: {pending: "결제 확인을 기다리고 있습니다. 상점을 다시 열면 추가 결제 없이 구매를 복원할 수 있습니다.",
+    ambiguous: "여러 결제의 확인이 필요합니다. 확인된 아이템은 저장되었으며 추가 결제는 시작되지 않았습니다."},
+  nl: {pending: "Je betaling wacht op bevestiging. Open de winkel opnieuw om je aankoop te herstellen zonder opnieuw te betalen.",
+    ambiguous: "Meerdere betalingen moeten worden gecontroleerd. Je bevestigde artikelen zijn opgeslagen; er is geen nieuwe betaling gestart."},
+  pl: {pending: "Twoja płatność czeka na potwierdzenie. Otwórz sklep ponownie, aby odzyskać zakup bez ponownej zapłaty.",
+    ambiguous: "Kilka płatności wymaga sprawdzenia. Potwierdzone przedmioty są zapisane; nie rozpoczęto kolejnej płatności."},
+  pt: {pending: "Seu pagamento aguarda confirmação. Reabra a loja para recuperar a compra sem pagar novamente.",
+    ambiguous: "Vários pagamentos precisam ser verificados. Seus itens confirmados estão salvos; nenhum outro pagamento foi iniciado."},
+  ru: {pending: "Платёж ожидает подтверждения. Откройте магазин снова, чтобы восстановить покупку без повторной оплаты.",
+    ambiguous: "Несколько платежей требуют сверки. Подтверждённые предметы сохранены; новый платёж не был начат."},
+  tr: {pending: "Ödemeniz onay bekliyor. Tekrar ödeme yapmadan satın alımı kurtarmak için mağazayı yeniden açın.",
+    ambiguous: "Birden fazla ödemenin kontrol edilmesi gerekiyor. Onaylanan ürünleriniz kaydedildi; yeni bir ödeme başlatılmadı."},
+  vi: {pending: "Thanh toán của bạn đang chờ xác nhận. Mở lại cửa hàng để khôi phục giao dịch mà không cần thanh toán lần nữa.",
+    ambiguous: "Có nhiều khoản thanh toán cần đối soát. Các vật phẩm đã xác nhận được lưu lại; chưa có thanh toán mới nào được bắt đầu."},
+};
+export const crazyGamesCommerceCopy = (key: keyof StatusCopy): string => copy[getCurrentLocale()][key];

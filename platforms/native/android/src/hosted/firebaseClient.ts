@@ -7,6 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {initializeApp, type FirebaseApp} from "firebase/app";
 import {
   connectAuthEmulator,
+  getAuth,
   getReactNativePersistence,
   initializeAuth,
   onAuthStateChanged,
@@ -24,6 +25,7 @@ import type {AndroidNotificationBackend} from "../notifications/androidNotificat
 import type {AndroidPurchaseBackend} from "../billing/androidCommerce";
 import {enableAndroidAppCheck} from "./appCheck";
 import type {HostedConfig} from "./hostedConfig";
+import type {RewardedClaimResult, RewardedContinueInput} from "../ads/androidRewardedContinue";
 /** Response of the backend `provisionAndroidAccount` callable. */
 export type ProvisionedAccount = Readonly<{
   /** Firebase uid owning the Global Game Account. */
@@ -57,6 +59,10 @@ export type HostedFirebaseClient = Readonly<{
   purchases: AndroidPurchaseBackend;
   /** Explicit native FCM consent and registration. */
   notifications?: AndroidNotificationBackend;
+  /** Server-verified rewarded continue: granted only after Google's signed AdMob callback. */
+  rewards?: Readonly<{
+    claimContinue(input: RewardedContinueInput & {verificationNonce: string; expectedOwnerId: string}): Promise<RewardedClaimResult>;
+  }>;
   /** Optional native Google linking preserves the current account and confirms explicit restore choices. */
   googleIdentity?: AndroidGoogleIdentity;
   /** Google-only server-authoritative referral acquisition. */
@@ -90,7 +96,14 @@ export function createHostedFirebaseClient(config: HostedConfig, storage = Async
   // Production callables enforce App Check; attest with Play Integrity before the first call.
   enableAndroidAppCheck(app, config);
   /** Auth with the device-private persisted session. */
-  const auth: Auth = initializeAuth(app, {persistence: getReactNativePersistence(storage)});
+  let auth: Auth;
+  try {
+    auth = initializeAuth(app, {persistence: getReactNativePersistence(storage)});
+  } catch (error) {
+    if (typeof error !== "object" || error === null || !("code" in error) || error.code !== "auth/already-initialized") throw error;
+    // Fast Refresh retains Firebase Auth while the persistence factory creates a fresh class.
+    auth = getAuth(app);
+  }
   /** Account callables. */
   const accountFunctions: Functions = getFunctions(app, config.firebase.functionsRegion);
   /** Solo gameplay callables, kept separate so the region can differ. */
@@ -192,6 +205,18 @@ export function createHostedFirebaseClient(config: HostedConfig, storage = Async
         const result = (await call(input)).data;
         if (auth.currentUser?.uid !== input.expectedOwnerId) throw new Error("notification-account-changed");
         return result;
+      },
+    },
+    rewards: {
+      /** The authenticated caller, never the request body, owns the grant; an account swap aborts. */
+      async claimContinue(input) {
+        if (auth.currentUser?.uid !== input.expectedOwnerId) throw new Error("rewarded-account-changed");
+        const call = httpsCallable<typeof input, RewardedClaimResult>(gameplayFunctions, "claimAndroidRewardedContinue");
+        const result = (await call(input)).data;
+        if (auth.currentUser?.uid !== input.expectedOwnerId) throw new Error("rewarded-account-changed");
+        const status = typeof result === "object" && result !== null ? result.status : null;
+        if (status !== "granted" && status !== "pending" && status !== "rejected") throw new Error("invalid-rewarded-claim-response");
+        return {status};
       },
     },
     purchases: {

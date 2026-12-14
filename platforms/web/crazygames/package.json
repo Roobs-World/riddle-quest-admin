@@ -1,0 +1,22 @@
+{
+  "name": "@riddle-quest/web-crazygames",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode crazygames",
+    "build": "pnpm --filter riddle-quest build:crazygames",
+    "check:types": "tsc -p tsconfig.json --noEmit",
+    "release:candidate": "node scripts/prepare-crazygames-release.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "^8.3.8"
+  }
+}

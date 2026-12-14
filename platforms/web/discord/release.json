@@ -1,0 +1,26 @@
+{
+  "target": "discord",
+  "displayName": "Discord Activity",
+  "title": "Discord Activity",
+  "boundary": "local-immutable-handoff",
+  "publicCommand": "pnpm release:discord",
+  "summary": "Build the native Discord Activity candidate and authoritative backend from a clean deploy/discord commit.",
+  "externalEffect": "None. OAuth/Bot secrets, URL mappings, native SKU approval, hosted acceptance and public discovery remain provider setup.",
+  "command": {
+    "executable": "node",
+    "args": [
+      "platforms/web/discord/scripts/package-discord.mjs"
+    ]
+  },
+  "runbook": "docs/discord/release.md",
+  "delivery": "web-target",
+  "artifact": "build-discord.zip",
+  "releaseGate": "Real application configuration and native hosted acceptance are not verified.",
+  "platformApi": {
+    "status": "integrated",
+    "contract": "docs/discord/sdk-contract-2026-11-30.md",
+    "runtime": "@discord/embedded-app-sdk 2.5.0",
+    "auditCommand": "node platforms/web/discord/scripts/audit-discord.mjs"
+  },
+  "handoff": "Host the immutable native ZIP only after real application/URL mapping/backend configuration; verify desktop and Android inside Discord before public discovery."
+}

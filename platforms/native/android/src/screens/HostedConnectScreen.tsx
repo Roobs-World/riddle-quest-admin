@@ -1,8 +1,7 @@
 import {youtubeText} from "../../../../../src/localization/copy/localGameCopy";
 import {type YouTubeLocale} from "../../../../../src/gameplay/local/types";
 import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
-import {ActionButton, Eyebrow, Heading, Notice, Panel, Screen} from "../components/Primitives";
-import type {HostedFirebaseClient} from "../hosted/firebaseClient";
+import {ActionButton, Heading, Notice, Panel, Screen} from "../components/Primitives";
 import type {HostedAccountState} from "../hosted/useHostedAccount";
 import {hostedText} from "../i18n/hostedCopy";
 import {palette, spacing} from "../theme";
@@ -10,8 +9,6 @@ import {palette, spacing} from "../theme";
 export type HostedConnectScreenProps = Readonly<{
   /** Active locale. */
   locale: YouTubeLocale;
-  /** Hosted Firebase client, for the environment caption. */
-  client: HostedFirebaseClient;
   /** Account state while the Global Game Account is not yet confirmed. */
   state: Exclude<HostedAccountState, ReadyState>;
   /** Retries sign-in and provisioning. */
@@ -26,20 +23,19 @@ type ReadyState = {
 };
 /**
  * First screen of a hosted-first launch: the device signs in anonymously and
- * provisions its account while the player can fall back to offline play.
+ * provisions its account, with explicit recovery if connection fails.
  */
-export function HostedConnectScreen({locale, client, state, onRetry, onPlayOffline}: HostedConnectScreenProps) {
+export function HostedConnectScreen({locale, state, onRetry, onPlayOffline}: HostedConnectScreenProps) {
   /** Whether a connection attempt is running (idle is treated as about to connect). */
   const connecting = state.kind !== "failed";
   return (
     <Screen centered testID="screen-hosted-connect">
       <Panel style={styles.panel}>
-        <Eyebrow>{client.usingEmulators ? `Firebase emulators · ${client.projectId}` : client.projectId}</Eyebrow>
         <Heading testID="connect-heading">{youtubeText(locale, "title")}</Heading>
         {connecting ? (
           <View style={styles.progress}>
             <ActivityIndicator color={palette.accent} size="large" />
-            <Notice testID="account-status">{hostedText(locale, "connecting")}</Notice>
+            <Notice testID="account-status">{youtubeText(locale, "loading")}</Notice>
           </View>
         ) : (
           <View style={styles.stack}>
@@ -47,12 +43,10 @@ export function HostedConnectScreen({locale, client, state, onRetry, onPlayOffli
               {hostedText(locale, state.code === "sign-in" ? "signInFailed" : "provisionFailed")}
             </Notice>
             <ActionButton tone="primary" label={youtubeText(locale, "retry")} onPress={onRetry} testID="account-connect" />
+            <ActionButton label={hostedText(locale, "playOffline")} onPress={onPlayOffline} testID="play-offline" />
+            <Text style={styles.note}>{hostedText(locale, "offlineNote")}</Text>
           </View>
         )}
-        <View style={styles.stack}>
-          <ActionButton label={hostedText(locale, "playOffline")} onPress={onPlayOffline} testID="play-offline" />
-          <Text style={styles.note}>{hostedText(locale, "offlineNote")}</Text>
-        </View>
       </Panel>
     </Screen>
   );

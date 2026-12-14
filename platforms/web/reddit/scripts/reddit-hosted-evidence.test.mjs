@@ -6,7 +6,7 @@ const when = "2026-08-20T20:00:00.000Z";
 const valid = () => ({schemaVersion: 1,
   artifact: {sha256: "a".repeat(64), sourceCommit: "b".repeat(40), version: "1.2.3-rc.1", receipt: "evidence/artifact.json"},
   deployment: {project: "riddle-quest-ec2b2", verifiedAt: when, receipt: "evidence/firebase.json",
-    functions: [...required.FUNCTIONS], rules: [...required.RULES]},
+    functions: ["exchangeRedditIdentity", "deleteRedditAccount", "redditStorage", "redditGameplay"], rules: [...required.RULES]},
   clients: required.CLIENTS.map((client) => ({client, physical: client !== "web", status: "pass", testedAt: when,
     roles: [...required.ROLES], journeys: [...required.JOURNEYS], evidence: [`evidence/${client}.json`]})),
   approvals: required.APPROVALS.map((approval) => ({approval, status: "approved", reviewedAt: when,
@@ -18,6 +18,7 @@ test("accepts only complete hosted deployment, immutable artifact, approval and 
   for (const mutate of [
     (value) => { value.artifact.sha256 = "bad"; },
     (value) => { value.deployment.functions.pop(); },
+    (value) => { value.deployment.functions.push("redditProfileRetentionScheduler"); },
     (value) => { value.clients.find(({client}) => client === "ios").physical = false; },
     (value) => { value.clients[0].roles.pop(); },
     (value) => { value.clients[0].journeys.pop(); },
